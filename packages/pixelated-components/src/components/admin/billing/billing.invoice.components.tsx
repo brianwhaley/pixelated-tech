@@ -20,8 +20,9 @@ export const InvoiceTemplate: React.FC<InvoiceTemplateProps> = ({ invoice, onBac
 
 	const formCompletions = invoice.formCompletions ?? [];
 	const shouldRenderSiteHealth = invoice.showSiteHealth !== false;
-	const shouldRenderAnalytics = shouldRenderSiteHealth && !!invoice.ga4PropertyId && invoice.ga4PropertyId !== 'GA4_PROPERTY_ID_HERE';
-	const shouldRenderCloudwatch = shouldRenderSiteHealth && !!invoice.siteName;
+	const shouldRenderAnalytics = shouldRenderSiteHealth && !!invoice.ga4PropertyId;
+	const shouldRenderCloudwatch = shouldRenderSiteHealth && !!invoice.siteName && !!invoice.healthCheckId;
+	const shouldRenderSearchConsole = shouldRenderSiteHealth && !!invoice.siteName && !!invoice.gscSiteUrl;
 	const invoiceEndDate = (() => {
 		const [year, month] = invoice.billingMonth.split('-').map((value) => Number(value));
 		return new Date(Date.UTC(year, month, 0)).toISOString().split('T')[0];
@@ -211,13 +212,15 @@ export const InvoiceTemplate: React.FC<InvoiceTemplateProps> = ({ invoice, onBac
 						<div className="invoice-addon-section no-break">
 							<SiteHealthOverview siteName={invoice.siteName} strategy="mobile" />
 						</div>
-						<div className="invoice-addon-section no-break">
-							<SiteHealthGoogleSearchConsole
-								siteName={invoice.siteName}
-								startDate={`${invoice.billingMonth}-01`}
-								endDate={invoiceEndDate}
-							/>
-						</div>
+						{shouldRenderSearchConsole && (
+							<div className="invoice-addon-section no-break">
+								<SiteHealthGoogleSearchConsole
+									siteName={invoice.siteName}
+									startDate={`${invoice.billingMonth}-01`}
+									endDate={invoiceEndDate}
+								/>
+							</div>
+						)}
 					</>
 				)}
 			</div>

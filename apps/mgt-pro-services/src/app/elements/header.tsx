@@ -16,11 +16,11 @@ export default function Header() {
 				<a href="/">
 					<SmartImage
 						id="logo"
-						src="https://www.pixelated.tech/images/icons/placeholder.png"
+						src="/images/mgt-pro-services-logo-horizontal.webp"
 						alt={config?.siteInfo?.name ? `${config.siteInfo.name} Logo` : "Site Logo"}
 						aboveFold={true}
-						width={120}
-						height={120}
+						width={800}
+						height={300}
 					/>
 				</a>
 			</PageSection>

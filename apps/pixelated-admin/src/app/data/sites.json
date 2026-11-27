@@ -44,9 +44,13 @@
         "Performance optimization and caching improvements",
         "Monthly strategy calls to discuss deep-funnel conversion metrics, search trends, and site performance improvements",
         "Three (3) website content updates per month, as needed.",
-        "Four (4) rich-text authority Blog Posts or News Updates per month, as needed.",
         "A content calendar outlining monthly blog topics and posting schedule",
-        "Four (4) social media content updates per month across platforms, as needed."
+        "Four (4) rich-text authority Blog Posts or News Updates per month, as needed.",
+        "Four (4) social media content updates per month across platforms, as needed.",
+		"Reasonable minor modifications to the web site content and structure.  This includes updating text, images, links, and single page additions as needed to reflect current business activity and offerings.",
+		"Management of digital marketing campaigns, including planning, execution, monitoring, and optimization of online advertising efforts across various platforms.  This does not include the cost of paid advertising spend, which is aggreed upon beforehand and is the responsibility of the client.",
+		"Work Items from the PREMIUM package can be exchanged for other equivalent services or deliverables, as agreed upon between Client and Developer in writing."
+			
       ]
     }
   },
@@ -104,7 +108,7 @@
       "blog_url": "https://amavajanitorial.wpcomstaging.com",
       "blogRss": "https://amavajanitorial.wpcomstaging.com/feed",
       "ga4PropertyId": "552969878",
-      "gscSiteUrl": "https://www.amavajanitorial.com",
+      "gscSiteUrl": "sc-domain:amavajanitorial.com",
       "googleMapsPlaceId": "",
       "monthlyBilling": {
         "tier": "growth",
@@ -246,7 +250,7 @@
     {
       "name": "MGT Pro Services",
       "localPath": "/Volumes/btw_x10pro/Git/pixelated-tech/apps/mgt-pro-services",
-      "localPort": "3014",
+      "localPort": "3015",
       "region": "us-east-1",
       "remote": "mgt-pro-services",
       "repo": "mgt-pro-services",
@@ -310,6 +314,37 @@
           "2026-05": "Thank you for your scheduled payment!"
         },
         "additionalInvoiceItems": {}
+      }
+    },
+	{
+      "name": "palmetto2step",
+      "localPath": "",
+      "localPort": "",
+      "region": "",
+      "remote": "",
+      "repo": "",
+      "healthCheckId": "",
+      "rte53HostedZoneID": "",
+      "amplifyAppId": "",
+      "cloudfronturl": "",
+      "url": "https://www.palmetto2step.com",
+      "ga4PropertyId": "",
+      "gscSiteUrl": "",
+      "blogRss": "",
+      "monthlyBilling": {
+        "tier": "premium",
+        "price": 450.00,
+        "billingStartMonth": "2027-01",
+        "email": "yon.lucas@palmetto2step.com",
+        "companyName": "Palmetto 2 Step",
+        "companyContact": "Yon Lucas",
+        "address": "158 Tanners Run, Bluffton, SC 299010",
+        "notes": {
+          "2026-12": "Since your PREMIUM + CUSTOM service began at the beginning of December, billing for maintenance will begin starting in January, and will be billed monthly at the end of each month.  Thank you!"
+        },
+        "additionalInvoiceItems": {
+          "2026-12": []
+        }
       }
     },
     {
@@ -497,7 +532,7 @@
       "blog_url": "https://blog.thethreemusesofbluffton.com/",
       "blogRss": "https://blog.thethreemusesofbluffton.com/feed/",
       "ga4PropertyId": "530365008",
-      "gscSiteUrl": "https://www.thethreemusesofbluffton.com",
+      "gscSiteUrl": "sc-domain:thethreemusesofbluffton.com",
       "googleMapsPlaceId": "",
       "monthlyBilling": {
         "email": "info@thethreemusesofbluffton.com",
@@ -519,9 +554,20 @@
           "2026-05": "Since The Three Muses of Bluffton was launched in May, billing for maintenance will begin starting in June, and will be billed $250 monthly at the end of each month.  Thank you!"
         },
         "additionalInvoiceItems": {
+          "2026-11": [
+            {
+              "amount": 250.00,
+              "description": "Monthly Maintenance Fee Overdue for September 2026"
+            },
+            {
+              "amount": 250.00,
+              "description": "Monthly Maintenance Fee Overdue for October 2026"
+            }
+          ],
           "2026-10": {
               "amount": 250.00,
-              "description": "Monthly Maintenance Fee Overdue for September 2026"          },
+              "description": "Monthly Maintenance Fee Overdue for September 2026"
+          },
           "2026-08": {
             "amount": 500.00,
             "description": "Payment #5 of 5 for Initial Build of The Three Muses of Bluffton website"
@@ -549,36 +595,6 @@
     }
   ],
   "prospects": [
-    {
-      "name": "palmetto2step",
-      "localPath": "",
-      "localPort": "",
-      "remote": "",
-      "repo": "",
-      "healthCheckId": "",
-      "rte53HostedZoneID": "",
-      "amplifyAppId": "",
-      "cloudfronturl": "",
-      "url": "https://www.palmetto2step.com",
-      "ga4PropertyId": "",
-      "gscSiteUrl": "",
-      "blogRss": "",
-      "monthlyBilling": {
-        "tier": "premium",
-        "price": 400.00,
-        "billingStartMonth": "2026-10",
-        "email": "yon.lucas@palmetto2step.com",
-        "companyName": "Palmetto 2 Step",
-        "companyContact": "Yon Lucas",
-        "address": "158 Tanners Run, Bluffton, SC 299010",
-        "notes": {
-          "2026-10": "Since Blog was launched at the beginning of October, billing for maintenance will begin starting in October, and will be billed monthly at the end of each month.  Thank you!"
-        },
-        "additionalInvoiceItems": {
-          "2026-10": []
-        }
-      }
-    },
     {
       "name": "Marvelous Painting",
       "localPath": "",

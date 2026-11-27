@@ -6,7 +6,9 @@ export default async function ProposalPage() {
 	const files = await getAdminDataFiles(getAdminDataDirectory(process.cwd(), 'proposal'));
 	return (
 		<>
-			<PageTitleHeader title="Proposal" />
+			<span className="no-print">
+				<PageTitleHeader title="Proposal"/>
+			</span>
 			<ProposalTemplate files={files} />
 		</> 
 	);

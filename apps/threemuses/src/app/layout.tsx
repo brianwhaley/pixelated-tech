@@ -8,6 +8,7 @@ import LayoutClient from '@/app/elements/layout-client';
 import Header from '@/app/elements/header';
 import Nav from '@/app/elements/nav';
 import Footer from '@/app/elements/footer';
+import { heroImages } from '@/app/elements/hero-images';
 import "@pixelated-tech/components/css/pixelated.global.css";
 import "@pixelated-tech/components/css/pixelated.grid.scss";
 import './styles/globals.css';
@@ -27,6 +28,15 @@ export default async function RootLayout({
 		<html lang="en">
 			<LayoutClient />
 			<head>
+				{heroImages.map((heroImage) => (
+					<link
+						key={heroImage}
+						rel="preload"
+						as="image"
+						href={heroImage}
+						fetchPriority="high"
+					/>
+				))}
 				<PixelatedServerConfigProvider>
 					<PageMetaTags />
 					<BreadcrumbListSchema />

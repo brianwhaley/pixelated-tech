@@ -6,7 +6,9 @@ export default async function AssessmentPage() {
 	const files = await getAdminDataFiles(getAdminDataDirectory(process.cwd(), 'assessment'));
 	return (
 		<>
-			<PageTitleHeader title="Assessment" />
+			<span className="no-print">
+				<PageTitleHeader title="Assessment"/>
+			</span>
 			<AssessmentTemplate files={files} />
 		</>
 	);

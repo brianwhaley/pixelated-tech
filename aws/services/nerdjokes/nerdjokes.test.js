@@ -59,6 +59,8 @@ test('returns the Slack URL verification challenge for lowercase JSON content ty
         },
         body: JSON.stringify({
             type: 'url_verification',
+            // Slack protocol field; this is not application configuration.
+            // eslint-disable-next-line pixelated/no-hardcoded-config-keys
             token: 'verification-token',
             challenge: 'nerdjokes-challenge'
         })

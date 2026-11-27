@@ -39,6 +39,8 @@ describe('InvoiceTemplate Component', () => {
 		email: 'test@test.com',
 		siteName: 'Test Site',
 		siteUrl: 'https://test.com',
+		healthCheckId: 'health-check-123',
+		gscSiteUrl: 'https://test.com',
 		tier: 'growth',
 		items: [{ description: 'Test Plan', amount: 150 }],
 		totalOwed: 150,
@@ -135,7 +137,7 @@ describe('InvoiceTemplate Component', () => {
 		expect(screen.queryByText('Enhancements')).not.toBeInTheDocument();
 	});
 
-	it('renders analytics and uptime cards when GA4 property ID is configured', () => {
+	it('renders configured site health cards independently', () => {
 		const invoiceWithAnalytics = {
 			...mockInvoice,
 			ga4PropertyId: '123456789',
@@ -148,7 +150,7 @@ describe('InvoiceTemplate Component', () => {
 		expect(screen.getByTestId('search-console-summary-card')).toHaveTextContent('2026-06-01 through 2026-06-30');
 	});
 
-	it('does not render analytics card when GA4 property ID is missing or placeholder', () => {
+	it('does not render analytics card when GA4 property ID is missing', () => {
 		const invoiceWithoutAnalytics = {
 			...mockInvoice,
 			ga4PropertyId: undefined,
@@ -158,15 +160,24 @@ describe('InvoiceTemplate Component', () => {
 		expect(screen.queryByTestId('ga-card')).not.toBeInTheDocument();
 	});
 
-	it('still renders CloudWatch card when the GA4 key is missing or placeholder', () => {
-		const invoiceWithoutAnalytics = {
+	it('does not render CloudWatch when the health check ID is missing', () => {
+		const invoiceWithoutCloudwatch = {
 			...mockInvoice,
-			ga4PropertyId: undefined,
+			healthCheckId: undefined,
 		};
 
-		render(<InvoiceTemplate invoice={invoiceWithoutAnalytics as any} html="<h1>Mock HTML</h1>" />);
-		expect(screen.queryByTestId('ga-card')).not.toBeInTheDocument();
-		expect(screen.getByTestId('cloudwatch-card')).toBeInTheDocument();
+		render(<InvoiceTemplate invoice={invoiceWithoutCloudwatch as any} html="<h1>Mock HTML</h1>" />);
+		expect(screen.queryByTestId('cloudwatch-card')).not.toBeInTheDocument();
+	});
+
+	it('does not render Search Console when the GSC site URL is missing', () => {
+		const invoiceWithoutSearchConsole = {
+			...mockInvoice,
+			gscSiteUrl: undefined,
+		};
+
+		render(<InvoiceTemplate invoice={invoiceWithoutSearchConsole as any} html="<h1>Mock HTML</h1>" />);
+		expect(screen.queryByTestId('search-console-summary-card')).not.toBeInTheDocument();
 	});
 
 	it('hides both site health cards when site health is disabled', () => {

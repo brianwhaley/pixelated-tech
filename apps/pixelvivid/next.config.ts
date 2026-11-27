@@ -13,7 +13,17 @@ const nextConfig: NextConfig = {
 		return config;
 	},
 	async redirects() {
-		return [];
+		return [
+			{
+				source: '/:path(.*)&authuser=2',
+				destination: '/:path',
+				permanent: true,
+			},
+			{ source: '/organization', destination: '/about', permanent: true, },
+			{ source: '/\\*', destination: '/', permanent: true, },
+			{ source: '/&', destination: '/', permanent: true, },
+			{ source: '/$', destination: '/', permanent: true, },
+		];
 	},
 };
 

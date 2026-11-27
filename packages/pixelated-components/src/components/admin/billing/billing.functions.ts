@@ -166,8 +166,14 @@ export function compileInvoiceData(
 	];
 
 	const totalOwed = roundCurrency(items.reduce((acc, item) => acc + item.amount, 0));
-	const ga4PropertyId = typeof site.ga4PropertyId === 'string' && site.ga4PropertyId.trim() && site.ga4PropertyId !== 'GA4_PROPERTY_ID_HERE'
+	const ga4PropertyId = typeof site.ga4PropertyId === 'string' && site.ga4PropertyId.trim()
 		? site.ga4PropertyId.trim()
+		: undefined;
+	const healthCheckId = typeof site.healthCheckId === 'string' && site.healthCheckId.trim()
+		? site.healthCheckId.trim()
+		: undefined;
+	const gscSiteUrl = typeof site.gscSiteUrl === 'string' && site.gscSiteUrl.trim()
+		? site.gscSiteUrl.trim()
 		: undefined;
 
 	const enhancementsForMonth = Array.isArray(enhancements[billingMonth]) ? enhancements[billingMonth] : [];
@@ -183,6 +189,8 @@ export function compileInvoiceData(
 		siteName: site.name,
 		siteUrl: site.url,
 		ga4PropertyId,
+		healthCheckId,
+		gscSiteUrl,
 		tier: tierName,
 		items,
 		totalOwed,

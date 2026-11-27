@@ -52,7 +52,20 @@ const nextConfig: NextConfig = {
 				],
 				destination: 'https://www.thethreemusesofbluffton.com/:path*',
 				permanent: true,
+			},{
+				source: '/:path(.*)&authuser=2',
+				destination: '/:path',
+				permanent: true,
 			},
+			{ source: '/organization', destination: '/about', permanent: true, },
+			{ source: '/\\*', destination: '/', permanent: true, },
+			{ source: '/&', destination: '/', permanent: true, },
+			{ source: '/$', destination: '/', permanent: true, },
+
+			{ source: '/contact', destination: '/contact-us', permanent: true, },
+			{ source: '/services/boutique', destination: '/boutique', permanent: true, },
+			{ source: '/services/sewing', destination: '/sewing', permanent: true, },
+			{ source: '/services/dancewear', destination: '/dancewear', permanent: true, },
     	];
 	},
 };

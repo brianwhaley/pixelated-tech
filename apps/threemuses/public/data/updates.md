@@ -1,5 +1,37 @@
 # The Three Muses of Bluffton -- Updates
 
+
+## 2026-11-25
+* [ X ] Set up recurring bi-weekly meetings monday 8am
+* [  ] Jane Richardson Studios - loves the way Katie fits pointe shoes
+* [  ] Bluffton School of Dance - close relationship
+Palmetto Dance Company
+* [  ] Proposal - Email to dance companies - build relationships, offer ongoing 10% off to all students with exclusivity to Three Muses, link to calendar to book meeting. exclusivity
+business cards with school on one side, TTMOB QR code or scan bar for company profile on other
+something physical
+* [  ] Facebook ad campaign - 2 audiences - 1) dance company owners, and 2) dancers and family members $$300 budget for 1 month
+    * Black Friday / Small Business Saturday - 11 - 6 20% discount on all purchases, new outfit for the holiday season, excludes alterations, boutique items in the store too
+* [ X ] Release for my upcoming book
+* FOLLOW UP : 
+    * Studio Owner Open House.  Advertise with emails, cold calls, mailed invitation like a wedding.  Offer similar to Entertainment Book or SERG Discount Card.  
+    * Possible partner with trainer for Conditioning Equipment for Dancers
+    * Possible partnership with AR Workshop - Mobile Group Craft Events
+    * Possible Expansions - buy-out of Island Quilters - business to 165k,, asked 190k, no moving target, just wanted inventory, not a quilt shop. Turning point in charleston and columbia, dance store that is her competition, both locations 650k, 
+    * [  ] Possible interview with WSAV, CH2 magazine, advertise, $750 beginning of Oct, still willing to honor price
+    * Classes and Workshops on hold until Jan - do we launch / advertise them NOW?  What about just doing one a month - basic the first monday, intermediate second, advanced third, and workshops 4th?
+    * Summer Camp sessions?  Plan and advertise them now?  Summer camps Mon - Thu, store hours, not a babysitting service
+    * Expand dance inventory
+    * Dec 20 12-4 open house celebrate
+    * Purchase new sewing machines - not product placing
+    * no more 8 week sessions any more, max 4 to 5 people per class, create a sewing audience, private sessions, Bringing on Amy as full time - End of Feb
+    * Wedding gown alterations 
+    * ai chatbot for social media and emails web siet etc
+    * [  ] platform for store when we take in alterations, do it electronically, track profitability per seamstress and per alteration based on time allocation, work hours, seamstress schedule, status, fitting schedule with SMS, SMS for pickup reminders, sync with square, quickbooks, price list to be competitive test drive that in december, be on an ipad, thermal printer for tickets, customer copy, customer gets qr code to see progress, unified calendaring system for entire company
+
+
+
+
+
 ## 2026-10-07
 * [ x ] Kathy had rotator cuff surgery
 * [ x ] No classes until after Jan 1
@@ -17,24 +49,23 @@
 
 ### LOCATIONS
 
-Georgia:
-Richmond Hill (+25 mi)
-Savannah (+25 mi) 
+Richmond Hill, Georgia
+Savannah, Georgia
+Beaufort, South Carolina 
+Bluffton, South Carolina
+Charleston, South Carolina
+Mount Pleasant, South Carolina
+Summerville, South Carolina
 
-South Carolina:
-Beaufort (+25 mi), 
-Bluffton (+25 mi), 
-Charleston (+25 mi), 
-Mount Pleasant (+25 mi), 
-Summerville (+25 mi) 
-
-### STUDENTS / PRACTITIONERS
+### DANCE STUDENTS / PRACTITIONERS
 
 Demographics > Education > Fields of study
 Choreography
 Contemporary dance
+Dance
 Dancing
 Modern dance
+Theatre & Dance
 
 Interests > Additional interests
 American Ballet Theatre (dance company)
@@ -52,9 +83,13 @@ Dancing
 Modern Dancer
 Performer/Choreographer
 
-Demographics > Parents > All Parents
+Demographics > Parents > All parents
+Parents with early school-age children (06-08 years)
+Parents with preschoolers (03-05 years)
+Parents with preteens (09-12 years)
+Parents with teenagers (13-17 years)
 
-### OWNERS / TEACHER
+### DANCE OWNERS / TEACHER
 
 Demographics > Work > Job titles
 Ballet Instructor
@@ -69,6 +104,24 @@ Theatre practitioner
 
 Interests > Additional interests
 Dance studio (dance)
+
+### SEWING
+
+Interests > Additional interests
+Crochet (crafts)
+Cross-stitch (sewing)
+Embroidery (sewing)
+Handicraft (crafts)
+Knitting (crafts)
+Knitting needle (crafts)
+Pattern (sewing)
+Quilting (crafts)
+Quilting craft stores (retail)
+Sewing (crafts)
+Sewing machine (crafts)
+Textile (craft supplies)
+Textile design (crafts)
+Yarn (crafts)
 
 
 

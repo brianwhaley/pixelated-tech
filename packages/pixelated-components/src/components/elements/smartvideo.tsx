@@ -78,7 +78,8 @@ export function SmartVideo(props: SmartVideoType) {
 	const preload = safeString(props.preload) as 'auto' | 'metadata' | 'none' | undefined;
 	const id = deriveMediaId({ id: props.id, name: safeString(props.name), title: props.title, alt: undefined, src: normalizedSrc });
 	const posterSrc = normalizedPoster;
-	const title = safeString(props.title) || undefined;
+	const title = safeString(props.title) || safeString(props.name)
+		|| (config?.siteInfo?.name ? `${config.siteInfo.name} video` : id || 'Video');
 
 	const videoSrc = variant === 'cloudinary'
 		? buildCloudinaryUrl({

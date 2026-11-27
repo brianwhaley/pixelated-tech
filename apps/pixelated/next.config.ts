@@ -14,6 +14,11 @@ const nextConfig: NextConfig = {
 	},
 	async redirects() {
 		return [
+			{
+				source: '/:path(.*)&authuser=2',
+				destination: '/:path',
+				permanent: true,
+			},
 			{ source: '/buzzwordbingo', destination: '/', permanent: true, },
 			{ source: '/contact', destination: '/schedule', permanent: true, },
 			{ source: '/contactus', destination: '/schedule', permanent: true, },
@@ -52,6 +57,10 @@ const nextConfig: NextConfig = {
 			{ source: '/workoverview', destination: '/portfolio', permanent: true, },
 			{ source: '/workportfolio', destination: '/portfolio', permanent: true, },
 			{ source: '/workportfolio.html', destination: '/portfolio', permanent: true, },
+			{ source: '/organization', destination: '/about', permanent: true, },
+			{ source: '/\\*', destination: '/', permanent: true, },
+			{ source: '/&', destination: '/', permanent: true, },
+			{ source: '/$', destination: '/', permanent: true, },
 		];
 	},
 };

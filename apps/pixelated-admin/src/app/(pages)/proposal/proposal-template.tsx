@@ -30,7 +30,8 @@ type ProposalData = {
 	startDate?: string;
 	paymentTotal: { 
         amount: number; 
-        isDiscounted: boolean; 
+        isDiscounted?: boolean;
+        originalAmount?: number;
         description: string[] 
     };
 	paymentSchedule?: {
@@ -205,7 +206,7 @@ function Proposal(props: { proposal: ProposalData }) {
 			<PageSection id="proposal-payment-section" className="no-break" columns={1} maxWidth="1024px">
 				<h2>{sectionCounter+=1}. PAYMENT TERMS</h2>
 				<h3>Total Fee: 
-					${proposal.paymentTotal.amount.toLocaleString()}{proposal.proposalType == "Monthly Maintenance" && " monthly"}{ proposal.paymentTotal.isDiscounted && " (Discounted)"}
+					${proposal.paymentTotal.amount.toLocaleString()}{proposal.proposalType == "Monthly Maintenance" && " monthly"}{proposal.paymentTotal.isDiscounted && (typeof proposal.paymentTotal.originalAmount === 'number' ? ` (Discounted from $${proposal.paymentTotal.originalAmount.toLocaleString()}; save $${(proposal.paymentTotal.originalAmount - proposal.paymentTotal.amount).toLocaleString()})` : " (Discounted)")}
 				</h3>
 				<ul>
 					{proposal.paymentTotal.description.map((desc: string, index: number) => (

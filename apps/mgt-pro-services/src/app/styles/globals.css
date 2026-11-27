@@ -21,3 +21,32 @@ body.imgscale .carousel-card-image img:hover {
     transform: translate(-50%, -50%) !important;
     transition: none;
 }
+
+
+
+/* ========================================
+    CUSTOM ACCORDION Menu Styles
+ ======================================== */
+
+.panel-menu-button,
+#panel-menu-button {
+    display: none;
+}
+
+@media screen and (max-width: 480px) {
+    .panel-menu-button,
+    #panel-menu-button {
+        display: block;
+    }
+}
+
+
+#header-section {
+    padding: 0;
+}
+
+
+
+#carousel-section .carousel-container.continuous {
+    height: 403px;
+}

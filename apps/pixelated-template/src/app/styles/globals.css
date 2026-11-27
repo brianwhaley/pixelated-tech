@@ -16,3 +16,20 @@ a:has(#logo) {
 		margin: 0 auto;
     }
 }
+
+
+/* ========================================
+    CUSTOM ACCORDION Menu Styles
+ ======================================== */
+
+.panel-menu-button,
+#panel-menu-button {
+    display: none;
+}
+
+@media screen and (max-width: 480px) {
+    .panel-menu-button,
+    #panel-menu-button {
+        display: block;
+    }
+}

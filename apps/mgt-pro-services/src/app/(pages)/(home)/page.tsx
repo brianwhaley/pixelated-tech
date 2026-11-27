@@ -77,7 +77,7 @@ export default function Home() {
 			</PageSection>
 
 			<PageSection columns={1} maxWidth="1024px" id="home-header-section">
-				<p>Residential and commercial floor coating assessments, plus selected home renovation planning, for South Carolina properties.</p>
+				<p>MGT Pro Services is a premier epoxy and polyaspartic flooring provider serving both residential and commercial clients throughout the Greenville, South Carolina area. Specializing in high-durability concrete coatings, the company transforms worn, cracked, or bare concrete into seamless, slip-resistant, and visually striking surfaces built to withstand heavy foot traffic, hot tires, and daily wear. Whether upgrading a residential garage, patio, or basement, or outfitting a commercial warehouse, showroom, or retail space, MGT Pro Services combines thorough surface preparation with industrial-grade materials to deliver fast-curing, long-lasting floors tailored to the specific needs of each Upstate property.</p>
 				<p><a href="/request-an-assessment">Request an assessment</a> to share your project, surface, location, and timing.</p>
 			</PageSection>
 

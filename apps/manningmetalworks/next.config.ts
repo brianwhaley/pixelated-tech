@@ -13,7 +13,24 @@ const nextConfig: NextConfig = {
 		return config;
 	},
 	async redirects() {
-		return [];
+		return [
+			{
+				source: '/:path(.*)&authuser=2',
+				destination: '/:path',
+				permanent: true,
+			},
+			{ source: '/category/:path*', destination: '/blog', permanent: true, },
+			{ source: '/organization', destination: '/about-us', permanent: true, },
+			{ source: '/home', destination: '/', permanent: true, },
+			{ source: '/\\*', destination: '/', permanent: true, },
+			{ source: '/&', destination: '/', permanent: true, },
+			{ source: '/$', destination: '/', permanent: true, },
+			{ source: '/portfolio', destination: '/gallery', permanent: true, },
+			{ source: '/the-power-of-words-storytelling-and-more/', destination: '/blog', permanent: true, },
+			{ source: '/connecting-with-readers-through-shared-stories/', destination: '/blog', permanent: true, },
+			{ source: '/the-art-of-sharing-experiences/', destination: '/blog', permanent: true, },
+			{ source: '/adventures-in-blogging-my-personal-journey/', destination: '/blog', permanent: true, },
+		];
 	},
 };
 

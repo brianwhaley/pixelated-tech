@@ -13,7 +13,7 @@ const sampleProposal = {
 	deliverables: ['d1'],
 	features: [{ feature: 'f1', description: ['desc'] }],
 	milestones: [{ date: '2025-02-01', milestone: 'Start' }],
-	paymentTotal: { amount: 1000, description: ['desc'] },
+	paymentTotal: { amount: 1000, isDiscounted: false, description: ['desc'] },
 };
 
 let activeProposal = sampleProposal;
@@ -65,5 +65,36 @@ describe('Proposal page', () => {
 		expect(container).toHaveTextContent('Payment is due within 5 business days of the receipt of invoice.');
 	});
 
-	// branch tests for Monthly Maintenance can be added later; keeping tests focused for now
+	it('renders the original amount when a proposal is discounted', async () => {
+		activeProposal = {
+			...sampleProposal,
+			paymentTotal: { amount: 800, originalAmount: 1000, isDiscounted: true, description: ['desc'] },
+		};
+		const { default: Page } = await import('../../src/app/(pages)/proposal/proposal-template');
+		const { container } = render(<Page files={['sample-proposal.json']} />);
+
+		await waitFor(() => expect(container.querySelector('#proposal-payment-section')).toBeTruthy());
+		expect(container).toHaveTextContent('$800 (Discounted from $1,000; save $200)');
+	});
+
+	it('renders the discounted label without an original amount', async () => {
+		activeProposal = {
+			...sampleProposal,
+			paymentTotal: { amount: 800, isDiscounted: true, description: ['desc'] },
+		};
+		const { default: Page } = await import('../../src/app/(pages)/proposal/proposal-template');
+		const { container } = render(<Page files={['sample-proposal.json']} />);
+
+		await waitFor(() => expect(container.querySelector('#proposal-payment-section')).toBeTruthy());
+		expect(container).toHaveTextContent('$800 (Discounted)');
+		expect(container).not.toHaveTextContent('originalAmount');
+	});
+
+	it('does not render discount text when a proposal is not discounted', async () => {
+		const { default: Page } = await import('../../src/app/(pages)/proposal/proposal-template');
+		const { container } = render(<Page files={['sample-proposal.json']} />);
+
+		await waitFor(() => expect(container.querySelector('#proposal-payment-section')).toBeTruthy());
+		expect(container).not.toHaveTextContent('Discounted');
+	});
 });

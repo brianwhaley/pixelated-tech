@@ -103,6 +103,8 @@ export interface InvoiceData {
 	siteName: string;
 	siteUrl: string;
 	ga4PropertyId?: string;
+	healthCheckId?: string;
+	gscSiteUrl?: string;
 	showSiteHealth?: boolean;
 	showBillingCycle?: boolean;
 	tier: BillingTier | 'ad hoc';
