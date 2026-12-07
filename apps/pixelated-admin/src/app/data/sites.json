@@ -230,7 +230,7 @@
       "blog_url": "https://blog.manningmetalworks.com/",
       "blogRss": "https://blog.manningmetalworks.com/feed/",
       "ga4PropertyId": "530408436",
-      "gscSiteUrl": "",
+      "gscSiteUrl": "sc-domain:manningmetalworks.com",
       "googleMapsPlaceId": "ChIJ66eRE3qnw4kRD79U7II0QoQ",
       "monthlyBilling": {
         "tier": "growth",
@@ -373,6 +373,18 @@
         "address": "116 Beckenridge Circle, Bluffton, SC 29909",
         "notes": {},
         "additionalInvoiceItems": {
+			"2026-12": [
+            {
+              "amount": 750,
+              "description": "Additional work for December 2026, including Sun City West mail list management, 5.5 x 8.5 mailer to Sun City West, Sun city email campaign creation and distribution, and new facebook advertisement."
+            }
+          ],
+          "2026-11": [
+            {
+              "amount": 307.23,
+              "description": "Reimbursement for Facebook Advertising for November 2026, as requested. 32,330 impressions to 9,431 people."
+            }
+          ],
           "2026-10": [
             {
               "amount": 389.02,
@@ -495,7 +507,7 @@
       "cloudfronturl": "d2ni21rf096avu.cloudfront.net",
       "url": "https://www.simpledayconcierge.com",
       "ga4PropertyId": "539271804",
-      "gscSiteUrl": "https://www.simpledayconcierge.com",
+      "gscSiteUrl": "sc-domain:simpledayconcierge.com",
       "googleMapsPlaceId": "",
       "monthlyBilling": {
         "tier": "essential",
@@ -543,6 +555,9 @@
         "price": 250.00,
         "billingStartMonth": "2026-08",
         "notes": {
+			"2026-11": [
+				"Thank you for your payment of $750, covering September, October, and November 2026"
+			],
           "2026-07": [
             "Added Boutique Store and Shopping Cart Integraation",
             "Added Featured Items to Home Page an Boutique Page",
@@ -554,6 +569,12 @@
           "2026-05": "Since The Three Muses of Bluffton was launched in May, billing for maintenance will begin starting in June, and will be billed $250 monthly at the end of each month.  Thank you!"
         },
         "additionalInvoiceItems": {
+			"2026-12": [
+				{
+					"amount": 96.05,
+					"description": "Facebook Advertising Budget for Black Friday / Small Business Saturday, Nov 25 - Nov 29 as requested.  2,139 impressions targeting 921 people and 5 messaging conversations."
+				}
+			],
           "2026-11": [
             {
               "amount": 250.00,

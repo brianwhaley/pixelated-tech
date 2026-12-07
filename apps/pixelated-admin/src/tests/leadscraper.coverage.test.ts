@@ -5,7 +5,9 @@ const config = vi.hoisted(() => ({ current: {} as any }));
 const extractState = vi.hoisted(() => ({ people: [] as Record<string, unknown>[] }));
 
 const mockBrowser = { close: vi.fn() };
+const mockConnectBrowser = vi.fn(async () => mockBrowser);
 const mockCloseBrowser = vi.fn(async () => undefined);
+const mockDisconnectBrowser = vi.fn(async () => undefined);
 const mockPage = {
 	setDefaultNavigationTimeout: vi.fn(),
 	setDefaultTimeout: vi.fn(),
@@ -13,6 +15,7 @@ const mockPage = {
 	url: vi.fn(() => 'https://example.com/team'),
 	content: vi.fn(),
 	$$eval: vi.fn(),
+	on: vi.fn(),
 	evaluate: vi.fn(),
 	cookies: vi.fn(),
 	waitForNetworkIdle: vi.fn(),
@@ -20,8 +23,15 @@ const mockPage = {
 	title: vi.fn(async () => 'Example'),
 	$eval: vi.fn(async () => 'error body'),
 };
+const setEvaluateResult = (result: unknown) => {
+	mockPage.evaluate.mockImplementation(async (callback: unknown) => String(callback).includes('scrollHeight')
+		? { height: 100, scrollY: 0, viewportHeight: 100, contentLength: 100, elementCount: 1 }
+		: result);
+};
 
 vi.mock('../../../../packages/pixelated-components/src/components/integrations/puppeteer.server', () => ({
+	connectPuppeteerBrowser: mockConnectBrowser,
+	disconnectPuppeteerBrowser: mockDisconnectBrowser,
 	launchPuppeteerBrowser: vi.fn(async () => mockBrowser),
 	openPuppeteerPage: vi.fn(async () => mockPage),
 	closePuppeteerBrowser: mockCloseBrowser,
@@ -129,7 +139,7 @@ describe('domain scraper', () => {
 		mockPage.goto.mockResolvedValue({ status: () => 200, url: () => 'https://example.com/team', headers: () => ({}) });
 		mockPage.content.mockResolvedValue('<a href="/team">Team</a><p>Jane Doe jane@example.com</p><a href="mailto:other@example.com">mail</a>');
 		mockPage.$$eval.mockResolvedValue(['/team']);
-		mockPage.evaluate.mockResolvedValue([
+		setEvaluateResult([
 			{ fields: { fullName: ['Jane Doe'], emails: ['jane@example.com'] } },
 			{ fields: { fullName: ['Other Person'], emails: ['other@example.com'] } }
 		]);
@@ -154,7 +164,7 @@ describe('domain scraper', () => {
 		expect(result.startUrl).toBe('https://example.com/team');
 		expect(result.pagesCrawled).toBe(1);
 		expect(result.records.flatMap(({ emails }) => emails ?? [])).toEqual(['jane@example.com', 'other@example.com']);
-		expect(mockCloseBrowser).toHaveBeenCalled();
+		expect(mockDisconnectBrowser).toHaveBeenCalled();
 	});
 
 	it('logs failed browser responses without aborting the result', async () => {

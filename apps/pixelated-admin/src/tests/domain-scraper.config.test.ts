@@ -2,6 +2,25 @@ import config from '../app/config/pixelated.config.json';
 import { describe, expect, it } from 'vitest';
 
 describe('configured domain scraper sites', () => {
+	it('configures Keller Williams HHI agent URLs for visible manual verification', () => {
+		const site = config.integrations.domainScraper.sites.kellerwilliamshhi;
+		const detailPattern = new RegExp(site.detailUrlPattern);
+
+		expect(site.manualVerification).toBe(true);
+		expect(site.linkScopeSelector).toEqual(['.PartnersSection', '.KwPagination']);
+		expect(detailPattern.test('/our-agents')).toBe(false);
+		expect(detailPattern.test('/agent/linda-a-johnston/2000115939')).toBe(true);
+		expect(detailPattern.test('/agent/linda-a-johnston')).toBe(false);
+	});
+
+	it('matches Howard Hanna detail URLs regardless of path casing', () => {
+		const site = config.integrations.domainScraper.sites['howardhannah-sc'];
+		const detailPattern = new RegExp(site.detailUrlPattern, 'i');
+
+		expect(detailPattern.test('/Agent/Detail/Judy-Grant/121951')).toBe(true);
+		expect(detailPattern.test('/agent/detail/Judy-Grant/121951')).toBe(true);
+	});
+
 	it('configures Engel & Volkers advisor listing and detail URLs', () => {
 		const site = config.integrations.domainScraper.sites.engelvolkers;
 		const detailPattern = new RegExp(site.detailUrlPattern);

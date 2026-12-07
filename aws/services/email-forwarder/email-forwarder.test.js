@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
-// eslint-disable-next-line pixelated/package-json-missing-dependency
 import test from 'node:test';
+import { S3Client } from '@aws-sdk/client-s3';
+import { DynamoDBDocumentClient } from '@aws-sdk/lib-dynamodb';
+import { SESClient } from '@aws-sdk/client-ses';
 
 const { handler, isDeliveryStatusMessage, summarizeDeliveryStatus } = await import('./src/index.mjs');
 
@@ -33,4 +35,30 @@ test('does not classify a delivery-status report for a tenant recipient as a rel
 	const rawEmail = 'Content-Type: message/delivery-status\r\n';
 
 	assert.equal(isDeliveryStatusMessage(rawEmail, ['info@manningmetalworks.com']), false);
+});
+
+test('repairs an unquoted attachment filename containing @ before forwarding', async (t) => {
+	const sentCommands = [];
+	t.mock.method(S3Client.prototype, 'send', async (command) => {
+		if (command.input.Key) return { Body: { transformToString: async () => 'Content-Disposition: attachment; filename=23abc@pc27.png\r\n\r\nbody' } };
+		return {};
+	});
+	t.mock.method(DynamoDBDocumentClient.prototype, 'send', async (command) => (
+		command.input.Key.recipient === '@example.com' ? { Item: { targetEmail: 'target@example.com' } } : {}
+	));
+	t.mock.method(SESClient.prototype, 'send', async (command) => {
+		sentCommands.push(command);
+	});
+
+	await handler({
+		Records: [{
+			ses: {
+				mail: { messageId: 'message-id' },
+				receipt: { recipients: ['web@example.com'] }
+			}
+		}]
+	});
+
+	assert.equal(sentCommands.length, 1);
+	assert.match(Buffer.from(sentCommands[0].input.RawMessage.Data).toString(), /filename="23abc@pc27\.png"/);
 });

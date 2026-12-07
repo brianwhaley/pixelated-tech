@@ -2,9 +2,9 @@
 
 import React from "react";
 import { PageTitleHeader, PageSection, PageSectionHeader, PageGridItem } from "@pixelated-tech/components";
-import { usePixelatedConfig } from "@pixelated-tech/components";
 import { SchemaBook } from "@pixelated-tech/components";
 import { Callout } from "@pixelated-tech/components";
+import { renderArrayToParagraphs } from "@pixelated-tech/components";
 import { PartnerTags } from "@pixelated-tech/components";
 
 const book = {
@@ -12,12 +12,14 @@ const book = {
 	image: "/images/supermarket-shenanigans-cover.jpg",
 	copyrightYear: 2026,
 	datePublished: "2026-07-08",
-	description: "Take an unfiltered, hilarious, and insightful look at what it really takes to keep the heartbeat of a major supermarket steady.  More than just a collection of workplace comedy, this memoir is a tribute to the tight-knit community of part-timers and lifers who conquered the chaos together.  It's a story about the lessons corporate manuals can't teach - resilience, the true meaning of customer satisfaction, and taking immense pride in your work - even in the smallest things. Perfect for fans of workplace memoirs, retail veterans who have served their time, and anyone who has ever wondered what really happens on the other side of the register.",
+	description: [
+		"Take an unfiltered, hilarious, and insightful look at what it really takes to keep the heartbeat of a major supermarket steady. More than just a collection of workplace comedy, this memoir is a tribute to the tight-knit community of part-timers and lifers who conquered the chaos together.",
+		"It's a story about the lessons corporate manuals can't teach - resilience, the true meaning of customer satisfaction, and taking immense pride in your work - even in the smallest things. Perfect for fans of workplace memoirs, retail veterans who have served their time, and anyone who has ever wondered what really happens on the other side of the register.",
+	],
 	genre: [ "Memoir", "Humor", "Business Humor" ],
 	inLanguage: "en-US",
 	isFamilyFriendly: true,
 	lccn: "2026918151",
-	sameAs: [""],
 	variants: [
 		{
 			bookFormat: "EBook",
@@ -51,16 +53,13 @@ const book = {
 
 export default function SupermarketShenanigansPage() {
 
-	const partners = usePixelatedConfig()?.siteInfo?.partners;
-	book.sameAs = partners ? partners.map((partner) => partner.url) : [];
-
 	return (
 		<>
 			<PageSection columns={3} maxWidth="1024px" id="supermarket-shenanigans-container">
 				<PageGridItem columnStart={1} columnEnd={4}>
 					<PageTitleHeader title="Supermarket Shenanigans: True Tales from Behind the Courtesy Desk" />
 					<PageSectionHeader title="by Brian T. Whaley" />
-					<p>{book.description}</p>
+					{renderArrayToParagraphs(book.description)}
 				</PageGridItem>
 				<SchemaBook book={book} />
 
@@ -122,7 +121,7 @@ export default function SupermarketShenanigansPage() {
 
 			</PageSection>
         
-			<PartnerTags title="Supermarket Shenanigans Links" columns={8}/>
+			<PartnerTags category="supermarketshenanigans" title="Supermarket Shenanigans Links" columns={8}/>
         
 		</>
 	);

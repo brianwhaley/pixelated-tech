@@ -22,7 +22,7 @@ export default function PartnersPage() {
 			<PageTitleHeader title="Pixelated Technologies Partners" />
 			<br />
 			<PageSectionHeader title="Find us on these platforms" />
-			<PartnerTags />
+			<PartnerTags category="company" />
 		</>
 	);
 }

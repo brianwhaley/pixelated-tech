@@ -61,6 +61,7 @@
 	.p-qualifications { --do-nothing: true }
 	.p-qualification { --do-nothing: true }
 	.p-volunteer { --do-nothing: true }
+	.p-publications { --do-nothing: true }
 	.p-certifications { --do-nothing: true }
 	.p-awards { --do-nothing: true }
 	.p-training { --do-nothing: true }
@@ -106,6 +107,7 @@
 	.u-key { --do-nothing: true }
 	.p-org { --do-nothing: true }
 	.p-job-title { --do-nothing: true }
+	.p-summary {--do-nothing: true }
 	.p-role { --do-nothing: true }
 	.u-impp { --do-nothing: true }
 	.p-sex { --do-nothing: true }
@@ -134,7 +136,9 @@
 	.p-location { --do-nothing: true }
 }
 
-/* STYLES FOR DETAILS / SUMMARY EXPAND / COLLAPSE */
+/* ========================================
+ STYLES FOR DETAILS / SUMMARY EXPAND / COLLAPSE 
+ ======================================== */
 
 details {
 	border: 1px solid #ccc;
@@ -166,4 +170,15 @@ summary > h2 {
 @media print {
 	header { display: none; }
 	nav { display: none; }
+}
+
+
+/* ========================================
+ CUSTOM STYLES  
+ ======================================== */
+
+.p-publications {
+    .p-org { font-style: italic; }
+    .u-url-icon { margin: 0 5px; }
+    .p-summary { font-size: var(--font-size5); margin-left: 20px;}
 }

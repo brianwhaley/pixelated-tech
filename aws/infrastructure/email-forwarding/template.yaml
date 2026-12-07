@@ -14,7 +14,7 @@ Parameters:
     Description: Shared SES identity and inbound address for the forwarding platform.
   InboundBucketName:
     Type: String
-    Default: pixelated-email-inbound-storage-bucket
+    Default: pixelated-email-inbound-storage-container
     Description: S3 bucket used to store inbound email.
   ExecutionRoleName:
     Type: String

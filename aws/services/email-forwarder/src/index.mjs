@@ -263,12 +263,12 @@ export const handler = async (event) => {
 			const malformedMimeParameters = [...workingEmail.matchAll(malformedMimeParameterPattern)];
 			let mimeRepairApplied = false;
 
-			if (malformedMimeParameters.some(([, header]) => /\b(filename|name)=([^;"'\r\n]*\s[^;"'\r\n]*)/i.test(header))) {
+			if (malformedMimeParameters.some(([, header]) => /\b(filename|name)=([^;"'\r\n]*[\s@][^;"'\r\n]*)/i.test(header))) {
 				workingEmail = workingEmail.replace(
 					malformedMimeParameterPattern,
 					(_, header, lineEnding) => {
 						const repairedHeader = header.replace(
-							/\b(filename|name)=([^;"'\r\n]*\s[^;"'\r\n]*)/gi,
+							/\b(filename|name)=([^;"'\r\n]*[\s@][^;"'\r\n]*)/gi,
 							(match, parameter, value) => {
 								mimeRepairApplied = true;
 								return `${parameter}="${value.trim()}"`;

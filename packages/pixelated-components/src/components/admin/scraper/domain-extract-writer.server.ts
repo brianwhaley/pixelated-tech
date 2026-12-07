@@ -22,6 +22,8 @@ export type DomainDiscoveryCheckpoint = {
 	version: 1;
 	extractFileName: string;
 	startUrl: string;
+	activeStartUrl?: string;
+	currentStartIndex?: number;
 	siteName: string;
 	maxPages: number;
 	maxDepth: number;

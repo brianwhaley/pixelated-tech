@@ -31,14 +31,14 @@
     "ResourceType": "AWS::S3::Bucket",
     "LogicalResourceId": "EmailInboundBucket",
     "ResourceIdentifier": {
-      "BucketName": "pixelated-email-inbound-storage-bucket"
+      "BucketName": "pixelated-email-inbound-storage-container"
     }
   },
   {
     "ResourceType": "AWS::S3::BucketPolicy",
     "LogicalResourceId": "EmailInboundBucketPolicy",
     "ResourceIdentifier": {
-      "Bucket": "pixelated-email-inbound-storage-bucket"
+      "Bucket": "pixelated-email-inbound-storage-container"
     }
   },
   {

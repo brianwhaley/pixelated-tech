@@ -24,7 +24,7 @@ describe('migrated Leadscraper pages', () => {
 		render(<DomainScraperPage />);
 
 		expect(screen.getByRole('heading', { name: 'Domain Scraper', level: 1 })).toBeInTheDocument();
-		expect(screen.getByLabelText('Starting URL')).toBeInTheDocument();
+		expect(screen.getByLabelText('Site')).toBeInTheDocument();
 		expect(screen.getByLabelText('Maximum pages')).toBeInTheDocument();
 		expect(screen.getByRole('button', { name: 'Start crawl' })).toBeInTheDocument();
 	});

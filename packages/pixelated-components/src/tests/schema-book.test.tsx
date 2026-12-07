@@ -1,8 +1,25 @@
 import React from 'react';
 import { renderWithConfig } from '../test/test-utils';
-import { SchemaBook } from '@/components/foundation/schema';
+import { generateSameAs, SchemaBook } from '@/components/foundation/schema';
 
 describe('SchemaBook component', () => {
+  it('flattens categorized partner URLs for sameAs data', () => {
+    const sameAs = generateSameAs({
+      name: 'Test Site',
+      description: 'A test site',
+      url: 'https://example.com',
+      partners: {
+        company: [{ name: 'Company Partner', url: 'https://example.com/company' }],
+        books: [{ name: 'Book Partner', url: 'https://example.com/book' }],
+      },
+    });
+
+    expect(sameAs).toEqual([
+      'https://example.com/company',
+      'https://example.com/book',
+    ]);
+  });
+
   it('renders a JSON-LD script tag for a book', () => {
     const book = {
       name: 'Test Book',
@@ -34,6 +51,19 @@ describe('SchemaBook component', () => {
     expect(schema).toBeDefined();
     expect(Array.isArray(schema.genre)).toBe(true);
     expect(schema.genre).toEqual(['History', 'Biography']);
+  });
+
+  it('serializes an array description as a schema-compatible string', () => {
+    const book = {
+      name: 'Paragraph Book',
+      description: ['First paragraph.', 'Second paragraph.'],
+    };
+
+    const { container } = renderWithConfig(<SchemaBook book={book} />);
+    const script = container.querySelector('script[type="application/ld+json"]');
+    const schema = script?.textContent ? JSON.parse(script.textContent) : null;
+
+    expect(schema.description).toBe('First paragraph.  Second paragraph.');
   });
 
   it('normalizes isFamilyFriendly string values into boolean', () => {

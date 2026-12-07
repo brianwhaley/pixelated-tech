@@ -70,18 +70,19 @@ export function SocialTags(props: SocialTagsType) {
 PartnerTags.propTypes = {
 	columns: PropTypes.number,
 	title: PropTypes.string,
+	category: PropTypes.string,
 };
 export type PartnerTagsType = InferProps<typeof PartnerTags.propTypes>;
 export function PartnerTags(props: PartnerTagsType) {
 	const siteInfo = usePixelatedConfig()?.siteInfo as SiteInfo | null;
-	const partners = siteInfo?.partners ?? [];
+	const partners = siteInfo?.partners?.[props.category ?? 'company'] ?? [];
 	const columns = props.columns ?? (partners.length < 12 ? partners.length : Math.min(Math.ceil(partners.length / 2), 12));
 	const sectionTitle = props.title ?? `${siteInfo?.name ?? ''} Partners`;
 	return (
 		<>
 			<PageSectionHeader url="" title={sectionTitle} />
 			<PageSection id="partnertag-section" columns={columns} padding={"0px"}>
-				{ partners.map((partner: NonNullable<SiteInfo['partners']>[number], index: number) => {
+				{ partners.map((partner, index: number) => {
 					if (!partner.url) return null;
 					return (
 						<PageGridItem key={index}>

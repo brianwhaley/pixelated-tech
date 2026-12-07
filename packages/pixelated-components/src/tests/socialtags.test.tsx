@@ -73,11 +73,13 @@ describe('PartnerTags', () => {
 				description: 'A partner showcase for Pixelated',
 				url: 'https://www.pixelated.tech',
 				email: 'hello@pixelated.tech',
-				partners: [
-					{ name: 'Pocket Casts', url: 'https://pca.st/o8v0icqv', img: 'https://www.pixelated.tech/images/logos/pocket-casts-logo.png' },
-					{ name: 'No Url Partner', url: '', img: '' },
-					{ name: 'Example Partner', url: 'https://example.com/partner', img: '' },
-				],
+				partners: {
+					company: [
+						{ name: 'Pocket Casts', url: 'https://pca.st/o8v0icqv', img: 'https://www.pixelated.tech/images/logos/pocket-casts-logo.png' },
+						{ name: 'No Url Partner', url: '', img: '' },
+						{ name: 'Example Partner', url: 'https://example.com/partner', img: '' },
+					],
+				},
 			},
 		};
 
@@ -108,14 +110,41 @@ describe('PartnerTags', () => {
 				description: 'A partner showcase for Pixelated',
 				url: 'https://www.pixelated.tech',
 				email: 'hello@pixelated.tech',
-				partners: [
-					{ name: 'Example Partner', url: 'https://example.com/partner', img: '' },
-				],
+				partners: {
+					company: [
+						{ name: 'Example Partner', url: 'https://example.com/partner', img: '' },
+					],
+				},
 			},
 		};
 
 		render(<PartnerTags title="Featured Partners" />, { config });
 
 		expect(screen.getByText('Featured Partners')).toBeInTheDocument();
+	});
+
+	it('renders only the requested partner category', () => {
+		const config = {
+			siteInfo: {
+				name: 'Pixelated Technologies',
+				author: 'Pixelated Technologies',
+				description: 'Categorized partners for Pixelated',
+				url: 'https://www.pixelated.tech',
+				email: 'hello@pixelated.tech',
+				partners: {
+					company: [
+						{ name: 'Company Partner', url: 'https://example.com/company', img: '' },
+					],
+					books: [
+						{ name: 'Book Partner', url: 'https://example.com/book', img: '' },
+					],
+				},
+			},
+		};
+
+		render(<PartnerTags category="books" />, { config });
+
+		expect(screen.getByAltText('Pixelated Technologies on Book Partner')).toBeInTheDocument();
+		expect(screen.queryByAltText('Pixelated Technologies on Company Partner')).toBeNull();
 	});
 });

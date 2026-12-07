@@ -1,0 +1,819 @@
+{
+  "version": 1,
+  "extractFileName": "2026-12-02-14-58-08-howardhannah-sc-extract.jsonl",
+  "startUrl": "https://www.howardhanna.com/Office/AgentList?OfficeCode=3289912907",
+  "activeStartUrl": "https://www.howardhanna.com/Office/AgentList?OfficeCode=3289912907",
+  "currentStartIndex": 1,
+  "siteName": "howardhannah-sc",
+  "maxPages": 0,
+  "maxDepth": 0,
+  "requestDelayMs": 0,
+  "discoveryType": "crawler",
+  "crawlPages": [
+    {
+      "url": "https://www.howardhanna.com/Office/AgentList?OfficeCode=3289912907",
+      "depth": 0,
+      "isDetail": false,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.howardhanna.com/Office/Detail/Sun-City-Okatie/3289912907",
+      "depth": 1,
+      "isDetail": false,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.howardhanna.com/Office/RecentSales?OfficeCode=3289912907",
+      "depth": 1,
+      "isDetail": false,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.howardhanna.com/Office/AgentList?OfficeCode=3289912907&OrderBy=NameAsc&PageSize=20&Page=2",
+      "depth": 1,
+      "isDetail": false,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.howardhanna.com/Office/AgentList?OfficeCode=3289912907&OrderBy=NameAsc&PageSize=20&Page=1",
+      "depth": 1,
+      "isDetail": false,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.howardhanna.com/Office/AgentList?OfficeCode=3289912907&OrderBy=NameAsc&PageSize=20&Page=3",
+      "depth": 1,
+      "isDetail": false,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.howardhanna.com/Office/Detail/Sun-City-Okatie/3289912907?Page=1",
+      "depth": 2,
+      "isDetail": false,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.howardhanna.com/Office/Detail/Sun-City-Okatie/3289912907?Page=2",
+      "depth": 2,
+      "isDetail": false,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.howardhanna.com/Office/Detail/Sun-City-Okatie/3289912907?Page=3",
+      "depth": 2,
+      "isDetail": false,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.howardhanna.com/Office/Detail/Sun-City-Okatie/3289912907?Page=4",
+      "depth": 2,
+      "isDetail": false,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.howardhanna.com/Office/Detail/Sun-City-Okatie/3289912907?Page=5",
+      "depth": 2,
+      "isDetail": false,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.howardhanna.com/Office/Detail/Sun-City-Okatie/3289912907?Page=6",
+      "depth": 2,
+      "isDetail": false,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.howardhanna.com/Office/Detail/Sun-City-Okatie/3289912907?Page=7",
+      "depth": 2,
+      "isDetail": false,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.howardhanna.com/Office/Detail/Sun-City-Okatie/3289912907?Page=8",
+      "depth": 2,
+      "isDetail": false,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.howardhanna.com/Office/Detail/Sun-City-Okatie/3289912907?Page=9",
+      "depth": 2,
+      "isDetail": false,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.howardhanna.com/Office/Detail/Sun-City-Okatie/3289912907?Page=10",
+      "depth": 2,
+      "isDetail": false,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.howardhanna.com/Office/Detail/Sun-City-Okatie/3289912907?Page=12",
+      "depth": 2,
+      "isDetail": false,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.howardhanna.com/Office/Detail/Sun-City-Okatie/3289912907?Page=13",
+      "depth": 2,
+      "isDetail": false,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.howardhanna.com/Office/Detail/Beaufort/3289912903",
+      "depth": 2,
+      "isDetail": false,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.howardhanna.com/Office/Detail/Bluffton/3289912904",
+      "depth": 2,
+      "isDetail": false,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.howardhanna.com/Office/Detail/Hilton-Head-William-Hilton-Pkwy/3289912905",
+      "depth": 2,
+      "isDetail": false,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.howardhanna.com/Office/Detail/Port-Royal/3289912909",
+      "depth": 2,
+      "isDetail": false,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.howardhanna.com/Office/Detail/Savannah/3289912906",
+      "depth": 2,
+      "isDetail": false,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.howardhanna.com/Office/Detail/Sun-City-Okatie/3289912907?Page=11",
+      "depth": 3,
+      "isDetail": false,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.howardhanna.com/Office/RecentSales?OfficeCode=3289912903",
+      "depth": 3,
+      "isDetail": false,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.howardhanna.com/Office/AgentList?OfficeCode=3289912903",
+      "depth": 3,
+      "isDetail": false,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.howardhanna.com/Office/Detail/Beaufort/3289912903?Page=1",
+      "depth": 3,
+      "isDetail": false,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.howardhanna.com/Office/Detail/Beaufort/3289912903?Page=2",
+      "depth": 3,
+      "isDetail": false,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.howardhanna.com/Office/Detail/Beaufort/3289912903?Page=3",
+      "depth": 3,
+      "isDetail": false,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.howardhanna.com/Office/Detail/Beaufort/3289912903?Page=4",
+      "depth": 3,
+      "isDetail": false,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.howardhanna.com/Office/Detail/Beaufort/3289912903?Page=5",
+      "depth": 3,
+      "isDetail": false,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.howardhanna.com/Office/Detail/Beaufort/3289912903?Page=6",
+      "depth": 3,
+      "isDetail": false,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.howardhanna.com/Office/AgentList?OfficeCode=3289912904",
+      "depth": 3,
+      "isDetail": false,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.howardhanna.com/Office/Detail/Bluffton/3289912904?Page=1",
+      "depth": 3,
+      "isDetail": false,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.howardhanna.com/Office/Detail/Bluffton/3289912904?Page=2",
+      "depth": 3,
+      "isDetail": false,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.howardhanna.com/Office/RecentSales?OfficeCode=3289912905",
+      "depth": 3,
+      "isDetail": false,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.howardhanna.com/Office/AgentList?OfficeCode=3289912905",
+      "depth": 3,
+      "isDetail": false,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.howardhanna.com/Office/Detail/Hilton-Head-William-Hilton-Pkwy/3289912905?Page=1",
+      "depth": 3,
+      "isDetail": false,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.howardhanna.com/Office/Detail/Hilton-Head-William-Hilton-Pkwy/3289912905?Page=2",
+      "depth": 3,
+      "isDetail": false,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.howardhanna.com/Office/Detail/Hilton-Head-William-Hilton-Pkwy/3289912905?Page=3",
+      "depth": 3,
+      "isDetail": false,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.howardhanna.com/Office/Detail/Hilton-Head-William-Hilton-Pkwy/3289912905?Page=4",
+      "depth": 3,
+      "isDetail": false,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.howardhanna.com/Office/Detail/Hilton-Head-William-Hilton-Pkwy/3289912905?Page=5",
+      "depth": 3,
+      "isDetail": false,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.howardhanna.com/Office/RecentSales?OfficeCode=3289912909",
+      "depth": 3,
+      "isDetail": false,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.howardhanna.com/Office/AgentList?OfficeCode=3289912909",
+      "depth": 3,
+      "isDetail": false,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.howardhanna.com/Office/Detail/Port-Royal/3289912909?Page=1",
+      "depth": 3,
+      "isDetail": false,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.howardhanna.com/Office/Detail/Port-Royal/3289912909?Page=2",
+      "depth": 3,
+      "isDetail": false,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.howardhanna.com/Office/Detail/Port-Royal/3289912909?Page=3",
+      "depth": 3,
+      "isDetail": false,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.howardhanna.com/Office/Detail/Port-Royal/3289912909?Page=4",
+      "depth": 3,
+      "isDetail": false,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.howardhanna.com/Office/RecentSales?OfficeCode=3289912906",
+      "depth": 3,
+      "isDetail": false,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.howardhanna.com/Office/AgentList?OfficeCode=3289912906",
+      "depth": 3,
+      "isDetail": false,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.howardhanna.com/Office/RecentSales?OfficeCode=3289912903&Page=1",
+      "depth": 4,
+      "isDetail": false,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.howardhanna.com/Office/RecentSales?OfficeCode=3289912903&Page=2",
+      "depth": 4,
+      "isDetail": false,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.howardhanna.com/Office/RecentSales?OfficeCode=3289912903&Page=3",
+      "depth": 4,
+      "isDetail": false,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.howardhanna.com/Office/RecentSales?OfficeCode=3289912903&Page=4",
+      "depth": 4,
+      "isDetail": false,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.howardhanna.com/Office/RecentSales?OfficeCode=3289912903&Page=5",
+      "depth": 4,
+      "isDetail": false,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.howardhanna.com/Office/RecentSales?OfficeCode=3289912903&Page=6",
+      "depth": 4,
+      "isDetail": false,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.howardhanna.com/Office/RecentSales?OfficeCode=3289912903&Page=7",
+      "depth": 4,
+      "isDetail": false,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.howardhanna.com/Office/RecentSales?OfficeCode=3289912903&Page=8",
+      "depth": 4,
+      "isDetail": false,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.howardhanna.com/Office/RecentSales?OfficeCode=3289912903&Page=9",
+      "depth": 4,
+      "isDetail": false,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.howardhanna.com/Office/RecentSales?OfficeCode=3289912903&Page=10",
+      "depth": 4,
+      "isDetail": false,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.howardhanna.com/Office/RecentSales?OfficeCode=3289912903&Page=16",
+      "depth": 4,
+      "isDetail": false,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.howardhanna.com/Office/RecentSales?OfficeCode=3289912903&Page=17",
+      "depth": 4,
+      "isDetail": false,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.howardhanna.com/Office/AgentList?OfficeCode=3289912904&OrderBy=NameAsc&PageSize=20&Page=1",
+      "depth": 4,
+      "isDetail": false,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.howardhanna.com/Office/AgentList?OfficeCode=3289912904&OrderBy=NameAsc&PageSize=20&Page=2",
+      "depth": 4,
+      "isDetail": false,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.howardhanna.com/Office/RecentSales?OfficeCode=3289912905&Page=1",
+      "depth": 4,
+      "isDetail": false,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.howardhanna.com/Office/RecentSales?OfficeCode=3289912905&Page=2",
+      "depth": 4,
+      "isDetail": false,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.howardhanna.com/Office/RecentSales?OfficeCode=3289912905&Page=3",
+      "depth": 4,
+      "isDetail": false,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.howardhanna.com/Office/RecentSales?OfficeCode=3289912905&Page=4",
+      "depth": 4,
+      "isDetail": false,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.howardhanna.com/Office/RecentSales?OfficeCode=3289912905&Page=5",
+      "depth": 4,
+      "isDetail": false,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.howardhanna.com/Office/RecentSales?OfficeCode=3289912905&Page=6",
+      "depth": 4,
+      "isDetail": false,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.howardhanna.com/Office/RecentSales?OfficeCode=3289912905&Page=7",
+      "depth": 4,
+      "isDetail": false,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.howardhanna.com/Office/RecentSales?OfficeCode=3289912905&Page=8",
+      "depth": 4,
+      "isDetail": false,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.howardhanna.com/Office/RecentSales?OfficeCode=3289912905&Page=9",
+      "depth": 4,
+      "isDetail": false,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.howardhanna.com/Office/RecentSales?OfficeCode=3289912905&Page=10",
+      "depth": 4,
+      "isDetail": false,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.howardhanna.com/Office/RecentSales?OfficeCode=3289912905&Page=29",
+      "depth": 4,
+      "isDetail": false,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.howardhanna.com/Office/RecentSales?OfficeCode=3289912905&Page=30",
+      "depth": 4,
+      "isDetail": false,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.howardhanna.com/Office/AgentList?OfficeCode=3289912905&OrderBy=NameAsc&PageSize=20&Page=2",
+      "depth": 4,
+      "isDetail": false,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.howardhanna.com/Office/AgentList?OfficeCode=3289912905&OrderBy=NameAsc&PageSize=20&Page=1",
+      "depth": 4,
+      "isDetail": false,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.howardhanna.com/Office/AgentList?OfficeCode=3289912905&OrderBy=NameAsc&PageSize=20&Page=3",
+      "depth": 4,
+      "isDetail": false,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.howardhanna.com/Office/AgentList?OfficeCode=3289912905&OrderBy=NameAsc&PageSize=20&Page=4",
+      "depth": 4,
+      "isDetail": false,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.howardhanna.com/Office/RecentSales?OfficeCode=3289912903&Page=11",
+      "depth": 5,
+      "isDetail": false,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.howardhanna.com/Office/RecentSales?OfficeCode=3289912903&Page=12",
+      "depth": 5,
+      "isDetail": false,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.howardhanna.com/Office/RecentSales?OfficeCode=3289912903&Page=13",
+      "depth": 5,
+      "isDetail": false,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.howardhanna.com/Office/RecentSales?OfficeCode=3289912903&Page=14",
+      "depth": 5,
+      "isDetail": false,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.howardhanna.com/Office/RecentSales?OfficeCode=3289912903&Page=15",
+      "depth": 5,
+      "isDetail": false,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.howardhanna.com/Office/RecentSales?OfficeCode=3289912905&Page=11",
+      "depth": 5,
+      "isDetail": false,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.howardhanna.com/Office/RecentSales?OfficeCode=3289912905&Page=12",
+      "depth": 5,
+      "isDetail": false,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.howardhanna.com/Office/RecentSales?OfficeCode=3289912905&Page=13",
+      "depth": 5,
+      "isDetail": false,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.howardhanna.com/Office/RecentSales?OfficeCode=3289912905&Page=14",
+      "depth": 5,
+      "isDetail": false,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.howardhanna.com/Office/RecentSales?OfficeCode=3289912905&Page=15",
+      "depth": 5,
+      "isDetail": false,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.howardhanna.com/Office/RecentSales?OfficeCode=3289912905&Page=28",
+      "depth": 5,
+      "isDetail": false,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.howardhanna.com/Office/RecentSales?OfficeCode=3289912905&Page=23",
+      "depth": 5,
+      "isDetail": false,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.howardhanna.com/Office/RecentSales?OfficeCode=3289912905&Page=24",
+      "depth": 5,
+      "isDetail": false,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.howardhanna.com/Office/RecentSales?OfficeCode=3289912905&Page=25",
+      "depth": 5,
+      "isDetail": false,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.howardhanna.com/Office/RecentSales?OfficeCode=3289912905&Page=26",
+      "depth": 5,
+      "isDetail": false,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.howardhanna.com/Office/RecentSales?OfficeCode=3289912905&Page=27",
+      "depth": 5,
+      "isDetail": false,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.howardhanna.com/Office/RecentSales?OfficeCode=3289912905&Page=16",
+      "depth": 6,
+      "isDetail": false,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.howardhanna.com/Office/RecentSales?OfficeCode=3289912905&Page=17",
+      "depth": 6,
+      "isDetail": false,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.howardhanna.com/Office/RecentSales?OfficeCode=3289912905&Page=18",
+      "depth": 6,
+      "isDetail": false,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.howardhanna.com/Office/RecentSales?OfficeCode=3289912905&Page=19",
+      "depth": 6,
+      "isDetail": false,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.howardhanna.com/Office/RecentSales?OfficeCode=3289912905&Page=20",
+      "depth": 6,
+      "isDetail": false,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.howardhanna.com/Office/RecentSales?OfficeCode=3289912905&Page=22",
+      "depth": 6,
+      "isDetail": false,
+      "status": "fetched"
+    },
+    {
+      "url": "https://www.howardhanna.com/Office/RecentSales?OfficeCode=3289912905&Page=21",
+      "depth": 6,
+      "isDetail": false,
+      "status": "fetched"
+    }
+  ],
+  "detailUrls": [],
+  "extractedDetailUrls": [
+    "https://www.howardhanna.com/Agent/Detail/Linda-Tomasi/122016",
+    "https://www.howardhanna.com/Agent/Detail/Julia-Urbick/122349",
+    "https://www.howardhanna.com/Agent/Detail/Christine-Wisniewski/122017",
+    "https://www.howardhanna.com/Agent/Detail/Tracy-Kelly/122007",
+    "https://www.howardhanna.com/Agent/Detail/Carl-Grygiel/122001",
+    "https://www.howardhanna.com/Agent/Detail/Kevin-Lombard/122010",
+    "https://www.howardhanna.com/Agent/Detail/Sandy-Albert/121981",
+    "https://www.howardhanna.com/Agent/Detail/Bev-Ayres/121984",
+    "https://www.howardhanna.com/Agent/Detail/Barbara-O-Connor/121987",
+    "https://www.howardhanna.com/Agent/Detail/Pat-Griffith/121986",
+    "https://www.howardhanna.com/Agent/Detail/Michael-Howell/122003",
+    "https://www.howardhanna.com/Agent/Detail/Darlene-Johnson/122005",
+    "https://www.howardhanna.com/Agent/Detail/Ruth-Kimball/122008",
+    "https://www.howardhanna.com/Agent/Detail/Susan-Lawrence/121479",
+    "https://www.howardhanna.com/Agent/Detail/Zack-Lombard/122009",
+    "https://www.howardhanna.com/Agent/Detail/William-Trey-Long/121482",
+    "https://www.howardhanna.com/Agent/Detail/Donna-Martin/122012",
+    "https://www.howardhanna.com/Agent/Detail/Barbara-McCoy/122013",
+    "https://www.howardhanna.com/Agent/Detail/Lora-McHugh/122014",
+    "https://www.howardhanna.com/Agent/Detail/Karen-Milich/122371",
+    "https://www.howardhanna.com/Agent/Detail/Courtney-O-Connor/122015",
+    "https://www.howardhanna.com/Agent/Detail/Jason-Pampucha/121495",
+    "https://www.howardhanna.com/Agent/Detail/Antoinetta-Lanie-Pinckney/121497",
+    "https://www.howardhanna.com/Agent/Detail/Robin-Primus/121893",
+    "https://www.howardhanna.com/Agent/Detail/Lori-Rush/122032",
+    "https://www.howardhanna.com/Agent/Detail/Bridget-Adcock/122401",
+    "https://www.howardhanna.com/Agent/Detail/Lynn-Anesi/121440",
+    "https://www.howardhanna.com/Agent/Detail/Rose-Angel/121983",
+    "https://www.howardhanna.com/Agent/Detail/Valerie-Bridges/121988",
+    "https://www.howardhanna.com/Agent/Detail/Taryn-Brooks/122327",
+    "https://www.howardhanna.com/Agent/Detail/Pam-Bruder/121989",
+    "https://www.howardhanna.com/Agent/Detail/Sharon-Cass/121992",
+    "https://www.howardhanna.com/Agent/Detail/Joe-Ciulla/121993",
+    "https://www.howardhanna.com/Agent/Detail/Terri-Cucinotta/121994",
+    "https://www.howardhanna.com/Agent/Detail/Abigail-D-Angelo/122022",
+    "https://www.howardhanna.com/Agent/Detail/Myra-Davis/121450",
+    "https://www.howardhanna.com/Agent/Detail/Tish-DeLozier/121995",
+    "https://www.howardhanna.com/Agent/Detail/Grant-Evans/121451",
+    "https://www.howardhanna.com/Agent/Detail/April-Farringer/121452",
+    "https://www.howardhanna.com/Agent/Detail/Kristal-Fogle/121996",
+    "https://www.howardhanna.com/Agent/Detail/Chris-and-Tom-Fries/121997",
+    "https://www.howardhanna.com/Agent/Detail/Tonya-Frosheiser/121998",
+    "https://www.howardhanna.com/Agent/Detail/Barbara-Garrard/121999",
+    "https://www.howardhanna.com/Agent/Detail/Jerry-Alcock/121982",
+    "https://www.howardhanna.com/Agent/Detail/Penny-Echard/122062",
+    "https://www.howardhanna.com/Agent/Detail/Scott-Griffith/122000",
+    "https://www.howardhanna.com/Agent/Detail/Maureen-Gilroy/122456",
+    "https://www.howardhanna.com/Agent/Detail/John-Klein/122041",
+    "https://www.howardhanna.com/Agent/Detail/Will-Guscio/121462",
+    "https://www.howardhanna.com/Agent/Detail/Karen-Ryan/121888",
+    "https://www.howardhanna.com/Agent/Detail/Jecca-Thomas/121971",
+    "https://www.howardhanna.com/Agent/Detail/Sara-Kurtz/121477",
+    "https://www.howardhanna.com/Agent/Detail/Nancy-Sain/121965",
+    "https://www.howardhanna.com/Agent/Detail/Tasha-Smith/122453",
+    "https://www.howardhanna.com/Agent/Detail/Logan-Farrison/122457",
+    "https://www.howardhanna.com/Agent/Detail/Kathy-Gecy/122445",
+    "https://www.howardhanna.com/Agent/Detail/Tomeca-McPherson/122049",
+    "https://www.howardhanna.com/Agent/Detail/Angie-Scott/122051",
+    "https://www.howardhanna.com/Agent/Detail/Tiara-Irvin/122288",
+    "https://www.howardhanna.com/Agent/Detail/Patricia-Miller/122030",
+    "https://www.howardhanna.com/Agent/Detail/Christopher-Robyn/122025",
+    "https://www.howardhanna.com/Agent/Detail/Nancy-Hansen/122064",
+    "https://www.howardhanna.com/Agent/Detail/Colleen-Jacques/121474",
+    "https://www.howardhanna.com/Agent/Detail/Ciara-Grant/122063",
+    "https://www.howardhanna.com/Agent/Detail/Terri-Betris/122088",
+    "https://www.howardhanna.com/Agent/Detail/Marti-Calder/122059",
+    "https://www.howardhanna.com/Agent/Detail/Melissa-Capps/122337",
+    "https://www.howardhanna.com/Agent/Detail/Stephen-T-Duncan/122061",
+    "https://www.howardhanna.com/Agent/Detail/Sharee-Herring/122065",
+    "https://www.howardhanna.com/Agent/Detail/Trey-Heyward/122373",
+    "https://www.howardhanna.com/Agent/Detail/Brooke-Jackson/122066",
+    "https://www.howardhanna.com/Agent/Detail/Brian-Kocak/122607",
+    "https://www.howardhanna.com/Agent/Detail/Megan-Merritt/122433",
+    "https://www.howardhanna.com/Agent/Detail/Julie-Morringello/122031",
+    "https://www.howardhanna.com/Agent/Detail/Marva-Neal/122084",
+    "https://www.howardhanna.com/Agent/Detail/Devin-Smith/122067",
+    "https://www.howardhanna.com/Agent/Detail/Jean-Watson/122068",
+    "https://www.howardhanna.com/Agent/Detail/Ariel-Willis/121977",
+    "https://www.howardhanna.com/Agent/Detail/Shaquetta-Wright/122069",
+    "https://www.howardhanna.com/Agent/Detail/Rob-Phillips/122577",
+    "https://www.howardhanna.com/Agent/Detail/Sande-Rand/122420",
+    "https://www.howardhanna.com/Agent/Detail/Dori-Richard/121499",
+    "https://www.howardhanna.com/Agent/Detail/Julia-Schroeter/122033",
+    "https://www.howardhanna.com/Agent/Detail/Steve-Wallace/122035",
+    "https://www.howardhanna.com/Agent/Detail/Robert-Walsh/122037",
+    "https://www.howardhanna.com/Agent/Detail/Victoria-Wren/122460",
+    "https://www.howardhanna.com/Agent/Detail/Sandie-Major/122011",
+    "https://www.howardhanna.com/Agent/Detail/Shawn-Gardner/121458",
+    "https://www.howardhanna.com/Agent/Detail/Shelly-Gentile/121950",
+    "https://www.howardhanna.com/Agent/Detail/Roberta-Hayes/121953",
+    "https://www.howardhanna.com/Agent/Detail/David-Bragg/121445",
+    "https://www.howardhanna.com/Agent/Detail/Tom-Reitz/122341",
+    "https://www.howardhanna.com/Agent/Detail/Renee-Rezzetano/121498",
+    "https://www.howardhanna.com/Agent/Detail/Carol-Romano-Geraghty/121963",
+    "https://www.howardhanna.com/Agent/Detail/Joe-Ryan/121964",
+    "https://www.howardhanna.com/Agent/Detail/Lamar-Smith/121968",
+    "https://www.howardhanna.com/Agent/Detail/Bob-Steadman/121969",
+    "https://www.howardhanna.com/Agent/Detail/Lavon-Stevens/121504",
+    "https://www.howardhanna.com/Agent/Detail/Sherry-Thomason/121972",
+    "https://www.howardhanna.com/Agent/Detail/Julie-Tilton/121973",
+    "https://www.howardhanna.com/Agent/Detail/Marci-Tressel/121506",
+    "https://www.howardhanna.com/Agent/Detail/Monica-Vesci/121974",
+    "https://www.howardhanna.com/Agent/Detail/Shari-Vickery/121975",
+    "https://www.howardhanna.com/Agent/Detail/Michael-Weppner/121507",
+    "https://www.howardhanna.com/Agent/Detail/Downing-Whitesell/121976",
+    "https://www.howardhanna.com/Agent/Detail/Dawn-Wickline/121508",
+    "https://www.howardhanna.com/Agent/Detail/Jonathan-Wilson/121931",
+    "https://www.howardhanna.com/Agent/Detail/Mary-Beth-Wolfe/121548",
+    "https://www.howardhanna.com/Agent/Detail/Phil-Lewerth/122141",
+    "https://www.howardhanna.com/Agent/Detail/Kaci-A-Hollingsworth/122074",
+    "https://www.howardhanna.com/Agent/Detail/Cathi-Johansen/121475",
+    "https://www.howardhanna.com/Agent/Detail/Eric-Kuhn/121957",
+    "https://www.howardhanna.com/Agent/Detail/Eric-Bagwell/122218",
+    "https://www.howardhanna.com/Agent/Detail/Joe-Homa/121468",
+    "https://www.howardhanna.com/Agent/Detail/Judy-Grant/121951",
+    "https://www.howardhanna.com/Agent/Detail/John-Aust/122458",
+    "https://www.howardhanna.com/Agent/Detail/Teddy-Binette/122467",
+    "https://www.howardhanna.com/Agent/Detail/Michelle-Felver/122446",
+    "https://www.howardhanna.com/Agent/Detail/Christy-Gecy/122451",
+    "https://www.howardhanna.com/Agent/Detail/Carla-Jernigan/122465",
+    "https://www.howardhanna.com/Agent/Detail/Richard-Kook/122442",
+    "https://www.howardhanna.com/Agent/Detail/Lycia-Kryeziu/122455",
+    "https://www.howardhanna.com/Agent/Detail/Jessica-Sarrett/122448",
+    "https://www.howardhanna.com/Agent/Detail/Jeremiah-Simons/122491",
+    "https://www.howardhanna.com/Agent/Detail/Irvenia-Brooks/122519",
+    "https://www.howardhanna.com/Agent/Detail/Stephen-Griffin/122045",
+    "https://www.howardhanna.com/Agent/Detail/Arina-Korzh/122073",
+    "https://www.howardhanna.com/Agent/Detail/Victor-Dwayne-Mack/122047",
+    "https://www.howardhanna.com/Agent/Detail/Natasha-Simpson/122160",
+    "https://www.howardhanna.com/Agent/Detail/Van-Smith/122053",
+    "https://www.howardhanna.com/Agent/Detail/Andra-Steele/122054",
+    "https://www.howardhanna.com/Agent/Detail/Anthony-Thomas/122056",
+    "https://www.howardhanna.com/Agent/Detail/Jet-Angel/122018",
+    "https://www.howardhanna.com/Agent/Detail/Carey-Clamens/122493",
+    "https://www.howardhanna.com/Agent/Detail/Angela-Flores/122422",
+    "https://www.howardhanna.com/Agent/Detail/Shawn-Galipeau/121457",
+    "https://www.howardhanna.com/Agent/Detail/Kathryn-Hickey/122026",
+    "https://www.howardhanna.com/Agent/Detail/Rebecca-Y-Hinson-Lewis/121467",
+    "https://www.howardhanna.com/Agent/Detail/Cale-Jones/122231",
+    "https://www.howardhanna.com/Agent/Detail/Tatiana-Kovalenko-Walsh/122036",
+    "https://www.howardhanna.com/Agent/Detail/Dana-Ksiazek/122028",
+    "https://www.howardhanna.com/Agent/Detail/Larry-Lauranzano/122029",
+    "https://www.howardhanna.com/Agent/Detail/Shaun-McTernan/121488",
+    "https://www.howardhanna.com/Agent/Detail/Barb-Peitso/121962",
+    "https://www.howardhanna.com/Agent/Detail/Nathan-Mitchell/121490",
+    "https://www.howardhanna.com/Agent/Detail/Helen-Klein/121955",
+    "https://www.howardhanna.com/Agent/Detail/Lenore-Carter/121939",
+    "https://www.howardhanna.com/Agent/Detail/Mike-Greenwell/122250",
+    "https://www.howardhanna.com/Agent/Detail/Linda-Henderson/121465",
+    "https://www.howardhanna.com/Agent/Detail/Tammy-Henry/121466",
+    "https://www.howardhanna.com/Agent/Detail/Terry-Kreissl/121956",
+    "https://www.howardhanna.com/Agent/Detail/Jeanie-Larson/121478",
+    "https://www.howardhanna.com/Agent/Detail/Jacklyn-Mahaney/121958",
+    "https://www.howardhanna.com/Agent/Detail/Mike-McVey/121489",
+    "https://www.howardhanna.com/Agent/Detail/Jeremiah-Moryl/121959",
+    "https://www.howardhanna.com/Agent/Detail/Sherry-Myers/121960",
+    "https://www.howardhanna.com/Agent/Detail/Robbie-Angel/122220",
+    "https://www.howardhanna.com/Agent/Detail/Larry-Eva-Bell/121935",
+    "https://www.howardhanna.com/Agent/Detail/Jene-Boehm/121562",
+    "https://www.howardhanna.com/Agent/Detail/Renee-Bragg/121446",
+    "https://www.howardhanna.com/Agent/Detail/Kim-Carbonaro/121938",
+    "https://www.howardhanna.com/Agent/Detail/Juliet-Cavallaro/121940",
+    "https://www.howardhanna.com/Agent/Detail/Gerry-Charbonneau/121941",
+    "https://www.howardhanna.com/Agent/Detail/Bob-Clarkson/121449",
+    "https://www.howardhanna.com/Agent/Detail/Steve-Collum/122085",
+    "https://www.howardhanna.com/Agent/Detail/Kevin-Connaughton/122211",
+    "https://www.howardhanna.com/Agent/Detail/Lori-Crandell/122311",
+    "https://www.howardhanna.com/Agent/Detail/Tal-Crandell/122312",
+    "https://www.howardhanna.com/Agent/Detail/James-Dasher/121524",
+    "https://www.howardhanna.com/Agent/Detail/Angel-del-Valle/121948",
+    "https://www.howardhanna.com/Agent/Detail/Natalie-Gabriel/121949",
+    "https://www.howardhanna.com/Agent/Detail/Ian-Woodhouse/121978",
+    "https://www.howardhanna.com/Agent/Detail/Ken-Yeomans/122477",
+    "https://www.howardhanna.com/Agent/Detail/Victoria-Torey-Young/121980"
+  ],
+  "counters": {
+    "fetchAttempts": 277,
+    "pagesFetched": 277,
+    "discoveryPagesFetched": 103,
+    "pagesFailed": 0,
+    "rateLimitResponses": 0,
+    "rateLimitedPages": 0
+  },
+  "phase": "complete",
+  "updatedAt": "2026-12-02T20:53:20.837Z"
+}

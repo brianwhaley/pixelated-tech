@@ -61,6 +61,9 @@ export default function ResumePage() {
 					<div className="p-projects">
 						<ResumeProjects title="Projects" data={ResumeData.items[0].properties.experience} collapsible={true} />
 					</div>
+					<div className="p-publications">
+						<ResumeEvents title="Publications" data={ResumeData.items[0].properties.publications} dateFormat="MM/dd/yyyy" collapsible={true} />
+					</div>
 					<div className="p-volunteer">
 						<ResumeEvents title="Volunteer Work" data={ResumeData.items[0].properties.volunteer} dateFormat="MM/yyyy" collapsible={true} />
 					</div>

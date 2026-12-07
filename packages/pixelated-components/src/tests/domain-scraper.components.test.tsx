@@ -25,7 +25,7 @@ describe('DomainScraper', () => {
 			integrations: { domainScraper: { sites: { example: { startUrls: ['https://example.com'], maxPages: 4, maxDepth: 2, requestDelay: 1 } } } }
 		} as any });
 
-		fireEvent.change(screen.getByLabelText('Starting URL'), { target: { value: 'https://example.com' } });
+		fireEvent.change(screen.getByLabelText('Site'), { target: { value: 'example' } });
 		expect(screen.getByLabelText('Maximum pages')).toHaveValue(4);
 		fireEvent.click(screen.getByLabelText('Recovery Mode'));
 		await waitFor(() => expect(screen.getByText('run-1.json')).toBeInTheDocument());

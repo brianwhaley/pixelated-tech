@@ -271,6 +271,51 @@ test('stores a successful OAuth installation without a user token', async () => 
     }
 });
 
+test('cleans uninstall schedules from the schedule table primary key', async () => {
+    const originalReadFromDynamo = AWS.DDBCLIENT.prototype.readFromDynamo;
+    const originalBatchDeleteFromDynamo = AWS.DDBCLIENT.prototype.batchDeleteFromDynamo;
+    const originalDeleteFromDynamo = AWS.DDBCLIENT.prototype.deleteFromDynamo;
+    let readParams;
+    let batchParams;
+    let tokenDeleteParams;
+
+    AWS.DDBCLIENT.prototype.readFromDynamo = async function(data) {
+        readParams = data;
+        return { Items: [{ channel_id: 'C123' }] };
+    };
+    AWS.DDBCLIENT.prototype.batchDeleteFromDynamo = async function(data) {
+        batchParams = data;
+        return {};
+    };
+    AWS.DDBCLIENT.prototype.deleteFromDynamo = async function(data) {
+        tokenDeleteParams = data;
+        return {};
+    };
+
+    try {
+        const event = Object.create(Event.prototype);
+        event.team_id = 'T123';
+
+        await event.cleanUninstall();
+
+        assert.equal(Object.prototype.hasOwnProperty.call(readParams, 'indexname'), false);
+        assert.equal(readParams.key_cond_expr, 'team_id = :teamid');
+        assert.deepEqual(readParams.attrib_vals, { ':teamid': 'T123' });
+        assert.deepEqual(batchParams.params.RequestItems['nerdjokes-schedule'][0].DeleteRequest.Key, {
+            team_id: 'T123',
+            channel_id: 'C123'
+        });
+        assert.deepEqual(tokenDeleteParams, {
+            tablename: 'nerdjokes-tokens',
+            key: { team_id: 'T123' }
+        });
+    } finally {
+        AWS.DDBCLIENT.prototype.readFromDynamo = originalReadFromDynamo;
+        AWS.DDBCLIENT.prototype.batchDeleteFromDynamo = originalBatchDeleteFromDynamo;
+        AWS.DDBCLIENT.prototype.deleteFromDynamo = originalDeleteFromDynamo;
+    }
+});
+
 test('loads a joke from the random-start scan', async () => {
     const ddbc = createDdbClient([{ Items: [joke] }]);
     const loadedJoke = new Joke(ddbc);

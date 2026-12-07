@@ -59,6 +59,17 @@ export interface VisualDesign {
 
 export type VisualDesignType = VisualDesign;
 
+export interface Partner {
+	name: string;
+	url: string;
+	img?: string;
+}
+
+export interface PartnerGroups {
+	company?: Partner[];
+	[category: string]: Partner[] | undefined;
+}
+
 export interface SiteInfo {
 	name: string;
 	description: string;
@@ -88,11 +99,7 @@ export interface SiteInfo {
 		img: string;
 		handle?: string;
 	}> | null;
-	partners?: Array<{
-		name: string;
-		url: string;
-		img: string;
-	}> | null;
+	partners?: PartnerGroups | null;
 	brand?: {
 		"@type"?: string;
 		name?: string | null;
@@ -390,6 +397,8 @@ export interface DomainScraperSiteConfig {
 	startUrls: string[];
 	discoveryType?: DomainScraperDiscoveryType;
 	menuPaginationType?: DomainScraperMenuPaginationType;
+	manualVerification?: boolean;
+	linkScopeSelector?: string[];
 	detailUrlPattern?: string;
 	detailPersonIdentifier?: string;
 	excludedUrlPatterns?: string[];

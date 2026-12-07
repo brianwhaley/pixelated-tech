@@ -19,18 +19,18 @@ export function DomainScraper() {
 	const configuredSites = Object.entries(config?.integrations?.domainScraper?.sites ?? {});
 	const [result, setResult] = useState<DomainScrapeResult | null>(null);
 	const [isPending, startTransition] = useTransition();
-	const [selectedStartUrl, setSelectedStartUrl] = useState("");
+	const [selectedSiteName, setSelectedSiteName] = useState("");
 	const [maxPages, setMaxPages] = useState("");
 	const [maxDepth, setMaxDepth] = useState("");
 	const [requestDelay, setRequestDelay] = useState("");
 	const [recoveryMode, setRecoveryMode] = useState(false);
 	const [recoveryRuns, setRecoveryRuns] = useState<DomainDiscoveryRun[]>([]);
 	const [recoveryRunsLoading, setRecoveryRunsLoading] = useState(false);
-	const selectedSite = configuredSites.find(([, site]) => site.startUrls[0] === selectedStartUrl)?.[1] as DomainScraperSiteConfig | undefined;
+	const selectedSite = configuredSites.find(([siteName]) => siteName === selectedSiteName)?.[1] as DomainScraperSiteConfig | undefined;
 
 	useEffect(() => {
-		if (selectedStartUrl && !configuredSites.some(([, site]) => site.startUrls[0] === selectedStartUrl)) setSelectedStartUrl("");
-	}, [configuredSites, selectedStartUrl]);
+		if (selectedSiteName && !configuredSites.some(([siteName]) => siteName === selectedSiteName)) setSelectedSiteName("");
+	}, [configuredSites, selectedSiteName]);
 
 	useEffect(() => {
 		if (!selectedSite) return;
@@ -80,13 +80,13 @@ export function DomainScraper() {
 
 	return (
 		<main className="domain-scraper">
-			<p>Select a configured starting URL to crawl same-host pages and collect matched names and email addresses.</p>
+			<p>Select a configured site to crawl same-host pages and collect matched names and email addresses.</p>
 			<form action={handleSubmit} className="domain-scraper-form">
-				<label htmlFor="domain-url">Starting URL</label>
+				<label htmlFor="domain-site">Site</label>
 				<div className="domain-scraper-input-row">
-					<select id="domain-url" name="url" value={selectedStartUrl} onChange={(event) => setSelectedStartUrl(event.target.value)} required>
-						<option value="">Select a configured URL</option>
-						{configuredSites.map(([siteName, site]) => <option key={siteName} value={site.startUrls[0]}>{site.startUrls[0]}</option>)}
+					<select id="domain-site" name="siteName" value={selectedSiteName} onChange={(event) => setSelectedSiteName(event.target.value)} required>
+						<option value="">Select a configured site</option>
+						{configuredSites.map(([siteName]) => <option key={siteName} value={siteName}>{siteName}</option>)}
 					</select>
 				</div>
 				<div className="domain-scraper-controls">

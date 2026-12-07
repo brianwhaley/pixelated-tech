@@ -13,6 +13,7 @@ const page = {
 	evaluate: vi.fn(),
 	$eval: vi.fn(),
 	$$eval: vi.fn(),
+	on: vi.fn(),
 	content: vi.fn(),
 	waitForSelector: vi.fn(),
 };
@@ -20,11 +21,35 @@ const browser = {};
 const config = vi.hoisted(() => ({ current: {} as any }));
 const extractState = vi.hoisted(() => ({ people: [] as Record<string, unknown>[], checkpoint: null as any }));
 const launchBrowser = vi.fn(async () => browser);
+const connectBrowser = vi.fn(async () => browser);
 const openNewPage = vi.fn(async () => page);
 const closeBrowser = vi.fn(async () => undefined);
+const disconnectBrowser = vi.fn(async () => undefined);
 const smartFetch = vi.fn(async () => ({ Directory: { member: [], total_count: 20 } }));
+const setEvaluateResult = (result: unknown) => {
+	page.evaluate.mockImplementation(async (callback: unknown) => String(callback).includes('scrollHeight')
+		? { height: 100, scrollY: 0, viewportHeight: 100, contentLength: 100, elementCount: 1 }
+		: result);
+};
+const setEvaluateResults = (results: unknown[]) => {
+	let resultIndex = 0;
+	page.evaluate.mockImplementation(async (callback: unknown) => {
+		if (String(callback).includes('scrollHeight') || String(callback).includes('scrollTo')) {
+			return { height: 100, scrollY: 0, viewportHeight: 100, contentLength: 100, elementCount: 1 };
+		}
+		const result = results[resultIndex] ?? results[results.length - 1];
+		resultIndex += 1;
+		return result;
+	});
+};
 
-vi.mock('../../../../packages/pixelated-components/src/components/integrations/puppeteer.server', () => ({ launchPuppeteerBrowser: launchBrowser, openPuppeteerPage: openNewPage, closePuppeteerBrowser: closeBrowser }));
+vi.mock('../../../../packages/pixelated-components/src/components/integrations/puppeteer.server', () => ({
+	connectPuppeteerBrowser: connectBrowser,
+	disconnectPuppeteerBrowser: disconnectBrowser,
+	launchPuppeteerBrowser: launchBrowser,
+	openPuppeteerPage: openNewPage,
+	closePuppeteerBrowser: closeBrowser,
+}));
 vi.mock('../../../../packages/pixelated-components/src/components/admin/scraper/domain-extract-writer.server', () => ({
 	createDomainExtractFileName: vi.fn(() => 'test-extract.jsonl'),
 	createDomainExtractFileNameFromDiscoveryFile: vi.fn((fileName: string) => fileName.replace('-discovery.jsonl', '-extract.jsonl')),
@@ -84,10 +109,11 @@ describe('domain scraper action branches', () => {
 		extractState.people = [];
 		extractState.checkpoint = null;
 		page.goto.mockResolvedValue({ status: () => 200, url: () => 'https://example.com/start', headers: () => ({}) });
+		page.cookies.mockResolvedValue([]);
 		page.title.mockResolvedValue('Example');
 		page.$eval.mockResolvedValue('');
 		page.$$eval.mockImplementation(async (selector: string) => selector === 'a[href]' ? ['https://example.com/detail/jane'] : []);
-		page.evaluate.mockResolvedValue([{ email: 'jane@example.com', fields: { fullName: 'Jane Doe', emails: ['jane@example.com'] } }]);
+		setEvaluateResult([{ email: 'jane@example.com', fields: { fullName: 'Jane Doe', emails: ['jane@example.com'] } }]);
 		page.content.mockResolvedValue('<p>Jane Doe - jane@example.com</p><a href="/start#top">same</a><a href="mailto:x@example.com">mail</a>');
 		page.waitForSelector.mockResolvedValue(undefined);
 		page.$.mockResolvedValue(null);
@@ -132,7 +158,7 @@ describe('domain scraper action branches', () => {
 		expect(extractState.checkpoint.extractedDetailUrls).toEqual(['https://example.com/detail/jane']);
 		expect(result.logs.some((log) => log.includes('PROGRESS:') && log.includes('started=') && log.includes('elapsed='))).toBe(true);
 		expect(result.logs.some((log) => log.startsWith('JOB END:') && log.includes('ended=') && log.includes('duration='))).toBe(true);
-		expect(closeBrowser).toHaveBeenCalledWith(browser);
+		expect(disconnectBrowser).toHaveBeenCalledWith(browser);
 	});
 
 	it('uses Kendo page requests and resumes the unfinished menu page', async () => {
@@ -162,7 +188,7 @@ describe('domain scraper action branches', () => {
 			phase: 'discovery',
 			updatedAt: '2026-11-06T14:32:10.000Z'
 		};
-		page.evaluate.mockResolvedValue([{ email: 'jane@example.com', fields: { fullName: 'Jane Doe', emails: ['jane@example.com'] } }]);
+		setEvaluateResult([{ email: 'jane@example.com', fields: { fullName: 'Jane Doe', emails: ['jane@example.com'] } }]);
 		const { scrapeDomain } = await import('../../../../packages/pixelated-components/src/components/admin/scraper/domain-scraper.server');
 		const form = new FormData();
 		form.set('url', 'https://example.com/start');
@@ -216,7 +242,7 @@ describe('domain scraper action branches', () => {
 			{ category: 'Personal Email', emailContains: ['gmail.com'] },
 			{ category: 'Social Profile', websiteContains: ['facebook.com'] }
 		];
-		page.evaluate.mockResolvedValue([{ email: 'jane@gmail.com', fields: {
+		setEvaluateResult([{ email: 'jane@gmail.com', fields: {
 			fullName: 'Jane Doe',
 			emails: ['jane@gmail.com'],
 			address: ['10 Main Street\nToronto, ON 12345 Canada'],
@@ -256,7 +282,7 @@ describe('domain scraper action branches', () => {
 	});
 
 	it('keeps one record when a detail page contains multiple configured containers', async () => {
-		page.evaluate.mockResolvedValue([
+		setEvaluateResult([
 			{ email: 'jane@example.com', fields: { fullName: 'Jane Doe', emails: ['jane@example.com'], phone: ['555-0100'] } },
 			{ fields: { fullName: 'Alex Smith', phone: ['555-0200'], address: ['2 Main Street, Denver, CO 80203', '4 Side Street, Denver, CO 80204'] } }
 		]);
@@ -281,7 +307,7 @@ describe('domain scraper action branches', () => {
 			return [];
 		});
 		page.content.mockResolvedValue('<p>jane.selector@example.com</p>');
-		page.evaluate.mockResolvedValue([{ email: 'jane.selector@example.com', fields: { fullName: 'Jane Selector', emails: ['jane.selector@example.com'], phone: ['555-0100'] } }]);
+		setEvaluateResult([{ email: 'jane.selector@example.com', fields: { fullName: 'Jane Selector', emails: ['jane.selector@example.com'], phone: ['555-0100'] } }]);
 		const { scrapeDomain } = await import('../../../../packages/pixelated-components/src/components/admin/scraper/domain-scraper.server');
 		const form = new FormData();
 		form.set('url', 'https://example.com/start');
@@ -295,9 +321,19 @@ describe('domain scraper action branches', () => {
 			'https://example.com/Member/46134~10593707',
 			'https://example.com/Member/46134~10593708'
 		] : []);
-		page.evaluate
-			.mockResolvedValueOnce([{ email: 'mary@example.com', fields: { fullName: 'Mary Anne Smith-Jones', emails: ['mary@example.com'] } }])
-			.mockResolvedValueOnce([{ fields: { fullName: 'Cher', emails: ['cher@example.com'] } }]);
+		let currentUrl = '';
+		page.goto.mockImplementation(async (url: string) => {
+			currentUrl = url;
+			return { status: () => 200, url: () => url, headers: () => ({}) };
+		});
+		page.evaluate.mockImplementation(async (callback: unknown) => {
+			if (String(callback).includes('scrollHeight') || String(callback).includes('scrollTo')) {
+				return { height: 100, scrollY: 0, viewportHeight: 100, contentLength: 100, elementCount: 1 };
+			}
+			return currentUrl.endsWith('10593707')
+				? [{ email: 'mary@example.com', fields: { fullName: 'Mary Anne Smith-Jones', emails: ['mary@example.com'] } }]
+				: [{ fields: { fullName: 'Cher', emails: ['cher@example.com'] } }];
+		});
 		config.current.integrations.domainScraper.sites.example = {
 			startUrls: ['https://example.com/start'],
 			detailUrlPattern: '^/Member/',
@@ -306,7 +342,7 @@ describe('domain scraper action branches', () => {
 		const { scrapeDomain } = await import('../../../../packages/pixelated-components/src/components/admin/scraper/domain-scraper.server');
 		const form = new FormData();
 		form.set('url', 'https://example.com/start');
-		form.set('maxPages', '1');
+		form.set('maxPages', '2');
 		const result = await scrapeDomain(form);
 
 		expect(result.records).toEqual([

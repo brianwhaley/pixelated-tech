@@ -205,12 +205,20 @@ export function ResumeEvents(props: ResumeEventsType) {
 			{ (myLocation.locality[0]) ? <span className="p-locality">, {myLocation.locality[0]}</span> : null }
 			{ (myLocation.region[0]) ? <span className="p-region">, {myLocation.region[0]} </span> : null }
 			{ (myLocation.url[0]) 
-				? <a href={myLocation.url[0]} target="_blank" rel="noreferrer">
+				? <a href={myLocation.url[0]} target="_blank" className="u-url" rel="noreferrer">
 						<SmartImage src="https://www.pixelated.tech/images/icons/link.png" title={myLocation.url[0]} alt={myLocation.url[0]} className='u-url-icon' 
 							cloudinaryEnv={config?.integrations?.cloudinary?.product_env}
 							cloudinaryDomain={config?.integrations?.cloudinary?.baseUrl}
 							cloudinaryTransforms={config?.integrations?.cloudinary?.transforms} />
 				</a> : null }
+			{ (myLocation.photo?.[0]) 
+				? <a href={myLocation.photo[0]} target="_blank" className="u-photo" rel="noreferrer">
+						<SmartImage src="https://www.pixelated.tech/images/icons/img.png" title={myLocation["job-title"]?.[0] || myLocation.org?.[0]} alt={myLocation["job-title"]?.[0] || myLocation.org?.[0]} className='u-photo-icon' 
+							cloudinaryEnv={config?.integrations?.cloudinary?.product_env}
+							cloudinaryDomain={config?.integrations?.cloudinary?.baseUrl}
+							cloudinaryTransforms={config?.integrations?.cloudinary?.transforms} />
+				</a> : null }
+			{ (myEvent.summary?.[0]) ? <div className="p-summary">{myEvent.summary[0]}</div> : null }
 		</li>;
 		// ADD TO THE ARRAY
 		myElems.push(myElem);

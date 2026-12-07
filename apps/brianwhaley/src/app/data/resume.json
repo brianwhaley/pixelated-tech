@@ -1278,6 +1278,16 @@
 							{
 								"type": [ "h-card" ],
 								"properties": {
+									"name": [ "GEA Construction Web Site" ],
+									"url": [ "https://www.geaconstruction.net/" ],
+									"photo": [ "https://farm66.static.flickr.com/65535/55695712460_cb7aec1fec_b.jpg" ],
+									"note": [  ],
+									"x-note": [ "October 22, 2026" ]
+								}
+							},
+							{
+								"type": [ "h-card" ],
+								"properties": {
 									"name": [ "Amava Janitorial Web Site" ],
 									"url": [ "https://www.amavajanitorial.com/" ],
 									"photo": [ "https://farm66.static.flickr.com/65535/55576999621_cf1c285085_b.jpg" ],
@@ -1368,7 +1378,7 @@
 								"properties": {
 									"name": [ "Brian Whaley Web Site" ],
 									"url": [ "https://www.brianwhaley.com/" ],
-									"photo": [ "" ],
+									"photo": [ "https://farm66.static.flickr.com/65535/55578977028_350bf9135b_b.jpg" ],
 									"note": [  ],
 									"x-note": [ "Jan 1, 2023" ]
 								}
@@ -1378,7 +1388,7 @@
 								"properties": {
 									"name": [ "Pixelated Web Site" ],
 									"url": [ "https://www.pixelated.tech/" ],
-									"photo": [ "" ],
+									"photo": [ "https://farm66.static.flickr.com/65535/55579035994_17827692a9_b.jpg" ],
 									"note": [  ],
 									"x-note": [ "April 15, 2010" ]
 								}
@@ -2394,7 +2404,60 @@
 					}
 				}
 			],
-			"publications": [],
+			"publications": [
+				{
+					"type": [ "h-event" ],
+					"properties": {
+						"name": [ "Supermarket Shenanigans - True Tales from Behind the Courtesy Desk " ],
+						"start": [ ],
+						"end": [ "2026-07-08T00:00:00" ],
+						"summary": [ "An unfiltered and humorous memoir about keeping a major supermarket running from behind the courtesy desk, celebrating the resilience, teamwork, and pride of frontline retail workers." ],
+						"description": [ ],
+						"location": [{
+							"type": [ "h-card" ],
+							"properties": {
+								"job-title": [ "Author" ],
+								"org": [ "Supermarket Shenanigans - True Tales from Behind the Courtesy Desk" ],
+								"url": [ "https://www.brianwhaley.com/supermarketshenanigans" ],
+								"photo": [ "/images/supermarket-shenanigans-cover.jpg" ],
+								"email": [ ],
+								"tel": [ ],
+								"street-address": [ ],
+								"locality": [ ],
+								"region": [ ],
+								"postal-code": [ ],
+								"country-name": [ ]
+							}
+						}]
+					}
+				},
+				{
+					"type": [ "h-event" ],
+					"properties": {
+						"name": [ "The Digital Small Business: A Practical Guide to Build Authority, Win Customers, and Grow Your Business in a Digital-First World " ],
+						"start": [ ],
+						"end": [ "2026-12-03T00:00:00" ],
+						"summary": [ "A practical guide for local small business owners who want to build digital authority, win customers, and grow by connecting their online presence to the work they already do every day." ],
+						"description": [ ],
+						"location": [{
+							"type": [ "h-card" ],
+							"properties": {
+								"job-title": [ "Author" ],
+								"org": [ "The Digital Small Business: A Practical Guide to Build Authority, Win Customers, and Grow Your Business in a Digital-First World" ],
+								"url": [ "https://www.brianwhaley.com/thedigitalsmallbusiness" ],
+								"photo": [ "/images/the-digital-small-business-cover.jpg" ],
+								"email": [ ],
+								"tel": [ ],
+								"street-address": [ ],
+								"locality": [ ],
+								"region": [ ],
+								"postal-code": [ ],
+								"country-name": [ ]
+							}
+						}]
+					}
+				}
+			],
 			"certifications": [
 				{
 					"type": [ "h-event" ],

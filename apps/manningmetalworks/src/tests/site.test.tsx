@@ -95,6 +95,19 @@ describe('Manning Metalworks coverage', () => {
 		},
 	});
 
+	it('allows press-release syndication partners to embed Manning content', () => {
+		const result = proxy({
+			nextUrl: { pathname: '/updates', search: '', origin: 'https://manningmetalworks.com', href: 'https://manningmetalworks.com/updates' },
+			headers: new Headers({}),
+			url: 'https://manningmetalworks.com/updates',
+		} as any);
+		const contentSecurityPolicy = result.headers.get('Content-Security-Policy');
+
+		expect(result.headers.get('X-Frame-Options')).toBeNull();
+		expect(contentSecurityPolicy).toContain("frame-ancestors *");
+		expect(contentSecurityPolicy).toContain("default-src 'self'");
+	});
+
 	runPageSmokeTests([
 		{
 			name: 'About Us',

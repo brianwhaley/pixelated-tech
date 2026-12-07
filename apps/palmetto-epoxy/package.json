@@ -1,6 +1,6 @@
 {
   "name": "palmetto-epoxy",
-  "version": "0.10.70",
+  "version": "0.10.71",
   "private": true,
   "author": {
     "name": "Pixelated Technologies",
@@ -29,7 +29,7 @@
     "@pixelated-tech/components": "*",
     "@testing-library/user-event": "^14.6.12",
     "next": "^16.2.9",
-    "nodemailer": "^10.6.1",
+    "nodemailer": "^10.6.4",
     "prop-types": "^15.8.1",
     "react": "^19.2.7"
   },
@@ -49,7 +49,7 @@
     "@vitest/ui": "^5.1.2",
     "eslint": "9.39.4",
     "eslint-config-next": "^16.2.9",
-    "glob": "^14.0.6",
+    "glob": "^15.0.2",
     "html-entities": "^2.3.3",
     "react-dom": "^19.2.6",
     "sass": "^1.99.0",

@@ -303,6 +303,36 @@ describe('Resume Components', () => {
       expect(container.querySelector('.p-job-title')).toBeInTheDocument();
       expect(container.querySelector('.p-org')).toBeInTheDocument();
     });
+
+    it('should render optional publication summary and photo', () => {
+      const publications = [{
+        type: ['h-event'],
+        properties: {
+          name: ['Example Publication'],
+          start: [''],
+          end: ['2026-12-03T00:00:00'],
+          summary: ['A practical publication summary.'],
+          location: [{
+            type: ['h-card'],
+            properties: {
+              'job-title': ['Author'],
+              org: ['Example Publication'],
+              url: ['https://example.com/publication'],
+              photo: ['/images/example-cover.jpg'],
+              locality: [''],
+              region: [''],
+            },
+          }],
+        },
+      }];
+      const { container } = render(
+        <ResumeEvents title="Publications" data={publications} dateFormat="MM/dd/yyyy" collapsible={false} />
+      );
+
+      expect(screen.getByText('A practical publication summary.')).toBeInTheDocument();
+      expect(container.querySelector('.u-photo')).toHaveAttribute('href', '/images/example-cover.jpg');
+      expect(container.querySelector('.u-photo-icon')).toBeInTheDocument();
+    });
   });
 
   describe('ResumeQualifications Component', () => {

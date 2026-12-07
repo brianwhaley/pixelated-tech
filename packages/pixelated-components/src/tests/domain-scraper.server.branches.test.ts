@@ -4,11 +4,15 @@ import { createMockConfig } from '../test/test-utils';
 const page = {
 	goto: vi.fn(),
 	url: vi.fn(() => 'https://example.com/start'),
+	mainFrame: vi.fn(),
+	on: vi.fn(),
 	$: vi.fn(),
 	type: vi.fn(),
 	click: vi.fn(),
 	waitForNavigation: vi.fn(),
 	waitForNetworkIdle: vi.fn(),
+	waitForTimeout: vi.fn(),
+	waitForFunction: vi.fn(),
 	evaluate: vi.fn(),
 	$$eval: vi.fn(),
 	waitForSelector: vi.fn(),
@@ -20,12 +24,13 @@ const extractState = vi.hoisted(() => ({
 	people: [] as Record<string, unknown>[],
 	checkpoint: null as any,
 	launchBrowser: vi.fn(),
+	connectBrowser: vi.fn(),
 	openNewPage: vi.fn(),
 	closeBrowser: vi.fn(),
 	smartFetch: vi.fn()
 }));
 
-vi.mock('../components/integrations/puppeteer.server', () => ({ launchPuppeteerBrowser: extractState.launchBrowser, openPuppeteerPage: extractState.openNewPage, closePuppeteerBrowser: extractState.closeBrowser }));
+vi.mock('../components/integrations/puppeteer.server', () => ({ connectPuppeteerBrowser: extractState.connectBrowser, openPuppeteerPage: extractState.openNewPage, disconnectPuppeteerBrowser: extractState.closeBrowser }));
 vi.mock('../components/admin/scraper/domain-extract-writer.server', () => ({
 	createDomainExtractFileName: vi.fn(() => 'test-extract.jsonl'),
 	createDomainExtractFileNameFromDiscoveryFile: vi.fn((fileName: string) => fileName.replace('-discovery.json', '-extract.jsonl')),
@@ -65,7 +70,7 @@ function formWithUrl(): FormData {
 
 beforeEach(() => {
 	vi.clearAllMocks();
-	extractState.launchBrowser.mockResolvedValue(browser);
+	extractState.connectBrowser.mockResolvedValue(browser);
 	extractState.openNewPage.mockResolvedValue(page);
 	extractState.closeBrowser.mockResolvedValue(undefined);
 	extractState.smartFetch.mockResolvedValue({ Directory: { total_count: 10, member: [{ assn_id: '1', member_id: '2' }] } });
@@ -77,10 +82,25 @@ beforeEach(() => {
 	page.$.mockResolvedValue(null);
 	page.waitForNavigation.mockResolvedValue(undefined);
 	page.waitForNetworkIdle.mockResolvedValue(undefined);
+	page.waitForTimeout.mockResolvedValue(undefined);
+	page.waitForFunction.mockResolvedValue(undefined);
 	page.waitForSelector.mockResolvedValue(undefined);
 	page.cookies.mockResolvedValue([]);
 	page.$$eval.mockImplementation(async (selector: string) => selector === 'a[href]' ? ['https://example.com/detail/jane'] : []);
-	page.evaluate.mockResolvedValue([{ email: 'jane@example.com', fields: { fullName: 'Jane Doe', emails: ['jane@example.com'] } }]);
+	page.evaluate.mockImplementation(async (source: unknown) => {
+		if (typeof source === 'function' && source.toString().includes('contentLength')) {
+			return { height: 100, scrollY: 0, viewportHeight: 100, contentLength: 100, elementCount: 10 };
+		}
+		return [{ email: 'jane@example.com', fields: { fullName: 'Jane Doe', emails: ['jane@example.com'] } }];
+	});
+});
+
+describe('domain scraper browser launch', () => {
+	it('connects to the manually operated Chrome session', async () => {
+		await scrapeDomain(formWithUrl());
+
+		expect(extractState.connectBrowser).toHaveBeenCalledWith('http://127.0.0.1:9222');
+	});
 });
 
 describe('domain scraper crawl branches', () => {
@@ -96,6 +116,113 @@ describe('domain scraper crawl branches', () => {
 		expect(result.records[0]).toMatchObject({ fullName: ['Jane Doe'], emails: ['jane@example.com'] });
 		expect(result.logs.some((log) => log.includes('JOB END:'))).toBe(true);
 		expect(extractState.closeBrowser).toHaveBeenCalledWith(browser);
+		expect(page.on).toHaveBeenCalledWith('response', expect.any(Function));
+		expect(page.on).toHaveBeenCalledWith('requestfailed', expect.any(Function));
+		expect(page.on).toHaveBeenCalledWith('console', expect.any(Function));
+		expect(page.on).toHaveBeenCalledWith('pageerror', expect.any(Function));
+		expect(page.on).toHaveBeenCalledWith('framenavigated', expect.any(Function));
+	});
+
+	it('settles lazy-loaded content before discovery and extraction', async () => {
+		const stableMetrics = { height: 200, scrollY: 100, viewportHeight: 100, contentLength: 200, elementCount: 20 };
+		const metrics = [
+			{ height: 100, scrollY: 0, viewportHeight: 100, contentLength: 100, elementCount: 10 },
+			{ height: 200, scrollY: 100, viewportHeight: 100, contentLength: 200, elementCount: 20 },
+			{ height: 200, scrollY: 100, viewportHeight: 100, contentLength: 200, elementCount: 20 },
+			{ height: 200, scrollY: 100, viewportHeight: 100, contentLength: 200, elementCount: 20 },
+			{ height: 200, scrollY: 100, viewportHeight: 100, contentLength: 200, elementCount: 20 }
+		];
+		page.evaluate.mockImplementation(async (source: unknown) => {
+			if (typeof source === 'function' && source.toString().includes('contentLength')) return metrics.shift() ?? stableMetrics;
+			return [{ email: 'jane@example.com', fields: { fullName: 'Jane Doe', emails: ['jane@example.com'] } }];
+		});
+
+		const result = await scrapeDomain(formWithUrl());
+
+		expect(result.error).toBeUndefined();
+		expect(result.records).toHaveLength(1);
+		expect(result.logs.filter((log) => log.includes('SCROLL SETTLE:'))).toHaveLength(1);
+	});
+
+	it('completes each configured start URL discovery phase before advancing', async () => {
+		config.current.integrations.domainScraper.sites.example.startUrls = [
+			'https://example.com/first',
+			'https://example.com/second'
+		];
+
+		const form = formWithUrl();
+		form.set('url', 'https://example.com/first');
+		const result = await scrapeDomain(form);
+
+		expect(result.error).toBeUndefined();
+		expect(page.goto.mock.calls[0][0]).toBe('https://example.com/first');
+		expect(page.goto.mock.calls[1][0]).toBe('https://example.com/second');
+		expect(extractState.openNewPage).toHaveBeenCalledTimes(1);
+	});
+
+	it('does not process a later start URL as part of an earlier phase', async () => {
+		config.current.integrations.domainScraper.sites.example.startUrls = [
+			'https://example.com/first',
+			'https://example.com/second'
+		];
+		page.$$eval.mockImplementation(async (selector: string) => selector === 'a[href]' ? ['https://example.com/second'] : []);
+
+		const form = formWithUrl();
+		form.set('url', 'https://example.com/first');
+		const result = await scrapeDomain(form);
+
+		expect(result.error).toBeUndefined();
+		expect(page.goto.mock.calls.slice(0, 2).map(([url]) => url)).toEqual([
+			'https://example.com/first',
+			'https://example.com/second'
+		]);
+	});
+
+	it('waits for manual verification before continuing discovery', async () => {
+		config.current.integrations.domainScraper.sites.example.manualVerification = true;
+		page.goto.mockResolvedValueOnce({ status: () => 403, headers: () => ({}) });
+		page.evaluate.mockResolvedValueOnce(true);
+		page.cookies.mockResolvedValue([{ name: 'cf_clearance', value: 'verified' }]);
+
+		const result = await scrapeDomain(formWithUrl());
+
+		expect(result.error).toBeUndefined();
+		expect(page.goto.mock.calls.map(([url]) => url)).toEqual([
+			'https://example.com/start',
+			'https://example.com/detail/jane'
+		]);
+		expect(page.waitForFunction).toHaveBeenCalledWith(expect.any(Function), { polling: 1000, timeout: 0 });
+		expect(result.logs.some((log) => log.includes('MANUAL VERIFICATION: completed'))).toBe(true);
+	});
+
+	it('restricts discovery links to the configured scope', async () => {
+		config.current.integrations.domainScraper.sites.example.linkScopeSelector = ['main'];
+		page.$.mockResolvedValue({ dispose: vi.fn() });
+		page.$$eval.mockImplementation(async (selector: string) => selector === 'main a[href]' ? ['https://example.com/detail/jane'] : []);
+
+		const result = await scrapeDomain(formWithUrl());
+
+		expect(result.records).toHaveLength(1);
+		expect(page.$).toHaveBeenCalledWith('main');
+		expect(page.$$eval).toHaveBeenCalledWith('main a[href]', expect.any(Function));
+	});
+
+	it('combines links from multiple configured scopes', async () => {
+		config.current.integrations.domainScraper.sites.example.linkScopeSelector = ['main', '.pagination'];
+		page.$.mockResolvedValue({ dispose: vi.fn() });
+		page.$$eval.mockImplementation(async (selector: string) => selector === 'main a[href]'
+			? ['https://example.com/detail/jane']
+			: selector === '.pagination a[href]'
+				? ['https://example.com/detail/alex']
+				: []);
+
+		const result = await scrapeDomain(formWithUrl());
+
+		expect(result.records).toHaveLength(2);
+		expect(page.$).toHaveBeenCalledWith('main');
+		expect(page.$).toHaveBeenCalledWith('.pagination');
+		expect(page.$$eval).toHaveBeenCalledWith('main a[href]', expect.any(Function));
+		expect(page.$$eval).toHaveBeenCalledWith('.pagination a[href]', expect.any(Function));
 	});
 
 	it('merges multiple person containers and applies category rules', async () => {
@@ -104,10 +231,15 @@ describe('domain scraper crawl branches', () => {
 			{ category: 'Personal Email', emailContains: ['gmail.com'] },
 			{ category: 'Social Profile', websiteContains: ['facebook.com'] }
 		];
-		page.evaluate.mockResolvedValue([
-			{ email: 'jane@gmail.com', fields: { fullName: 'Jane Doe', emails: ['jane@gmail.com'], address: ['10 Main Street'], website: 'https://facebook.com/jane' } },
-			{ fields: { fullName: 'Alex Smith', phone: ['555-0200'] } }
-		]);
+		page.evaluate.mockImplementation(async (source: unknown) => {
+			if (typeof source === 'function' && source.toString().includes('contentLength')) {
+				return { height: 100, scrollY: 0, viewportHeight: 100, contentLength: 100, elementCount: 10 };
+			}
+			return [
+				{ email: 'jane@gmail.com', fields: { fullName: 'Jane Doe', emails: ['jane@gmail.com'], address: ['10 Main Street'], website: 'https://facebook.com/jane' } },
+				{ fields: { fullName: 'Alex Smith', phone: ['555-0200'] } }
+			];
+		});
 
 		const result = await scrapeDomain(formWithUrl());
 

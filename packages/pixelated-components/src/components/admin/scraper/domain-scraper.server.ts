@@ -4,7 +4,7 @@ import type { Browser, Page } from "puppeteer";
 import { getFullPixelatedConfig } from "../../config/config";
 import type { DomainScraperCategoryRule, DomainScraperLoginConfig } from "../../config/config.types";
 import { smartFetch } from "../../foundation/smartfetch";
-import { closePuppeteerBrowser, launchPuppeteerBrowser, openPuppeteerPage } from "../../integrations/puppeteer.server";
+import { connectPuppeteerBrowser, disconnectPuppeteerBrowser, openPuppeteerPage } from "../../integrations/puppeteer.server";
 import { extractMemberId, extractPeopleFromDocument, parseFullName, type ScopedPerson } from "./domain-scraper.functions";
 import {
 	appendPeopleToExtractFile,
@@ -24,9 +24,14 @@ import {
 } from "./domain-extract-writer.server";
 import { PERSON_FIELD_PATTERNS, PERSON_FIELD_SELECTORS, type PersonSelectorValues, type PersonType } from "./person.functions";
 
-const debug = false;
+const debug = true;
 const NAVIGATION_TIMEOUT_MS = 60_000;
 const DETAIL_SELECTOR_TIMEOUT_MS = 30_000;
+const SCROLL_SETTLE_WAIT_MS = 1_000;
+const MAX_SCROLL_PASSES = 50;
+const MAX_SCROLL_SETTLE_TIME_MS = 60_000;
+const REQUIRED_STABLE_SCROLL_PASSES = 3;
+const DOMAIN_SCRAPER_BROWSER_ENDPOINT = "http://127.0.0.1:9222";
 
 const formatElapsed = (milliseconds: number): string => `${(milliseconds / 1000).toFixed(1)}s`;
 
@@ -79,8 +84,20 @@ function comparableHostname(hostname: string): string {
 	return hostname.toLowerCase().replace(/^www\./, "");
 }
 
-export async function getLinks(page: Page, currentUrl: URL, hostname: string, detailPattern: RegExp, excludedPathPatterns: RegExp[]): Promise<LinkDiscovery> {
-	const hrefs = await page.$$eval("a[href]", (elements) => elements.map((element) => element.getAttribute("href") || ""));
+export async function getLinks(page: Page, currentUrl: URL, hostname: string, detailPattern: RegExp, excludedPathPatterns: RegExp[], linkScopeSelector?: string[]): Promise<LinkDiscovery> {
+	const scopeSelectors = (linkScopeSelector ?? []).map((selector) => selector.trim()).filter(Boolean);
+	for (const scopeSelector of scopeSelectors) {
+		const scope = await page.$(scopeSelector);
+		if (!scope) throw new Error(`Configured link scope was not found: ${scopeSelector}`);
+		await scope.dispose();
+	}
+	let hrefs: string[];
+	if (scopeSelectors.length > 0) {
+		const scopedHrefs = await Promise.all(scopeSelectors.map((scopeSelector) => page.$$eval(`${scopeSelector} a[href]`, (elements) => elements.map((element) => element.getAttribute("href") || ""))));
+		hrefs = scopedHrefs.reduce((allHrefs, currentHrefs) => allHrefs.concat(currentHrefs), []);
+	} else {
+		hrefs = await page.$$eval("a[href]", (elements) => elements.map((element) => element.getAttribute("href") || ""));
+	}
 	const links: string[] = [];
 	const detailLinks: string[] = [];
 	let skippedExternal = 0;
@@ -138,6 +155,36 @@ function recordLog(logs: string[], message: string): void {
 
 function recordDebugLog(logs: string[], message: string): void {
 	if (debug) recordLog(logs, `DEBUG: ${message}`);
+}
+
+function installDebugInstrumentation(page: Page, logs: string[]): void {
+	if (!debug) return;
+	page.on("response", (response) => {
+		const request = response.request();
+		const headers = response.headers();
+		const responseUrl = response.url();
+		const isChallengeResponse = responseUrl.includes("/cdn-cgi/challenge-platform/") || headers["cf-mitigated"] === "challenge";
+		if (!request.isNavigationRequest() || request.frame() !== page.mainFrame()) {
+			if (isChallengeResponse || response.status() >= 400) {
+				recordDebugLog(logs, `RESPONSE DIAGNOSTICS status=${response.status()} url=${responseUrl} cfMitigated=${headers["cf-mitigated"] ?? "none"} setCookieCfClearance=${headers["set-cookie"]?.includes("cf_clearance=") ?? false}`);
+			}
+			return;
+		}
+		recordDebugLog(logs, `NAVIGATION RESPONSE status=${response.status()} url=${responseUrl} contentType=${headers["content-type"] ?? "none"} cfMitigated=${headers["cf-mitigated"] ?? "none"} setCookieCfClearance=${headers["set-cookie"]?.includes("cf_clearance=") ?? false}`);
+	});
+	page.on("requestfailed", (request) => {
+		recordDebugLog(logs, `REQUEST FAILED url=${request.url()} error=${request.failure()?.errorText ?? "unknown"}`);
+	});
+	page.on("console", (message) => {
+		recordDebugLog(logs, `PAGE CONSOLE type=${message.type()} text=${message.text()}`);
+	});
+	page.on("pageerror", (error) => {
+		const message = error instanceof Error ? error.message : String(error);
+		recordDebugLog(logs, `PAGE ERROR message=${message}`);
+	});
+	page.on("framenavigated", (frame) => {
+		if (frame === page.mainFrame()) recordDebugLog(logs, `FRAME NAVIGATED url=${frame.url()}`);
+	});
 }
 
 function classifyFailure(message: string): string {
@@ -281,24 +328,110 @@ function applyCategoryRules(fields: PersonSelectorValues, rules: readonly Domain
 	if (categories.size > 0) fields.category = Array.from(categories);
 }
 
+async function waitForManualVerification(page: Page, url: URL, logs: string[]): Promise<void> {
+	const challengeVisible = await page.evaluate(() => {
+		const content = `${document.title}\n${document.body?.innerText ?? ""}`;
+		return /performing security verification|just a moment/i.test(content);
+	});
+	if (!challengeVisible) return;
+	recordLog(logs, `MANUAL VERIFICATION: waiting for security verification at ${url.href}`);
+	while (true) {
+		await page.waitForFunction(() => {
+			const content = `${document.title}\n${document.body?.innerText ?? ""}`;
+			return !/performing security verification|just a moment/i.test(content);
+		}, { polling: 1000, timeout: 0 });
+		await page.waitForNetworkIdle({ idleTime: 500, timeout: 5000 }).catch(() => undefined);
+		const clearanceCookie = (await page.cookies(url.href)).find((cookie) => cookie.name === "cf_clearance" && cookie.value);
+		if (!page.url().includes("__cf_chl_rt_tk") && clearanceCookie) {
+			recordLog(logs, `MANUAL VERIFICATION: completed at ${url.href}`);
+			return;
+		}
+		await new Promise((resolve) => setTimeout(resolve, 1000));
+	}
+}
+
+type PageScrollMetrics = {
+	height: number;
+	scrollY: number;
+	viewportHeight: number;
+	contentLength: number;
+	elementCount: number;
+};
+
+function isPageScrollMetrics(value: unknown): value is PageScrollMetrics {
+	if (!value || typeof value !== "object") return false;
+	const metrics = value as Partial<PageScrollMetrics>;
+	return [metrics.height, metrics.scrollY, metrics.viewportHeight, metrics.contentLength, metrics.elementCount].every((metric) => typeof metric === "number" && Number.isFinite(metric));
+}
+
+async function settlePageContent(page: Page, logs: string[], url: URL): Promise<void> {
+	const startedAt = Date.now();
+	let stablePasses = 0;
+	let scrollPasses = 0;
+	let previousMetrics: PageScrollMetrics | null = null;
+
+	while (scrollPasses < MAX_SCROLL_PASSES && Date.now() - startedAt < MAX_SCROLL_SETTLE_TIME_MS) {
+		const before = await page.evaluate(() => ({
+			height: Math.max(document.documentElement.scrollHeight, document.body?.scrollHeight ?? 0),
+			scrollY: window.scrollY,
+			viewportHeight: window.innerHeight,
+			contentLength: document.body?.innerText.length ?? 0,
+			elementCount: document.querySelectorAll("*").length
+		}));
+		if (!isPageScrollMetrics(before)) throw new Error(`Unable to inspect page content before scrolling: ${url.href}`);
+
+		await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+		const remainingWaitMs = Math.max(0, MAX_SCROLL_SETTLE_TIME_MS - (Date.now() - startedAt));
+		if (remainingWaitMs > 0) {
+			await page.evaluate((waitMs) => new Promise<void>((resolve) => setTimeout(resolve, waitMs)), Math.min(SCROLL_SETTLE_WAIT_MS, remainingWaitMs));
+		}
+
+		const after = await page.evaluate(() => ({
+			height: Math.max(document.documentElement.scrollHeight, document.body?.scrollHeight ?? 0),
+			scrollY: window.scrollY,
+			viewportHeight: window.innerHeight,
+			contentLength: document.body?.innerText.length ?? 0,
+			elementCount: document.querySelectorAll("*").length
+		}));
+		if (!isPageScrollMetrics(after)) throw new Error(`Unable to inspect page content after scrolling: ${url.href}`);
+
+		scrollPasses += 1;
+		const reachedBottom = after.scrollY + after.viewportHeight >= after.height - 2;
+		const contentChanged = !previousMetrics
+			|| after.height !== previousMetrics.height
+			|| after.contentLength !== previousMetrics.contentLength
+			|| after.elementCount !== previousMetrics.elementCount;
+		stablePasses = reachedBottom && !contentChanged ? stablePasses + 1 : 0;
+		previousMetrics = after;
+		if (stablePasses >= REQUIRED_STABLE_SCROLL_PASSES) break;
+	}
+
+	recordLog(logs, `SCROLL SETTLE: url=${url.href} passes=${scrollPasses} stablePasses=${stablePasses} elapsed=${formatElapsed(Date.now() - startedAt)}`);
+}
+
 export async function scrapeDomain(formData: FormData): Promise<DomainScrapeResult> {
 	const startedAt = Date.now();
 	const startedAtIso = new Date(startedAt).toISOString();
 	const domainScraperConfig = getFullPixelatedConfig().integrations?.domainScraper;
+	const selectedSiteName = String(formData.get("siteName") ?? "").trim();
 	const input = String(formData.get("url") ?? domainScraperConfig?.startUrl ?? "").trim();
-	const start = normalizeUrl(input);
-	if (!start) return { startUrl: input, pagesCrawled: 0, records: [], logs: [], error: "Enter a valid http or https URL." };
-	const configuredSiteEntry = Object.entries(domainScraperConfig?.sites ?? {}).find(([, site]) => site.startUrls.some((siteStartUrl) => normalizeUrl(siteStartUrl)?.href === start.href));
+	const inputUrl = normalizeUrl(input);
+	if (!selectedSiteName && !inputUrl) return { startUrl: input, pagesCrawled: 0, records: [], logs: [], error: "Enter a valid http or https URL." };
+	const configuredSiteEntry = selectedSiteName
+		? Object.entries(domainScraperConfig?.sites ?? {}).find(([siteName]) => siteName === selectedSiteName)
+		: Object.entries(domainScraperConfig?.sites ?? {}).find(([, site]) => site.startUrls.some((siteStartUrl) => normalizeUrl(siteStartUrl)?.href === inputUrl?.href));
 	const configuredSiteName = configuredSiteEntry?.[0];
 	const configuredSite = configuredSiteEntry?.[1];
-	if (!configuredSiteName || !configuredSite) return { startUrl: start.href, pagesCrawled: 0, records: [], logs: [], error: "The URL must match a configured domain scraper site." };
+	if (!configuredSiteName || !configuredSite) return { startUrl: input, pagesCrawled: 0, records: [], logs: [], error: selectedSiteName ? "The site must match a configured domain scraper site." : "The URL must match a configured domain scraper site." };
+	const start = normalizeUrl(configuredSite.startUrls[0]);
+	if (!start) return { startUrl: configuredSite.startUrls[0] ?? input, pagesCrawled: 0, records: [], logs: [], error: "The configured site must have a valid starting URL." };
 	const discoveryType = configuredSite.discoveryType ?? "crawler";
 	const menuPaginationType = configuredSite.menuPaginationType;
 	if (discoveryType === "menu" && menuPaginationType !== "kendo") return { startUrl: start.href, pagesCrawled: 0, records: [], logs: [], error: "Menu discovery requires a supported menuPaginationType." };
 	let detailPattern: RegExp | null = null;
 	if (configuredSite.detailUrlPattern) {
 		try {
-			detailPattern = new RegExp(configuredSite.detailUrlPattern);
+			detailPattern = new RegExp(configuredSite.detailUrlPattern, 'i');
 		} catch {
 			detailPattern = null;
 		}
@@ -339,9 +472,12 @@ export async function scrapeDomain(formData: FormData): Promise<DomainScrapeResu
 	const maxDepth = recoveryMode && checkpoint ? checkpoint.maxDepth : Math.floor(parseNumberOrDefault(formData, "maxDepth", configuredSite.maxDepth ?? domainScraperConfig?.maxDepth ?? 0));
 	const requestDelayMs = recoveryMode && checkpoint ? checkpoint.requestDelayMs : parseNumberOrDefault(formData, "requestDelay", configuredSite.requestDelay ?? domainScraperConfig?.requestDelay ?? 0) * 1000;
 	const crawlPages = new Map<string, CrawlEntry>();
+	let phaseCrawlPages = new Map<string, CrawlEntry>();
 	const detailUrls = new Set<string>();
 	const extractedDetailUrls = new Set<string>();
 	const logs: string[] = [];
+	let currentStartIndex = checkpoint?.currentStartIndex ?? (checkpoint?.activeStartUrl ? Math.max(0, configuredStartUrls.findIndex((url) => url.href === checkpoint.activeStartUrl)) : 0);
+	let activeStartUrl = configuredStartUrls[currentStartIndex] ?? start;
 	let recordCount = 0;
 	recordLog(logs, `JOB START: started=${startedAtIso}`);
 	if (checkpoint) {
@@ -359,10 +495,6 @@ export async function scrapeDomain(formData: FormData): Promise<DomainScrapeResu
 		}
 	} else {
 		initializePeopleExtractFile(extractFileName);
-		for (const configuredStartUrl of configuredStartUrls) {
-			if (isDetailUrl(configuredStartUrl, detailPattern)) detailUrls.add(configuredStartUrl.href);
-			else if (discoveryType === "crawler") crawlPages.set(configuredStartUrl.href, { url: configuredStartUrl.href, depth: 0, isDetail: false, status: "discovered" });
-		}
 	}
 	let lastRequestAt = 0;
 	let fetchAttempts = 0;
@@ -381,8 +513,9 @@ export async function scrapeDomain(formData: FormData): Promise<DomainScrapeResu
 		rateLimitedPages = checkpoint.counters.rateLimitedPages;
 		recordCount = readPeopleFromExtractFile(extractFileName).length;
 	}
-	const browser: Browser = await launchPuppeteerBrowser({ headless: false, defaultViewport: { width: 1900, height: 1200 } });
+	const browser: Browser = await connectPuppeteerBrowser(DOMAIN_SCRAPER_BROWSER_ENDPOINT);
 	const browserPage: Page = await openPuppeteerPage(browser, { bringToFront: true, navigationTimeout: 0, timeout: 0 });
+	installDebugInstrumentation(browserPage, logs);
 	recordLog(logs, "BROWSER START: opened one visible browser page for the crawl");
 	const logProgress = (phase: string, url: string): void => {
 		const discovered = Array.from(crawlPages.values()).filter((entry) => entry.status === "discovered").length;
@@ -394,6 +527,8 @@ export async function scrapeDomain(formData: FormData): Promise<DomainScrapeResu
 			version: 1,
 			extractFileName,
 			startUrl: start.href,
+			activeStartUrl: activeStartUrl.href,
+			currentStartIndex,
 			siteName: configuredSiteName,
 			maxPages,
 			maxDepth,
@@ -411,7 +546,7 @@ export async function scrapeDomain(formData: FormData): Promise<DomainScrapeResu
 	};
 	const readResultRecords = (): PersonType[] => readPeopleFromExtractFile(extractFileName);
 	const addLinks = async (currentUrl: URL, depth: number): Promise<void> => {
-		const discovery = await getLinks(browserPage, currentUrl, start.hostname, detailPattern, excludedPathPatterns);
+		const discovery = await getLinks(browserPage, currentUrl, start.hostname, detailPattern, excludedPathPatterns, configuredSite.linkScopeSelector);
 		const links = discovery.links;
 		let added = 0;
 		let detailAdded = 0;
@@ -427,15 +562,18 @@ export async function scrapeDomain(formData: FormData): Promise<DomainScrapeResu
 				}
 				continue;
 			}
-			if (crawlPages.has(nextUrl.href)) continue;
-			crawlPages.set(nextUrl.href, { url: nextUrl.href, depth: depth + 1, isDetail: false, status: "discovered" });
+			if (configuredStartUrls.some((configuredStartUrl) => configuredStartUrl.href === nextUrl.href)) continue;
+			if (crawlPages.has(nextUrl.href) || phaseCrawlPages.has(nextUrl.href)) continue;
+			const entry = { url: nextUrl.href, depth: depth + 1, isDetail: false, status: "discovered" as const };
+			crawlPages.set(nextUrl.href, entry);
+			phaseCrawlPages.set(nextUrl.href, entry);
 			added += 1;
 		}
 		recordLog(logs, `DISCOVERY LINKS: ${currentUrl.href} found=${links.length} added=${added}`);
 		recordDebugLog(logs, `URL CHECK current=${currentUrl.href} raw=${links.length + discovery.skippedExternal + discovery.skippedExcluded + discovery.skippedInvalid} accepted=${links.length} externalOrDifferentHost=${discovery.skippedExternal} excluded=${discovery.skippedExcluded} invalid=${discovery.skippedInvalid} wwwAlias=${discovery.aliasHostLinks} rejectedHosts=${discovery.rejectedHostnames.join(",") || "none"}`);
 		recordDebugLog(logs, `DETAIL MATCHES current=${currentUrl.href} matched=${discovery.detailLinks.length} added=${detailAdded} depth=${depth} pattern=${detailPattern.source} urls=${discovery.detailLinks.join(",") || "none"}`);
 	};
-	const fetchPage = async (url: URL): Promise<void> => {
+	const fetchPage = async (url: URL, settleContent: boolean): Promise<void> => {
 		let rateLimitRetries = 0;
 		while (true) {
 			if (requestDelayMs > 0 && lastRequestAt > 0) {
@@ -444,10 +582,35 @@ export async function scrapeDomain(formData: FormData): Promise<DomainScrapeResu
 			}
 			lastRequestAt = Date.now();
 			fetchAttempts += 1;
+			recordDebugLog(logs, `NAVIGATION START url=${url.href}`);
 			const response = await browserPage.goto(url.href, { waitUntil: "domcontentloaded", timeout: NAVIGATION_TIMEOUT_MS });
 			const status = response?.status() ?? 0;
 			const retryAfter = response?.headers()["retry-after"] || "none";
+			const browserClearance = (await browserPage.cookies(url.href)).some((cookie) => cookie.name === "cf_clearance" && cookie.value);
 			recordLog(logs, `HTTP RESPONSE: status=${status} url=${url.href} retryAfter=${retryAfter}`);
+			recordDebugLog(logs, `NAVIGATION STATE status=${status} finalUrl=${browserPage.url()}`);
+			recordDebugLog(logs, `CLEARANCE STATE url=${url.href} cookiePresent=${browserClearance}`);
+			if (status === 403 && configuredSite.manualVerification) {
+				await waitForManualVerification(browserPage, url, logs);
+				await browserPage.waitForNetworkIdle({ idleTime: 500, timeout: 5000 }).catch(() => undefined);
+				if (settleContent) await settlePageContent(browserPage, logs, url);
+				if (debug) {
+					try {
+						const pageState = await browserPage.evaluate((selector) => ({
+							title: document.title,
+							bodyStart: (document.body?.innerText ?? "").slice(0, 300),
+							selectorCount: document.querySelectorAll(selector).length,
+							finalUrl: location.href
+						}), detailSelector);
+						recordDebugLog(logs, `PAGE STATE url=${url.href} finalUrl=${pageState.finalUrl} title=${pageState.title} selectorCount=${pageState.selectorCount} bodyStart=${pageState.bodyStart.replace(/\s+/g, " ")}`);
+					} catch (error) {
+						const message = error instanceof Error ? error.message : "Unknown page-state error";
+						recordDebugLog(logs, `PAGE STATE FAILED url=${url.href} error=${message}`);
+					}
+				}
+				pagesFetched += 1;
+				return;
+			}
 			if (status === 429) {
 				rateLimitResponses += 1;
 				rateLimitRetries += 1;
@@ -459,6 +622,7 @@ export async function scrapeDomain(formData: FormData): Promise<DomainScrapeResu
 			}
 			if (status >= 400) throw new Error(`Browser fetch returned HTTP ${status}`);
 			await browserPage.waitForNetworkIdle({ idleTime: 500, timeout: 5000 }).catch(() => undefined);
+			if (settleContent) await settlePageContent(browserPage, logs, url);
 			pagesFetched += 1;
 			return;
 		}
@@ -471,9 +635,9 @@ export async function scrapeDomain(formData: FormData): Promise<DomainScrapeResu
 		lastRequestAt = Date.now();
 		fetchAttempts += 1;
 		const pageSize = 10;
-		const cookies = await browserPage.cookies(start.href);
+		const cookies = await browserPage.cookies(activeStartUrl.href);
 		const cookieHeader = cookies.map(({ name, value }) => `${name}=${value}`).join("; ");
-		const payload = await smartFetch(new URL("/Member/SearchData", start.origin).href, {
+		const payload = await smartFetch(new URL("/Member/SearchData", activeStartUrl.origin).href, {
 			responseType: "json",
 			cacheStrategy: "none",
 			retries: 0,
@@ -483,8 +647,8 @@ export async function scrapeDomain(formData: FormData): Promise<DomainScrapeResu
 				headers: {
 					"Content-Type": "application/json",
 					...(cookieHeader ? { Cookie: cookieHeader } : {}),
-					Referer: start.href,
-					Origin: start.origin
+					Referer: activeStartUrl.href,
+					Origin: activeStartUrl.origin
 				},
 				body: JSON.stringify({ g_search: "", search_letter: "", search_all: "0", page: pageNumber, pageSize })
 			}
@@ -501,7 +665,7 @@ export async function scrapeDomain(formData: FormData): Promise<DomainScrapeResu
 			})
 		};
 		for (const member of result.members) {
-			const detailUrl = new URL(`/Member/${encodeURIComponent(member.assnId)}~${encodeURIComponent(member.memberId)}`, start.origin);
+			const detailUrl = new URL(`/Member/${encodeURIComponent(member.assnId)}~${encodeURIComponent(member.memberId)}`, activeStartUrl.origin);
 			if (isDetailUrl(detailUrl, detailPattern) && !extractedDetailUrls.has(detailUrl.href)) detailUrls.add(detailUrl.href);
 		}
 		pagesFetched += 1;
@@ -518,65 +682,83 @@ export async function scrapeDomain(formData: FormData): Promise<DomainScrapeResu
 				return { startUrl: start.href, pagesCrawled: 0, records: [], logs, error: message };
 			}
 		}
-		logProgress("DISCOVERY START", start.href);
-		persistCheckpoint("discovery");
-		if (discoveryType === "menu") {
-			const pagination = menuPagination;
-			if (!pagination || menuPaginationType !== "kendo") throw new Error("Kendo menu pagination is not configured.");
-			let pageNumber = pagination.status === "fetched" ? pagination.page + 1 : pagination.page;
-			while (pageNumber <= (pagination.totalPages ?? Number.MAX_SAFE_INTEGER)) {
-				if (maxPages > 0 && discoveryPagesFetched >= maxPages) break;
-				pagination.page = pageNumber;
-				pagination.status = "fetching";
-				persistCheckpoint("discovery");
-				try {
-					await fetchKendoPage(pageNumber);
-					pagination.status = "fetched";
+		while (currentStartIndex < configuredStartUrls.length) {
+			activeStartUrl = configuredStartUrls[currentStartIndex];
+			logProgress("DISCOVERY START", activeStartUrl.href);
+			persistCheckpoint("discovery");
+			if (discoveryType === "menu") {
+				const pagination = menuPagination;
+				if (!pagination || menuPaginationType !== "kendo") throw new Error("Kendo menu pagination is not configured.");
+				let pageNumber = pagination.status === "fetched" ? pagination.page + 1 : pagination.page;
+				while (pageNumber <= (pagination.totalPages ?? Number.MAX_SAFE_INTEGER)) {
+					if (maxPages > 0 && discoveryPagesFetched >= maxPages) break;
+					pagination.page = pageNumber;
+					pagination.status = "fetching";
 					persistCheckpoint("discovery");
-					logProgress("DISCOVERED", `${start.href} page=${pageNumber}`);
-					pageNumber += 1;
-				} catch (error) {
-					pagination.status = "failed";
-					pagesFailed += 1;
-					persistCheckpoint("discovery");
-					const message = error instanceof Error ? error.message : "Unknown Kendo pagination error";
-					recordLog(logs, `FETCH FAILED: class=${classifyFailure(message)} url=${start.href} page=${pageNumber} - ${message}`);
-					break;
-				}
-			}
-		} else {
-			while (true) {
-				const entry = Array.from(crawlPages.values()).find((candidate) => candidate.status === "discovered");
-				if (!entry) break;
-				if (maxPages > 0 && discoveryPagesFetched >= maxPages) {
-					recordLog(logs, `LIMIT: discovery stopped at maximum pages ${maxPages}`);
-					break;
-				}
-				entry.status = "fetching";
-				persistCheckpoint("discovery");
-				const currentUrl = new URL(entry.url);
-				try {
-					await fetchPage(currentUrl);
-					discoveryPagesFetched += 1;
-					await addLinks(currentUrl, entry.depth);
-					entry.status = "fetched";
-					persistCheckpoint("discovery");
-					logProgress("DISCOVERED", currentUrl.href);
-				} catch (error) {
-					entry.status = "failed";
-					const message = error instanceof Error ? error.message : "Unknown fetch error";
-					if (message.startsWith("RATE_LIMIT_EXHAUSTED:")) {
-						rateLimitedPages += 1;
-						recordLog(logs, `RATE LIMIT: discovery stopped at ${currentUrl.href}`);
+					try {
+						await fetchKendoPage(pageNumber);
+						pagination.status = "fetched";
+						persistCheckpoint("discovery");
+						logProgress("DISCOVERED", `${activeStartUrl.href} page=${pageNumber}`);
+						pageNumber += 1;
+					} catch (error) {
+						pagination.status = "failed";
+						pagesFailed += 1;
+						persistCheckpoint("discovery");
+						const message = error instanceof Error ? error.message : "Unknown Kendo pagination error";
+						recordLog(logs, `FETCH FAILED: class=${classifyFailure(message)} url=${activeStartUrl.href} page=${pageNumber} - ${message}`);
 						break;
 					}
-					pagesFailed += 1;
+				}
+			} else {
+				phaseCrawlPages = new Map<string, CrawlEntry>();
+				if (!isDetailUrl(activeStartUrl, detailPattern)) {
+					const entry = { url: activeStartUrl.href, depth: 0, isDetail: false, status: "discovered" as const };
+					crawlPages.set(activeStartUrl.href, entry);
+					phaseCrawlPages.set(activeStartUrl.href, entry);
+				} else if (isDetailUrl(activeStartUrl, detailPattern) && !extractedDetailUrls.has(activeStartUrl.href)) {
+					detailUrls.add(activeStartUrl.href);
+				}
+				while (true) {
+					const entry = Array.from(phaseCrawlPages.values()).find((candidate) => candidate.status === "discovered");
+					if (!entry) break;
+					if (maxPages > 0 && discoveryPagesFetched >= maxPages) {
+						recordLog(logs, `LIMIT: discovery stopped at maximum pages ${maxPages}`);
+						break;
+					}
+					entry.status = "fetching";
 					persistCheckpoint("discovery");
-					recordLog(logs, `FETCH FAILED: class=${classifyFailure(message)} url=${currentUrl.href} - ${message}`);
+					const currentUrl = new URL(entry.url);
+					try {
+						await fetchPage(currentUrl, true);
+						discoveryPagesFetched += 1;
+						await addLinks(currentUrl, entry.depth);
+						entry.status = "fetched";
+						persistCheckpoint("discovery");
+						logProgress("DISCOVERED", currentUrl.href);
+					} catch (error) {
+						entry.status = "failed";
+						const message = error instanceof Error ? error.message : "Unknown fetch error";
+						if (message.startsWith("RATE_LIMIT_EXHAUSTED:")) {
+							rateLimitedPages += 1;
+							recordLog(logs, `RATE LIMIT: discovery stopped at ${currentUrl.href}`);
+							break;
+						}
+						pagesFailed += 1;
+						persistCheckpoint("discovery");
+						recordLog(logs, `FETCH FAILED: class=${classifyFailure(message)} url=${currentUrl.href} - ${message}`);
+					}
 				}
 			}
+			logProgress("DISCOVERY COMPLETE", activeStartUrl.href);
+			phaseCrawlPages.clear();
+			currentStartIndex += 1;
+			if (maxPages > 0 && discoveryPagesFetched >= maxPages) break;
+			if (currentStartIndex >= configuredStartUrls.length) break;
+			menuPagination = discoveryType === "menu" ? { type: "kendo", page: 1, status: "discovered" } : undefined;
+			activeStartUrl = configuredStartUrls[currentStartIndex];
+			persistCheckpoint("discovery");
 		}
-		logProgress("DISCOVERY COMPLETE", start.href);
 		persistCheckpoint("extraction");
 		const detailEntries = Array.from(detailUrls);
 		recordLog(logs, `EXTRACTION START: ${detailEntries.length} detail page(s)`);
@@ -584,7 +766,7 @@ export async function scrapeDomain(formData: FormData): Promise<DomainScrapeResu
 			if (!detailUrls.has(detailEntry)) continue;
 			const detailUrl = new URL(detailEntry);
 			try {
-				await fetchPage(detailUrl);
+				await fetchPage(detailUrl, false);
 				await browserPage.waitForSelector(detailSelector, { timeout: DETAIL_SELECTOR_TIMEOUT_MS });
 				const patternSources = Object.fromEntries(Object.entries(PERSON_FIELD_PATTERNS).map(([field, patterns]) => [field, patterns.map((pattern) => ({ source: pattern.source, flags: pattern.flags }))]));
 				const extractorSource = extractPeopleFromDocument.toString().replace(/\b__name\d*\b/g, "__name");
@@ -596,7 +778,6 @@ export async function scrapeDomain(formData: FormData): Promise<DomainScrapeResu
 				applyCategoryRules(personFields, configuredSite.categoryRules);
 				const memberId = extractMemberId(detailEntry);
 				if (memberId) personFields.id = memberId;
-				const selectorName = Array.isArray(personFields.fullName) ? personFields.fullName.join(" | ") : typeof personFields.company === "string" ? personFields.company : "";
 				const record: PersonType = { ...personFields, sourceUrl: [detailEntry] };
 				appendPeopleToExtractFile(extractFileName, [record]);
 				recordCount += 1;
@@ -622,8 +803,8 @@ export async function scrapeDomain(formData: FormData): Promise<DomainScrapeResu
 		recordLog(logs, `SCRAPE FAILED: ${message}`);
 		return { startUrl: start.href, pagesCrawled: pagesFetched, records: readResultRecords(), logs, error: message };
 	} finally {
-		recordLog(logs, "BROWSER CLOSE: closing browser");
-		await closePuppeteerBrowser(browser);
+		recordLog(logs, "BROWSER DISCONNECT: leaving manually operated Chrome open");
+		await disconnectPuppeteerBrowser(browser);
 		recordLog(logs, `JOB END: ended=${new Date().toISOString()} duration=${formatElapsed(Date.now() - startedAt)}`);
 	}
 }

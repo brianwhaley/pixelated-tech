@@ -392,7 +392,6 @@ module.exports = class Event {
         var ddbc = new AWS.DDBCLIENT();
     	const scheds = await ddbc.readFromDynamo({
             tablename: ddbc.jokesScheduleDB,
-            indexname: "team_id-index",
             key_cond_expr: "team_id = :teamid",
             attrib_vals: { ":teamid": this.team_id },
             proj_expr: "channel_id" 

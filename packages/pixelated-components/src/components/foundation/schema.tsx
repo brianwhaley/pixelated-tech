@@ -169,7 +169,7 @@ SchemaBook.propTypes = {
 		'@context': PropTypes.string,
 		'@type': PropTypes.string,
 		name: PropTypes.string.isRequired,
-		description: PropTypes.string,
+		description: PropTypes.oneOfType([PropTypes.string, PropTypes.arrayOf(PropTypes.string)]),
 		image: PropTypes.string,
 		datePublished: PropTypes.string,
 		genre: PropTypes.oneOfType([PropTypes.string, PropTypes.arrayOf(PropTypes.string)]),
@@ -221,6 +221,7 @@ export function SchemaBook(props: SchemaBookType) {
 
 	const author = normalizeBookEntity(book.author || siteInfo?.author, siteInfo?.name, 'Person');
 	const publisher = normalizeBookEntity(book.publisher, undefined, 'Organization') || buildPublisher(siteInfo);
+	const description = Array.isArray(book.description) ? book.description.join('  ') : book.description;
 	const variantSchemas = Array.isArray(book.variants)
 		? book.variants.map(buildBookVariant).filter(Boolean)
 		: [];
@@ -228,7 +229,7 @@ export function SchemaBook(props: SchemaBookType) {
 		'@context': 'https://schema.org',
 		'@type': 'Book',
 		name: book.name,
-		...(book.description && { description: book.description }),
+		...(description && { description }),
 		...(book.datePublished && { datePublished: book.datePublished }),
 		...(book.image ? { image: book.image } : siteInfo?.image ? { image: siteInfo.image } : {}),
 		...(book.genre && { genre: book.genre }),
@@ -444,7 +445,7 @@ export function buildImageObject(props: { siteInfo?: SiteInfo, id?: string }) {
 		license: siteInfo.url ? `${siteInfo.url.replace(/\/$/, '')}/terms` : undefined,
 	};
 	if (id) {
-		imageObject['@id'] = `${siteInfo.url.replace(/\/$/, '')}/${id}`;
+		imageObject['@id'] = `${siteInfo.url.replace(/\/$/, '')}/#${id}`;
 	}
 	return imageObject;
 }
@@ -542,7 +543,7 @@ export function LocalBusinessSchema() {
 	if (!name || !url) { return null; }
 
 	const telephone = siteInfo?.telephone;
-	const logoImageObject = siteInfo?.image ? buildImageObject({ siteInfo, id: 'organization' }) : undefined;
+	const logoImageObject = siteInfo?.image ? buildImageObject({ siteInfo, id: 'organization-logo' }) : undefined;
 	const services = siteInfo?.services || [];
 	const servicePathPrefix = getServicePathPrefix(siteInfo);
 	const serviceCatalogItems = services
@@ -909,7 +910,7 @@ function buildPublisher(siteInfo?: SiteInfo): any | undefined {
 	if (siteInfo) {
 		const url = sanitizeString(siteInfo.url);
 		const name = sanitizeString(siteInfo.name ?? siteInfo?.author);
-		const logo = siteInfo.image ? buildImageObject({ siteInfo, id: 'organization' }) : undefined;
+		const logo = siteInfo.image ? buildImageObject({ siteInfo, id: 'organization-logo' }) : undefined;
 		const knowsAbout = buildKnowsAbout(siteInfo);
 		const address = buildPostalAddress(siteInfo?.address);
 		const sameAs = generateSameAs(siteInfo);
@@ -1091,7 +1092,9 @@ export function ReviewSchema(props: ReviewSchemaType) {
 export function generateSameAs(siteInfo?: SiteInfo): string[] | undefined {
 	const sameAsUrls = Array.isArray(siteInfo?.sameAs) ? siteInfo.sameAs : [];
 	const profileUrls = siteInfo?.socialProfiles?.map((profile) => profile?.url).filter((url): url is string => Boolean(url)) ?? [];
-	const partnerUrls = siteInfo?.partners?.map((partner) => partner?.url).filter((url): url is string => Boolean(url)) ?? [];
+	const partnerUrls = Object.values(siteInfo?.partners ?? {}).flatMap((partners) =>
+		(partners ?? []).map((partner) => partner?.url).filter((url): url is string => Boolean(url))
+	);
 	const combined = Array.from(new Set([...sameAsUrls, ...profileUrls, ...partnerUrls]));
 	return combined.length ? combined : undefined;
 }
@@ -1145,7 +1148,7 @@ export function ServicesSchema() {
 		name: siteInfo?.name || '',
 		id: siteInfo?.url ? `${siteInfo.url.replace(/\/$/, '')}/#organization` : undefined,
 		url: siteInfo?.url || '',
-		logo: siteInfo?.image ? buildImageObject({ siteInfo, id: 'organization' }) : undefined,
+		logo: siteInfo?.image ? buildImageObject({ siteInfo, id: 'organization-logo' }) : undefined,
 		telephone: siteInfo?.telephone,
 		email: siteInfo?.email,
 		address: siteInfo?.address,
