@@ -33,21 +33,24 @@ export default function Home() {
 						layout='vertical'
 						img='https://images.ctfassets.net/0b82pebh837v/VEoiv9Mi9OsB4cSSUritM/835dcfa45b98453fdaeb7b19394b1164/Blue.jpg?fm=webp'
 						imgShape='bevel'  
-						title="Floors You'll Adore" />
+						title="Floors You'll Adore" 
+						buttonText="" />
 				</PageGridItem>
 				<PageGridItem>
 					<Callout
 						layout='vertical' 
 						img='https://images.ctfassets.net/0b82pebh837v/6oA0GDDEJSkZRPy0PhCBSl/44c7989017c8f08c9fe7abc7bd732486/Epoxy_Floor_4.jpg?fm=webp'
 						imgShape='bevel'  
-						title='Epoxy Excellence' />
+						title='Epoxy Excellence' 
+						buttonText="" />
 				</PageGridItem>
 				<PageGridItem>
 					<Callout
 						layout='vertical' 
 						img='https://images.ctfassets.net/0b82pebh837v/5wDiaYXOaLMx2AO1w78SJG/9b65f0e67a515c59e126c952c0d41003/Grey_Bowling-Ball-Floor.jpg?fm=webp'
 						imgShape='bevel'  
-						title='Shine On...' />
+						title='Shine On...' 
+						buttonText="" />
 				</PageGridItem>
 			</PageSection>
 
@@ -100,7 +103,8 @@ export default function Home() {
 						layout='horizontal'
 						img='https://images.ctfassets.net/0b82pebh837v/5AiTNJSyca5JJ9ZycxXJ2W/814eac82c120b5fa87505011cfe10609/MR_Sharks_2.jpg?fm=webp'
 						imgShape='square'  
-						title="Palmetto Epoxy is a proud Sponsor of May River High School Girls Soccer" />
+						title="Palmetto Epoxy is a proud Sponsor of May River High School Girls Soccer" 
+						buttonText="" />
 				</div>
 			</PageSection>
 

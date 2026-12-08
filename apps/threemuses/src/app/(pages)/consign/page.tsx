@@ -27,7 +27,8 @@ export default function ConsignPage() {
 						layout="vertical"
 						imgShape="round"
 						img="https://images.ctfassets.net/luf8eony1687/6RlzYli6GihWE5ZlX5NMjd/7062a3019f693b0aea9b98cf2a2c6797/dress-from-collection-museum-fine-arts.jpg?fm=webp"
-						title="Bring in clean, high quality items" />
+						title="Bring in clean, high quality items"
+						buttonText="" />
 				</PageGridItem>
 
 				<PageGridItem>
@@ -36,7 +37,8 @@ export default function ConsignPage() {
 						layout="vertical"
 						imgShape="round"
 						img="https://images.ctfassets.net/luf8eony1687/2PrS6U4n2RZtbfIGmaVBwu/a8488410b2603cb3496e7fa65a52a1e4/lot-party-dresses-hanging-hangers-market.jpg?fm=webp"
-						title="We price, display, and sell for you" />
+						title="We price, display, and sell for you"
+						buttonText="" />
 				</PageGridItem>
 
 				<PageGridItem>
@@ -45,7 +47,8 @@ export default function ConsignPage() {
 						layout="vertical"
 						imgShape="round"
 						img="https://images.ctfassets.net/luf8eony1687/3YRpDlwKMuPFSY2jWvvZ4b/c43964e61dd814804e46dc4b8f49d8f4/currency-chronicles-dollar-bills-photography-collection.jpg?fm=webp"
-						title="You earn when your items sell!" />
+						title="You earn when your items sell!"
+						buttonText="" />
 				</PageGridItem>
 
 			</PageSection>
@@ -62,7 +65,7 @@ export default function ConsignPage() {
 						layout="horizontal"
 						img="/images/site/consignment-period.png"
 						title="Consignment Details"
-						buttonText="Explore Our Dancewear Collection">
+						buttonText="">
 						<ul>
 							<li style={{ display: "list-item"}}>Items must be clean, in excellent condition, and ready to sell.</li>
 							<li style={{ display: "list-item"}}>We reserve the right to accept or decline any item. </li>

@@ -2,16 +2,15 @@
 
 import React from 'react';
 import { PageSection, PageTitleHeader, PageSectionHeader, PageGridItem } from '@pixelated-tech/components';
-import { Callout } from '@pixelated-tech/components';
-import { buildServiceUrl, usePixelatedConfig } from '@pixelated-tech/components';
+import { usePixelatedConfig } from '@pixelated-tech/components';
 import { SocialTags } from '@pixelated-tech/components';
 import { BlogPostList } from '@pixelated-tech/components';
+import { ServicesTiles } from '@pixelated-tech/components';
 
 export default function EstimatorPage() {
 	const config = usePixelatedConfig();
 	const siteInfo = config?.siteInfo;
 	const siteName = siteInfo?.name || "Mgt Pro Services";
-	const services = config?.siteInfo?.services ?? [];
 	return (
 		<>
 			<PageSection columns={1} maxWidth="1024px" id="home-header-section">
@@ -24,18 +23,12 @@ export default function EstimatorPage() {
 					<PageSectionHeader title="Our Services" />
 				</PageGridItem>
 
-				{services.map((service: any, index: number) => (
-					<PageGridItem key={service.name ?? index}>
-						<Callout
-							layout="vertical"
-							subtitle={service.name}
-							img={service.image}
-							imgAlt={service.name}
-							imgShape="bevel"
-							url={buildServiceUrl(service, "/services")}
-						/>
-					</PageGridItem>
-				))}
+				<ServicesTiles
+					variant="boxed"
+					imgShape="square"
+					imgSizes="(max-width: 480px) calc(100vw - 40px), (max-width: 768px) calc(50vw - 30px), 240px"
+				/>
+
 			</PageSection>
 
 			<SocialTags />

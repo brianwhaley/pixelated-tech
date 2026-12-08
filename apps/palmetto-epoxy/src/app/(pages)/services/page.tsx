@@ -23,7 +23,8 @@ export default function ServicesPage() {
 							Experience the benefits of easy maintenance, stain resistance, and long-lasting beauty.'
 						url='/services/residential'
 						layout='vertical' 
-						imgShape='squircle' />
+						imgShape='squircle' 
+						buttonText="Residential" />
 				</PageGridItem>
 				<PageGridItem>
 					<Callout
@@ -36,7 +37,8 @@ export default function ServicesPage() {
 							that reflects your brand. Enjoy easy maintenance and resistance to stains, chemicals, and wear.'
 						url='/services/commercial'
 						layout='vertical' 
-						imgShape='squircle' />
+						imgShape='squircle' 
+						buttonText="Commercial" />
 				</PageGridItem>
 			</PageSection>
 
@@ -54,7 +56,8 @@ export default function ServicesPage() {
 							From traditional to modern designs and sports fans, we customize solutions to fit your style. 
 							Ideal for car enthusiasts and homeowners alike.  
 							Maintain a clean, durable surface that stands up to daily wear and tear.'
-						url='/services/epoxy-garage-floors'
+						url='/services/epoxy-garage-floors' 
+						buttonText="Epoxy Garage Floors"
 					/>
 				</PageGridItem>
 				<PageGridItem>
@@ -72,7 +75,8 @@ export default function ServicesPage() {
 							Perfect for homeowners seeking a modern, low-maintenance solution that 
 							enhances both functionality and aesthetics.
 							Experience the benefits of a seamless, long-lasting countertop that elevates your space.'
-						url='/services/resin-countertops'
+						url='/services/resin-countertops' 
+						buttonText="Resin Countertops"
 					/>
 				</PageGridItem>
 			</PageSection>
@@ -88,7 +92,9 @@ export default function ServicesPage() {
 							Choose from various finishes to achieve the desired look while ensuring durability against weather and wear.'
 						url='/services/paver-sealing'
 						layout='vertical' 
-						imgShape='squircle' />
+						imgShape='squircle' 
+						buttonText="Paver Sealing" 
+					/>
 				</PageGridItem>
 				<PageGridItem>
 					<Callout
@@ -100,7 +106,9 @@ export default function ServicesPage() {
 							Choose from various colors and textures to suit your style.'
 						url='/services/driveway-coating'
 						layout='vertical' 
-						imgShape='squircle' />
+						imgShape='squircle' 
+						buttonText="Driveway Coating" 
+					/>
 				</PageGridItem>
 				<PageGridItem>
 					<Callout
@@ -112,7 +120,9 @@ export default function ServicesPage() {
 							Perfect for both residential and commercial applications.'
 						url='/services/concrete-polishing'
 						layout='vertical' 
-						imgShape='squircle' />
+						imgShape='squircle' 
+						buttonText="Concrete Polishing"
+					/>
 				</PageGridItem>
 			</PageSection>
 

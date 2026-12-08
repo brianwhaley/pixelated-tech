@@ -51,7 +51,9 @@ export function SocialTags(props: SocialTagsType) {
 							imgAlt={siteInfo?.name ? `${siteInfo.name} on ${social.name}`: social.name}
 							imgWidth={150}
 							imgHeight={150}
-							imgSizes={imageSizes} />
+							imgSizes={imageSizes} 
+							buttonText="" 
+						/>
 					</PageGridItem>
 				))}
 			</PageSection>
@@ -115,7 +117,9 @@ function PartnersBadge({ company, name, url, img }: { company: string; name: str
 				imgAlt={`${company} on ${name}`}
 				imgWidth={150}
 				imgHeight={150}
-				content={name} />
+				content={name} 
+				buttonText="" 
+			/>
 		</PageFlexItem>
 	);
 }

@@ -33,6 +33,7 @@ export function ServicesCallout() {
 					imgAlt={`View ${siteInfo?.name} Services`}
 					imgShape="square"
 					url="/services"
+					buttonText={`View ${siteInfo?.name} Services`}  
 				/>
 			</PageSection>
 		</>
@@ -66,6 +67,7 @@ export function ServiceAreasCallout() {
 					imgAlt={`View ${siteInfo?.name} Service Areas`}
 					imgShape="square"
 					url="/service-areas"
+					buttonText={`View ${siteInfo?.name} Service Areas`}
 				/>
 			</PageSection>
 		</>
@@ -99,6 +101,7 @@ export function ContactUsCallout() {
 					imgAlt={`Contact ${siteInfo?.name}`}
 					imgShape="square"
 					url="/contact"
+					buttonText={`Contact ${siteInfo?.name}`}
 				/>
 			</PageSection>
 		</>

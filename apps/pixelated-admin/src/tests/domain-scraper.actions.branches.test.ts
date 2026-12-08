@@ -31,18 +31,6 @@ const setEvaluateResult = (result: unknown) => {
 		? { height: 100, scrollY: 0, viewportHeight: 100, contentLength: 100, elementCount: 1 }
 		: result);
 };
-const setEvaluateResults = (results: unknown[]) => {
-	let resultIndex = 0;
-	page.evaluate.mockImplementation(async (callback: unknown) => {
-		if (String(callback).includes('scrollHeight') || String(callback).includes('scrollTo')) {
-			return { height: 100, scrollY: 0, viewportHeight: 100, contentLength: 100, elementCount: 1 };
-		}
-		const result = results[resultIndex] ?? results[results.length - 1];
-		resultIndex += 1;
-		return result;
-	});
-};
-
 vi.mock('../../../../packages/pixelated-components/src/components/integrations/puppeteer.server', () => ({
 	connectPuppeteerBrowser: connectBrowser,
 	disconnectPuppeteerBrowser: disconnectBrowser,

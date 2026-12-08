@@ -56,6 +56,7 @@ export default function Home() {
 					imgShape="square"
 					title='Schedule Your Free Assessment'
 					content="Contact our team today to schedule your comprehensive, no-obligation facility assessment tailored specifically to your building's footprint and operational schedule. We will walk your space, identify your exact operational requirements, and deliver a custom, cost-effective service proposal with zero commitment required.  We make evaluating your commercial property needs completely simple, seamless, and stress-free."
+					buttonText='Schedule Your Free Assessment'
 				/>
 			</PageSection>
             

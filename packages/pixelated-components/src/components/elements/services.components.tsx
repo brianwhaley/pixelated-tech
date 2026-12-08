@@ -176,12 +176,13 @@ export function ServicesTiles({
 						variant={variant ?? (boxShape ? 'boxed' : undefined)}
 						boxShape={boxShape}
 						layout="vertical"
-						subtitle={service.name}
+						title={service.name}
 						img={service.image}
 						imgAlt={service.name}
 						imgSizes={imgSizes}
 						imgShape={imgShape}
 						url={buildServiceUrl(service, servicePathPrefix)}
+						buttonText=""
 					/>
 				</PageGridItem>
 			))}

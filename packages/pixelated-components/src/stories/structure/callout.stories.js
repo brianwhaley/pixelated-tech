@@ -20,6 +20,7 @@ export const CalloutStory = {
 		imgShape: "squircle",
 		imgAlt: 'Hooray for LinkedIn!',
 		title: 'LinkedIn Profile',
+		buttonText: 'View LinkedIn Profile',
 		subtitle: 'LinkedIn Profiles are good for anyone who is looking for a new job.',
 		content: 'My LinkedIn Profile - Work History, Education, Volunteer Work, Honors and Awards, Certifications, Skills, and more.',
 	},
@@ -52,6 +53,7 @@ export const CalloutWithChildren = {
 			imgShape="squircle"
 			imgAlt='Rich content example'
 			title='Rich Content with Components'
+			buttonText=''
 			subtitle='Using children prop for custom layouts'
 		>
 			<div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
@@ -93,6 +95,7 @@ export const CalloutSplitWithChildren = {
 			img='https://upload.wikimedia.org/wikipedia/commons/c/ca/LinkedIn_logo_initials.png'
 			imgAlt='Split variant with rich content'
 			title='Split Layout with Children'
+			buttonText=''
 		>
 			<div style={{ display: 'flex', flexDirection: 'column', gap: '2rem', padding: '2rem 0' }}>
 				<section>

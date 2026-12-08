@@ -30,7 +30,7 @@ describe('Callout Component', () => {
   describe('Rendering - Basic Structure', () => {
     it('should render callout container with default class', () => {
       const { container } = render(
-        <Callout title="Test Callout" />
+        <Callout title="Test Callout" buttonText="" />
       );
       const callout = container.querySelector('.callout');
       expect(callout).toBeInTheDocument();
@@ -38,7 +38,7 @@ describe('Callout Component', () => {
 
     it('should render callout with variant class', () => {
       const { container } = render(
-        <Callout title="Test" variant="boxed" />
+        <Callout title="Test" variant="boxed" buttonText="" />
       );
       const callout = container.querySelector('.callout');
       expect(callout).toHaveClass('callout');
@@ -47,7 +47,7 @@ describe('Callout Component', () => {
 
     it('should render with friendly ID based on title', () => {
       const { container } = render(
-        <Callout title="My Test Title" />
+        <Callout title="My Test Title" buttonText="" />
       );
       const callout = container.querySelector('.callout');
       expect(callout).toHaveAttribute('id', 'callout-my-test-title');
@@ -55,7 +55,7 @@ describe('Callout Component', () => {
 
     it('should not have ID when title is missing', () => {
       const { container } = render(
-        <Callout />
+        <Callout buttonText="" />
       );
       const callout = container.querySelector('.callout');
       expect(callout).not.toHaveAttribute('id');
@@ -63,7 +63,7 @@ describe('Callout Component', () => {
 
     it('should render with horizontal layout by default', () => {
       const { container } = render(
-        <Callout title="Test" />
+        <Callout title="Test" buttonText="" />
       );
       const callout = container.querySelector('.callout');
       expect(callout).toHaveClass('horizontal');
@@ -71,7 +71,7 @@ describe('Callout Component', () => {
 
     it('should render with left direction by default', () => {
       const { container } = render(
-        <Callout title="Test" />
+        <Callout title="Test" buttonText="" />
       );
       const callout = container.querySelector('.callout');
       expect(callout).toHaveClass('left');
@@ -82,7 +82,7 @@ describe('Callout Component', () => {
     variants.forEach(variant => {
       it(`should render with variant: ${variant}`, () => {
         const { container } = render(
-          <Callout title="Test" variant={variant} />
+          <Callout title="Test" variant={variant} buttonText="" />
         );
         const callout = container.querySelector('.callout');
         expect(callout).toHaveClass(variant);
@@ -91,7 +91,7 @@ describe('Callout Component', () => {
 
     it('should apply boxShape class when variant is boxed', () => {
       const { container } = render(
-        <Callout title="Test" variant="boxed" boxShape="round" />
+        <Callout title="Test" variant="boxed" boxShape="round" buttonText="" />
       );
       const callout = container.querySelector('.callout');
       expect(callout).toHaveClass('round');
@@ -99,7 +99,7 @@ describe('Callout Component', () => {
 
     it('should apply boxShape class when variant is boxed grid', () => {
       const { container } = render(
-        <Callout title="Test" variant="boxed grid" boxShape="bevel" />
+        <Callout title="Test" variant="boxed grid" boxShape="bevel" buttonText="" />
       );
       const callout = container.querySelector('.callout');
       expect(callout).toHaveClass('bevel');
@@ -110,6 +110,7 @@ describe('Callout Component', () => {
         <Callout 
           title="Test" 
           variant="grid" 
+          buttonText=""
           gridColumns={{ left: 1, right: 2 }}
         />
       );
@@ -122,6 +123,7 @@ describe('Callout Component', () => {
         <Callout 
           title="Test" 
           variant="split" 
+          buttonText=""
           boxShape="round"
         />
       );
@@ -134,7 +136,7 @@ describe('Callout Component', () => {
     layouts.forEach(layout => {
       it(`should render with layout: ${layout}`, () => {
         const { container } = render(
-          <Callout title="Test" layout={layout} />
+          <Callout title="Test" layout={layout} buttonText="" />
         );
         const callout = container.querySelector('.callout');
         expect(callout).toHaveClass(layout);
@@ -144,7 +146,7 @@ describe('Callout Component', () => {
     directions.forEach(direction => {
       it(`should render with direction: ${direction}`, () => {
         const { container } = render(
-          <Callout title="Test" direction={direction} />
+          <Callout title="Test" direction={direction} buttonText="" />
         );
         const callout = container.querySelector('.callout');
         expect(callout).toHaveClass(direction);
@@ -153,7 +155,7 @@ describe('Callout Component', () => {
 
     it('should not apply direction to vertical layout', () => {
       const { container } = render(
-        <Callout title="Test" layout="vertical" direction="right" />
+        <Callout title="Test" layout="vertical" direction="right" buttonText="" />
       );
       const callout = container.querySelector('.callout');
       expect(callout).not.toHaveClass('right');
@@ -161,7 +163,7 @@ describe('Callout Component', () => {
 
     it('should not apply layout to split variant', () => {
       const { container } = render(
-        <Callout title="Test" variant="split" layout="vertical" />
+        <Callout title="Test" variant="split" layout="vertical" buttonText="" />
       );
       const callout = container.querySelector('.callout');
       expect(callout).not.toHaveClass('vertical');
@@ -170,40 +172,40 @@ describe('Callout Component', () => {
 
   describe('Rendering - Content Elements', () => {
     it('should render title', () => {
-      render(<Callout title="Test Title" />);
+      render(<Callout title="Test Title" buttonText="" />);
       expect(screen.getByText('Test Title')).toBeInTheDocument();
     });
 
     it('should not render title when missing', () => {
-      const { container } = render(<Callout />);
+      const { container } = render(<Callout buttonText="" />);
       const headers = container.querySelectorAll('.callout-header');
       expect(headers.length).toBe(0);
     });
 
     it('should render subtitle', () => {
-      render(<Callout title="Title" subtitle="Test Subtitle" />);
+      render(<Callout title="Title" subtitle="Test Subtitle" buttonText="" />);
       expect(screen.getByText('Test Subtitle')).toBeInTheDocument();
     });
 
     it('should not render subtitle when missing', () => {
-      const { container } = render(<Callout title="Title" />);
+      const { container } = render(<Callout title="Title" buttonText="" />);
       const subtitles = container.querySelectorAll('.callout-subtitle');
       expect(subtitles.length).toBe(0);
     });
 
     it('should render content', () => {
-      render(<Callout title="Title" content="Test Content" />);
+      render(<Callout title="Title" content="Test Content" buttonText="" />);
       expect(screen.getByText('Test Content')).toBeInTheDocument();
     });
 
     it('should not render content when missing', () => {
-      const { container } = render(<Callout title="Title" />);
+      const { container } = render(<Callout title="Title" buttonText="" />);
       const contents = container.querySelectorAll('.callout-content');
       expect(contents.length).toBe(0);
     });
 
     it('should render image when img is provided', () => {
-      const { container } = render(<Callout title="Title" img="/test.jpg" imgAlt="Test" />);
+      const { container } = render(<Callout title="Title" img="/test.jpg" imgAlt="Test" buttonText="" />);
       const imageDiv = container.querySelector('.callout-image');
       expect(imageDiv).toBeInTheDocument();
       // SmartImage is mocked, so we check if the container exists
@@ -212,7 +214,7 @@ describe('Callout Component', () => {
 
     it('uses the standard vertical grid image sizing default', () => {
       const { container } = render(
-        <Callout title="Vertical" img="/test.jpg" layout="vertical" variant="grid" />
+        <Callout title="Vertical" img="/test.jpg" layout="vertical" variant="grid" buttonText="" />
       );
       expect(container.querySelector('img')).toHaveAttribute(
         'sizes',
@@ -222,20 +224,20 @@ describe('Callout Component', () => {
 
     it('uses a narrower default image size for horizontal callouts', () => {
       const { container } = render(
-        <Callout title="Horizontal" img="/test.jpg" layout="horizontal" />
+        <Callout title="Horizontal" img="/test.jpg" layout="horizontal" buttonText="" />
       );
       expect(container.querySelector('img')).toHaveAttribute('sizes', '(max-width: 480px) 70vw, 33vw');
     });
 
     it('preserves an explicit image sizing override', () => {
       const { container } = render(
-        <Callout title="Override" img="/test.jpg" layout="vertical" variant="grid" imgSizes="400px" />
+        <Callout title="Override" img="/test.jpg" layout="vertical" variant="grid" imgSizes="400px" buttonText="" />
       );
       expect(container.querySelector('img')).toHaveAttribute('sizes', '400px');
     });
 
     it('should not render image when img is missing', () => {
-      render(<Callout title="Title" />);
+      render(<Callout title="Title" buttonText="" />);
       const images = screen.queryAllByTestId('smart-image');
       expect(images.length).toBe(0);
     });
@@ -249,6 +251,7 @@ describe('Callout Component', () => {
           img="/test.jpg" 
           imgAlt="Test"
           direction="left"
+          buttonText=""
         />
       );
       const callout = container.querySelector('.callout');
@@ -268,6 +271,7 @@ describe('Callout Component', () => {
           img="/test.jpg" 
           imgAlt="Test"
           direction="right"
+          buttonText=""
         />
       );
       const callout = container.querySelector('.callout');
@@ -350,17 +354,25 @@ describe('Callout Component', () => {
       expect(screen.getByText('Click Here')).toBeInTheDocument();
     });
 
-    it('should render button with title when buttonText is missing', () => {
+    it('should not render button when buttonText is missing', () => {
       render(
         <Callout 
           title="My Title" 
           url="/test"
         />
       );
-      // Find the button link that contains the title
-      const buttons = screen.getAllByRole('button');
-      const titleButtons = buttons.filter(btn => btn.textContent?.includes('My Title'));
-      expect(titleButtons.length).toBeGreaterThan(0);
+        expect(screen.queryAllByRole('button')).toHaveLength(0);
+    });
+
+    it('should hide the button when buttonText is explicitly empty', () => {
+      render(
+        <Callout
+          title="My Title"
+          url="/test"
+          buttonText=""
+        />
+      );
+      expect(screen.queryAllByRole('button')).toHaveLength(0);
     });
 
     it('should not render button when URL is missing', () => {
@@ -391,6 +403,7 @@ describe('Callout Component', () => {
         <Callout 
           title="Title" 
           url="https://example.com"
+          buttonText=""
         />
       );
       const links = container.querySelectorAll('a[href="https://example.com"]');
@@ -404,6 +417,7 @@ describe('Callout Component', () => {
         <Callout 
           title="Title" 
           url="/internal-page"
+          buttonText=""
         />
       );
       const links = container.querySelectorAll('a[href="/internal-page"]');
@@ -419,6 +433,7 @@ describe('Callout Component', () => {
           img="/test.jpg" 
           imgAlt="Test"
           imgShape="round"
+          buttonText=""
         />
       );
       const imageDiv = container.querySelector('.callout-image');
@@ -431,6 +446,7 @@ describe('Callout Component', () => {
           title="Title" 
           img="/test.jpg" 
           imgAlt="Alternative text"
+          buttonText=""
         />
       );
       const imageDiv = container.querySelector('.callout-image');
@@ -442,6 +458,7 @@ describe('Callout Component', () => {
         <Callout 
           title="My Title" 
           img="/test.jpg"
+          buttonText=""
         />
       );
       const imageDiv = container.querySelector('.callout-image');
@@ -452,6 +469,7 @@ describe('Callout Component', () => {
       const { container } = render(
         <Callout 
           img="/test.jpg"
+          buttonText=""
         />
       );
       const imageDiv = container.querySelector('.callout-image');
@@ -464,6 +482,7 @@ describe('Callout Component', () => {
           title="My Title" 
           img="/test.jpg" 
           imgAlt="Alt text"
+          buttonText=""
         />
       );
       const imageDiv = container.querySelector('.callout-image');
@@ -475,6 +494,7 @@ describe('Callout Component', () => {
         <Callout 
           img="/test.jpg" 
           imgAlt="Alternative text"
+          buttonText=""
         />
       );
       const imageDiv = container.querySelector('.callout-image');
@@ -490,6 +510,7 @@ describe('Callout Component', () => {
           img="/test.jpg" 
           imgAlt="Test"
           url="/test"
+          buttonText=""
         />
       );
       const imageDiv = container.querySelector('.callout-image');
@@ -506,6 +527,7 @@ describe('Callout Component', () => {
           imgAlt="Test"
           url="/test-url"
           imgClick={mockClick}
+          buttonText=""
         />
       );
       const imageDiv = container.querySelector('.callout-image');
@@ -520,6 +542,7 @@ describe('Callout Component', () => {
           imgAlt="Test"
           url="/test"
           imgClick={() => {}}
+          buttonText=""
         />
       );
       const imageDiv = container.querySelector('.callout-image');
@@ -533,6 +556,7 @@ describe('Callout Component', () => {
           title="Title" 
           img="/test.jpg" 
           imgAlt="Test"
+          buttonText=""
         />
       );
       const image = container.querySelector('img');
@@ -549,6 +573,7 @@ describe('Callout Component', () => {
         <Callout 
           title="Title" 
           variant="grid"
+          buttonText=""
         />
       );
       const callout = container.querySelector('.callout');
@@ -560,6 +585,7 @@ describe('Callout Component', () => {
         <Callout 
           title="Title" 
           variant="grid"
+          buttonText=""
           gridColumns={{ left: 2, right: 1 }}
         />
       );
@@ -572,6 +598,7 @@ describe('Callout Component', () => {
         <Callout 
           title="Title" 
           variant="boxed grid"
+          buttonText=""
           gridColumns={{ left: 1, right: 3 }}
         />
       );
@@ -584,6 +611,7 @@ describe('Callout Component', () => {
         <Callout 
           title="Title" 
           variant="default"
+          buttonText=""
           gridColumns={{ left: 1, right: 2 }}
         />
       );
@@ -595,7 +623,7 @@ describe('Callout Component', () => {
   describe('Callout - HTML Structure', () => {
     it('should have callout-body div', () => {
       const { container } = render(
-        <Callout title="Title" content="Content" />
+        <Callout title="Title" content="Content" buttonText="" />
       );
       const body = container.querySelector('.callout-body');
       expect(body).toBeInTheDocument();
@@ -607,6 +635,7 @@ describe('Callout Component', () => {
           title="Title" 
           img="/test.jpg" 
           imgAlt="Test"
+          buttonText=""
         />
       );
       const image = container.querySelector('.callout-image');
@@ -615,7 +644,7 @@ describe('Callout Component', () => {
 
     it('should have callout-header div when title is provided', () => {
       const { container } = render(
-        <Callout title="Title" />
+        <Callout title="Title" buttonText="" />
       );
       const header = container.querySelector('.callout-header');
       expect(header).toBeInTheDocument();
@@ -623,7 +652,7 @@ describe('Callout Component', () => {
 
     it('should have callout-subtitle div when subtitle is provided', () => {
       const { container } = render(
-        <Callout title="Title" subtitle="Subtitle" />
+        <Callout title="Title" subtitle="Subtitle" buttonText="" />
       );
       const subtitle = container.querySelector('.callout-subtitle');
       expect(subtitle).toBeInTheDocument();
@@ -631,7 +660,7 @@ describe('Callout Component', () => {
 
     it('should have callout-content div when content is provided', () => {
       const { container } = render(
-        <Callout title="Title" content="Content" />
+        <Callout title="Title" content="Content" buttonText="" />
       );
       const content = container.querySelector('.callout-content');
       expect(content).toBeInTheDocument();
@@ -648,31 +677,31 @@ describe('Callout Component', () => {
 
   describe('Callout - Edge Cases', () => {
     it('should handle empty title', () => {
-      const { container } = render(<Callout title="" />);
+      const { container } = render(<Callout title="" buttonText="" />);
       const callout = container.querySelector('.callout');
       expect(callout).toBeInTheDocument();
     });
 
     it('should handle very long title', () => {
       const longTitle = 'A'.repeat(200);
-      render(<Callout title={longTitle} />);
+      render(<Callout title={longTitle} buttonText="" />);
       expect(screen.getByText(longTitle)).toBeInTheDocument();
     });
 
     it('should handle special characters in title', () => {
-      render(<Callout title="Title & Description™" />);
+      render(<Callout title="Title & Description™" buttonText="" />);
       expect(screen.getByText('Title & Description™')).toBeInTheDocument();
     });
 
     it('should handle HTML-like content safely', () => {
-      render(<Callout title="Title" content="<script>alert('xss')</script>" />);
+      render(<Callout title="Title" content="<script>alert('xss')</script>" buttonText="" />);
       expect(screen.getByText("<script>alert('xss')</script>")).toBeInTheDocument();
     });
 
     it('should handle all shapes', () => {
       shapes.forEach(shape => {
         const { container } = render(
-          <Callout title="Title" variant="boxed" boxShape={shape} />
+          <Callout title="Title" variant="boxed" boxShape={shape} buttonText="" />
         );
         const callout = container.querySelector('.callout');
         expect(callout).toHaveClass(shape);
@@ -687,6 +716,7 @@ describe('Callout Component', () => {
           boxShape="round"
           layout="vertical"
           direction="right"
+          buttonText=""
         />
       );
       const callout = container.querySelector('.callout');
@@ -702,7 +732,7 @@ describe('Callout Component', () => {
   describe('Callout - Accessibility', () => {
     it('should have semantic heading structure', () => {
       const { container } = render(
-        <Callout title="Title" subtitle="Subtitle" />
+        <Callout title="Title" subtitle="Subtitle" buttonText="" />
       );
       const h2 = container.querySelector('h2');
       const h3 = container.querySelector('h3');
@@ -717,6 +747,7 @@ describe('Callout Component', () => {
           url="https://example.com"
           img="/test.jpg"
           imgAlt="Test"
+          buttonText=""
         />
       );
       const links = container.querySelectorAll('a[target="_blank"]');
@@ -731,6 +762,7 @@ describe('Callout Component', () => {
           title="Title" 
           img="/test.jpg" 
           imgAlt="Descriptive alt text"
+          buttonText=""
         />
       );
       const imageDiv = container.querySelector('.callout-image');
@@ -774,7 +806,7 @@ describe('Callout Component', () => {
 
     it('should render minimal callout with just title', () => {
       const { container } = render(
-        <Callout title="Simple" />
+        <Callout title="Simple" buttonText="" />
       );
       const callout = container.querySelector('.callout');
       expect(callout).toBeInTheDocument();

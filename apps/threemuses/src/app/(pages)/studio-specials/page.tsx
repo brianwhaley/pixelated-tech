@@ -184,7 +184,7 @@ function Coupon(props: CouponProps) {
 			</PageGridItem>
 			{callouts && callouts.map((callout, index) => (
 				<PageGridItem key={index}>
-					<Callout variant="grid" layout="vertical" imgShape="round" {...callout} />
+					<Callout variant="grid" layout="vertical" imgShape="round" buttonText="" {...callout} />
 				</PageGridItem>
 			))}
 

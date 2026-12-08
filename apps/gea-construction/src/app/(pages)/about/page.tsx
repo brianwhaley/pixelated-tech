@@ -22,13 +22,15 @@ export default function AboutPage() {
 					img="https://images.ctfassets.net/6ewno74sai9a/519uU7o3nNH1IBsvkwrjhy/f47eff05f00816a7006fe0f2479354bf/rolled-fire-hoses-arranged-rows-glove-compartment-fire-truck.jpg?fm=webp"
 					imgAlt="GEA Construction - Firefighter Heritage"
 					imgShape="square"
+					buttonText=""
 				/>
 				<Callout
 					layout="vertical"
 					subtitle="Coastal Experience"
 					img="https://images.ctfassets.net/6ewno74sai9a/7CxmvI954QoGzMwMpitVQf/124ed74f77994275795be669ae4002d8/luxurious-living-room-with-ocean-view.jpg?fm=webp"
 					imgAlt="GEA Construction - Coastal Experience"
-					imgShape="square"
+					imgShape="square" 
+					buttonText=""
 				/>
 				<Callout
 					layout="vertical"
@@ -36,6 +38,7 @@ export default function AboutPage() {
 					img="https://images.ctfassets.net/6ewno74sai9a/XeXBPYBVCho5s247sKuQt/54e647e8d4e5e8ff06d56d146e10cd20/sold-home-sale-sign-front-new-house.jpg?fm=webp"
 					imgAlt="GEA Construction - Realtor Partner"
 					imgShape="square"
+					buttonText=""
 				/>
 			</PageSection>
 

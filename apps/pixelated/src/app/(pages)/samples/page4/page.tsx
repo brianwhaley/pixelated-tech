@@ -71,6 +71,7 @@ export default function SamplePage4() {
 								layout="vertical"
 								img="https://www.sefiles.net/images/library/zoom/trek-domane-sl-7-etap-381964-17.jpg"
 								title="Trek Domane SL 7 eTap"
+								buttonText=""
 								subtitle=""
 								content="Experience the perfect blend of speed, comfort, and cutting-edge technology with the Trek Domane SL 7 eTap. This endurance road bike features a lightweight carbon frame, advanced IsoSpeed technology for a smooth ride, and SRAM's wireless eTap shifting system for precise gear changes. Whether you're tackling long rides or challenging terrains, the Domane SL 7 eTap is designed to elevate your cycling experience."
 							/>
@@ -81,6 +82,7 @@ export default function SamplePage4() {
 								layout="vertical"
 								img="https://flyridesusa.com/cdn/shop/products/Specialized_Turbo_Vado_SL_4_0_EQ_eMTB_Smoke_Black_Reflective.jpg?v=1665180033&width=1946"
 								title="Specialized Turbo Vado SL 4.0 EQ"
+								buttonText=""
 								subtitle=""
 								content="Discover the joy of effortless commuting and weekend adventures with the Specialized Turbo Vado SL 4.0 EQ. This lightweight electric bike combines a sleek design with powerful performance, featuring a Specialized SL 1.1 motor that provides smooth pedal assistance up to 28 mph. Equipped with integrated lights, fenders, and a rear rack, the Turbo Vado SL 4.0 EQ is your perfect companion for urban exploration and beyond."
 							/>
@@ -91,6 +93,7 @@ export default function SamplePage4() {
 								layout="vertical"
 								img="https://images.cdn.europe-west1.gcp.commercetools.com/078b97e9-ed31-4c81-baae-cdd44f3bf3c1/85f1a0ef71173c496992-b2ki_voE.jpg"
 								title="Giant Trance X Advanced Pro 29"
+								buttonText=""
 								subtitle=""
 								content="Conquer the trails with confidence on the Giant Trance X Advanced Pro 29. This high-performance mountain bike features a full carbon frame, 29-inch wheels for enhanced rollover capability, and Maestro suspension technology for superior control on rough terrain. With a wide range of gears and hydraulic disc brakes, the Trance X Advanced Pro 29 is built to handle technical descents and challenging climbs with ease."
 							/>
@@ -107,6 +110,7 @@ export default function SamplePage4() {
 								imgShape="bevel"
 								img="https://thebicyclestation.com/cdn/shop/files/IMG_6795.heic?v=1737135501&width=1800"
 								title="Visit Our Shop"
+								buttonText=""
 								subtitle=""
 								content="Explore our wide selection of bikes, accessories, and apparel from top brands. Our knowledgeable staff is here to help you find the perfect gear for your cycling adventures."
 							/>
@@ -117,6 +121,7 @@ export default function SamplePage4() {
 								imgShape="bevel"
 								img="https://cdn.shopify.com/s/files/1/2318/5263/files/Frame2_2048x2048_1.jpg?8209230342697207847"
 								title="Build Your Bike"
+								buttonText=""
 								subtitle=""
 								content="Let's build your dream bike together! Choose your frame, components, and accessories to create a custom ride that fits your style and needs."
 							/>
@@ -127,6 +132,7 @@ export default function SamplePage4() {
 								imgShape="bevel"
 								img="https://tricoachgeorgia.com/wp-content/uploads/2024/04/triathilon-header.jpg"
 								title="Coaching & Training"
+								buttonText=""
 								subtitle=""
 								content="Whether you're a beginner or a seasoned cyclist, our coaching services can help you reach your goals. From personalized training plans to group rides, we've got you covered."
 							/>
@@ -167,6 +173,7 @@ export default function SamplePage4() {
 								img="https://live.staticflickr.com/5213/5434174310_ae0c113c03_n.jpg"
 								title=""
 								subtitle="Specialized"
+								buttonText=""
 								content=""
 							/>
 						</div>
@@ -176,7 +183,8 @@ export default function SamplePage4() {
 								imgShape="bevel"
 								img="https://logosandtypes.com/wp-content/uploads/2025/04/giant-bicycles.svg"
 								title=""
-								subtitle="Giant"
+								subtitle="Giant" 
+								buttonText=""
 							/>
 						</div>
 						<div className="grid-item">
@@ -187,6 +195,7 @@ export default function SamplePage4() {
 								title=""
 								subtitle="Cannondale"
 								content=""
+								buttonText=""
 							/>
 						</div>
 						<div className="grid-item">
@@ -197,6 +206,7 @@ export default function SamplePage4() {
 								title=""
 								subtitle="Trek"
 								content=""
+								buttonText=""
 							/>
 						</div>
 					</div>

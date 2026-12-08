@@ -53,22 +53,22 @@ export default function Landing3Page() {
 					<Callout
 						layout='vertical'
 						img='https://images.ctfassets.net/0b82pebh837v/5TwheBNh6MYOrxKHSmGtbF/bb2f8512d1eeeff6ace108e0da5798b4/595227417_1426058442860777_4196327792176917288_n_v2.jpg?fm=webp'
-						title="Epoxy" />
+						title="Epoxy" buttonText="" />
 
 					<Callout
 						layout='vertical' 
 						img='https://images.ctfassets.net/0b82pebh837v/6DVnMXkegjtf8hJoPoj3PJ/b2270332d1136dc6a559c7df8cbe70b3/image-asset.jpeg?fm=webp'
-						title='Polished Concrete' />
+						title='Polished Concrete' buttonText="" />
 
 					<Callout
 						layout='vertical' 
 						img='https://images.ctfassets.net/0b82pebh837v/7fRzxBO5FYaxHAWTg6Mkpd/7ca150775b44985748f9b33fb80e2790/IMG_8829-countertop.jpeg?fm=webp'
-						title='Resin Counters' />
+						title='Resin Counters' buttonText="" />
 
 					<Callout
 						layout='vertical' 
 						img='https://images.ctfassets.net/0b82pebh837v/4XSmKyMglzHAGa3PrDrnyt/b42f90a173ca7d860acadbb0defa9eeb/IMG_6229.jpg?fm=webp'
-						title='Paver Sealer' />
+						title='Paver Sealer' buttonText="" />
 				</PageGridItem>
 
 			</PageSection>

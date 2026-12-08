@@ -113,6 +113,7 @@ export function LowCountrysBest() {
 					variant='boxed grid'
 					url='https://www.votedlowcountrysbest.com/listing/palmetto-epoxy.html'
 					title="Lowcountrys Best 2025"
+					buttonText="Lowcountrys Best 2025"
 					img='https://www.pixelated.tech/images/logos/lowcountrysbest-logo.jpg'
 					imgAlt="Lowcountrys Best 2025 Carpet & Flooring Store Silver Winner" 
 					content='The Island Packet and The Beaufort Gazette created Lowcountrys Best 

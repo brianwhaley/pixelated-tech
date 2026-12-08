@@ -39,6 +39,7 @@ export default function AboutUsPage() {
 					img="https://images.ctfassets.net/j4mgog9ij96e/7lm3xgrTmm74atmZEL0DAx/750366dfab893923832bf3e4cbceccd5/tim-and-greg-manning.jpg?fm=webp"
 					title="Tim and Greg Manning"
 					subtitle="The Son-and-Father Fabrication Duo"
+					buttonText=""
 				/>
 			</PageSection>
 

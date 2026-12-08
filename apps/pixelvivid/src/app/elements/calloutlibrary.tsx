@@ -19,6 +19,7 @@ export function customSunglasses(props: CalloutLibraryType) {
 			img='/images/customs/blue-splatter-3.jpg'
 			imgShape='squircle'
 			title='Customized Sunglasses'
+			buttonText='Customized Sunglasses'
 			content='PixelVivid sunglasses offer a wide variety of 
                 activewear sunglasses with color splashed, marbled, splattered, 
                 dripped and pixeled! Oakley frames are our favorite glasses 
@@ -40,7 +41,8 @@ export function photography(props: CalloutLibraryType) {
 			title='Stock Photography'
 			content='I have converted my passion of Landscape, Macro, and Travel Photography 
             into a budding Stock Photography Portfolio.  Check out my work on 
-            iStockPhoto or ShutterStock, or see my books on Blurb or Shutterfly. '/>
+            iStockPhoto or ShutterStock, or see my books on Blurb or Shutterfly. '
+			buttonText='Stock Photography'  />
 	);
 }
 
@@ -57,7 +59,8 @@ export function homeDesign(props: CalloutLibraryType) {
 			title='Home Design & Remodeling'
 			content='We design a holistic plan for interior and exterior design 
                 of homes, including kitchens, bathrooms, bedrooms, 
-                color schemes, artwork, garages, patios, decks, and more.' />
+                color schemes, artwork, garages, patios, decks, and more.'
+			buttonText='Home Design & Remodeling'  />
 	);
 }
 
@@ -72,7 +75,8 @@ export function sunglassStore(props: CalloutLibraryType){
 			img='/images/customs/neon-splatter.jpg'
 			imgShape='squircle'
 			title='Custom Sunglasses Store'
-			content='View some cutomized Oakley sunglasses available for purchase.'/>
+			content='View some cutomized Oakley sunglasses available for purchase.'
+			buttonText='Custom Sunglasses Store'  />
 	);
 }
 
@@ -88,7 +92,8 @@ export function subscribe(props: CalloutLibraryType) {
 			imgShape="squircle" 
 			title='Subscribe'
 			content='Subscribe for updates and announcements about new products, 
-				launches, events, and upcoming drops.'/>
+				launches, events, and upcoming drops.'
+			buttonText='Subscribe'  />
 	);
 }
 
@@ -108,7 +113,8 @@ export function specialOrder(props: CalloutLibraryType) {
                 your sunglasses can include one color, or a combination of 
                 complimentary colors. Paint designs can be smaller or larger, 
                 thin or thick, dense or sparse. Your special order sunglasses 
-                are personal and vivid!'/>
+                are personal and vivid!'
+			buttonText='Special Sunglass Orders'  />
 	);
 }
 
@@ -126,6 +132,7 @@ export function feedback(props: CalloutLibraryType) {
 				img='https://www.pixelated.tech/images/logos/google-business.png'
 				imgShape='squircle'
 				title='Leave a Google Review'
+				buttonText='Leave a Google Review'
 				content='If you have worked with us, and you were thrilled with your experience, please leave a review on our 
 				Google Business page. 
 				Your feedback is valuable to us to remain focused on you - our customers - and helps new customers learn about PixelVivid.
@@ -143,7 +150,8 @@ export function sustainabilityMessage(props: CalloutLibraryType) {
 			direction={props.direction || undefined}
 			url={undefined}
 			img='https://www.pixelated.tech/images/icons/globe-icon.png'
-			title='Sustainability Message'
+			title='Sustainability Message' 
+			buttonText=''
 			content='By purchasing PixelVivid custom painted 
                 sunglasses, you are supporting “creative upcycling”, 
 				a form of waste reduction that focuses on extending 

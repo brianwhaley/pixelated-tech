@@ -34,6 +34,7 @@ export default function DancewearPage() {
 						imgShape="round"
 						subtitle="Capezio Ballet Package" 
 						content="Ultra Soft Transition Tight and Hanami Canvas Ballet Shoe" 
+						buttonText="" 
 					/>
 					<h4 style={{ textAlign: 'center' }}>$38.00</h4>
 				</PageGridItem>
@@ -45,6 +46,7 @@ export default function DancewearPage() {
 						imgShape="round"
 						subtitle="Bloch Ballet Package" 
 						content="Contour Soft Adaptatoe Tight and Performa Ballet Shoe" 
+						buttonText="" 
 					/>
 					<h4 style={{ textAlign: 'center' }}>$34.00</h4>
 				</PageGridItem>
@@ -60,6 +62,7 @@ export default function DancewearPage() {
 						imgShape="round"
 						subtitle="Capezio Jazz Package"  
 						content="Ultra Soft Transition Tight and E-Series Jazz Shoe" 
+						buttonText="" 
 					/>
 					<h4 style={{ textAlign: 'center' }}>$60.00</h4>
 				</PageGridItem>
@@ -71,6 +74,7 @@ export default function DancewearPage() {
 						imgShape="round"
 						subtitle="Bloch Jazz Package"  
 						content="Contour Soft Adaptatoe Tight and Pulse Jazz Shoe" 
+						buttonText="" 
 					/>
 					<h4 style={{ textAlign: 'center' }}>$55.00</h4>
 				</PageGridItem>

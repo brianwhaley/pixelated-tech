@@ -127,11 +127,11 @@ export function Callout({
 		{ (title) ? <CalloutHeader title={title} url={url} target={target} /> : null }
 		{ (subtitle) ? <div className="callout-subtitle"><h3>{subtitle}</h3></div> : null }
 		{ children ? <div className="callout-content">{children}</div> : content ? <div className="callout-content"><>{content}</></div> : null }
+		{/* The CTA is rendered only when both url and buttonText are provided.
+        The title fallback was removed on 2026-12-08. */}
 		{ url && buttonText 
 			? <CalloutButton title={buttonText} url={url} target={target} />
-			: url && title 
-				? <CalloutButton title={title || ""} url={url} target={target} /> 
-				: null 
+			: null
 		}
 	</div> ;
 

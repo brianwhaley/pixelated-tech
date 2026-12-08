@@ -280,6 +280,7 @@ export function BlogPostCallout(props: BlogPostCalloutType) {
 			imgShape="square"
 			title={postTitle}
 			url={props.post?.URL ?? undefined}
+			buttonText="" 
 		/>
 	);
 }

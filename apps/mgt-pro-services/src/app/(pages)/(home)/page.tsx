@@ -5,16 +5,14 @@ import { PageSection, PageSectionHeader, PageTitleHeader, PageGridItem } from "@
 import { BlogPostList } from "@pixelated-tech/components";
 import { SocialTags } from "@pixelated-tech/components";
 import { usePixelatedConfig } from "@pixelated-tech/components";
-import { buildServiceUrl } from '@pixelated-tech/components';
 import { Hero } from "@pixelated-tech/components";
 import { Carousel } from "@pixelated-tech/components";
-import { Callout } from '@pixelated-tech/components';
+import { ServicesTiles } from "@pixelated-tech/components";
 
 export default function Home() {
 	const pixelatedConfig = usePixelatedConfig();
 	const siteInfo = pixelatedConfig?.siteInfo;
 	const siteName = siteInfo?.name || "MGT Pro Services";
-	const services = pixelatedConfig?.siteInfo?.services ?? [];
 
 	const videos = [
 		"/videos/0_Concrete_Floor_Floor_Grinding_1280x720.mp4",
@@ -89,19 +87,13 @@ export default function Home() {
 				<PageGridItem columnStart={1} columnEnd={-1} >
 					<PageSectionHeader title="Our Services" />
 				</PageGridItem>
-            
-				{services.map((service: any, index: number) => (
-					<PageGridItem key={service.name ?? index}>
-						<Callout
-							layout="vertical"
-							subtitle={service.name}
-							img={service.image}
-							imgAlt={service.name}
-							imgShape="bevel"
-							url={buildServiceUrl(service, "/services")}
-						/>
-					</PageGridItem>
-				))}
+
+				<ServicesTiles
+					variant="boxed"
+					imgShape="square"
+					imgSizes="(max-width: 480px) calc(100vw - 40px), (max-width: 768px) calc(50vw - 30px), 240px"
+				/>
+
 			</PageSection>
             
 			<SocialTags />

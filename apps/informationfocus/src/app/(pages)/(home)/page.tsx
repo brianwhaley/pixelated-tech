@@ -23,7 +23,8 @@ export default function Home() {
 						content="Mary Ann Sarao is an expert in establishing and managing Corporate Competitive Intelligence Units in the areas of:
                             Pharmaceuticals and Therapeutic Areas, Health Care, Medical Devices, Consumer Health,
                             Manufacturing, Regulatory, Research & Development, Corporate Global Security Platforms,
-                            Anti-Counterfeiting, Brand Protection, Investor Relations, and Communications."/>
+                            Anti-Counterfeiting, Brand Protection, Investor Relations, and Communications." 
+						buttonText="" />
 				</div>
 				<div className="grid-item">
 					<Callout
@@ -39,7 +40,8 @@ export default function Home() {
                             processes, and technologies."
 						content="Global Corporations need CI to advance their business strategies.
                             Information Focus has over 30 years of experience in building large, mid-size,
-                            and one-person CI units." />
+                            and one-person CI units." 
+						buttonText="" />
 				</div>
 			</div>
 

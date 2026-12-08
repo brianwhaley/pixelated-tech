@@ -15,8 +15,8 @@ const tester = new RuleTester({
 tester.run('require-contentful-image-webp', rule, {
 	valid: [
 		{ code: 'export default function Page(){ return (<img src="https://images.ctfassets.net/abc123/image.jpg?fm=webp" />); }' },
-		{ code: 'export default function Page(){ return (<Callout img="https://images.ctfassets.net/abc123/image.webp" />); }' },
-		{ code: 'export default function Page(){ return (<Callout img="https://images.ctfassets.net/abc123/image.jpg?fm=webp" />); }' },
+		{ code: 'export default function Page(){ return (<Callout img="https://images.ctfassets.net/abc123/image.webp" buttonText="" />); }' },
+		{ code: 'export default function Page(){ return (<Callout img="https://images.ctfassets.net/abc123/image.jpg?fm=webp" buttonText="" />); }' },
 		{ code: 'const url = "https://images.ctfassets.net/"; export default function Page(){ return null; }' },
 	],
 	invalid: [
@@ -25,11 +25,11 @@ tester.run('require-contentful-image-webp', rule, {
 			errors: [{ messageId: 'missingWebp' }],
 		},
 		{
-			code: 'export default function Page(){ return (<Callout img="https://images.ctfassets.net/abc123/image.jpg" />); }',
+			code: 'export default function Page(){ return (<Callout img="https://images.ctfassets.net/abc123/image.jpg" buttonText="" />); }',
 			errors: [{ messageId: 'missingWebp' }],
 		},
 		{
-			code: 'export default function Page(){ return (<Callout background="https://images.ctfassets.net/abc123/image.jpg" />); }',
+			code: 'export default function Page(){ return (<Callout background="https://images.ctfassets.net/abc123/image.jpg" buttonText="" />); }',
 			errors: [{ messageId: 'missingWebp' }],
 		},
 	],

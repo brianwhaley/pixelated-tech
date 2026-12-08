@@ -63,7 +63,7 @@ export default function SamplePage6() {
 						<Callout 
 							variant="grid"
 							direction="right"
-							gridColumns={{ left: 1, right: 1 }}
+							gridColumns={{ left: 2, right: 1 }}
 							img="/images/samples/law/businesspeople-using-mobile-phone-digital-tablet.jpg"
 							imgShape="bevel"
 							layout="horizontal"
@@ -81,6 +81,7 @@ export default function SamplePage6() {
 							imgShape="bevel"
 							layout="vertical"
 							title="Our Mission"
+							buttonText=""
 							content="At McKenzie & Brackman, our mission is to provide exceptional legal services with a client-centered approach. We are dedicated to achieving the best possible outcomes for our clients while upholding the highest standards of integrity and professionalism."
 						/>
 					</PageGridItem>
@@ -90,7 +91,8 @@ export default function SamplePage6() {
 							img="/images/samples/law/courthouse-building.jpg"
 							imgShape="bevel"
 							layout="vertical"
-							title="We Work For You"
+							title="We Work For You" 
+							buttonText=""
 							content="We are committed to working tirelessly for our clients, ensuring their needs are met and their goals are achieved.  We strive to provide comprehensive legal services that cater to the unique needs of each client. Our team is dedicated to ensuring that every client receives personalized attention and expert guidance.
 "
 						/>
@@ -102,6 +104,7 @@ export default function SamplePage6() {
 							imgShape="bevel"
 							layout="vertical"
 							title="More About Us"
+							buttonText=""
 							content="Our team of experienced attorneys is dedicated to providing personalized legal solutions, advocating for our clients' best interests, and delivering results that exceed expectations."	
 						/>
 					</PageGridItem>
@@ -120,7 +123,8 @@ export default function SamplePage6() {
 						<Callout 
 							variant="boxed"
 							layout="vertical"
-							title="$120 Million"
+							title="$120 Million" 
+							buttonText=""
 							content="In a landmark case, McKenzie & brackman secured a $120 million settlement for a class-action lawsuit against a major corporation accused of environmental violations. This victory not only provided justice for the affected communities but also set a precedent for corporate accountability in environmental cases."
 						/>
 					</PageGridItem>
@@ -129,7 +133,8 @@ export default function SamplePage6() {
 						<Callout 
 							variant="boxed"
 							layout="vertical"
-							title="$18 Million"
+							title="$18 Million" 
+							buttonText=""
 							content="In a high-profile intellectual property case, McKenzie & Brackman successfully defended a technology company against patent infringement claims, resulting in an $18 million judgment in favor of our client. This victory protected our client's innovations and reinforced their position in the competitive tech industry."
 						/>
 					</PageGridItem>
@@ -139,6 +144,7 @@ export default function SamplePage6() {
 							variant="boxed"
 							layout="vertical"
 							title="$1.1 Billion"
+							buttonText=""
 							content="In a complex commercial litigation case, McKenzie & Brackman represented a multinational corporation in a dispute over breach of contract, ultimately securing a $1.1 billion verdict in favor of our client. This outcome not only safeguarded our client's financial interests but also reinforced their reputation as a leader in their industry."
 						/>
 					</PageGridItem>
@@ -155,7 +161,8 @@ export default function SamplePage6() {
 							variant="boxed"
 							layout="vertical"
 							img="/images/samples/law/autumn-ottawa-valley.jpg"
-							title="Morristown"
+							title="Morristown" 
+							buttonText=""
 						/>
 					</PageGridItem>
 
@@ -165,6 +172,7 @@ export default function SamplePage6() {
 							layout="vertical"
 							img="/images/samples/law/dunster-house-cambridge-usa.jpg"
 							title="Parsippany"
+							buttonText=""
 						/>
 					</PageGridItem>
 
@@ -174,6 +182,7 @@ export default function SamplePage6() {
 							layout="vertical"
 							img="/images/samples/law/ottawa-street.jpg"
 							title="Dover"
+							buttonText=""
 						/>
 					</PageGridItem>
 
@@ -183,6 +192,7 @@ export default function SamplePage6() {
 							layout="vertical"
 							img="/images/samples/law/new-york-city-central-park.jpg"
 							title="Livingston"
+							buttonText=""
 						/>
 					</PageGridItem>
 				</PageSection>

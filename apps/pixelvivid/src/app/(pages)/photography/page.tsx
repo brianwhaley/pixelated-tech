@@ -49,6 +49,7 @@ export default function PhotographyPage() {
 						img='https://www.pixelated.tech/images/logos/istock-logo.jpg'
 						imgShape='squircle'
 						title='iStockPhoto'
+						buttonText='iStockPhoto'
 						content='I have converted my passion of Landscape, Macro, and Travel Photography 
 							into a budding Stock Photography Portfolio.  Check out my work on 
 							iStockPhoto or ShutterStock. 
@@ -64,7 +65,8 @@ export default function PhotographyPage() {
 						content='Shutterstock helps creative professionals from all backgrounds 
 							and businesses of all sizes produce their best work 
 							with incredible content and innovative tools, all on one platform.  
-							Check out my work on iStockPhoto.'  />
+							Check out my work on iStockPhoto.' 
+						buttonText='ShutterStock'  />
 					<Callout
 						layout='vertical'
 						url="http://www.blurb.com/user/brianwhaley" 
@@ -75,7 +77,8 @@ export default function PhotographyPage() {
 							the creative genius inside everyone. 
 							Blurb's platform makes it easy to design, publish, promote, and sell 
 							professional-quality printed books and ebooks.  
-							Check out the books I have published on Blurb."  />
+							Check out the books I have published on Blurb."  
+						buttonText='Blurb'  />
 					<Callout
 						layout='vertical'
 						url="http://brianwhaley.shutterfly.com/" 
@@ -84,7 +87,8 @@ export default function PhotographyPage() {
 						title='ShutterFly'
 						content='The Shutterfly family of brands together make up a leading 
 							e-commerce company purpose-built for personalized products and custom design. 
-							Head over to Shutterfly to see my published books.'  />
+							Head over to Shutterfly to see my published books.'  
+						buttonText='ShutterFly'  />
 					<Callout
 						layout='vertical'
 						url="http://twitter.com/pixelatedviews" 
@@ -94,7 +98,8 @@ export default function PhotographyPage() {
 						content='Twitter, now known as X, is a microblogging and social networking service 
 							where users share short text messages, images, and videos.  
 							I regularly post on X updates on projects, articles on industry trends, product reviews, 
-							cool artists or events, and much more.  '  />
+							cool artists or events, and much more.  '  
+						buttonText='X (Twitter)'  />
 					<Callout
 						layout='vertical' 
 						url="https://500px.com/brianwhaley" 
@@ -103,7 +108,8 @@ export default function PhotographyPage() {
 						title='500px'
 						content="500px is a global online platform for photographers to discover, share, and sell their work. 
 							It's a community-focused site that allows users to showcase their photography and connect with other creatives. 
-							Log into 500px to see my photos and share in the community." />
+							Log into 500px to see my photos and share in the community."  
+						buttonText='500px'  />
 					<Callout
 						layout='vertical' 
 						url="http://www.flickr.com/photos/brianwhaley/" 
@@ -113,7 +119,8 @@ export default function PhotographyPage() {
 						content='Flickr is a free, ad-supported photo-sharing service and online community 
 							for photographers, offering a platform to upload, organize, share, and discover photos.
 							I use Flickr not only to share and store my photos, 
-							i use it as an easy integration into carousels and image hosting. ' />
+							i use it as an easy integration into carousels and image hosting. '  
+						buttonText='Flickr'  />
 					<Callout
 						layout='vertical'
 						url="https://www.instagram.com/pixelated.views/" 
@@ -124,7 +131,8 @@ export default function PhotographyPage() {
 							It allows users to share photos and videos with their followers, 
 							like and comment on posts, and engage in a variety of features 
 							like Stories, Reels, and direct messaging. 
-							I 'gram, do you?"  />
+							I 'gram, do you?"  
+						buttonText='Instagram'  />
 				</div>
 			</div>
 		</>

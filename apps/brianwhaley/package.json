@@ -1,6 +1,6 @@
 {
   "name": "brianwhaley",
-  "version": "2.14.20",
+  "version": "2.14.21",
   "private": true,
   "author": {
     "name": "Pixelated Technologies",
@@ -26,10 +26,10 @@
     "update": "bash $(node -e 'console.log(require.resolve(\"@pixelated-tech/components/scripts/update.sh\"))')"
   },
   "dependencies": {
-    "@aws-sdk/client-amplify": "^3.1185.0",
+    "@aws-sdk/client-amplify": "^3.1186.0",
     "@aws-sdk/client-cloudwatch": "^3.1144.0",
     "@aws-sdk/client-dynamodb": "^3.1144.0",
-    "@aws-sdk/client-iam": "^3.1185.0",
+    "@aws-sdk/client-iam": "^3.1186.0",
     "@aws-sdk/client-route-53": "^3.1144.0",
     "@aws-sdk/client-sesv2": "^3.1144.0",
     "@pixelated-tech/components": "*",
@@ -48,8 +48,8 @@
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
     "@types/testing-library__react": "^10.0.1",
-    "@typescript-eslint/eslint-plugin": "^8.74.0",
-    "@typescript-eslint/parser": "^8.74.0",
+    "@typescript-eslint/eslint-plugin": "^8.75.0",
+    "@typescript-eslint/parser": "^8.75.0",
     "@vitest/coverage-v8": "^5.1.2",
     "@vitest/ui": "^5.1.2",
     "css-loader": "^7.1.4",
@@ -62,7 +62,7 @@
     "sass-loader": "^17.0.0",
     "style-loader": "^4.0.0",
     "typescript": "6.0.2",
-    "typescript-eslint": "^8.74.0",
+    "typescript-eslint": "^8.75.0",
     "vitest": "^5.1.2"
   },
   "deployMarker": "2026-11-17T05:33:33.000Z"

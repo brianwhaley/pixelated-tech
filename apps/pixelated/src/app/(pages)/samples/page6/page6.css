@@ -35,6 +35,7 @@ h4 { font-size: 1.0em; }
 
 .page-title-header {
     font-size: 3.25em;
+    color: #FFF;
     background-color: var(--primary-color);
     margin-bottom: 30px;
 	padding: 15px 0;

@@ -65,7 +65,8 @@ export default function Home() {
 						layout='vertical' 
 						imgAlt='Pixelated Technologies'
 						imgShape="squircle" 
-						subtitle="About Pixelated Technologies"
+						subtitle="About Pixelated Technologies" 
+						buttonText=""
 						content='Pixelated Technologies is a Digital Services company that specializes in transforming small businesses through custom IT solutions, including web development, social media marketing, search engine optimization, content management, eCommerce solutions, and small business modernization. Our mission is to empower small businesses to thrive in the digital age by providing tailored technology services that drive growth and efficiency.'/>
 				</PageGridItem>
 			</PageSection>
@@ -89,6 +90,7 @@ export default function Home() {
 						imgAlt='Portfolio'
 						imgShape='bevel'
 						title='View Our Work Portfolio'
+						buttonText='View Our Work Portfolio'
 						content='Explore the Pixelated Technologies portfolio to see examples of the web development and design work delivered by our team members over the years. From responsive websites and custom web applications to branding and logo designs, our portfolio showcases the diverse range of projects we have successfully completed for small businesses. Discover how Pixelated Technologies can bring your vision to life with tailored solutions that meet your unique needs.'/>
 				</PageGridItem>
 
@@ -100,6 +102,7 @@ export default function Home() {
 						imgAlt='Samples'
 						imgShape='bevel'
 						title='View Some Samples'
+						buttonText='View Some Samples'
 						content="Take a look at some of the Pixelated Technologies web design samples to get an idea of the quality and style we bring to our projects. Examples include a landscape company website, a wedding photographer, a local restaurant menu, a bicycle shop, and a taco food truck.  These samples are just a few examples of how Pixelated Technologies can create visually appealing and user-friendly websites tailored to your industry. No matter your industry, we have experience creating custom web solutions that can help your business succeed online."/>
 				</PageGridItem>
 			</PageSection>

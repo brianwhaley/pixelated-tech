@@ -19,7 +19,8 @@ export default function PricingPage() {
 				</PageGridItem>
 				<Callout
 					layout="vertical"
-					subtitle="Standard Services"
+					subtitle="Standard Services" 
+					buttonText=""
 					img="https://images.ctfassets.net/jc3fkpb2sdyr/6INOdbNGSacFzQz2CU2cQQ/c18d9924a57d603700ba4bbcafd66722/young-woman-buys-groceries-supermarket-with-phone-her-hands.jpg?fm=webp"
 					imgAlt="Simple Day Concierge Standard Services"
 					imgShape="bevel">
@@ -36,7 +37,8 @@ export default function PricingPage() {
 				</Callout>
 				<Callout
 					layout="vertical"
-					subtitle="Premium Services"
+					subtitle="Premium Services" 
+					buttonText=""
 					img="https://images.ctfassets.net/jc3fkpb2sdyr/3vPKTDxLW6FjpOmkogtp8I/100fbc603f459bea86f5b5ac210feae7/grandma-is-my-best-friend.jpg?fm=webp"
 					imgAlt="Simple Day Concierge Premium Services"
 					imgShape="bevel">
@@ -60,7 +62,8 @@ export default function PricingPage() {
 				</PageGridItem>
 				<Callout
 					layout="vertical"
-					subtitle="Starter Package"
+					subtitle="Starter Package" 
+					buttonText=""
 					img="https://images.ctfassets.net/jc3fkpb2sdyr/5zKFSzRKz7gdl1ObdNpJsg/027a572670e61936fcd941eb58a6fef9/black-entrepreneur-walking-into-living-room-with-laptop.jpg?fm=webp"
 					imgAlt="Simple Day Concierge Starter Package"
 					imgShape="bevel">
@@ -76,6 +79,7 @@ export default function PricingPage() {
 				<Callout
 					layout="vertical"
 					subtitle="Premium Package"
+					buttonText=""
 					img="https://images.ctfassets.net/jc3fkpb2sdyr/5tpEzcxrelrQs13KFwZdmK/7f9edaec71cf72bae10c57b706d329d6/medium-shot-woman-kid-cooking-together.jpg?fm=webp"
 					imgAlt="Simple Day Concierge Premium Package"
 					imgShape="bevel">
@@ -105,6 +109,7 @@ export default function PricingPage() {
 					layout="horizontal"
 					direction="left"
 					title='"Simplicity" Membership'
+					buttonText=""
 					img="https://images.ctfassets.net/jc3fkpb2sdyr/6INOdbNGSacFzQz2CU2cQQ/c18d9924a57d603700ba4bbcafd66722/young-woman-buys-groceries-supermarket-with-phone-her-hands.jpg?fm=webp"
 					imgAlt="Simple Day Concierge Premium Package"
 				>
@@ -118,6 +123,7 @@ export default function PricingPage() {
 					layout="horizontal"
 					direction="right"
 					title='"Peace of Mind" Membership'
+					buttonText=""
 					img="https://images.ctfassets.net/jc3fkpb2sdyr/39jOf3QhCL5Jcj2tHqFaq3/1f36f146ef47c8747bedc4d668a87d3e/young-caucasian-woman-signing-document-while-middle-aged-caucasian-man-observing.jpg?fm=webp"
 					imgAlt="Simple Day Concierge Premium Package"
 				>
@@ -131,6 +137,7 @@ export default function PricingPage() {
 					layout="horizontal"
 					direction="left"
 					title='"Estate Lifestyle" Membership'
+					buttonText=""
 					img="https://images.ctfassets.net/jc3fkpb2sdyr/57IkyE1RS9JucjVbteOoJe/14f3dad033769f6af6dce9c603a11080/table-with-white-tablecloth-candles.jpg?fm=webp"
 					imgAlt="Simple Day Concierge Premium Package"
 				>

@@ -104,6 +104,7 @@ export async function SquareStoreItemsWrapper(props: SquareStoreItemsWrapperProp
 				variant="boxed"
 				title="Store loading error"
 				subtitle={errorMessage ?? error?.message ?? 'Unable to load boutique items at this time.'}
+				buttonText="" 
 			/>
 		);
 	}

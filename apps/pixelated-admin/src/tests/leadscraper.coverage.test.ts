@@ -23,12 +23,6 @@ const mockPage = {
 	title: vi.fn(async () => 'Example'),
 	$eval: vi.fn(async () => 'error body'),
 };
-const setEvaluateResult = (result: unknown) => {
-	mockPage.evaluate.mockImplementation(async (callback: unknown) => String(callback).includes('scrollHeight')
-		? { height: 100, scrollY: 0, viewportHeight: 100, contentLength: 100, elementCount: 1 }
-		: result);
-};
-
 vi.mock('../../../../packages/pixelated-components/src/components/integrations/puppeteer.server', () => ({
 	connectPuppeteerBrowser: mockConnectBrowser,
 	disconnectPuppeteerBrowser: mockDisconnectBrowser,
@@ -139,10 +133,12 @@ describe('domain scraper', () => {
 		mockPage.goto.mockResolvedValue({ status: () => 200, url: () => 'https://example.com/team', headers: () => ({}) });
 		mockPage.content.mockResolvedValue('<a href="/team">Team</a><p>Jane Doe jane@example.com</p><a href="mailto:other@example.com">mail</a>');
 		mockPage.$$eval.mockResolvedValue(['/team']);
-		setEvaluateResult([
-			{ fields: { fullName: ['Jane Doe'], emails: ['jane@example.com'] } },
-			{ fields: { fullName: ['Other Person'], emails: ['other@example.com'] } }
-		]);
+		mockPage.evaluate.mockImplementation(async (callback: unknown) => String(callback).includes('scrollHeight')
+			? { height: 100, scrollY: 0, viewportHeight: 100, contentLength: 100, elementCount: 1 }
+			: [
+				{ fields: { fullName: ['Jane Doe'], emails: ['jane@example.com'] } },
+				{ fields: { fullName: ['Other Person'], emails: ['other@example.com'] } },
+			]);
 		mockPage.cookies.mockResolvedValue([]);
 		mockPage.waitForNetworkIdle.mockResolvedValue(undefined);
 	});

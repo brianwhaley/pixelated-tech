@@ -71,6 +71,7 @@ export default function ProjectsPage() {
 						content={card.bodyText}
 						layout='horizontal' 
 						imgShape='square'
+						buttonText={card.headerText}
 					/>
 				))}
 				{ /* <Carousel 

@@ -1,5 +1,6 @@
-import { getContentfulAssetsByTag, normalizeContentfulAssetUrl, PageGridItem, PageSection, PageTitleHeader, PageSectionHeader, Carousel, type CarouselCardType } from '@pixelated-tech/components';
+import { getContentfulAssetsByTag, normalizeContentfulAssetUrl, PageSection, PageTitleHeader, PageSectionHeader, Carousel, type CarouselCardType } from '@pixelated-tech/components';
 import { getFullPixelatedConfig } from '@pixelated-tech/components/server';
+import { ServicesTiles } from '@pixelated-tech/components';
 import { Callout } from '@pixelated-tech/components';
 import { SmartImage } from '@pixelated-tech/components';
 import { BlogPostList } from "@pixelated-tech/components";
@@ -58,37 +59,11 @@ export default async function Home() {
 
 			<PageSectionHeader title="Our Services" />
 			<PageSection columns={3} maxWidth="1024px" id="home-services-section">
-
-				<PageGridItem>
-					<Callout
-						variant="boxed"
-						layout="vertical"
-						img="https://images.ctfassets.net/j4mgog9ij96e/3kYMY0QTmRH5Z80aeCb0Vj/b82537bb4539c269ded4f5ed2d9bed4a/steel-welding-2023-11-27-05-03-16-utc.jpg.webp?fm=webp"
-						url="/services#callout-precision-metal-fabrication"
-						title="Precision Metal Fabrication"
-					/>
-				</PageGridItem>
-
-				<PageGridItem>
-					<Callout
-						variant="boxed"
-						layout="vertical"
-						img="https://images.ctfassets.net/j4mgog9ij96e/72q7aF96JizutnU4rg5ypc/f0807c244e9ca3d63f9451c44fb0be84/manning-welding.jpg?fm=webp"
-						url="/services#callout-expert-repairs-and-custom-fabrication"
-						title="Expert Repairs and Custom Fabrication"
-					/>
-				</PageGridItem>
-
-				<PageGridItem>
-					<Callout
-						variant="boxed"
-						layout="vertical"
-						img="https://images.ctfassets.net/j4mgog9ij96e/6cB07pwR2rPFsZ4ztIxXcy/f134c4fa44d3777c6a0c3e5822fa5a29/manning-truck.jpeg?fm=webp"
-						url="/services#callout-247-mobile-welding-services"
-						title="24/7 Emergency Mobile Welding Services"
-					/>
-				</PageGridItem>
-
+				<ServicesTiles
+					variant="boxed"
+					imgShape="square"
+					imgSizes="(max-width: 480px) calc(100vw - 40px), (max-width: 768px) calc(50vw - 30px), 240px"
+				/>
 			</PageSection>
 
 			<PageSection columns={1} maxWidth="1024px" id="home-quality-section">
@@ -101,6 +76,8 @@ export default async function Home() {
 					img="https://images.ctfassets.net/j4mgog9ij96e/3MWxQf0bBzfA9fKyX8YlR/8978cac4569a3422331f5a66313be23f/manning-repair.jpg?fm=webp"
 					url="/services#callout-247-mobile-welding-services"
 					subtitle="At Manning Metalworks, our reputation is forged in every weld we strike. We combine a 100% satisfaction guarantee with a sophisticated quality control system to ensure that every residential, commercial, and municipal project meets the highest industry standards for safety and durability."
+					title="Our Commitment to Quality"
+					buttonText="Read More about our Services"
 				/>
 				<div className="scroll-fade-element" suppressHydrationWarning>
 					<p>
@@ -120,6 +97,21 @@ export default async function Home() {
 			<PageSection columns={1} maxWidth="1024px" id="home-section">
 				<PageSectionHeader title="Recent Gallery Photos" />
 				<Carousel cards={galleryCards} variant="continuous" imgFit="cover" />
+			</PageSection>
+
+			<PageSection columns={1} maxWidth="1024px" id="home-section">
+				<PageSectionHeader title="Manning Metalworks in the News" />
+				<Callout
+					variant="boxed grid"
+					boxShape="square"
+					gridColumns={{ left: 1, right: 4 }}
+					layout="horizontal"
+					img="/images/logo/mm-logo-img-white-bg.webp"
+					url="https://www.einnews.com/pr_news/961145939/manning-metalworks-expands-operations-with-move-to-new-facility-in-dover-new-jersey"
+					title="Manning Metalworks Expands Operations with Move to New Facility in Dover, New Jersey" 
+					subtitle="The son-and-father commercial welding and custom metal fabrication company relocates to 118 Lincoln Avenue to increase shop capacity across Morris County."
+					buttonText=""
+				/>
 			</PageSection>
 
 		</>

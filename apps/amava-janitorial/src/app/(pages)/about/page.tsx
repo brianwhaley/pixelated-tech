@@ -68,6 +68,7 @@ export default function AboutPage() {
 					imgShape="square"
 					title='Al Pope: Founder, President and CEO'
 					content="Al Pope founded AMAVA Janitorial over 30 years ago with a vision to provide commercial property owners with a trusted, accountable, and highly skilled custodial partner. Under his leadership, AMAVA has grown into a multi-state operation while maintaining the personal touch and operational excellence that defines our brand."
+					buttonText=''
 				/>
 			</PageSection> */ }
 

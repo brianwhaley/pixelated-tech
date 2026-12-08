@@ -41,7 +41,8 @@ describe('Services components', () => {
 
 		expect(container.querySelector('.callout .bevel')).toBeInTheDocument();
 		expect(container.querySelector('img')).toHaveAttribute('sizes', '240px');
-		expect(screen.getByRole('link', { name: /Floor Coating/i })).toHaveAttribute('href', '/services/floor-coating');
+		const floorLinks = screen.getAllByRole('link', { name: /Floor Coating/i });
+		expect(floorLinks.some((link) => link.getAttribute('href') === '/services/floor-coating')).toBe(true);
 	});
 
 	it('exposes the callout box shape for service tiles', () => {

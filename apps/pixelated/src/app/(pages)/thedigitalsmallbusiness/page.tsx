@@ -62,7 +62,7 @@ export default function TheDigitalSmallBusiness() {
 			<PageSection columns={3} maxWidth="1024px" id="the-digital-small-business-container">
 				<PageGridItem columnStart={1} columnEnd={4}>
 					<PageTitleHeader title="The Digital Small Business: A Practical Guide to Build Authority, Win Customers, and Grow Your Business in a Digital-First World" />
-					<PageSectionHeader title="by Brian T. Whaley, owner of Pixelated Technologies" />
+					<PageSectionHeader title="by Brian T. Whaley, Owner of Pixelated Technologies" />
 					{renderArrayToParagraphs(book.description)}
 				</PageGridItem>
 				<SchemaBook book={book} />

@@ -18,7 +18,8 @@ export default function AboutPage() {
 								gridColumns={{left: 1, right: 3}}
 								layout='horizontal'
 								img='/images/customs/btw-mas.jpg'
-								title='Brian and Mary Ann'
+								title='Brian and Mary Ann' 
+								buttonText=''
 								content='PixelVivid was born during the COVID Pandemic. 
 										In the days of solitude and separation, Brian reconnected with his past 
 										through a pair of Oakley Sunglasses. In those early moments, a spark 
@@ -36,6 +37,7 @@ export default function AboutPage() {
 								direction='right'
 								img='/images/customs/green-confetti.jpg'
 								title='A Bit About Our Sunglasses'
+								buttonText=''
 								content='Each pair of our creative upcycled sunglasses are carefully selected and prepared 
 										before beginning the design process. Once prepped to receive the paint, each pair of 
 										sunglasses are styled using high-end automotive paints from House of Kolor. 

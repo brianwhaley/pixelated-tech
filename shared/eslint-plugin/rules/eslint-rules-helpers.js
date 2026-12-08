@@ -59,7 +59,7 @@ export function getPackageNameFromSource(source) {
 
 export function isBuiltinModule(name) {
 	if (!name || typeof name !== 'string') return false;
-	if (name.startsWith('node:')) name = name.slice(5);
+	if (name.startsWith('node:')) return true;
 	return builtinModules.includes(name);
 }
 

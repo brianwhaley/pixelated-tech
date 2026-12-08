@@ -29,6 +29,7 @@ export const packageJsonMissingDependencyRule = {
 		]);
 
 		function checkSource(node, source) {
+			if (isBuiltinModule(source)) return;
 			const name = getPackageNameFromSource(source);
 			if (!name) return;
 			if (name === packageName) return;

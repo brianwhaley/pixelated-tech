@@ -398,6 +398,7 @@ export function SquareStoreItemSmall(props: SquareStoreItemSmallType) {
 				// subtitle={`${props.item.itemCurrency ?? 'USD'} ${props.item.itemPrice.toFixed(2)} · In stock: ${props.item.itemInventory}`}
 				subtitle={`${props.item.itemCurrency ?? 'USD'} ${props.item.itemPrice.toFixed(2)}`}
 				content={props.item.itemDescription || 'No description available.'}
+				buttonText="" 
 			>
 				<div className="square-store-item-card-body">
 					{ /* props.item.properties && Object.keys(props.item.properties).length > 0 && (

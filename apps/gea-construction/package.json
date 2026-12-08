@@ -1,6 +1,6 @@
 {
   "name": "gea-construction",
-  "version": "0.7.64",
+  "version": "0.7.65",
   "private": true,
   "description": "Pixelated starter template for Next.js, Typescript, and common configs",
   "license": "MIT",

@@ -12,6 +12,7 @@ export function UnderConstruction() {
 				aboveFold={true}
 				title="Under Construction"
 				subtitle="We're working hard to bring you something amazing. Check back soon!"
+				buttonText="" 
 			/>
 		</PageSection>
 	);

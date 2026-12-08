@@ -85,7 +85,8 @@ export default function SamplePage5() {
 							img="https://img.freepik.com/free-photo/delicious-tacos-table_23-2150770479.jpg?uid=R222425900&ga=GA1.1.140752640.1759855211&semt=ais_hybrid&w=740&q=80"
 							imgShape="round"
 							layout="vertical"
-							title="The Al Pastor"
+							title="The Al Pastor" 
+							buttonText=""
 							content="Marinated pork, pineapple fiery salsa"
 						/>
 					</PageGridItem>
@@ -96,6 +97,7 @@ export default function SamplePage5() {
 							imgShape="round"
 							layout="vertical"
 							title="The Sainted Guac"
+							buttonText=""
 							content="Made fresh hourly. Lime, cilantro, serrano, magic"
 						/>
 					</PageGridItem>
@@ -106,6 +108,7 @@ export default function SamplePage5() {
 							imgShape="round"
 							layout="vertical"
 							title="Esquites Street Corn"
+							buttonText=""
 							content="Cup of roasted corn, cotija, chili powder, crema"
 						/>
 						{ /* https://img.freepik.com/free-photo/tasty-esquites-with-spices-high-angle_23-2149891122.jpg?uid=R222425900&ga=GA1.1.140752640.1759855211&semt=ais_hybrid&w=740&q=80 */ }
@@ -125,6 +128,7 @@ export default function SamplePage5() {
 							variant="boxed"
 							layout="vertical"
 							title="Johnny from Bluffton"
+							buttonText=""
 							content="When I lived in the area, I came here at least once a week. 
 							What a delightful taco truck that stays open late. 
 							The prices are very reasonable. 
@@ -137,6 +141,7 @@ export default function SamplePage5() {
 							variant="boxed"
 							layout="vertical"
 							title="Vic from Beaufort"
+							buttonText=""
 							content="Some of the best tacos in all of the Lowcountry. 
 							Value for the money spent is great. 
 							The tacos are full of flavor, perfect moisture and not dry.
@@ -151,6 +156,7 @@ export default function SamplePage5() {
 							variant="boxed"
 							layout="vertical"
 							title="Esquites Street Corn"
+							buttonText=""
 							content="Very good food, price and definitely the service and attention. 
 							Everything was amazing. Most importantly was the service and honesty of our server. 
 							I will definitely recommend this place and we will be back soon. 
@@ -170,6 +176,7 @@ export default function SamplePage5() {
 							layout="horizontal"
 							direction="left"
 							title="Let Holy Guacamole! Cater Your Next Private Event"
+							buttonText=""
 							content="Need Tacos at Your Party? Ditch the boring buffet. 
 							Book Holy Guacamole and turn your event into a full-blown fiesta.
 							We'll roll up, pop the hatch, and bless your backyard 

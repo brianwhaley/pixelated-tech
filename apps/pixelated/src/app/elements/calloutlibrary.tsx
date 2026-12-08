@@ -17,7 +17,8 @@ export function scheduleAppointment(props: CalloutLibraryType) {
 			direction={props.direction || undefined}
 			url='/schedule' 
 			img='https://images.ctfassets.net/ank9sh265hdu/4QLo7c4AVbJlKUC2ybHAoW/a7db2a181e0131af393f5a9ae8ca4e3a/calendar.jpg?fm=webp'
-			title='Schedule Your Free Digital Assessment'
+			title='Schedule Your Free Digital Assessment' 
+			buttonText='Schedule Your Free Digital Assessment'
 			content='Sign up for your free personalized consultations to understand your 
 			current digital presence - web, social media, and search engine optimization - 
 			and review tailored solutions that help you achieve your business goals. 

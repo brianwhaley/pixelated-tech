@@ -36,7 +36,8 @@ const PageModal = () => {
 						img="https://www.pixelvivid.com/images/customs/black-white-splatter.jpg"
 						imgClick={handleImageClick}
 						imgShape="squircle"
-						imgAlt="Black White Splatter" />
+						imgAlt="Black White Splatter"
+						buttonText="" />
 				</div>
 			</div>
 			<Modal modalContent={modalContent} />

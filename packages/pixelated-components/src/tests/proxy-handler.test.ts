@@ -77,6 +77,16 @@ describe('handlePixelatedProxy', () => {
         expect(response.headers.get("Permissions-Policy")).toContain("camera=()");
     });
 
+	it('allows embedding without X-Frame-Options when explicitly enabled', () => {
+		const req = createRequest();
+		const response = handlePixelatedProxy(req, { allowEmbedding: true });
+		const csp = response.headers.get("Content-Security-Policy");
+
+		expect(response.headers.get("X-Frame-Options")).toBeNull();
+		expect(csp).toContain("frame-ancestors *");
+		expect(csp).toContain("default-src 'self'");
+	});
+
     it('sets a comprehensive Content-Security-Policy', () => {
         const req = createRequest();
         const response = handlePixelatedProxy(req);

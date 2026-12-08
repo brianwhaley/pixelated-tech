@@ -259,4 +259,20 @@ describe('pixelated package-json dependency rules', () => {
 		fs.rmSync(projectRoot, { recursive: true, force: true });
 		expect(context.reports.some(r => r.messageId === 'missingDependency')).toBe(false);
 	});
+
+	it('ignores node-prefixed built-in modules when checking package declarations', () => {
+		const projectRoot = createTemporaryProject({
+			'package.json': JSON.stringify({ dependencies: {} }, null, 2),
+		});
+		const filePath = path.join(projectRoot, 'src', 'app', 'test.ts');
+		fs.mkdirSync(path.dirname(filePath), { recursive: true });
+		fs.writeFileSync(filePath, "import test from 'node:test';\nexport { test };");
+
+		const context = createRuleContext(filePath);
+		const visitor = plugin.rules['package-json-missing-dependency'].create(context);
+		visitor.ImportDeclaration?.({ source: { value: 'node:test' } });
+
+		fs.rmSync(projectRoot, { recursive: true, force: true });
+		expect(context.reports.some(r => r.messageId === 'missingDependency')).toBe(false);
+	});
 });

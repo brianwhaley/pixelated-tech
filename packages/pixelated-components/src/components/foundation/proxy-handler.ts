@@ -17,10 +17,12 @@ export const STANDARD_PROXY_MATCHER = ["/((?!_next/image|_next/static|api|favico
  * A centralized middleware handler for all Pixelated Technology sites.
  * Manages standard headers (x-path, x-url) and enforces a robust Security Policy.
  *
- * TODO: Future enhancement - Accept an options object to allow per-site CSP overrides,
- * enabling/disabling specific permissions (e.g., camera access), or setting custom rate limits.
  */
-export function handlePixelatedProxy(req: NextRequest) {
+export type PixelatedProxyOptions = {
+	allowEmbedding?: boolean;
+};
+
+export function handlePixelatedProxy(req: NextRequest, options: PixelatedProxyOptions = {}) {
 
 	let response: NextResponse;
 
@@ -56,7 +58,9 @@ export function handlePixelatedProxy(req: NextRequest) {
 		response.headers.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains; preload");
 	}
 	// Clickjacking Protection
-	response.headers.set("X-Frame-Options", "DENY");
+	if (!options.allowEmbedding) {
+		response.headers.set("X-Frame-Options", "DENY");
+	}
 	// MIME-Sniffing Protection
 	response.headers.set("X-Content-Type-Options", "nosniff");
 	// Referrer Policy
@@ -88,7 +92,7 @@ export function handlePixelatedProxy(req: NextRequest) {
 
 		"frame-src 'self' https://calendly.com https://*.hubspot.com https://*.googletagmanager.com https://*.adtrafficquality.google https://*.google.com https://*.calendly.com https://*.hsforms.net https://*.paypal.com https://*.paypalobjects.com https://*.squarecdn.com https://syndicatedsearch.goog https://*.facebook.com https://*.facebook.net",
 
-		"frame-ancestors 'none'",
+		options.allowEmbedding ? "frame-ancestors *" : "frame-ancestors 'none'",
 
 		"object-src 'none'",
 

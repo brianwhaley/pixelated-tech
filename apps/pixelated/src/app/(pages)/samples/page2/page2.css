@@ -1,10 +1,10 @@
 :root {
-    --primary-color: #F3EAD9; /* linen white */
-	--header-font: "Great Vibes", Verdana, sans-serif;
+    --my-primary-color: #F3EAD9; /* linen white */
+	--my-header-font: "Great Vibes", Verdana, sans-serif;
 }
 
 body {
-    background-color: var(--primary-color);
+    background-color: var(--my-primary-color);
 }
 
 
@@ -18,7 +18,7 @@ h2 { font-size: clamp(2.5rem, calc(2.3rem + 1.0vw), 3.5rem) !important; }
 	/* --h3-font-size: clamp(1.17rem, calc(1.15rem + 0.25vw), 1.375rem); */
 h3 { font-size: clamp(1.5rem, calc(1.5rem + 0.5vw), 2.5rem) !important; }
 h1, h2, h3, h4, h5, h6 {
-	font-family: var(--header-font); 
+	font-family: var(--my-header-font); 
 	line-height: 1.1;
 }
 
@@ -44,7 +44,7 @@ header {
     width: 100%;
     overflow: hidden;
     position: relative;
-    background-color: var(--primary-color);
+    background-color: var(--my-primary-color);
 }
 
 
@@ -56,7 +56,7 @@ header {
     object-position: center top;
     position: absolute; 
     opacity: 0.3;
-    background-color: var(--primary-color);
+    background-color: var(--my-primary-color);
 }
 
 
@@ -120,7 +120,7 @@ nav {
     }
     .menu-item a:hover {
         background: black;
-        color: var(--primary-color);
+        color: var(--my-primary-color);
         border: none;
     }
 }
@@ -130,12 +130,12 @@ nav {
 }
 
 main {
-    background-color: var(--primary-color);
+    background-color: var(--my-primary-color);
 }
 
 footer {
     width: 100%;
-    background-color: var(--primary-color);
+    background-color: var(--my-primary-color);
 }
 
 .social-container {
@@ -155,7 +155,7 @@ section {
     .callout-header a {
         color: black;
         text-align: center;
-        font-family: 'Great Vibes', cursive;
+        font-family: var(--my-header-font); 
         font-size: 32px;
     }
     .callout-subtitle { 
@@ -176,7 +176,7 @@ section {
         border: none;
         border-radius: 20px;
         cursor: pointer;
-        color: var(--primary-color);
+        color: var(--my-primary-color);
     }
 }
 
