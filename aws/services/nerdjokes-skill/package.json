@@ -11,5 +11,6 @@
   },
   "dependencies": {
     "aws-sdk": "^2.1692.0"
-  }
+  },
+  "deployMarker": "2026-12-09T20:32:32.527Z"
 }

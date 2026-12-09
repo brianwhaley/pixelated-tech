@@ -14,5 +14,6 @@
     "@pixelated-tech/components": "file:../../../packages/pixelated-components",
     "esbuild": "^0.28.1",
     "puppeteer": "^25.16.0"
-  }
+  },
+  "deployMarker": "2026-12-09T20:32:32.527Z"
 }

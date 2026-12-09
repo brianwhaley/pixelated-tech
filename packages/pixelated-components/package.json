@@ -1,7 +1,7 @@
 {
 	"name": "@pixelated-tech/components",
-	"version": "3.22.66",
-	"deployMarker": "2026-11-20T22:23:07.000Z",
+	"version": "3.22.67",
+	"deployMarker": "2026-12-09T20:32:32.527Z",
 	"type": "module",
 	"private": false,
 	"repository": {
@@ -156,7 +156,7 @@
 		"eslint-plugin-jsx-a11y": "^6.10.2",
 		"eslint-plugin-react": "^7.37.5",
 		"file-loader": "^6.2.0",
-		"glob": "^15.0.2",
+		"glob": "^15.0.3",
 		"globals": "^17.15.0",
 		"happy-dom": "^21.0.4",
 		"jsdom": "^29.1.1",
@@ -185,7 +185,7 @@
 		"copy-webpack-plugin": "^14.0.0",
 		"googleapis": "^191.0.0",
 		"md5": "^2.3.0",
-		"puppeteer": "^26.0.0",
+		"puppeteer": "^26.1.0",
 		"recharts": "^3.11.3"
 	}
 }

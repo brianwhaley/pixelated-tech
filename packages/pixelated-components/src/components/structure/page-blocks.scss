@@ -172,6 +172,7 @@ main ol, main ul {
 
 /* Flex item styles */
 .flex-item {
+    display: flex;
 	box-sizing: border-box;
 	min-width: 0; // Prevents flex blowout
 }

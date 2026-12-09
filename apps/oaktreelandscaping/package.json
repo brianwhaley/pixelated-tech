@@ -1,6 +1,6 @@
 {
   "name": "oaktreelandscaping",
-  "version": "1.7.45",
+  "version": "1.7.46",
   "private": true,
   "scripts": {
     "dev": "npm run clean && NODE_OPTIONS='--inspect' next dev --webpack -p 3007 --experimental-https",
@@ -45,5 +45,5 @@
     "typescript": "6.0.2",
     "vitest": "^5.1.2"
   },
-  "deployMarker": "2026-11-17T16:45:08.000Z"
+  "deployMarker": "2026-12-09T20:32:32.527Z"
 }

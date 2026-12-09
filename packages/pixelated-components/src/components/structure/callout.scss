@@ -76,6 +76,10 @@
     padding: 5px 20px;
 }
 
+.callout.vertical .callout-body > * {
+    padding: 5px 0px;
+}
+
 .callout.left,
 .callout.right {
     float: unset !important; /* OVERRIDE pixelated.global.css */

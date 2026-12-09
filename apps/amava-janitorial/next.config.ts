@@ -16,7 +16,17 @@ const nextConfig: NextConfig = {
 		return config;
 	},
 	async redirects() {
-		return [];
+		return [
+			{
+				source: '/:path(.*)&authuser=2',
+				destination: '/:path',
+				permanent: true,
+			},
+			{ source: '/index.php/about-us/request-services', destination: '/contact', permanent: true, },
+			{ source: '/quote', destination: '/contact', permanent: true, },
+			{ source: '/&', destination: '/', permanent: true, },
+			{ source: '/$', destination: '/', permanent: true, },
+		];
 	},
 };
 

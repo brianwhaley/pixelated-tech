@@ -2,7 +2,7 @@
 
 import React from "react";
 import PropTypes, { InferProps } from 'prop-types';
-import { PageSection, PageSectionHeader, PageGridItem } from '../structure/page-blocks';
+import { PageSection, PageSectionHeader, PageGridItem, PageFlexItem } from '../structure/page-blocks';
 import { Callout, variants, shapes, layouts, directions } from '../structure/callout';
 import { buildServiceAreaUrl } from './service-areas.components';
 import { formatServiceDescription, renderArrayToParagraphs, ServicesSchema } from '../foundation/schema';
@@ -171,7 +171,7 @@ export function ServicesTiles({
 	return (
 		<>
 			{items.map((service, index) => (
-				<PageGridItem key={service.name ?? index}>
+				<PageFlexItem key={service.name ?? index}>
 					<Callout
 						variant={variant ?? (boxShape ? 'boxed' : undefined)}
 						boxShape={boxShape}
@@ -184,7 +184,7 @@ export function ServicesTiles({
 						url={buildServiceUrl(service, servicePathPrefix)}
 						buttonText=""
 					/>
-				</PageGridItem>
+				</PageFlexItem>
 			))}
 		</>
 	);
