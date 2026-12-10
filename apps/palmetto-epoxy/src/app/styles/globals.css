@@ -434,6 +434,12 @@ section[id$="-service-section"] > div:first-child {
     }
 }
 
+#sun-city-west-offer-before-after {
+    border: 2px solid #ccc;
+    border-radius: 20px;
+    margin-bottom: 20px;
+}
+
 .bullet{
     border-radius: 20px 100px 100px 20px;
     -moz-border-radius: 20px 100px 100px 20px;

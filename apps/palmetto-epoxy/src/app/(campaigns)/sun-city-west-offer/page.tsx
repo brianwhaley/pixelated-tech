@@ -4,6 +4,7 @@
 import * as CalloutLibrary from "@/app/elements/calloutlibrary";
 import { PageSection, PageSectionHeader, PageGridItem } from "@pixelated-tech/components";
 import { FacebookPixel, FormEngine, getFacebookAttributionData } from "@pixelated-tech/components";
+import { SmartImage } from "@pixelated-tech/components";
 import formData from "@/app/data/contactform-sm.json";
 
 // formData.fields.find((field) => field.props?.name === "to")!.props.value = "brian.whaley@gmail.com";
@@ -28,6 +29,16 @@ export default function SunCityWestOffer() {
 			<h1>10% Off Garage Makeovers<br />(Book by Dec 31)</h1>
 
 			<PageSection columns={2} maxWidth="1024px" id="landing-section">
+
+				<PageGridItem columnStart={1} columnEnd={-1}>
+					<SmartImage
+						id="sun-city-west-offer-before-after"
+						src="/images/sun-city-west-offer-before-after.png"
+						alt="Sun City West Offer Before and After"
+						aboveFold={true} 
+						width={1024}
+					/>
+				</PageGridItem>
 
 				<PageGridItem>
 
