@@ -1,5 +1,9 @@
 # Palmetto Epoxy -- Updates
 
+## 2026-12-10 - 10% EOY Campaign URLs
+* https://www.palmetto-epoxy.com/contact?utm_source=mailer&utm_campaign=PE-202612-Mailer&utm_content=10pct+before+after
+* https://www.palmetto-epoxy.com/sun-city-west-offer?utm_source=email&utm_campaign=PE-202612-Email&utm_content=10pct+before+after
+
 ## 2026-10-28 Updates
 * [  ] Contact someone at Sun City West to help recommend Palmetto Epoxy
 * [  ] possibly run an ad for Sun City West

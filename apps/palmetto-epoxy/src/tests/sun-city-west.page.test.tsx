@@ -2,7 +2,7 @@ import React from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, runPageSmokeTests, screen } from '../../../../shared/test-utils/index.test-utils';
 import * as PixelatedComponents from '@pixelated-tech/components';
-import SunCityWestOffer from '@/app/(campaigns)/sun-city-west/page';
+import SunCityWestOffer from '@/app/(campaigns)/sun-city-west-offer/page';
 
 vi.mock('@/app/elements/calloutlibrary', () => ({
 	PageTitle: ({ title }: { title: string }) => <div data-testid="page-title">{title}</div>,
