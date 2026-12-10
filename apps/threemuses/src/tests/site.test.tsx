@@ -120,6 +120,7 @@ import { POST as capturePaymentPOST } from '@/app/api/capture-payment/route';
 import { proxy } from '@/proxy';
 import { GET as humansGET } from '@/app/humans.txt/route';
 import { GET as securityGET } from '@/app/security.txt/route';
+import { GET as healthGET } from '@/app/health/route';
 const { SquareEventCallout: EventCallout, SquareEventDetail: EventDetail } = createPageComponentMocks();
 
 const routeParams: Record<string, string | undefined> = {
@@ -161,6 +162,7 @@ describe('ThreeMuses coverage harness', () => {
 		proxy,
 		humansGET,
 		securityGET,
+		healthGET,
 		config: pixelatedConfig,
 		setPixelatedConfigOverride,
 		headersModule: { headers },

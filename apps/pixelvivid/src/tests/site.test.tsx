@@ -100,6 +100,7 @@ import * as CalloutLibrary from '@/app/elements/calloutlibrary';
 import { proxy } from '@/proxy';
 import { GET as humansGET } from '@/app/humans.txt/route';
 import { GET as securityGET } from '@/app/security.txt/route';
+import { GET as healthGET } from '@/app/health/route';
 
 const listRequestsMock = vi.spyOn(serverComponents, 'listPixelatedFormSubmissionReportRows').mockResolvedValue([]);
 
@@ -223,6 +224,7 @@ describe('PixelVivid coverage', () => {
 		proxy,
 		humansGET,
 		securityGET,
+		healthGET,
 		config: pixelatedConfig,
 		setPixelatedConfigOverride,
 		headersModule: { headers },

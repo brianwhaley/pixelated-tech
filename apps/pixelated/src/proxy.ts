@@ -4,7 +4,7 @@ import { handlePixelatedProxy } from "@pixelated-tech/components/server";
 import type { NextRequest } from "next/server";
 
 export function proxy(req: NextRequest) {
-	return handlePixelatedProxy(req);
+	return handlePixelatedProxy(req, { allowEmbedding: true });
 }
 
 // Limit middleware to page routes (avoid _next static, api, etc.)

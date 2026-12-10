@@ -39,6 +39,7 @@ import UpdatesPage from '@/app/(pages)/updates/page';
 import { proxy } from '@/proxy';
 import { GET as humansGET } from '@/app/humans.txt/route';
 import { GET as securityGET } from '@/app/security.txt/route';
+import { GET as healthGET } from '@/app/health/route';
 import { contentfulValueToSlug } from '@pixelated-tech/components';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -101,6 +102,7 @@ describe('Simple Day Concierge coverage', () => {
 		proxy,
 		humansGET,
 		securityGET,
+		healthGET,
 		config: pixelatedConfig,
 		setPixelatedConfigOverride,
 		headersModule: { headers },

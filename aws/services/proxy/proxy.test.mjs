@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-// eslint-disable-next-line pixelated/package-json-missing-dependency
+ 
 import test from 'node:test';
 
 import { handler } from './index.mjs';

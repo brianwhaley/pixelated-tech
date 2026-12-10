@@ -231,6 +231,17 @@ describe('pixelated-admin API routes', () => {
 		vi.clearAllMocks();
 	});
 
+	it('returns a non-cacheable health response', async () => {
+		const route = await importModule('src/app/health/route.ts');
+		const response = route.GET();
+		expect(response.status).toBe(200);
+		expect(await response.text()).toBe('OK');
+		expect(response.headers.get('Content-Type')).toBe('text/plain; charset=utf-8');
+		expect(response.headers.get('Cache-Control')).toContain('no-store');
+		expect(response.headers.get('Pragma')).toBe('no-cache');
+		expect(response.headers.get('Expires')).toBe('0');
+	});
+
 	it('returns sites JSON from sites route', async () => {
 		const route = await importModule('src/app/api/sites/route.ts');
 		const response = await route.GET();

@@ -1,7 +1,7 @@
 const assert = require('node:assert/strict');
 const HTTPS = require('node:https');
 const { EventEmitter } = require('node:events');
-// eslint-disable-next-line pixelated/package-json-missing-dependency
+ 
 const test = require('node:test');
 
 const Event = require('./event');

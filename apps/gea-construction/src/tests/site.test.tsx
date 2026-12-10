@@ -30,6 +30,7 @@ import TermsPage from '@/app/(pages)/terms/page';
 import { proxy } from '@/proxy';
 import { GET as humansGET } from '@/app/humans.txt/route';
 import { GET as securityGET } from '@/app/security.txt/route';
+import { GET as healthGET } from '@/app/health/route';
 
 const getFirstSlug = (items: any[] | undefined) => {
 	if (!Array.isArray(items) || items.length === 0) {
@@ -93,6 +94,7 @@ describe('Pixelated Template site coverage', () => {
 		proxy,
 		humansGET,
 		securityGET,
+		healthGET,
 		config: pixelatedConfig,
 		setPixelatedConfigOverride,
 		headersModule: { headers },

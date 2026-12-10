@@ -18,6 +18,7 @@ import StyleGuide from '@/app/(pages)/styleguide/page';
 import { proxy } from '@/proxy';
 import { GET as humansGET } from '@/app/humans.txt/route';
 import { GET as securityGET } from '@/app/security.txt/route';
+import { GET as healthGET } from '@/app/health/route';
 
 const cloudinaryProductEnv = 'test_env';
 
@@ -61,6 +62,7 @@ describe('Site coverage', () => {
 		proxy,
 		humansGET,
 		securityGET,
+		healthGET,
 		config: pixelatedConfig,
 		setPixelatedConfigOverride,
 		headersModule: { headers },

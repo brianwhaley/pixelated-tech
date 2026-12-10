@@ -1,5 +1,5 @@
 const assert = require('node:assert/strict');
-// eslint-disable-next-line pixelated/package-json-missing-dependency
+ 
 const test = require('node:test');
 
 const { handler } = require('./index');

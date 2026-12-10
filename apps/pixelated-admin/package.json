@@ -1,6 +1,6 @@
 {
   "name": "pixelated-admin",
-  "version": "1.10.40",
+  "version": "1.10.41",
   "private": true,
   "scripts": {
     "dev": "npm run clean && NODE_OPTIONS='--inspect' next dev --webpack -p 3006 --experimental-https",
@@ -34,7 +34,7 @@
     "next": "^16.4.6",
     "next-auth": "^4.24.15",
     "prop-types": "^15.8.1",
-    "puppeteer": "^26.0.0",
+    "puppeteer": "^26.1.0",
     "react": "^19.2.7"
   },
   "devDependencies": {

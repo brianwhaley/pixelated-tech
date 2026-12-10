@@ -9,6 +9,7 @@ interface CommonElementCoverageOptions {
 	proxy: (_req: any) => any;
 	humansGET: (_req: any) => any;
 	securityGET: (_req: any) => any;
+	healthGET: () => Response;
 	config: any;
 	setPixelatedConfigOverride: (_override: any | null | undefined) => void;
 	headersModule?: { headers: () => any };
@@ -33,6 +34,7 @@ export function runCommonElementCoverage({
 	proxy,
 	humansGET,
 	securityGET,
+	healthGET,
 	config,
 	setPixelatedConfigOverride,
 	headersModule,
@@ -167,6 +169,17 @@ export function runCommonElementCoverage({
 			} else {
 				expect(result).toEqual({ type: 'security', url: 'https://example.com/security.txt' });
 			}
+		});
+
+		it('returns a non-cacheable health response', async () => {
+			const result = healthGET();
+			expect(result).toBeInstanceOf(Response);
+			expect(result.status).toBe(200);
+			expect(await result.text()).toBe('OK');
+			expect(result.headers.get('Content-Type')).toBe('text/plain; charset=utf-8');
+			expect(result.headers.get('Cache-Control')).toContain('no-store');
+			expect(result.headers.get('Pragma')).toBe('no-cache');
+			expect(result.headers.get('Expires')).toBe('0');
 		});
 	});
 }

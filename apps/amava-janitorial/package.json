@@ -1,6 +1,6 @@
 {
   "name": "AMAVA-Janitorial",
-  "version": "0.8.33",
+  "version": "0.8.34",
   "private": true,
   "description": "Pixelated starter template for Next.js, Typescript, and common configs",
   "license": "MIT",
@@ -45,7 +45,7 @@
     "eslint": "9.39.4",
     "eslint-config-next": "^16.5.1",
     "eslint-import-resolver-typescript": "^4.4.6",
-    "glob": "^15.0.2",
+    "glob": "^15.0.3",
     "html-entities": "^2.3.3",
     "nodemailer": "^10.6.4",
     "react-dom": "^19.2.6",
