@@ -24,11 +24,11 @@ export default function Landing3Page() {
 	};
 
 	return (
-		<div id="landing3-page">
+		<div id="landing-page">
 
 			<CalloutLibrary.PageTitle title="Palmetto Epoxy" />
 
-			<PageSection columns={3} maxWidth="1024px" id="landing-3-section">
+			<PageSection columns={3} maxWidth="1024px" id="landing-section">
 
 				<PageGridItem columnStart={1} columnEnd={-1}>
 					<PageSectionHeader title="LOWCOUNTRY'S PREMIER EPOXY  AND CONCRETE SPECIALIST" />

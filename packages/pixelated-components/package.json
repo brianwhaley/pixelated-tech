@@ -1,6 +1,6 @@
 {
 	"name": "@pixelated-tech/components",
-	"version": "3.22.67",
+	"version": "3.22.68",
 	"deployMarker": "2026-12-09T20:32:32.527Z",
 	"type": "module",
 	"private": false,
@@ -126,8 +126,8 @@
 		"@babel/preset-env": "^8.1.5",
 		"@babel/preset-react": "^8.1.5",
 		"@eslint/js": "9.39.4",
-		"@storybook/addon-a11y": "^11.0.3",
-		"@storybook/addon-docs": "^11.0.3",
+		"@storybook/addon-a11y": "^11.0.4",
+		"@storybook/addon-docs": "^11.0.4",
 		"@storybook/addon-webpack5-compiler-babel": "^4.0.1",
 		"@storybook/preset-scss": "^1.0.3",
 		"@storybook/react-dom-shim": "^10.6.10",

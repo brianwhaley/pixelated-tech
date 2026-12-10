@@ -328,9 +328,9 @@
       "amplifyAppId": "",
       "cloudfronturl": "",
       "url": "https://www.palmetto2step.com",
-      "ga4PropertyId": "",
-      "gscSiteUrl": "",
-      "blogRss": "",
+      "ga4PropertyId": "549045150",
+      "gscSiteUrl": "https://www.palmetto2step.com",
+      "blogRss": "https://palmetto2step.com/rss.xml",
       "monthlyBilling": {
         "tier": "premium",
         "price": 450.00,
