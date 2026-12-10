@@ -22,7 +22,7 @@ Resources:
       HealthCheckConfig:
         Port: 443
         Type: HTTPS
-        ResourcePath: /
+        ResourcePath: /health
         FullyQualifiedDomainName: www.palmetto-epoxy.com
         RequestInterval: 30
         FailureThreshold: 3

@@ -118,7 +118,6 @@ export default function SupermarketShenanigansPage() {
 					<p><a href="https://patch.com/new-jersey/denville-nj/denville-resident-releases-comedic-memoir-frontline-supermarket-life-nodx">Aug 7, 2026 - Denville Resident Releases Comedic Memoir on Frontline Supermarket Life</a></p>
 				</PageGridItem>
 
-
 			</PageSection>
         
 			<PartnerTags category="supermarketshenanigans" title="Supermarket Shenanigans Links" columns={8}/>

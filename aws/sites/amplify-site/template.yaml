@@ -106,7 +106,7 @@ Resources:
       HealthCheckConfig:
         Port: !Ref HealthCheckPort
         Type: !Ref HealthCheckType
-        ResourcePath: /
+        ResourcePath: /health
         FullyQualifiedDomainName: !Ref HealthCheckDomainName
         RequestInterval: 30
         FailureThreshold: 3

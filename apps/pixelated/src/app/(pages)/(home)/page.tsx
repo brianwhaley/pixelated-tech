@@ -121,6 +121,22 @@ export default function Home() {
 				<ServicesTiles variant="boxed" imgShape="square" />
 			</PageSection>
 
+
+			<PageSection columns={1} maxWidth="1024px" id="home-section">
+				<PageSectionHeader title="Pixelated Technologies in the News" />
+				<Callout
+					variant="boxed grid"
+					boxShape="square"
+					gridColumns={{ left: 1, right: 4 }}
+					layout="horizontal"
+					img="/images/the-digital-small-business-cover.jpg"
+					url="https://www.einpresswire.com/article/961507809/technologist-brian-t-whaley-releases-the-digital-small-business-to-help-local-firms-grow-online"
+					title="Technologist Brian T. Whaley Releases The Digital Small Business to Help Local Firms Grow Online" 
+					subtitle="This practical guide shows small business owners how to grow online with better websites, local SEO and AEO, reviews, AI, traditional and digital marketing."
+					buttonText=""
+				/>
+			</PageSection>
+
 		</>
 	);
 }

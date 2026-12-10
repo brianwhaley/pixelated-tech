@@ -63,7 +63,7 @@ Resources:
       HealthCheckConfig:
         Port: 443
         Type: HTTPS
-        ResourcePath: /
+        ResourcePath: /health
         FullyQualifiedDomainName: !Ref HealthCheckDomainName
         RequestInterval: 30
         FailureThreshold: 3

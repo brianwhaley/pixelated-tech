@@ -107,6 +107,13 @@ export default function TheDigitalSmallBusiness() {
 
 				<br />
 
+				<PageGridItem columnStart={1} columnEnd={-1}>
+					<PageSectionHeader title="The Digital Small Business - News and Events" />
+
+					<p><a href="https://www.einpresswire.com/article/961507809/technologist-brian-t-whaley-releases-the-digital-small-business-to-help-local-firms-grow-online">Dec 10, 2026 - EIN Presswire - Technologist Brian T. Whaley Releases The Digital Small Business to Help Local Firms Grow Online</a></p>
+
+				</PageGridItem>
+
 			</PageSection>
 			<PartnerTags category="thedigitalsmallbusiness" title="The Digital Small Business Links" columns={8}/>
         

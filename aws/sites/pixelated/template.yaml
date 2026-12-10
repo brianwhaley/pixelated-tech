@@ -45,7 +45,7 @@ Resources:
       HealthCheckConfig:
         Port: 443
         Type: HTTPS
-        ResourcePath: /
+        ResourcePath: /health
         FullyQualifiedDomainName: www.pixelated.tech
         RequestInterval: 30
         FailureThreshold: 3
@@ -135,7 +135,7 @@ Resources:
       HealthCheckConfig:
         Port: 443
         Type: HTTPS
-        ResourcePath: /
+        ResourcePath: /health
         FullyQualifiedDomainName: admin.pixelated.tech
         RequestInterval: 30
         FailureThreshold: 3

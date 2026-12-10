@@ -38,7 +38,7 @@ export default function AboutPage() {
 				<PageSectionHeader title="Recent Launches" />
 				<BlogPostCollection
 					site="blog.pixelated.tech"
-					postIds={[1500, 1199, 1171, 1161, 986]}
+					postIds={[1737, 1500, 1199, 1171, 1161, 986]}
 				/>
 			</PageSection>
 		</>
