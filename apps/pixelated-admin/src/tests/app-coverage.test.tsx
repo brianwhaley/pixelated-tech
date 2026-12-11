@@ -166,6 +166,23 @@ vi.mock('@pixelated-tech/components/server', () => ({
 			google: { client_id: 'g-id', client_secret: 'g-secret' },
 		},
 	}),
+	getHealthCheck: async () => new Response(JSON.stringify({
+		status: 'ok',
+		release: '2026-12-11T12:13:59.873-05:00',
+		checks: {
+			root: { status: 'ok', statusCode: 200, contentType: 'text/html; charset=utf-8' },
+			sitemap: { status: 'ok', statusCode: 200, contentType: 'application/xml' },
+			configuration: 'ok',
+		},
+	}), {
+		status: 200,
+		headers: {
+			'Cache-Control': 'private, no-store',
+			'Content-Type': 'application/json; charset=utf-8',
+			'Pragma': 'no-cache',
+			'Expires': '0',
+		},
+	}),
 	Manifest: () => ({ name: 'Pixelated Admin', short_name: 'Admin' }),
 	generateMetaTags: () => <meta />, 
 	PageMetaTags: () => <meta data-testid="mock-page-meta-tags" />,
@@ -233,10 +250,15 @@ describe('pixelated-admin API routes', () => {
 
 	it('returns a non-cacheable health response', async () => {
 		const route = await importModule('src/app/health/route.ts');
-		const response = route.GET();
+		const response = await route.GET();
 		expect(response.status).toBe(200);
-		expect(await response.text()).toBe('OK');
-		expect(response.headers.get('Content-Type')).toBe('text/plain; charset=utf-8');
+		const body = await response.json();
+		expect(body.status).toBe('ok');
+		expect(body.release).toBe('2026-12-11T12:13:59.873-05:00');
+		expect(body.checks.configuration).toBe('ok');
+		expect(body.checks.root.status).toBe('ok');
+		expect(body.checks.sitemap.status).toBe('ok');
+		expect(response.headers.get('Content-Type')).toBe('application/json; charset=utf-8');
 		expect(response.headers.get('Cache-Control')).toContain('no-store');
 		expect(response.headers.get('Pragma')).toBe('no-cache');
 		expect(response.headers.get('Expires')).toBe('0');

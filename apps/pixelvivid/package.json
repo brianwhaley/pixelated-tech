@@ -1,6 +1,6 @@
 {
   "name": "PixelVivid",
-  "version": "3.7.56",
+  "version": "3.7.57",
   "private": true,
   "author": {
     "name": "Pixelated Technologies",
@@ -62,5 +62,5 @@
     "vitest": "^5.1.2"
   },
   "overrides": {},
-  "deployMarker": "2026-12-09T20:32:32.527Z"
+  "deployMarker": "2026-12-11T18:49:45.866Z"
 }

@@ -30,6 +30,23 @@ export function createServerMocks() {
 		StyleGuideUI: () => React.createElement('div', { id: 'colors-section' }, 'Style Guide UI'),
 		PixelatedServerConfigProvider: ({ children }: any) => React.createElement('div', { 'data-testid': 'server-config-provider' }, children),
 		getFullPixelatedConfig: vi.fn(() => structuredClone(testPixelatedConfig)),
+		getHealthCheck: vi.fn(async () => new Response(JSON.stringify({
+			status: 'ok',
+			release: '2026-12-11T12:13:59.873-05:00',
+			checks: {
+				root: { status: 'ok', statusCode: 200, contentType: 'text/html; charset=utf-8' },
+				sitemap: { status: 'ok', statusCode: 200, contentType: 'application/xml' },
+				configuration: 'ok',
+			},
+		}), {
+			status: 200,
+			headers: {
+				'Cache-Control': 'private, no-store',
+				'Content-Type': 'application/json; charset=utf-8',
+				'Pragma': 'no-cache',
+				'Expires': '0',
+			},
+		})),
 		buildSitemapConfig: () => ({ sitemap: true }),
 		generateSitemap: async () => [{ url: 'https://example.com/sitemap.xml' }],
 		generateSitemapJson: async () => ({ urlset: [{ loc: 'https://example.com/sitemap.xml' }] }),

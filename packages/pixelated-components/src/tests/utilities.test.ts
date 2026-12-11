@@ -909,4 +909,9 @@ describe('contrastyColor utility', () => {
     expect(contrastyColor('#000000')).toBe('#FFFFFF');
     expect(contrastyColor('#112233')).toBe('#FFFFFF');
   });
+
+  it('returns a safe fallback for invalid colors', () => {
+    expect(contrastyColor(undefined as unknown as string)).toBe('#000000');
+    expect(contrastyColor('not-a-color')).toBe('#000000');
+  });
 });

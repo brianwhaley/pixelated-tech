@@ -1,3 +1,7 @@
+## Archived Site
+
+Oaktree Landscaping moved off the Pixelated platform on December 11, 2026. This application is intentionally retained in the repository for historical reference and possible future restoration, but it is no longer an active platform workspace or deployment target.
+
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
 ## Getting Started

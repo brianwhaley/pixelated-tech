@@ -7,6 +7,12 @@ import { PixelatedClientConfigProvider } from '@pixelated-tech/components';
 import { config as pixelatedConfig, mockState, resetMockState, setFileDataState, resetFileDataState, setPixelatedConfigOverride, resetPixelatedConfigOverride } from '@/tests/page-mocks';
 import { headers } from 'next/headers';
 
+const mockHealthCheckResponse = vi.hoisted(() => vi.fn());
+
+vi.mock('@/app/health/route', () => ({
+	GET: () => mockHealthCheckResponse(),
+}));
+
 const routeParams: Record<string, string | undefined> = {
 	serviceArea: 'morris-plains-nj',
 	service: 'web-development',
@@ -19,6 +25,24 @@ const setNavigationSearchParams = (params: string) => {
 vi.mock('next/navigation', () => ({
 	useSearchParams: () => navigationSearchParams,
 	useParams: () => routeParams,
+}));
+
+mockHealthCheckResponse.mockResolvedValue(new Response(JSON.stringify({
+	status: 'ok',
+	release: '2026-12-11T16:00:00.000Z',
+	checks: {
+		root: { status: 'ok', statusCode: 200, contentType: 'text/html; charset=utf-8' },
+		sitemap: { status: 'ok', statusCode: 200, contentType: 'application/xml' },
+		configuration: 'ok',
+	},
+}), {
+	status: 200,
+	headers: {
+		'Cache-Control': 'private, no-store',
+		'Content-Type': 'application/json; charset=utf-8',
+		'Pragma': 'no-cache',
+		'Expires': '0',
+	},
 }));
 
 import Header from '@/app/elements/header';
@@ -109,6 +133,15 @@ describe('Site coverage', () => {
 		},
 		notFoundAssertion: () => {
 			expect(screen.getByTestId('four-oh-four')).not.toBeNull();
+		},
+		healthAssertion: async (response) => {
+			const body = await response.json();
+			expect(body.status).toBe('ok');
+			expect(body.checks.configuration).toBe('ok');
+			expect(body.checks.root.status).toBe('ok');
+			expect(body.checks.sitemap.status).toBe('ok');
+			expect(body.release).toMatch(/^\d{4}-\d{2}-\d{2}T/);
+			expect(response.headers.get('Content-Type')).toBe('application/json; charset=utf-8');
 		},
 	});
 

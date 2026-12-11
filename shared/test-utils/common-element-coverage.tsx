@@ -9,7 +9,7 @@ interface CommonElementCoverageOptions {
 	proxy: (_req: any) => any;
 	humansGET: (_req: any) => any;
 	securityGET: (_req: any) => any;
-	healthGET: () => Response;
+	healthGET: () => Response | Promise<Response>;
 	config: any;
 	setPixelatedConfigOverride: (_override: any | null | undefined) => void;
 	headersModule?: { headers: () => any };
@@ -21,6 +21,7 @@ interface CommonElementCoverageOptions {
 	headerAssertion?: () => void;
 	footerAssertion?: () => void;
 	notFoundAssertion?: () => void;
+	healthAssertion?: (response: Response) => void | Promise<void>;
 }
  
 
@@ -46,6 +47,7 @@ export function runCommonElementCoverage({
 	headerAssertion,
 	footerAssertion,
 	notFoundAssertion,
+	healthAssertion,
 }: CommonElementCoverageOptions) {
 	describe('Common element coverage', () => {
 		it('renders nav with fallback routes when config is unavailable', () => {
@@ -172,11 +174,20 @@ export function runCommonElementCoverage({
 		});
 
 		it('returns a non-cacheable health response', async () => {
-			const result = healthGET();
+			const result = await healthGET();
 			expect(result).toBeInstanceOf(Response);
 			expect(result.status).toBe(200);
-			expect(await result.text()).toBe('OK');
-			expect(result.headers.get('Content-Type')).toBe('text/plain; charset=utf-8');
+			if (healthAssertion) {
+				await healthAssertion(result);
+			} else {
+				const body = await result.json();
+				expect(body.status).toBe('ok');
+				expect(body.release).toMatch(/^\d{4}-\d{2}-\d{2}T/);
+				expect(body.checks.configuration).toBe('ok');
+				expect(body.checks.root.status).toBe('ok');
+				expect(body.checks.sitemap.status).toBe('ok');
+				expect(result.headers.get('Content-Type')).toBe('application/json; charset=utf-8');
+			}
 			expect(result.headers.get('Cache-Control')).toContain('no-store');
 			expect(result.headers.get('Pragma')).toBe('no-cache');
 			expect(result.headers.get('Expires')).toBe('0');

@@ -1,6 +1,6 @@
 {
   "name": "threemuses",
-  "version": "0.8.37",
+  "version": "0.8.38",
   "private": true,
   "description": "Pixelated starter template for Next.js, Typescript, and common configs",
   "license": "MIT",
@@ -62,5 +62,5 @@
     "webpack-dev-server": "^6.0.0"
   },
   "overrides": {},
-  "deployMarker": "2026-12-09T20:32:32.527Z"
+  "deployMarker": "2026-12-11T18:49:45.948Z"
 }

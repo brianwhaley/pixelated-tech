@@ -22,6 +22,7 @@ export function html2dom (str: string) {
 
 
 export function contrastyColor(hexColor: string) {
+	if (!/^#?(?:[\da-f]{3}|[\da-f]{6})$/i.test(hexColor)) return '#000000';
 	const cleanHex = hexColor.replace('#', '');
 	const fullHex = cleanHex.length === 3 
 		? cleanHex.split('').map(char => char + char).join('') 

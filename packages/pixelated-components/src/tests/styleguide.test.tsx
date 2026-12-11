@@ -169,6 +169,20 @@ describe('StyleGuideUI', () => {
       expect(screen.getByText(/Secondary Color/)).toBeInTheDocument();
     });
 
+    it('omits color swatches without configured values', async () => {
+      fakeConfig = {
+        ...fakeConfig,
+        visualdesign: {
+          ...fakeConfig.visualdesign,
+          'tertiary-color': undefined,
+          'accent3-color': undefined,
+        },
+      };
+      await render(<StyleGuideUI routes={nestedRoutes} />);
+      expect(screen.queryByText(/Tertiary Color/)).not.toBeInTheDocument();
+      expect(screen.queryByText(/Accent 3 Color/)).not.toBeInTheDocument();
+    });
+
     it('handles custom color variables when set', async () => {
       document.documentElement.style.setProperty('--primary-color', '#FF5733');
       document.documentElement.style.setProperty('--secondary-color', '#33FF57');

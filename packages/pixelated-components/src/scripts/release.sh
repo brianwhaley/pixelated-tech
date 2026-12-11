@@ -418,6 +418,41 @@ step_bump_version() {
     fi
 }
 
+update_workspace_deploy_marker() {
+    local workspace_dir="$1"
+    local package_json="$workspace_dir/package.json"
+    if [ ! -f "$package_json" ]; then
+        return
+    fi
+
+    node -e '
+const fs = require("fs");
+const file = process.argv[1];
+const packageJson = JSON.parse(fs.readFileSync(file, "utf8"));
+packageJson.deployMarker = new Date().toISOString();
+fs.writeFileSync(file, JSON.stringify(packageJson, null, 2) + "\n");
+' "$package_json"
+    echo "  🕒 Updated deploy marker: $package_json"
+}
+
+step_update_deploy_markers() {
+    echo ""
+    echo "🕒 Step $((STEP_COUNT++)): Update deploy markers..."
+    echo "================================================="
+
+    if [ "$CONTEXT_TYPE" = "root" ]; then
+        if [ ${#CHANGED_WORKSPACES[@]} -eq 0 ]; then
+            echo "ℹ️  No changed workspaces; skipping deploy markers"
+            return
+        fi
+        for workspace_dir in "${CHANGED_WORKSPACES[@]}"; do
+            update_workspace_deploy_marker "$MONOREPO_ROOT/$workspace_dir"
+        done
+    else
+        update_workspace_deploy_marker "$WORKSPACE_ROOT"
+    fi
+}
+
 step_encrypt_config() {
     echo ""
     echo "🔐 Step $((STEP_COUNT++)): Encrypt updated config..."
@@ -717,6 +752,7 @@ run_full_workflow() {
     else
         step_bump_version
     fi
+    step_update_deploy_markers
     step_encrypt_config
     step_commit_changes
     step_push_dev
