@@ -11,7 +11,8 @@
 		"postalCode": "07430",
 		"addressCountry": "USA"
 	},
-	"proposalType": "Web Site Build",
+	"proposalTitle": "Social Media Setup Proposal",
+	"proposalTypes": ["Build"],
 	"maintenancePackage": "",
 	"goal": 
 	[
@@ -73,12 +74,14 @@
 			"date": "October Week 2"
 		}
 	],
-	"paymentTotal": {
+	"paymentFees": [{
+		"type": "Build",
 		"amount": 750,
+		"amountNote": "One-time",
 		"isDiscounted": true,
 		"description": [
 			"Initial cost for Social Media setup and launch is $1,000.",
 			"Since Simple Day Concierge is an existing customer, the cost of the project is discounted."
 		]
-	}
+	}]
 }

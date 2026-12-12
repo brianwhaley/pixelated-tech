@@ -11,7 +11,8 @@
 		"postalCode": "29910",
 		"addressCountry": "USA"
 	},
-	"proposalType": "Monthly Maintenance",
+	"proposalTitle": "Monthly Maintenance Proposal",
+	"proposalTypes": ["Maintenance"],
 	"maintenancePackage": "PREMIUM",
 	"goal": 
 	[
@@ -97,8 +98,10 @@
 			"date": "As Needed"
 		}
 	],
-	"paymentTotal": {
+	"paymentFees": [{
+		"type": "Maintenance",
 		"amount": 400,
+		"amountNote": "Monthly",
 		"isDiscounted": true,
 		"description": [
 			"Monthly Maintenance Fee is for palmetto2step.com",
@@ -107,5 +110,5 @@
 			"Since Palmetto 2 Step remains hosted on GoDaddy, the maintenance package is discounted to remove platform and technology support costs.",
 			"Monthly digital advertising budget is outside the scope of this maintenance package and is to be determined in consultation with the client."
 		]
-	}
+	}]
 }

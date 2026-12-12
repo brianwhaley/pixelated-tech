@@ -11,7 +11,8 @@
 		"postalCode": "29910",
 		"addressCountry": "USA"
 	},
-	"proposalType": "Monthly Maintenance",
+	"proposalTitle": "Monthly Maintenance Proposal",
+	"proposalTypes": ["Maintenance"],
 	"maintenancePackage": "PREMIUM",
 	"goal": 
 	[
@@ -104,8 +105,10 @@
 			"date": "As Needed"
 		}
 	],
-	"paymentTotal": {
+	"paymentFees": [{
+		"type": "Maintenance",
 		"amount": 450,
+		"amountNote": "Monthly",
 		"isDiscounted": true,
 		"originalAmount": 600,
 		"description": [
@@ -117,5 +120,5 @@
 			"Since Palmetto 2 Step comes referred by Palmetto Epoxy, a referral discount is applied.",
 			"Monthly digital advertising budget is outside the scope of this maintenance package and is to be determined in consultation with the client."
 		]
-	}
+	}]
 }

@@ -1,6 +1,6 @@
 {
   "name": "brianwhaley",
-  "version": "2.14.26",
+  "version": "2.14.28",
   "private": true,
   "author": {
     "name": "Pixelated Technologies",
@@ -65,5 +65,5 @@
     "typescript-eslint": "^8.75.0",
     "vitest": "^5.1.2"
   },
-  "deployMarker": "2026-12-11T18:49:45.244Z"
+  "deployMarker": "2026-12-12T05:21:56.488Z"
 }

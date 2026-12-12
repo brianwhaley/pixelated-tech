@@ -1,6 +1,6 @@
 {
   "name": "AMAVA-Janitorial",
-  "version": "0.8.35",
+  "version": "0.8.36",
   "private": true,
   "description": "Pixelated starter template for Next.js, Typescript, and common configs",
   "license": "MIT",
@@ -54,5 +54,5 @@
     "vitest": "^5.1.2"
   },
   "overrides": {},
-  "deployMarker": "2026-12-11T18:49:45.205Z"
+  "deployMarker": "2026-12-12T05:21:56.463Z"
 }

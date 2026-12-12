@@ -11,7 +11,8 @@
 		"postalCode": "29910",
 		"addressCountry": "US"
 	},
-	"proposalType": "Web Site Build",
+	"proposalTitle": "Website Build Proposal",
+	"proposalTypes": ["Build"],
 	"maintenancePackage": "",
 	"goal": 
 	[
@@ -87,11 +88,13 @@
 			"date": "9/4/2026"
 		}
 	],
-	"paymentTotal": {
+	"paymentFees": [{
+		"type": "Build",
 		"amount": 2500,
+		"amountNote": "One-time",
 		"isDiscounted": true,
 		"description": [
 			"Initial base pricing for building the web site: geaconstruction.net and creating new social media accounts is $3000."
 		]
-	}
+	}]
 }

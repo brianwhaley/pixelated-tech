@@ -11,7 +11,8 @@
 		"postalCode": "29369",
 		"addressCountry": "US"
 	},
-	"proposalType": "Web Site Build",
+	"proposalTitle": "Website Build Proposal",
+	"proposalTypes": ["Build"],
 	"maintenancePackage": "",
 	"goal": [
 		"To design and build a modern, professional, and technically credible flooring and concrete-coatings web presence for MGT Pro Services."
@@ -81,15 +82,17 @@
 			"date": "December 2026 TBD"
 		}
 	],
-	"paymentTotal": {
+	"paymentFees": [{
+		"type": "Build",
 		"amount": 2500,
+		"amountNote": "One-time",
 		"isDiscounted": true,
 		"description": [
 			"Initial base pricing for the MGT Services website build is $3000.",
 			"Promotional discounted website-build price is $2500.",
 			"Initial build includes the website structure, design, content management setup, SEO foundational files, hosting configuration, and creation of new social media accounts."
 		]
-	},
+	}],
 	"paymentSchedule": {
 		"paymentScheduleType": "custom",
 		"paymentScheduleDetails": [

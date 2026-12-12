@@ -34,7 +34,8 @@ export async function GET(request: Request) {
 		return new Response(new Uint8Array(file), {
 			status: 200,
 			headers: {
-				"Cache-Control": "private, no-store, max-age=0",
+				// Cache policy is managed by customHttp.yml for deployed site responses.
+				// "Cache-Control": "private, no-store, max-age=0",
 				"Content-Disposition": `attachment; filename="${download.filename}"`,
 				"Content-Length": String(file.byteLength),
 				"Content-Type": download.contentType,

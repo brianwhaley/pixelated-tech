@@ -11,7 +11,8 @@
 		"postalCode": "29910",
 		"addressCountry": "USA"
 	},
-	"proposalType": "Web Site Build",
+	"proposalTitle": "Website Build Proposal",
+	"proposalTypes": ["Build"],
 	"maintenancePackage": "",
 	"goal": 
 	[
@@ -90,12 +91,14 @@
 			"date": "10/16/2026"
 		}
 	],
-	"paymentTotal": {
+	"paymentFees": [{
+		"type": "Build",
 		"amount": 2000,
+		"amountNote": "One-time",
 		"isDiscounted": true,
 		"description": [
 			"Initial base pricing for building the palmetto2step web site is $2,500",
 			"Discounted pricing for building and maintaining the palmetto2step web site on the GoDaddy platform"
 		]
-	}
+	}]
 }

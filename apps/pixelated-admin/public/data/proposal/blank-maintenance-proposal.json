@@ -11,7 +11,8 @@
 		"postalCode": "",
 		"addressCountry": ""
 	},
-	"proposalType": "Monthly Maintenance",
+	"proposalTitle": "Monthly Maintenance Proposal",
+	"proposalTypes": ["Maintenance"],
 	"maintenancePackage": "PREMIUM",
 	"goal": 
 	[
@@ -131,12 +132,14 @@
 			"date": "As Needed"
 		}
 	],
-	"paymentTotal": {
+	"paymentFees": [{
+		"type": "Maintenance",
 		"amount": 500,
+		"amountNote": "Monthly",
 		"isDiscounted": false,
 		"description": [
 			"Monthly Maintenance Fee is for the web site: xyz.com",
 			"The proposal is for a monthly maintenance package for xyz.com as PREMIUM."
 		]
-	}
+	}]
 }

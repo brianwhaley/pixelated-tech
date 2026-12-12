@@ -1,6 +1,6 @@
 {
   "name": "mgt-pro-services",
-  "version": "0.7.62",
+  "version": "0.7.63",
   "private": true,
   "description": "Mgt Pro Services website",
   "license": "MIT",
@@ -46,5 +46,5 @@
     "vitest": "^5.1.2"
   },
   "overrides": {},
-  "deployMarker": "2026-12-11T18:49:45.548Z"
+  "deployMarker": "2026-12-12T05:21:56.632Z"
 }

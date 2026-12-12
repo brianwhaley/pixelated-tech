@@ -1,6 +1,6 @@
 {
   "name": "palmetto-epoxy",
-  "version": "0.10.78",
+  "version": "0.10.79",
   "private": true,
   "author": {
     "name": "Pixelated Technologies",
@@ -68,5 +68,5 @@
     "webpack-dev-server": "^6.0.0"
   },
   "overrides": {},
-  "deployMarker": "2026-12-11T18:49:45.600Z"
+  "deployMarker": "2026-12-12T05:21:56.656Z"
 }

@@ -9,9 +9,9 @@ import {
   generateHumansTxt,
   createWellKnownResponse,
   createTextResponsePayload,
-} from '@/components/foundation/well-known';
-import { pixelatedComponentsVersion } from '@/version';
-import { sanitizeString } from '@/components/foundation/utilities';
+} from '../components/foundation/well-known';
+import { pixelatedComponentsVersion } from '../version';
+import { sanitizeString } from '../components/foundation/utilities';
 
 import testData from '../test/test-data';
 
@@ -107,6 +107,6 @@ describe('humanstxt (server)', () => {
     expect(first.body).toBe('hello humans');
     expect(first.etag).toBe(second.etag);
     expect(first.headers['Content-Type']).toContain('text/plain');
-    expect(first.headers['Cache-Control']).toContain('max-age=60');
+    expect(first.headers['Cache-Control']).toBeUndefined();
   });
 });

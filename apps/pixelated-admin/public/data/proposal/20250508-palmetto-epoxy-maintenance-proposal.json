@@ -11,7 +11,8 @@
     "postalCode": "",
     "addressCountry": "United States"
   },
-  "proposalType": "Monthly Maintenance",
+  "proposalTitle": "Monthly Maintenance Proposal",
+  "proposalTypes": ["Maintenance"],
   "maintenancePackage": "GROWTH",
   "goal": [
     "Keep the Palmetto Epoxy website, blog connection, lead path, content, search foundation, and security controls healthy after launch.",
@@ -38,12 +39,14 @@
     {"milestone":"Technical health, search, analytics, and conversion review","date":"Monthly"},
     {"milestone":"Calendar-based editorial and social planning","date":"Monthly"}
   ],
-  "paymentTotal": {
+  "paymentFees": [{
+    "type": "Maintenance",
     "amount": 0,
+    "amountNote": "Monthly",
     "isDiscounted": false,
     "description": [
       "The monthly fee was not verified in the available 2025-05-08 record and must be completed after package level, access, publishing volume, and client responsibilities are confirmed.",
       "Advertising spend, third-party subscriptions, hosting or domain charges, paid media production, and work outside the listed package are excluded unless approved separately."
     ]
-  }
+  }]
 }

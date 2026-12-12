@@ -11,7 +11,8 @@
 		"postalCode": "29910",
 		"addressCountry": "USA"
 	},
-	"proposalType": "Monthly Maintenance",
+	"proposalTitle": "Monthly Maintenance Proposal",
+	"proposalTypes": ["Maintenance"],
 	"maintenancePackage": "GROWTH",
 	"goal": 
 	[
@@ -110,13 +111,15 @@
 			"date": "As Needed"
 		}
 	],
-	"paymentTotal": {
+	"paymentFees": [{
+		"type": "Maintenance",
 		"amount": 300,
+		"amountNote": "Monthly",
 		"isDiscounted": true,
 		"description": [
 			"The proposal is for a monthly maintenance package for medicareinabox.org as GROWTH.",
 			"Since Medicare In A Box is a national brand, with national press coverage and national partners, the recommendation is to build a strong social media brand.",
 			"Since this proposal is a part of a package, the maintenance package has been discounted."
 		]
-	}
+	}]
 }

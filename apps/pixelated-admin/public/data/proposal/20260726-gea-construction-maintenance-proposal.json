@@ -11,7 +11,8 @@
 		"postalCode": "29910",
 		"addressCountry": "US"
 	},
-	"proposalType": "Monthly Maintenance",
+	"proposalTitle": "Monthly Maintenance Proposal",
+	"proposalTypes": ["Maintenance"],
 	"maintenancePackage": "GROWTH",
 	"goal": 
 	[
@@ -110,8 +111,10 @@
 			"date": "As Needed"
 		}
 	],
-	"paymentTotal": {
+	"paymentFees": [{
+		"type": "Maintenance",
 		"amount": 250,
+		"amountNote": "Monthly",
 		"isDiscounted": true,
 		"description": [
 			"The proposal is for a monthly maintenance package for geaconstruction.net as GROWTH.",
@@ -122,5 +125,5 @@
 
 			"Initial base pricing for GROWTH is $300."
 		]
-	}
+	}]
 }

@@ -1,16 +1,17 @@
 export const dynamic = 'force-dynamic';
 export const fetchCache = 'force-no-store';
 
-export const headers = () => [{
-	key: 'Cache-Control',
-	value: 'no-store, no-cache, max-age=0, s-maxage=0, must-revalidate',
-},{
-	key: 'Pragma',
-	value: 'no-cache',
-},{
-	key: 'Expires',
-	value: '0',
-}];
+// Cache policy is managed by customHttp.yml for deployed Admin responses.
+// export const headers = () => [{
+// 	key: 'Cache-Control',
+// 	value: 'no-store, no-cache, max-age=0, s-maxage=0, must-revalidate',
+// },{
+// 	key: 'Pragma',
+// 	value: 'no-cache',
+// },{
+// 	key: 'Expires',
+// 	value: '0',
+// }];
 
 import React from 'react';
 import { PageSection, PageSectionHeader, PageTitleHeader, Table } from '@pixelated-tech/components';

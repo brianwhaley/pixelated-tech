@@ -11,7 +11,8 @@
 		"postalCode": "29369",
 		"addressCountry": "US"
 	},
-	"proposalType": "Monthly Maintenance",
+	"proposalTitle": "Monthly Maintenance Proposal",
+	"proposalTypes": ["Maintenance"],
 	"maintenancePackage": "PREMIUM",
 	"goal": [
 		"To keep MGT Pro Services web site healthy, engaging, and updated with regular maintenance and updates."
@@ -129,8 +130,10 @@
 			"date": "As Needed"
 		}
 	],
-	"paymentTotal": {
+	"paymentFees": [{
+		"type": "Maintenance",
 		"amount": 450,
+		"amountNote": "Monthly",
 		"isDiscounted": true,
 		"description": [
 			"Monthly Maintenance Fee is for the web site: mgtservices.com",
@@ -138,5 +141,5 @@
 			"Initial monthly base pricing for PREMIUM is $500.",
 			"Promotional discounted PREMIUM maintenance price is $450 per month."
 		]
-	}
+	}]
 }

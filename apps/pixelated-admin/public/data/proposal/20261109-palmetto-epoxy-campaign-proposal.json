@@ -11,7 +11,8 @@
     "postalCode": "29909",
     "addressCountry": "United States"
   },
-  "proposalType": "Web Site Build",
+  "proposalTitle": "Marketing Campaign Proposal",
+  "proposalTypes": ["Build"],
   "maintenancePackage": "",
   "goal": [
     "Build and launch an advertising campaign for Palmetto Epoxy targeting the residents of Sun City West.",
@@ -58,8 +59,10 @@
     {"milestone":"Launch Facebook Ad Campaign","date":"11/20/2026"},
     {"milestone":"Launch Email Campaign","date":"12/4/2026"}
   ],
-  "paymentTotal": {
+  "paymentFees": [{
+    "type": "Build",
     "amount": 750,
+    "amountNote": "One-time",
     "isDiscounted": false,
     "description": [
       "Mailing list creation: $200",
@@ -68,7 +71,7 @@
       "Targeted email campaign: $100",
       "Facebook ad campaign: $0"
     ]
-  },
+  }],
   "paymentSchedule": {
     "paymentScheduleType": "custom",
     "paymentScheduleDetails": [

@@ -11,7 +11,8 @@
 		"postalCode": "29910",
 		"addressCountry": "USA"
 	},
-	"proposalType": "Web Site Build",
+	"proposalTitle": "Website Build Proposal",
+	"proposalTypes": ["Build"],
 	"maintenancePackage": "",
 	"goal": 
 	[
@@ -94,8 +95,10 @@
 			"date": "10/30/2026"
 		}
 	],
-	"paymentTotal": {
+	"paymentFees": [{
+		"type": "Build",
 		"amount": 4000,
+		"amountNote": "One-time",
 		"isDiscounted": true,
 		"description": [
 			"Initial base pricing for building the web site: simplystatedwb.com and creating new social media accounts is $5000.",
@@ -103,5 +106,5 @@
 			"Pricing for simplystatedwb.com is based upon a much larger site, with more complexity including e-commerce integration with Shopify.",
 			"Discounting is applied based on building for both medicareinabox.org and simplystatedwb.com."
 		]
-	}
+	}]
 }

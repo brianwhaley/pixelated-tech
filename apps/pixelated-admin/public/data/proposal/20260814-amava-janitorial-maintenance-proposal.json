@@ -11,7 +11,8 @@
 		"postalCode": "07430",
 		"addressCountry": "US"
 	},
-	"proposalType": "Monthly Maintenance",
+	"proposalTitle": "Monthly Maintenance Proposal",
+	"proposalTypes": ["Maintenance"],
 	"maintenancePackage": "GROWTH",
 	"goal": 
 	[
@@ -119,8 +120,10 @@
 			"date": "As Needed"
 		}
 	],
-	"paymentTotal": {
+	"paymentFees": [{
+		"type": "Maintenance",
 		"amount": 250,
+		"amountNote": "Monthly",
 		"isDiscounted": true,
 		"description": [
 			"Monthly Maintenance Fee is for amavajanitorial.com",
@@ -131,5 +134,5 @@
 
 			"Initial monthly base pricing for GROWTH is $300."
 		]
-	}
+	}]
 }

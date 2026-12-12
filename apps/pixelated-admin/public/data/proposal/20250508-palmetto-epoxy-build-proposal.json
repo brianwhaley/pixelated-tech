@@ -11,7 +11,8 @@
     "postalCode": "",
     "addressCountry": "United States"
   },
-  "proposalType": "Web Site Build",
+  "proposalTitle": "Website Build Proposal",
+  "proposalTypes": ["Build"],
   "maintenancePackage": "",
   "goal": [
     "Create a clear, trustworthy, conversion-focused web presence for Palmetto Epoxy's residential and commercial surface-coating services.",
@@ -56,12 +57,14 @@
     {"milestone":"Client review, accessibility, SEO, form, and performance QA","date":"Week 5"},
     {"milestone":"Launch, verification, and handoff","date":"Week 6"}
   ],
-  "paymentTotal": {
+  "paymentFees": [{
+    "type": "Build",
     "amount": 0,
+    "amountNote": "One-time",
     "isDiscounted": false,
     "description": [
       "Project pricing was not verified in the available 2025-05-08 record and must be completed after scope, content, integrations, and client responsibilities are confirmed.",
       "External hosting, domain, premium software, advertising, photography, and third-party service costs are excluded unless explicitly listed in an approved statement of work."
     ]
-  }
+  }]
 }

@@ -29,7 +29,8 @@ export function createTextResponsePayload(body: string) {
 	const etag = crypto.createHash('sha1').update(body).digest('hex');
 	const headers = {
 		'Content-Type': 'text/plain; charset=utf-8',
-		'Cache-Control': 'public, max-age=60, stale-while-revalidate=3600',
+		// Cache policy is managed by customHttp.yml for deployed site responses.
+		// 'Cache-Control': 'public, max-age=60, stale-while-revalidate=3600',
 		ETag: etag,
 	} as Record<string, string>;
 	return { body, etag, headers };

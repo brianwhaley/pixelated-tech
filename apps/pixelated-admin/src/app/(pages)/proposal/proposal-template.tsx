@@ -6,10 +6,11 @@ import { useAdminFileData } from '@pixelated-tech/components/adminclient';
 import { SmartImage } from '@pixelated-tech/components';
 import './proposal.css';
 
-type ProposalType = 'Monthly Maintenance' | 'Web Site Build' | 'Security System Installation';
+type ProposalType = 'Build' | 'Maintenance' | 'Security System Installation' | 'Other';
 
 type ProposalData = {
-	proposalType: ProposalType;
+	proposalTitle: string;
+	proposalTypes: ProposalType[];
     maintenancePackage?: 'ESSENTIAL' | 'GROWTH' | 'PREMIUM';
 	date: string;
 	companyName: string;
@@ -28,12 +29,14 @@ type ProposalData = {
 	features: { feature: string; description: string[] }[];
 	milestones: { date: string; milestone: string }[];
 	startDate?: string;
-	paymentTotal: { 
-        amount: number; 
-        isDiscounted?: boolean;
-        originalAmount?: number;
-        description: string[] 
-    };
+	paymentFees: {
+		type: ProposalType;
+		amount: number;
+		amountNote?: string;
+		isDiscounted?: boolean;
+		originalAmount?: number;
+		description: string[];
+	}[];
 	paymentSchedule?: {
 		paymentScheduleType: 'milestone' | 'custom';
 		paymentScheduleDetails?: string[];
@@ -125,7 +128,7 @@ function Proposal(props: { proposal: ProposalData }) {
 						title="Pixelated Technologies"
 						aboveFold={true}
 					/>
-					<h1>Proposal - {proposal.proposalType}</h1>
+					<h1>Proposal - {proposal.proposalTitle}</h1>
 					<br />
 					<p>{new Date(proposal.date).toLocaleDateString()}</p>
 					<br />
@@ -178,7 +181,7 @@ function Proposal(props: { proposal: ProposalData }) {
 									))}</ul></td>
 								</tr>
 							))}
-							{proposal.proposalType == "Monthly Maintenance" && (
+							{proposal.proposalTypes.includes('Maintenance') && (
 								<tr>
 									<td colSpan={2} style={{ fontSize: '0.9rem', fontWeight: 'bold', fontStyle: 'italic' }}>Note:
 										<ul>
@@ -205,45 +208,44 @@ function Proposal(props: { proposal: ProposalData }) {
 
 			<PageSection id="proposal-payment-section" className="no-break" columns={1} maxWidth="1024px">
 				<h2>{sectionCounter+=1}. PAYMENT TERMS</h2>
-				<h3>Total Fee: 
-					${proposal.paymentTotal.amount.toLocaleString()}{proposal.proposalType == "Monthly Maintenance" && " monthly"}{proposal.paymentTotal.isDiscounted && (typeof proposal.paymentTotal.originalAmount === 'number' ? ` (Discounted from $${proposal.paymentTotal.originalAmount.toLocaleString()}; save $${(proposal.paymentTotal.originalAmount - proposal.paymentTotal.amount).toLocaleString()})` : " (Discounted)")}
-				</h3>
-				<ul>
-					{proposal.paymentTotal.description.map((desc: string, index: number) => (
-						<li key={index}>{desc}</li>
-					))}
-				</ul>
+				{proposal.paymentFees.map((fee, index) => (
+					<div key={index}>
+						<h3>{fee.type}: ${fee.amount.toLocaleString()}{fee.amountNote && ` (${fee.amountNote})`}{fee.isDiscounted && (typeof fee.originalAmount === 'number' ? ` (Discounted from $${fee.originalAmount.toLocaleString()}; save $${(fee.originalAmount - fee.amount).toLocaleString()})` : ' (Discounted)')}</h3>
+						<ul>
+							{fee.description.map((desc: string, descriptionIndex: number) => (
+								<li key={descriptionIndex}>{desc}</li>
+							))}
+						</ul>
+					</div>
+				))}
 				<h3>Payment Schedule:</h3>
 				<ul>
-					{proposal.proposalType == "Web Site Build" && (
+					{paymentScheduleType == 'custom' ? (
+						proposal.paymentSchedule?.paymentScheduleDetails?.map((detail, index) => (
+							<li key={index}>{detail}</li>
+						))
+					) : (
 						<>
-							{paymentScheduleType == 'custom' ? (
-								proposal.paymentSchedule?.paymentScheduleDetails?.map((detail, index) => (
-									<li key={index}>{detail}</li>
-								))
-							) : (
+							{proposal.proposalTypes.includes('Build') && (
 								<>
 									<li>Initial Deposit: {(initialDeposit * 100).toFixed(0)}% due upon signing.</li>
 									<li>Additional payments of {(milestonePayment * 100).toFixed(0)}% due on completions of each Milestone.</li>
 									<li>The final Milestone payments will be {(lastMilestonePayment * 100).toFixed(0)}%, due on completions of the final Milestone.</li>
 								</>
 							)}
-							<li>Invoices for {proposal.proposalType} will be issued upon completion for services rendered. </li>
-							<li>Payment is due within 5 business days of the receipt of invoice.</li>
+							{proposal.proposalTypes.includes('Maintenance') && (
+								<li>Invoices for maintenance services will be issued on the first business day of each month for services rendered during the preceding month.</li>
+							)}
+							{proposal.proposalTypes.includes('Security System Installation') && (
+								<>
+									<li>Initial Deposit: Payment for all hardware, software, and materials is due upon signing.</li>
+									<li>Payment for installation is due immediately upon completion.</li>
+								</>
+							)}
 						</>
 					)}
-					{proposal.proposalType == "Monthly Maintenance" && (
-						<>
-							<li>Invoices for {proposal.proposalType} will be issued on the first business day of each month for services rendered during the preceding month. </li>
-							<li>Payment is due within 5 business days of the receipt of invoice.</li>
-						</>
-					)}
-					{proposal.proposalType == "Security System Installation" && (
-						<>
-							<li>Initial Deposit: Payment for all hardware, software, and materials is due upon signing.</li>
-							<li>Payment for installation is due immediately upon completion.</li>
-						</>
-					)}
+					<li>Payment is due according to the billing terms listed for each fee.</li>
+					<li>Payment is due within 5 business days of the receipt of invoice.</li>
 					<>
 						<li>In the event of default, Client responsible for all collection costs and attorney fees.</li>
 						<li>Payments requested to be made via Zelle.  Account information is brian@pixelated.tech or 973-710-8008.</li>
@@ -254,7 +256,7 @@ function Proposal(props: { proposal: ProposalData }) {
 			<PageSection id="proposal-revisions-section" className="no-break" columns={1} maxWidth="1024px">
 				<h2>{sectionCounter+=1}. REVISIONS & CHANGES</h2>
 				<ul>
-					{proposal.proposalType != "Security System Installation" && (
+					{!proposal.proposalTypes.includes('Security System Installation') && (
 						<li>Client is entitled to two rounds of revisions per milestone.</li>
 					)}
 					<li>Additional changes outside scope billed at $100/hour.</li>
@@ -262,13 +264,13 @@ function Proposal(props: { proposal: ProposalData }) {
 			</PageSection>
 
 			<PageSection id="proposal-ownership-section" className="no-break" columns={1} maxWidth="1024px">
-				{proposal.proposalType != "Security System Installation" && (
+				{!proposal.proposalTypes.includes('Security System Installation') && (
 					<>
 						<h2>{sectionCounter += 1}. OWNERSHIP, COPYRIGHT & CLIENT COOPERATION</h2>
 						<p>Upon full payment, Client owns final website, domain, email addresses, content, and code.  Developer retains rights to pre-existing tools and component libraries.  Client responsible for providing necessary materials and content to build the website (e.g. company logo, contact information, social media profiles, testimonials, product/service descriptions, staff profiles, customer lists, etc.) within two weeks of request.  Client shall approve development version of the site before going live (including design, information architecture, and content).</p>
 					</>
 				)}
-				{proposal.proposalType == "Security System Installation" && (
+				{proposal.proposalTypes.includes('Security System Installation') && (
 					<>
 						<h2>{sectionCounter += 1}. OWNERSHIP, COPYRIGHT & CLIENT COOPERATION</h2>
 						<p>Upon full payment, Client owns hardware, software, materials, and related documentation. All hardware, software, and materials will be installed on Client premises and Client devices. Client is responsible for providing necessary access, information, and cooperation to facilitate the installation and operation of the security system.  Installer retains rights to pre-existing tools and custom software used for the installation.  Installer is responsible for any issues related to installation within the first 30 days from the date of install. </p>

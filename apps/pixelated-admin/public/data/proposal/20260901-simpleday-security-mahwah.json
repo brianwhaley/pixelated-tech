@@ -11,7 +11,8 @@
 		"postalCode": "07430",
 		"addressCountry": "USA"
 	},
-	"proposalType": "Security System Installation",
+	"proposalTitle": "Security System Installation Proposal",
+	"proposalTypes": ["Security System Installation"],
 	"maintenancePackage": "",
 	"goal": 
 	[
@@ -94,13 +95,15 @@
 			"date": "October Week 3"
 		}
 	],
-	"paymentTotal": {
+	"paymentFees": [{
+		"type": "Security System Installation",
 		"amount": 2784.87,
+		"amountNote": "One-time",
 		"isDiscounted": false,
 		"description": [
 			"Cost for security system equipment is $1,584.87.",
 			"Cost for Security System setup and installation is $1,200.",
 			"Grand Total: $2,784.87"
 		]
-	}
+	}]
 }

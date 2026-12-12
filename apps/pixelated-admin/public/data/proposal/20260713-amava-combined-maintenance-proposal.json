@@ -11,7 +11,8 @@
 		"postalCode": "07430",
 		"addressCountry": "US"
 	},
-	"proposalType": "Monthly Maintenance",
+	"proposalTitle": "Monthly Maintenance Proposal",
+	"proposalTypes": ["Maintenance"],
 	"maintenancePackage": "GROWTH",
 	"goal": 
 	[
@@ -120,8 +121,10 @@
 			"date": "As Needed"
 		}
 	],
-	"paymentTotal": {
+	"paymentFees": [{
+		"type": "Maintenance",
 		"amount": 700,
+		"amountNote": "Monthly",
 		"isDiscounted": true,
 		"description": [
 			"Monthly Maintenance Fee is for two web sites: amavajanitorial.com and amavaflooring.com",
@@ -132,5 +135,5 @@
 
 			"Initial base pricing for GROWTH is $300 and PREMIUM is $500, for a total estimate of $800."
 		]
-	}
+	}]
 }

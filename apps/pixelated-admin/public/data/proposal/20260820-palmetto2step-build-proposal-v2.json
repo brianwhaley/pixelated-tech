@@ -11,7 +11,8 @@
 		"postalCode": "29910",
 		"addressCountry": "USA"
 	},
-	"proposalType": "Web Site Build",
+	"proposalTitle": "Website Build Proposal",
+	"proposalTypes": ["Build"],
 	"maintenancePackage": "",
 	"goal": 
 	[
@@ -73,11 +74,13 @@
 			"date": "10/16/2026"
 		}
 	],
-	"paymentTotal": {
+	"paymentFees": [{
+		"type": "Build",
 		"amount": 500,
+		"amountNote": "One-time",
 		"isDiscounted": true,
 		"description": [
 			"Pricing focused on marketing aspects of the palmetto2step web site on the GoDaddy platform"
 		]
-	}
+	}]
 }

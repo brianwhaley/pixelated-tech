@@ -1,6 +1,6 @@
 {
   "name": "gea-construction",
-  "version": "0.7.68",
+  "version": "0.7.69",
   "private": true,
   "description": "Pixelated starter template for Next.js, Typescript, and common configs",
   "license": "MIT",
@@ -57,5 +57,5 @@
     "vitest": "^5.1.2"
   },
   "overrides": {},
-  "deployMarker": "2026-12-11T18:49:45.278Z"
+  "deployMarker": "2026-12-12T05:21:56.513Z"
 }

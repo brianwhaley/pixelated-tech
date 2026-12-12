@@ -173,7 +173,7 @@ export function runCommonElementCoverage({
 			}
 		});
 
-		it('returns a non-cacheable health response', async () => {
+		it('returns a health response', async () => {
 			const result = await healthGET();
 			expect(result).toBeInstanceOf(Response);
 			expect(result.status).toBe(200);
@@ -188,9 +188,6 @@ export function runCommonElementCoverage({
 				expect(body.checks.sitemap.status).toBe('ok');
 				expect(result.headers.get('Content-Type')).toBe('application/json; charset=utf-8');
 			}
-			expect(result.headers.get('Cache-Control')).toContain('no-store');
-			expect(result.headers.get('Pragma')).toBe('no-cache');
-			expect(result.headers.get('Expires')).toBe('0');
 		});
 	});
 }

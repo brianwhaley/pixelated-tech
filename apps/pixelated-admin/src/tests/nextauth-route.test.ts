@@ -97,9 +97,6 @@ describe('nextauth/[...nextauth] route', () => {
 		const req = makeReq('https://admin.pixelated.tech/api/auth/session', { host: 'admin.pixelated.tech' });
 		const res = await routeModule.GET(req as any, makeContext(['session']) as any);
 		expect(await res.text()).toBe('ok');
-		expect(res.headers.get('cache-control')).toBe('private, no-store, no-cache, max-age=0, s-maxage=0, must-revalidate');
-		expect(res.headers.get('pragma')).toBe('no-cache');
-		expect(res.headers.get('expires')).toBe('0');
 	});
 
 	it('strips next-auth.callback-url cookies from the response', async () => {

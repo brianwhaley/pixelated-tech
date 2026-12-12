@@ -30,7 +30,6 @@ describe("ARC download route", () => {
 		const response = await GET(new Request(`https://www.example.com/supermarketshenanigans/arc/download?token=${token}`));
 
 		expect(response.status).toBe(200);
-		expect(response.headers.get("Cache-Control")).toBe("private, no-store, max-age=0");
 		expect(response.headers.get("Content-Type")).toBe("application/epub+zip");
 		expect(response.headers.get("Content-Disposition")).toContain("Supermarket Shenanigans v1.04 550x850.epub");
 		expect((await response.arrayBuffer()).byteLength).toBeGreaterThan(0);

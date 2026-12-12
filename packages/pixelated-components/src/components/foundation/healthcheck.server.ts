@@ -23,10 +23,11 @@ interface HealthCheckPayload {
 }
 
 const HEALTH_HEADERS = {
-	'Cache-Control': 'private, no-store, no-cache, max-age=0, s-maxage=0, must-revalidate',
+	// Cache policy is managed by customHttp.yml for deployed site responses.
+	// 'Cache-Control': 'private, no-store, no-cache, max-age=0, s-maxage=0, must-revalidate',
 	'Content-Type': 'application/json; charset=utf-8',
-	'Pragma': 'no-cache',
-	'Expires': '0',
+	// 'Pragma': 'no-cache',
+	// 'Expires': '0',
 };
 
 async function checkEndpoint(url: string, expectedContentType: string): Promise<HealthCheckResult> {

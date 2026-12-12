@@ -49,9 +49,12 @@ function redirect(request: Request, path: string, params?: Record<string, string
 	const url = new URL(path, getOriginFromHeaders(request.headers) || request.url);
 	for (const [key, value] of Object.entries(params || {})) url.searchParams.set(key, value);
 	const response = NextResponse.redirect(url, 303);
-	response.headers.set('Cache-Control', 'private, no-store, no-cache, max-age=0, s-maxage=0, must-revalidate');
-	response.headers.set('Pragma', 'no-cache');
-	response.headers.set('Expires', '0');
+	// Cache policy is managed by customHttp.yml for deployed site responses.
+	// The current Amava consumer is covered by its /timesheets/* rules; other
+	// consumers must configure equivalent deployment-level rules for their route.
+	// response.headers.set('Cache-Control', 'private, no-store, no-cache, max-age=0, s-maxage=0, must-revalidate');
+	// response.headers.set('Pragma', 'no-cache');
+	// response.headers.set('Expires', '0');
 	return response;
 }
 

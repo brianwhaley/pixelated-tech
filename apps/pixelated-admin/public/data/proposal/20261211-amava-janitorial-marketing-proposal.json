@@ -11,7 +11,8 @@
 		"postalCode": "07430",
 		"addressCountry": "US"
 	},
-	"proposalType": "Web Site Build",
+	"proposalTitle": "AMAVA Janitorial Marketing Proposal",
+	"proposalTypes": ["Build", "Maintenance"],
 	"maintenancePackage": "",
 	"goal": [
 		"To provide a defined set of marketing-support activities for AMAVA Janitorial Services.",
@@ -33,29 +34,25 @@
 			"description": [
 				"Create or claim the Google Business Profile account, subject to Google's verification requirements",
 				"Complete the business profile with approved company information, service categories, service areas, hours, contact details, website link, and business description",
-				"Add approved service descriptions, images, and initial profile content",
-				"Client is responsible for providing accurate business information, approved images, access, and any required verification materials"
+				"Add approved service descriptions, images, and initial profile content"
 			]
 		},
 		{
 			"feature": "Review Management Program",
 			"description": [
 				"Organize and prepare AMAVA's existing customer list for review outreach",
-				"Create a customer review-request process using approved email or other approved outreach channels",
-				"Provide review-request messaging and timing recommendations",
-				"Monitor newly submitted reviews on supported business profiles and identify reviews requiring a response",
-				"Prepare or recommend professional responses to customer reviews for client approval",
-				"Review outreach will request honest customer feedback and will not promise, require, or incentivize positive reviews",
-				"Client is responsible for confirming that the customer list may be used for marketing communications and for supplying current customer information"
+				"Create a customer review-request process using email outreach channels",
+				"Provide review request messaging and timing recommendations",
+				"Monitor newly submitted reviews on supported business profiles.  Prepare or recommend professional responses to customer reviews",
+				"Review outreach will request honest customer feedback and will not promise, require, or incentivize positive reviews"
 			]
 		},
 		{
 			"feature": "Business Directory Listings (Citation Management)",
 			"description": [
-				"Create or update approximately 30 - 35 relevant business-directory listings",
+				"Create or update approximately 30 - 35 relevant business-directory listings across various online directories",
 				"Maintain consistent AMAVA business name, address, phone number, website, service descriptions, hours, and service areas",
-				"Directory inclusion, editorial approval, link attributes, ranking value, and referral traffic are controlled by each directory and cannot be guaranteed",
-				"Client is responsible for confirming the approved business information, service areas, directory access, and any required verification materials"
+				"Ensure that all listings are accurate, up-to-date, and reflect AMAVA's approved business information"
 			]
 		},
 		{
@@ -66,23 +63,19 @@
 				"Distribute the release to relevant local, regional, and national media outlets",
 				"Use the announcement to create a newsworthy opportunity for AMAVA to receive local or industry coverage",
 				"Add the published press-release link to the AMAVA website when available",
-				"The announcement may support awareness of AMAVA's updated online presence and create an opportunity for referral traffic or media interest",
-				"Publication, media coverage, backlinks, referral traffic, and responses from journalists or organizations depend on editorial decisions and are not guaranteed",
-				"Client is responsible for approving the release, supplying accurate launch details and approved images, and confirming any claims before distribution"
+				"The announcement may support awareness of AMAVA's updated online presence and create an opportunity for referral traffic or media interest"
 			]
 		},
 		{
 			"feature": "Facebook Advertising Campaign",
 			"description": [
-				"Set up Facebook advertising for three commercial audience tiers",
+				"Set up Facebook advertising for commercial audience tiers:",
 				"Tier 1 - Business owners, corporate decision-makers, and commercial-space tenants or occupants",
 				"Tier 2 - Property managers, facility managers, HOAs, condominium associations, and commercial building owners",
-				"Tier 3 - Commercial real estate agents, brokers, general contractors, and developers",
-				"Prepare campaign messaging and audience targeting for each tier",
-				"Use geographic targeting based on AMAVA's approved service areas",
-				"Recommended advertising budget is $300 per month, allocated at $100 per month for each audience tier",
-				"Facebook advertising spend is separate from the marketing-program service fee and is paid by the client directly or funded in advance as agreed",
-				"Advertising performance is affected by audience size, creative, competition, platform delivery, geography, and budget; results are not guaranteed"
+				"( Future advertising may include Tier 3 - Commercial real estate agents, brokers, general contractors, and developers )",
+				"Prepare campaign messaging and audience / geography targeting",
+				"Recommended advertising budget is $200 per month ($100 per month for audience Tier 1 and Tier 2).  For greater reach and impact, consider expanding to Tier 3 or additional advertising budget based onperformance and results.",
+				"Facebook advertising spend is separate from the marketing-program service fee and is paid by the client directly or funded in advance as agreed in writing."
 			]
 		},
 		{
@@ -90,7 +83,7 @@
 			"description": [
 				"Organize and prepare AMAVA's existing prospect list for a targeted email campaign",
 				"Develop an initial campaign message focused on AMAVA's commercial janitorial, facility maintenance, floor care, specialty cleaning, and related services",
-				"Segment prospects where practical by business type, service area, or potential service need",
+				"Segment prospects where practical by business type, service area, potential service need, and / or similar tiered structure to Facebook audience tiers",
 				"Prepare approved campaign communications for use through an agreed email marketing platform",
 				"Client is responsible for confirming permission and lawful use of the prospect list and approving campaign content before sending"
 			]
@@ -125,22 +118,48 @@
 			"date": "February / March 2027"
 		}
 	],
-	"paymentTotal": {
-		"amount": 500,
-		"isDiscounted": false,
-		"description": [
-			"Google Business Profile setup is included in your current maintenance package.",
-			"Recommend review management, facebook campaign management, new prospect list generation, and email marketing campaign as a custom maintenance package at the PREMIER package tier",
-			"Citation Management and Press Release distribution are a one time cost of $500",
-			"Recommended Facebook advertising spend is $300 per month, allocated as $100 per month for each of the three audience tiers.  Facebook advertising spend is separate from monthly maintenance fees and are the responsibility of the client unless otherwise agreed in writing.",
-			"The proposal amount does not include the increase in monthly maintenance fees."
-		]
-	},
+	"paymentFees": [
+		{
+			"type": "Build",
+			"amount": 500,
+			"amountNote": "One-time",
+			"isDiscounted": false,
+			"description": [
+				"Google Business Profile setup and optimization",
+				"Business-directory listing creation and updates",
+				"Press release preparation and distribution"
+			]
+		},
+		{
+			"type": "Maintenance",
+			"amount": 200,
+			"amountNote": "Addition to current monthly fee",
+			"isDiscounted": false,
+			"description": [
+				"Monthly Maintenance would now include Review Management, Facebook Campaign support, Prospect List Generation, and Email Marketing Support",
+				"This is an increase to the monthly fee outlined in the existing maintenance agreement."
+			]
+		},
+		{
+			"type": "Other",
+			"amount": 200,
+			"amountNote": "Recommended monthly advertising budget",
+			"isDiscounted": false,
+			"description": [
+				"Recommended allocation is $100 per month for each of the recommended audience tiers:",
+				"Tier 1 - Business owners, corporate decision-makers, and commercial-space tenants or occupants",
+				"Tier 2 - Property managers, facility managers, HOAs, condominium associations, and commercial building owners",
+				"( This can be increased or decreased based on performance and results. )",
+				"This budget is paid by AMAVA and is separate from Pixelated Technologies service fees."
+			]
+		}
+	],
 	"paymentSchedule": {
 		"paymentScheduleType": "custom",
 		"paymentScheduleDetails": [
-			"100% payment is due upon completion of the Citation Management and Press Release distribution.",
-			"Review Management, Facebook campaign management, new prospect list generation, and email marketing campaign will be managed monthly as part of the custom PREMIER level maintenance package."
+			"Build fees are due upon completion of the business-directory listing work and press release distribution.",
+			"Maintenance fees are invoiced monthly as an additional fee to the existing maintenance agreement.",
+			"Facebook advertising funds are paid directly by AMAVA or funded in advance as agreed."
 		]
 	}
 }

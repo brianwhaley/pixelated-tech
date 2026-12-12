@@ -62,9 +62,10 @@ export async function GET(req: NextRequest, context: AuthRouteContext) {
 		if (name.toLowerCase() === 'set-cookie' && value.includes('next-auth.callback-url')) continue;
 		responseHeaders.append(name, value);
 	}
-	responseHeaders.set('Cache-Control', 'private, no-store, no-cache, max-age=0, s-maxage=0, must-revalidate');
-	responseHeaders.set('Pragma', 'no-cache');
-	responseHeaders.set('Expires', '0');
+	// Cache policy is managed by customHttp.yml for deployed Admin responses.
+	// responseHeaders.set('Cache-Control', 'private, no-store, no-cache, max-age=0, s-maxage=0, must-revalidate');
+	// responseHeaders.set('Pragma', 'no-cache');
+	// responseHeaders.set('Expires', '0');
 
 	if (callbackUrl) {
 		const location = responseHeaders.get('location') ?? responseHeaders.get('Location');

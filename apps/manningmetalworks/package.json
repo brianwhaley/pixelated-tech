@@ -1,6 +1,6 @@
 {
   "name": "manningmetalworks",
-  "version": "0.7.56",
+  "version": "0.7.57",
   "private": true,
   "description": "Manning Metalworks - A custom metal fabrication company specializing in high-quality craftsmanship and personalized service.",
   "license": "MIT",
@@ -53,5 +53,5 @@
     "vitest": "^5.1.2"
   },
   "overrides": {},
-  "deployMarker": "2026-12-11T18:49:45.414Z"
+  "deployMarker": "2026-12-12T05:21:56.584Z"
 }

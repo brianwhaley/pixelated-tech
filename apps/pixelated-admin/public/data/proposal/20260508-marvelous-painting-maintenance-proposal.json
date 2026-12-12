@@ -11,7 +11,8 @@
     "postalCode": "07920",
     "addressCountry": "US"
   },
-  "proposalType": "Monthly Maintenance",
+  "proposalTitle": "Monthly Maintenance Proposal",
+  "proposalTypes": ["Maintenance"],
   "maintenancePackage": "PREMIUM",
   "goal": [
     "Keep the website healthy, engaging, and updated."
@@ -137,8 +138,10 @@
       "date": "Monthly"
     }
   ],
-  "paymentTotal": {
+  "paymentFees": [{
+    "type": "Maintenance",
     "amount": 500,
+    "amountNote": "Monthly",
     "isDiscounted": false,
     "description": [
       "Monthly PREMIUM maintenance fee is $500.",
@@ -146,5 +149,5 @@
       "Full and final payment is due within 5 business days of the end of each month and receipt of invoice.",
       "In the event of default, Client is responsible for all collection costs and attorney fees."
     ]
-  }
+  }]
 }
