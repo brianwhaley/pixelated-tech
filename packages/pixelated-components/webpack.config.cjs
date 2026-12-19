@@ -26,7 +26,14 @@ const clientEntries = makeEntries('./src/components/**/*.{js,jsx,ts,tsx}');
 const serverEntries = makeEntries('./src/components/**/*.{ts,tsx}');
 
 const baseModuleRules = [
-  { test: /\.tsx?$/, use: 'ts-loader', exclude: /node_modules/ },
+  {
+    test: /\.tsx?$/,
+    use: {
+      loader: 'ts-loader',
+      options: { compiler: '@typescript/native' },
+    },
+    exclude: /node_modules/,
+  },
   { test: /\.(js|jsx)$/, exclude: /node_modules/, use: { loader: 'babel-loader', options: { presets: ['@babel/preset-env','@babel/preset-react'] } } }
 ];
 
