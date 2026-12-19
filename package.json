@@ -35,6 +35,7 @@
     "next": "^16.2.6",
     "next-auth": "^4.24.14",
     "react": "^19.2.7",
+    "typescript": "6.0.2",
     "typescript-eslint": "^8.60.0"
   },
   "devDependencies": {
@@ -49,6 +50,7 @@
     "@types/testing-library__react": "^10.0.1",
     "@typescript-eslint/eslint-plugin": "^8.60.0",
     "@typescript-eslint/parser": "^8.60.0",
+    "@typescript/native": "npm:typescript@^7.1.2",
     "@vitejs/plugin-react": "^6.0.1",
     "@vitest/coverage-v8": "^4.1.9",
     "@vitest/ui": "^4.1.9",

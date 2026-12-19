@@ -1,6 +1,6 @@
 {
   "name": "brianwhaley",
-  "version": "2.14.31",
+  "version": "2.14.32",
   "private": true,
   "author": {
     "name": "Pixelated Technologies",
@@ -62,9 +62,9 @@
     "sass": "^2.2.0",
     "sass-loader": "^17.0.0",
     "style-loader": "^4.0.0",
-    "typescript": "6.0.2",
+    "typescript": "^7.1.2",
     "typescript-eslint": "^8.76.0",
     "vitest": "^5.1.2"
   },
-  "deployMarker": "2026-12-19T14:31:43.434Z"
+  "deployMarker": "2026-12-19T19:34:05.421Z"
 }

@@ -7,6 +7,14 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 export default [
 	...getBaseESLintConfig(__dirname),
 	{
+		files: ["**/*.{js,mjs,cjs}"],
+		languageOptions: {
+			parserOptions: {
+				projectService: false,
+			},
+		},
+	},
+	{
 		files: ["*.{js,mjs,cjs}"],
 		rules: {
 			"pixelated/enforce-single-h1": "off",

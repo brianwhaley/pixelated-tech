@@ -24,7 +24,8 @@ export function getBaseESLintConfig(__dirname) {
 				"dist/**",
 				"node_modules/**",
 				"next-env.d.ts",
-				"src/scripts/**",
+				"**/eslint.config.*",
+				"**/scripts/**",
 			],
 		},
 		{
@@ -40,6 +41,9 @@ export function getBaseESLintConfig(__dirname) {
 					sourceType: "module",
 					jsx: true,
 					tsconfigRootDir: __dirname,
+					projectService: {
+						EXPERIMENTAL_backend: "tsgo",
+					},
 				},
 			},
 			plugins: {
@@ -60,7 +64,7 @@ export function getBaseESLintConfig(__dirname) {
 				"@next/next/no-html-link-for-pages": "off",
 				"@typescript-eslint/no-explicit-any": "off",
 				"no-unused-vars": "off",
-				"@typescript-eslint/no-unused-vars": ["error", { "argsIgnorePattern": "^_" }],
+				"@typescript-eslint/no-unused-vars": ["error", { "argsIgnorePattern": "^_", "varsIgnorePattern": "^(React|ReactDOM)$" }],
 				...pixelatedPlugin.configs.recommended.rules,
 				"pixelated/no-secret-literals": "error",
 				"pixelated/prop-types-inferprops": "warn",

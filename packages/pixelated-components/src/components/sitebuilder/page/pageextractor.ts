@@ -1,5 +1,4 @@
-
-import ts from 'typescript';
+import { parse } from '@babel/parser';
 
 export interface ComponentData {
 	component: string;
@@ -16,55 +15,60 @@ export interface PageData {
  * Extracts PageBuilder JSON from a TSX source string
  */
 export function extractPageDataFromSource(sourceCode: string, filePath: string = 'filename.tsx'): PageData {
-	const sourceFile = ts.createSourceFile(
-		filePath,
-		sourceCode,
-		ts.ScriptTarget.Latest,
-		true,
-		ts.ScriptKind.TSX
-	);
+	const ast = parse(sourceCode, {
+		sourceType: 'module',
+		plugins: ['jsx', 'typescript'],
+	});
 
-	// Find the default export function
-	const findDefaultExport = (node: ts.Node): ts.Node | undefined => {
-		if (ts.isFunctionDeclaration(node) || ts.isFunctionExpression(node) || ts.isArrowFunction(node)) {
-			const modifiers = ts.canHaveModifiers(node) ? ts.getModifiers(node) : undefined;
-			const isDefault = modifiers?.some(m => m.kind === ts.SyntaxKind.ExportKeyword) &&
-							 modifiers?.some(m => m.kind === ts.SyntaxKind.DefaultKeyword);
-			
-			if (isDefault) return node;
-		} else if (ts.isExportAssignment(node)) {
-			return node.expression;
-		}
-		return ts.forEachChild(node, findDefaultExport);
-	};
-
-	const defaultExport = findDefaultExport(sourceFile);
-	if (!defaultExport) {
+	const defaultExport = (ast.program.body.find(
+		(statement: any) => statement.type === 'ExportDefaultDeclaration'
+	) as any)?.declaration;
+	if (!defaultExport || !['FunctionDeclaration', 'ArrowFunctionExpression', 'FunctionExpression'].includes(defaultExport.type)) {
 		throw new Error('Could not find a default export function.');
 	}
 
-	// Find the return statement in the default export
-	const findReturnStatement = (node: ts.Node): ts.ReturnStatement | ts.Expression | undefined => {
-		if (ts.isReturnStatement(node)) return node;
-		if (ts.isArrowFunction(node) && node.body && !ts.isBlock(node.body)) return node.body;
-		return ts.forEachChild(node, findReturnStatement);
+	const findReturnExpression = (node: any): any => {
+		if (!node) return undefined;
+		if (node.type === 'ReturnStatement') return node.argument;
+		if (node.type === 'ArrowFunctionExpression' && node.body?.type !== 'BlockStatement') return node.body;
+		if (node.type === 'BlockStatement') {
+			for (const statement of node.body) {
+				const result = findReturnExpression(statement);
+				if (result) return result;
+			}
+			return undefined;
+		}
+		for (const value of Object.values(node)) {
+			if (value && typeof value === 'object') {
+				const result = Array.isArray(value)
+					? value.map(findReturnExpression).find(Boolean)
+					: findReturnExpression(value);
+				if (result) return result;
+			}
+		}
+		return undefined;
 	};
 
-	const returnStatement = findReturnStatement(defaultExport);
-	if (!returnStatement) {
-		throw new Error('Could not find a return statement in the default export.');
-	}
-
-	const returnExpression = ts.isReturnStatement(returnStatement)
-		? returnStatement.expression
-		: returnStatement;
-
+	const returnExpression = findReturnExpression(defaultExport);
 	if (!returnExpression) {
 		throw new Error('Could not find a return statement in the default export.');
 	}
 
+	const getSource = (node: any): string => sourceCode.slice(node.start, node.end);
+	const unwrapExpression = (node: any): any => {
+		if (['ParenthesizedExpression', 'TSAsExpression', 'TSTypeAssertion'].includes(node?.type)) {
+			return unwrapExpression(node.expression);
+		}
+		return node;
+	};
+	const getJsxName = (node: any): string => {
+		if (node.type === 'JSXIdentifier') return node.name;
+		if (node.type === 'JSXMemberExpression') return `${getJsxName(node.object)}.${getJsxName(node.property)}`;
+		return getSource(node);
+	};
+
 	// Helper to group consecutive PageHTML components
-	const coalesceChildren = (nodes: ts.Node[]): ComponentData[] => {
+	const coalesceChildren = (nodes: any[]): ComponentData[] => {
 		const results: ComponentData[] = [];
 		let currentHtmlBuffer: string[] = [];
 
@@ -99,18 +103,16 @@ export function extractPageDataFromSource(sourceCode: string, filePath: string =
 	};
 
 	// Process the JSX tree
-	const processNode = (node: ts.Node): ComponentData | ComponentData[] | null => {
+	const processNode = (node: any): ComponentData | ComponentData[] | null => {
 		if (!node) return null;
 
-		if (ts.isParenthesizedExpression(node)) {
-			return processNode(node.expression);
-		}
+		node = unwrapExpression(node);
 
-		if (ts.isJsxElement(node)) {
-			const name = node.openingElement.tagName.getText();
+		if (node.type === 'JSXElement') {
+			const name = getJsxName(node.openingElement.name);
 			
 			// Layout tags: Flatten and coalesce
-			if (['div', 'section', 'header', 'footer', 'main', 'article', 'aside'].includes(name.toLowerCase())) {
+			if (name === name.toLowerCase() && ['div', 'section', 'header', 'footer', 'main', 'article', 'aside'].includes(name)) {
 				return coalesceChildren([...node.children]);
 			}
 
@@ -118,68 +120,65 @@ export function extractPageDataFromSource(sourceCode: string, filePath: string =
 			if (/^[a-z]/.test(name)) {
 				return {
 					component: 'PageHTML',
-					props: { html: node.getText() }
+					props: { html: getSource(node) }
 				};
 			}
 
 			return {
-				component: node.openingElement.tagName.getText(),
+				component: name,
 				props: extractProps(node.openingElement.attributes),
-				...(coalesceChildren([...node.children]).length > 0 ? { children: coalesceChildren([...node.children]) } : {}),
+				...(coalesceChildren(node.children).length > 0 ? { children: coalesceChildren(node.children) } : {}),
 			};
-		} else if (ts.isJsxSelfClosingElement(node)) {
-			const name = node.tagName.getText();
+		} else if (node.type === 'JSXSelfClosingElement') {
+			const name = getJsxName(node.name);
 			if (/^[a-z]/.test(name)) {
 				return {
 					component: 'PageHTML',
-					props: { html: node.getText() }
+					props: { html: getSource(node) }
 				};
 			}
 			return {
 				component: name,
 				props: extractProps(node.attributes)
 			};
-		} else if (ts.isJsxFragment(node)) {
-			return coalesceChildren([...node.children]);
-		} else if (ts.isJsxText(node)) {
-			const text = node.getText().replace(/\s+/g, ' ').trim();
+		} else if (node.type === 'JSXFragment') {
+			return coalesceChildren(node.children);
+		} else if (node.type === 'JSXText') {
+			const text = node.value.replace(/\s+/g, ' ').trim();
 			if (text) {
 				return {
 					component: 'PageHTML',
 					props: { html: text }
 				};
 			}
-		} else if (ts.isJsxExpression(node)) {
+		} else if (node.type === 'JSXExpressionContainer') {
 			return {
 				component: 'PageHTML',
-				props: { html: `{{${node.expression?.getText() || 'unsupported'}}}` }
+				props: { html: `{{${node.expression ? getSource(node.expression) : 'unsupported'}}}` }
 			};
 		}
 		return null;
 	};
 
-	const extractProps = (attributes: ts.JsxAttributes): Record<string, any> => {
+	const extractProps = (attributes: any): Record<string, any> => {
 		const props: Record<string, any> = {};
-		attributes.properties.forEach(attr => {
-			if (ts.isJsxAttribute(attr)) {
-				const name = attr.name.getText();
+		attributes.forEach((attr: any) => {
+			if (attr.type === 'JSXAttribute') {
+				const name = getJsxName(attr.name);
 				let value: any = true;
 				
-				if (attr.initializer) {
-					if (ts.isStringLiteral(attr.initializer)) {
-						value = attr.initializer.text;
-					} else if (ts.isJsxExpression(attr.initializer)) {
-						const expr = attr.initializer.expression;
+				if (attr.value) {
+					if (attr.value.type === 'StringLiteral') {
+						value = attr.value.value;
+					} else if (attr.value.type === 'JSXExpressionContainer') {
+						const expr = attr.value.expression;
 						if (expr) {
-							if (ts.isNumericLiteral(expr)) {
-								value = Number(expr.text);
-							} else if (expr.kind === ts.SyntaxKind.TrueKeyword) {
-								value = true;
-							} else if (expr.kind === ts.SyntaxKind.FalseKeyword) {
-								value = false;
+							if (expr.type === 'NumericLiteral') {
+								value = Number(expr.value);
+							} else if (expr.type === 'BooleanLiteral') {
+								value = expr.value;
 							} else {
-								// Slug/Dynamic management
-								value = `{{${expr.getText()}}}`;
+								value = `{{${getSource(expr)}}}`;
 							}
 						}
 					}

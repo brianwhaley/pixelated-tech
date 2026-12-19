@@ -1,6 +1,6 @@
 {
   "name": "threemuses-alterations",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "private": true,
   "description": "Three Muses alterations manager front-end prototype",
   "license": "MIT",
@@ -48,9 +48,9 @@
     "html-entities": "^2.3.3",
     "react-dom": "^19.2.6",
     "sass": "^2.2.0",
-    "typescript": "6.0.2",
+    "typescript": "^7.1.2",
     "vitest": "^5.1.2"
   },
   "overrides": {},
-  "deployMarker": "2026-12-19T14:31:43.795Z"
+  "deployMarker": "2026-12-19T19:34:05.782Z"
 }

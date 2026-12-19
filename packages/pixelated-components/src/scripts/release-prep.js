@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import fs from 'fs/promises';
 import path from 'path';
-import ts from 'typescript';
+import { API, flattenDiagnosticMessage } from 'typescript/sync';
 import { spawn, spawnSync } from 'child_process';
 import { fileURLToPath } from 'url';
 import { patchConfigLastModified } from './update-sitemap-lastmodified.js';
@@ -9,6 +9,7 @@ import { formatFindings, scanGitFiles } from './secret-scanning.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
+const ts = new API();
 
 function getNpmOriginalArgs() {
 	const raw = process.env.npm_config_argv;
@@ -128,10 +129,12 @@ async function validateJsonFiles(workspaceDir) {
 			try {
 				JSON.parse(raw);
 			} catch (jsonError) {
-				const config = ts.readConfigFile(entryPath, () => raw);
-				const parsed = config.error ? { errors: [config.error] } : ts.parseJsonConfigFileContent(config.config, ts.sys, path.dirname(entryPath), undefined, entryPath);
+				const config = ts.readConfigFile(entryPath);
+				const parsed = config.error
+					? { errors: [config.error] }
+					: ts.parseJsonConfigFileContent(config.config, { configFileName: entryPath });
 				if (parsed.errors.length) {
-					const details = parsed.errors.map((error) => ts.flattenDiagnosticMessageText(error.messageText, '\n')).join('\n');
+					const details = parsed.errors.map((error) => flattenDiagnosticMessage(error, '\n')).join('\n');
 					invalidFiles.push(`${path.relative(workspaceDir, entryPath)}: ${jsonError.message}; ${details}`);
 				}
 			}

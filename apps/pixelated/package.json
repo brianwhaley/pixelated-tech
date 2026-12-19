@@ -1,6 +1,6 @@
 {
   "name": "pixelatedtech",
-  "version": "4.11.75",
+  "version": "4.11.76",
   "private": true,
   "author": {
     "name": "Pixelated Technologies",
@@ -65,10 +65,10 @@
     "sass": "^2.2.0",
     "sass-loader": "^17.0.0",
     "style-loader": "^4.0.0",
-    "typescript": "6.0.2",
+    "typescript": "^7.1.2",
     "typescript-eslint": "^8.62.0",
     "vitest": "^5.1.2",
     "webpack-dev-server": "^6.0.0"
   },
-  "deployMarker": "2026-12-19T14:31:43.640Z"
+  "deployMarker": "2026-12-19T19:34:05.627Z"
 }

@@ -1,6 +1,6 @@
 {
   "name": "pixelated-admin",
-  "version": "1.10.48",
+  "version": "1.10.49",
   "private": true,
   "scripts": {
     "dev": "npm run clean && NODE_OPTIONS='--inspect' next dev --webpack -p 3006 --experimental-https",
@@ -72,9 +72,9 @@
     "nodemailer": "^10.6.8",
     "react-dom": "^19.2.6",
     "sass": "^2.2.0",
-    "typescript": "6.0.2",
+    "typescript": "^7.1.2",
     "vitest": "^5.1.2"
   },
   "overrides": {},
-  "deployMarker": "2026-12-19T14:31:43.666Z"
+  "deployMarker": "2026-12-19T19:34:05.656Z"
 }

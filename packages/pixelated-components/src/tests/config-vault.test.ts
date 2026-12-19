@@ -1,11 +1,17 @@
-import { describe, it, expect, beforeEach, afterEach } from 'vitest';
+import { describe, it, expect, afterAll } from 'vitest';
 import fs from 'fs';
 import path from 'path';
 import os from 'os';
 import { createRequire } from 'module';
 import vm from 'node:vm';
-import ts from 'typescript';
+import { API, ModuleKind, ModuleResolutionKind, ScriptTarget } from 'typescript/sync';
 import { encrypt } from '../components/config/crypto';
+
+const ts = new API();
+
+afterAll(() => {
+	ts.close();
+});
 
 function mkdtmp(prefix = 'pv-test-') {
 	return fs.mkdtempSync(path.join(os.tmpdir(), prefix));
@@ -34,9 +40,9 @@ function loadConfigVault() {
 		+ '\n}\n';
 	const transpiled = ts.transpileModule(patched, {
 		compilerOptions: {
-			module: ts.ModuleKind.CommonJS,
-			target: ts.ScriptTarget.ES2020,
-			moduleResolution: ts.ModuleResolutionKind.NodeNext,
+			module: ModuleKind.CommonJS,
+			target: ScriptTarget.ES2020,
+			moduleResolution: ModuleResolutionKind.NodeNext,
 			esModuleInterop: true,
 			allowJs: true,
 			isolatedModules: true,
@@ -48,9 +54,9 @@ function loadConfigVault() {
 		const tsSource = fs.readFileSync(filename, 'utf8');
 		const transpiled = ts.transpileModule(tsSource, {
 			compilerOptions: {
-				module: ts.ModuleKind.CommonJS,
-				target: ts.ScriptTarget.ES2020,
-				moduleResolution: ts.ModuleResolutionKind.NodeNext,
+				module: ModuleKind.CommonJS,
+				target: ScriptTarget.ES2020,
+				moduleResolution: ModuleResolutionKind.NodeNext,
 				esModuleInterop: true,
 				allowJs: true,
 				isolatedModules: true,

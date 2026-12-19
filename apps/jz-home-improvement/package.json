@@ -1,6 +1,6 @@
 {
   "name": "jz-home-improvement",
-  "version": "1.6.51",
+  "version": "1.6.52",
   "private": true,
   "description": "JZ Home Improvement website built with the Pixelated template",
   "license": "MIT",
@@ -55,10 +55,10 @@
     "jsdom": "^29.1.1",
     "react-dom": "^19.2.6",
     "sass": "^2.2.0",
-    "typescript": "6.0.2",
+    "typescript": "^7.1.2",
     "typescript-eslint": "^8.58.1",
     "vitest": "^5.1.2"
   },
   "overrides": {},
-  "deployMarker": "2026-12-19T14:31:43.511Z"
+  "deployMarker": "2026-12-19T19:34:05.499Z"
 }

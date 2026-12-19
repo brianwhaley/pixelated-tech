@@ -1,7 +1,7 @@
 {
   "name": "@pixelated-tech/components",
-  "version": "3.22.74",
-  "deployMarker": "2026-12-19T14:31:43.821Z",
+  "version": "3.22.75",
+  "deployMarker": "2026-12-19T19:34:05.807Z",
   "type": "module",
   "private": false,
   "repository": {
@@ -115,13 +115,14 @@
     "prop-types": "^15.8.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "typescript": "6.0.2",
+    "typescript": "^7.1.2",
     "vitest": "^5.1.2"
   },
   "peerDependencies": {
     "next": "^16.5.3"
   },
   "devDependencies": {
+    "@babel/core": "^8.1.9",
     "@babel/parser": "^8.1.9",
     "@babel/preset-env": "^8.1.5",
     "@babel/preset-react": "^8.1.5",
