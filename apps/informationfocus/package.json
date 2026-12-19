@@ -1,6 +1,6 @@
 {
   "name": "informationfocus",
-  "version": "2.9.46",
+  "version": "2.9.47",
   "private": true,
   "author": {
     "name": "Pixelated Technologies",
@@ -46,9 +46,10 @@
     "glob": "^15.0.9",
     "html-entities": "^2.3.3",
     "react-dom": "^19.2.6",
+    "sass": "^2.2.0",
     "typescript": "6.0.2",
     "vitest": "^5.1.2"
   },
   "overrides": {},
-  "deployMarker": "2026-12-19T14:03:20.610Z"
+  "deployMarker": "2026-12-19T14:31:43.486Z"
 }

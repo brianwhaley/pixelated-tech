@@ -59,6 +59,8 @@
     "puppeteer": "^25.0.2",
     "vitest": "^4.1.7"
   },
-  "overrides": {},
-  "deployMarker": "2026-12-19T14:02:53.456Z"
+  "overrides": {
+    "sass": "2.2.0"
+  },
+  "deployMarker": "2026-12-19T14:31:15.979Z"
 }
