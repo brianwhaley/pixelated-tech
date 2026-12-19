@@ -158,7 +158,7 @@ export function runCommonElementCoverage({
 		it('returns humans well-known response', async () => {
 			const result = await humansGET({ url: 'https://example.com/humans.txt' } as any);
 			if (typeof Response !== 'undefined' && result instanceof Response) {
-				expect(await result.text()).toContain('humans');
+				expect(await result.text()).toContain('HUMAN-READABLE SITE INFORMATION');
 			} else {
 				expect(result).toEqual({ type: 'humans', url: 'https://example.com/humans.txt' });
 			}

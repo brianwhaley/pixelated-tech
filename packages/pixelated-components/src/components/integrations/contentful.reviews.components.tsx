@@ -17,6 +17,8 @@ ContentfulReviewsCarousel.propTypes = {
 	itemType: PropTypes.string,
 	/** Publisher name for review schema. */
 	publisherName: PropTypes.string,
+	/** Additional structured-data properties for the reviewed item. */
+	itemReviewed: PropTypes.object,
 	/** Field name used to populate the card header text. */
 	headerField: PropTypes.string,
 	/** Field name used to populate the card body text. */
@@ -95,6 +97,11 @@ export function ContentfulReviewsCarousel(props: ContentfulReviewsCarouselType) 
 						itemName: props.itemName,
 						itemType: props.itemType,
 						publisherName: props.publisherName,
+						itemReviewed: props.itemReviewed ?? (
+							config?.siteInfo?.url
+								? { '@id': `${config.siteInfo.url.replace(/\/$/, '')}/#organization` }
+								: undefined
+						),
 					});
 					setReviewSchemas(schemas ?? []);
 				}

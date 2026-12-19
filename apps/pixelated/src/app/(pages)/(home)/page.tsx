@@ -124,6 +124,19 @@ export default function Home() {
 
 			<PageSection columns={1} maxWidth="1024px" id="home-section">
 				<PageSectionHeader title="Pixelated Technologies in the News" />
+
+				<Callout
+					variant="boxed grid"
+					boxShape="square"
+					gridColumns={{ left: 1, right: 4 }}
+					layout="horizontal"
+					img="/images/the-digital-small-business-cover.jpg"
+					url="https://www.facebook.com/share/p/1F1vHcD8sz/"
+					title="When your friend is an author." 
+					subtitle="Super excited to get my read on and so should you. Thank you Brian we absolutely love you!"
+					buttonText=""
+				/>
+
 				<Callout
 					variant="boxed grid"
 					boxShape="square"

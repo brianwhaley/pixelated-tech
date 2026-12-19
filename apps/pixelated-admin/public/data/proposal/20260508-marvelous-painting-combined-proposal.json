@@ -1,0 +1,253 @@
+{
+  "companyName": "Marvelous Painting",
+  "companyContact": "Madan Mohan, Individually and on behalf of RS Marvelous Painting Corp LLC",
+  "date": "May 8, 2026",
+  "email": "info@marvelouspainting.com",
+  "phone": "908-647-3010",
+  "address": {
+    "streetAddress": "16 Chaucer Ct.",
+    "addressLocality": "Basking Ridge",
+    "addressRegion": "New Jersey",
+    "postalCode": "07920",
+    "addressCountry": "US"
+  },
+  "proposalTitle": "Website Build and Maintenance Proposal",
+  "proposalTypes": ["Build", "Maintenance"],
+  "maintenancePackage": "PREMIUM",
+  "goal": [
+    "Rebuild the Marvelous Painting website using the Pixelated Platform of features and host it on Amazon Web Services.",
+    "Keep the website healthy, engaging, and updated."
+  ],
+  "deliverables": [
+    "Newly created website for Marvelous Painting.",
+    "Hosting for the marvelouspainting.com domain.",
+    "PREMIUM Monthly Maintenance Package including site code updates, new site content, and social media updates."
+  ],
+  "features": [
+    {
+      "type": "Build",
+      "feature": "Web Site",
+      "description": [
+        "Home Page",
+        "About Us",
+        "Services",
+        "Our Process",
+        "Testimonials",
+        "Service Area",
+        "Gallery",
+        "Frequently Asked Questions",
+        "Blog",
+        "Contact Us"
+      ]
+    },
+    {
+      "type": "Build",
+      "feature": "Content Management",
+      "description": [
+        "Storage of scalable content and images in Contentful Content Management System.",
+        "Hosting, domain, and template usage costs for the Blog on the WordPress platform.",
+        "Stock photography usage and licensing."
+      ]
+    },
+    {
+      "type": "Build",
+      "feature": "SEO / AEO",
+      "description": [
+        "Foundational files including sitemap.xml, robots.txt, not-found.html, manifest.webmanifest, humans.txt, security.txt, well-known.txt, loading page, global errors page, and style guide page.",
+        "Schemas including Blog Posting, Breadcrumbs, FAQs, LocalBusiness, Podcast if used, Product, Recipe, Review, Services, and Website."
+      ]
+    },
+    {
+      "type": "Build",
+      "feature": "Hosting",
+      "description": [
+        "Hosting via Amazon Web Services including AWS Amplify, AWS CloudFront CDN, AWS Route 53 DNS with SSL certificate, and AWS CloudWatch logging.",
+        "Distribution of images through the Cloudinary Content Delivery System."
+      ]
+    },
+    {
+      "type": "Build",
+      "feature": "Social Media Accounts",
+      "description": [
+        "Create new social media accounts for Google Business, Facebook, Instagram, Twitter, Nextdoor, Yelp, and Reddit.",
+        "Add links for new and existing social media accounts to the website."
+      ]
+    },
+    {
+      "type": "Maintenance",
+      "feature": "Site Hosting",
+      "description": [
+        "Use of Amazon Web Services and monthly costs for AWS Amplify hosting, deployment management, storage, and SSL certificate management and renewal.",
+        "AWS Route 53 domain name management and monitoring.",
+        "AWS CloudWatch website event logging.",
+        "AWS CloudFront content delivery network for fast website access."
+      ]
+    },
+    {
+      "type": "Maintenance",
+      "feature": "Site Security",
+      "description": [
+        "Monitor and resolve security vulnerabilities.",
+        "Dependency vulnerability updates and patch management.",
+        "Malware scanning and protection.",
+        "Brute-force protection.",
+        "Security log monitoring."
+      ]
+    },
+    {
+      "type": "Maintenance",
+      "feature": "Software Integration",
+      "description": [
+        "Maintenance of the Cloudinary image content delivery network.",
+        "Maintenance of the Contentful content management system.",
+        "Maintenance of the WordPress blog site, themes, and plugins if applicable.",
+        "Maintenance of the Gravatar profile."
+      ]
+    },
+    {
+      "type": "Maintenance",
+      "feature": "Site Performance",
+      "description": [
+        "Page-speed monitoring via Lighthouse and PageSpeed Core Web Vitals.",
+        "Caching strategy, configuration, and tuning.",
+        "Content delivery strategy, tuning, and maintenance."
+      ]
+    },
+    {
+      "type": "Maintenance",
+      "feature": "Search Engine Monitoring",
+      "description": [
+        "Review indexed pages and errors in Google Search Console.",
+        "Adjust the website and sitemap to increase search accuracy."
+      ]
+    },
+    {
+      "type": "Maintenance",
+      "feature": "Analytics Monitoring",
+      "description": [
+        "Review website traffic, activity, engagement, and click-through patterns in Google Analytics.",
+        "Monitor and resolve crawl errors.",
+        "Adjust the website to improve user experience.",
+        "Sitemap.xml health checks.",
+        "Robots.txt health checks.",
+        "Schema validation checks."
+      ]
+    },
+    {
+      "type": "Maintenance",
+      "feature": "Content Management",
+      "description": [
+        "Cover the cost of licensed images and photographs.",
+        "Review the website and create new content-rich page content, including images, new projects, and reviews.",
+        "Content is based on business activity and materials shared by the client during the previous month. If no content such as reviews or images is shared, no new content may be created."
+      ]
+    },
+    {
+      "type": "Maintenance",
+      "feature": "Blog Posting",
+      "description": [
+        "Write up to 4 new blog posts per month on current topics related to offered services, company updates, customer profiles, new projects, seasonal content, updates and offers, staff spotlights, and related topics."
+      ]
+    },
+    {
+      "type": "Maintenance",
+      "feature": "Social Media Monitoring",
+      "description": [
+        "Create 4 new social media posts and share them across company accounts.",
+        "Accounts include Google Business Profile, LinkedIn, Facebook, Instagram, X / Twitter, Yelp, Nextdoor, and Pinterest.",
+        "Topics include blog announcements, new projects, shared photos, customer profiles, company announcements, relevant news, seasonal content, updates and offers, and staff spotlights.",
+        "Review traffic generated by social posts."
+      ]
+    }
+  ],
+  "startDate": "6/1/2026",
+  "milestones": [
+    {
+      "milestone": "Information Architecture and design agreement",
+      "date": "6/1/2026",
+      "type": "Build"
+    },
+    {
+      "milestone": "Initial Site Build",
+      "date": "6/15/2026",
+      "type": "Build"
+    },
+    {
+      "milestone": "New Social Media accounts created",
+      "date": "6/30/2026",
+      "type": "Build"
+    },
+    {
+      "milestone": "Blog Post 1 and Social Media Update 1",
+      "date": "First week of each month",
+      "type": "Maintenance"
+    },
+    {
+      "milestone": "Blog Post 2 and Social Media Update 2",
+      "date": "Second week of each month",
+      "type": "Maintenance"
+    },
+    {
+      "milestone": "Blog Post 3 and Social Media Update 3",
+      "date": "Third week of each month",
+      "type": "Maintenance"
+    },
+    {
+      "milestone": "Blog Post 4 and Social Media Update 4",
+      "date": "Fourth week of each month",
+      "type": "Maintenance"
+    },
+    {
+      "milestone": "Security review and updates",
+      "date": "On demand as needed",
+      "type": "Maintenance"
+    },
+    {
+      "milestone": "Site Performance review and updates",
+      "date": "On demand as needed",
+      "type": "Maintenance"
+    },
+    {
+      "milestone": "Search Engine Optimization review and updates",
+      "date": "On demand as needed",
+      "type": "Maintenance"
+    },
+    {
+      "milestone": "Analytics review and updates",
+      "date": "On demand as needed",
+      "type": "Maintenance"
+    },
+    {
+      "milestone": "Combined SEO, Analytics, Security and Technology Update report",
+      "date": "Monthly",
+      "type": "Maintenance"
+    }
+  ],
+  "paymentFees": [
+    {
+      "type": "Build",
+      "amount": 4000,
+      "amountNote": "One-time",
+      "isDiscounted": false,
+      "description": [
+        "Total initial website-build fee is $4,000.",
+        "The fee includes the website structure, design, content management setup, SEO/AEO foundational files and schemas, hosting configuration, image distribution, and creation of the listed social media accounts.",
+        "Payments requested via Zelle to brian@pixelated.tech or 973-710-8008.",
+        "Payment is due within 5 business days of receipt of invoice.",
+        "In the event of default, Client is responsible for all collection costs and attorney fees."
+      ]
+    },
+    {
+      "type": "Maintenance",
+      "amount": 500,
+      "amountNote": "Monthly",
+      "isDiscounted": false,
+      "description": [
+        "Monthly PREMIUM maintenance fee is $500.",
+        "Payments requested via Zelle to brian@pixelated.tech or 973-710-8008.",
+        "Full and final payment is due within 5 business days of the end of each month and receipt of invoice.",
+        "In the event of default, Client is responsible for all collection costs and attorney fees."
+      ]
+    }
+  ]
+}

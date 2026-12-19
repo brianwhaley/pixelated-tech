@@ -23,6 +23,7 @@
 	],
 	"features": [
 		{ 
+			"type": "Build",
 			"feature": "Web Site",
 			"description": [
 				"Home Page",
@@ -37,6 +38,7 @@
 				"Contact Us"
 			]
 		},{
+			"type": "Build",
 			"feature": "Content Management",
 			"description": [
 				"Storage of scalable content and images in Contentful Content Management System",
@@ -44,6 +46,7 @@
 				"Stock Photography usage and licensing"
 			]
 		},{
+			"type": "Build",
 			"feature": "Search Engine Optimization",
 			"description": [
 				"Meta tags - title, description, keywords, and Open Graph tags for social media sharing",
@@ -53,12 +56,14 @@
 
 			]
 		},{
+			"type": "Build",
 			"feature": "Hosting",
 			"description": [
 				"Hosting via Amazon Web Services (AWS).  Services include AWS Amplify, AWS CloudFront CDN, AWS Route 53 DNS including SSL Certificate, AWS CloudWatch Logging",
 				"Distribution of images in Cloudinary Content Delivery System"
 			]
 		},{
+			"type": "Build",
 			"feature": "Social Media Accounts",
 			"description": [
 				"Create new social media accounts:",
@@ -72,13 +77,16 @@
 	"milestones": [
 		{
 			"milestone": "Information Architecture and design agreement",
-			"date": "8/21/2026"
+			"date": "8/21/2026",
+			"type": "Build"
 		},{
 			"milestone": "Initial Site Build - amavajanitorial.com",
-			"date": "8/28/2026"
+			"date": "8/28/2026",
+			"type": "Build"
 		},{
 			"milestone": "Site Launch and New Social Media accounts created - amavajanitorial.com",
-			"date": "9/4/2026"
+			"date": "9/4/2026",
+			"type": "Build"
 		}
 	],
 	"paymentFees": [{

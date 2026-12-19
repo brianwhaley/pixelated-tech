@@ -62,3 +62,56 @@ test('repairs an unquoted attachment filename containing @ before forwarding', a
 	assert.equal(sentCommands.length, 1);
 	assert.match(Buffer.from(sentCommands[0].input.RawMessage.Data).toString(), /filename="23abc@pc27\.png"/);
 });
+
+test('forwards to every destination in a DynamoDB list', async (t) => {
+	const sentCommands = [];
+	t.mock.method(S3Client.prototype, 'send', async (command) => {
+		if (command.input.Key) return { Body: { transformToString: async () => 'From: sender@example.com\r\n\r\nbody' } };
+		return {};
+	});
+	t.mock.method(DynamoDBDocumentClient.prototype, 'send', async (command) => (
+		command.input.Key.recipient === 'web@example.com'
+			? { Item: { targetEmail: ['one@example.com', 'two@example.com'] } }
+			: {}
+	));
+	t.mock.method(SESClient.prototype, 'send', async (command) => {
+		sentCommands.push(command);
+	});
+
+	await handler({
+		Records: [{
+			ses: {
+				mail: { messageId: 'message-id' },
+				receipt: { recipients: ['web@example.com'] }
+			}
+		}]
+	});
+
+	assert.deepEqual(sentCommands[0].input.Destinations, ['one@example.com', 'two@example.com']);
+});
+
+test('keeps a scalar destination compatible for oversized-message alerts', async (t) => {
+	const sentCommands = [];
+	t.mock.method(S3Client.prototype, 'send', async (command) => (
+		command.input.Key
+			? { ContentLength: 11 * 1024 * 1024, Body: { transformToString: async () => '' } }
+			: {}
+	));
+	t.mock.method(DynamoDBDocumentClient.prototype, 'send', async (command) => (
+		command.input.Key.recipient === 'web@example.com' ? { Item: { targetEmail: 'one@example.com' } } : {}
+	));
+	t.mock.method(SESClient.prototype, 'send', async (command) => {
+		sentCommands.push(command);
+	});
+
+	await handler({
+		Records: [{
+			ses: {
+				mail: { messageId: 'message-id', commonHeaders: { from: ['sender@example.com'], subject: 'subject' } },
+				receipt: { recipients: ['web@example.com'] }
+			}
+		}]
+	});
+
+	assert.deepEqual(sentCommands[0].input.Destination.ToAddresses, ['one@example.com']);
+});

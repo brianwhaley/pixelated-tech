@@ -133,6 +133,33 @@ describe('ServicesSchema', () => {
 		expect(firstService.provider.telephone).toBe('+1-555-0123');
 	});
 
+	it('should include provider image, address, and price range when provided', () => {
+		const siteInfo = {
+			name: 'Test Agency',
+			url: 'https://testagency.com',
+			image: 'https://testagency.com/logo.png',
+			priceRange: '$$',
+			address: {
+				streetAddress: '10 Main Street',
+				addressLocality: 'Denville',
+				addressRegion: 'NJ',
+				postalCode: '07834',
+				addressCountry: 'US',
+			},
+			services: defaultServices,
+		};
+		const { container } = render(<ServicesSchema />, { config: { siteInfo } });
+		const scriptTags = container.querySelectorAll('script[type="application/ld+json"]');
+		const firstService = JSON.parse(scriptTags[0].textContent || '{}');
+
+		expect(firstService.provider.image).toBe(siteInfo.image);
+		expect(firstService.provider.priceRange).toBe(siteInfo.priceRange);
+		expect(firstService.provider.address).toEqual({
+			'@type': 'PostalAddress',
+			...siteInfo.address,
+		});
+	});
+
 	it('should use siteInfo.telephone as availableChannel.servicePhone when availableChannel is omitted', () => {
 		const siteInfo = {
 			name: 'Test Agency',

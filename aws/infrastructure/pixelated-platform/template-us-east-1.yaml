@@ -207,6 +207,25 @@ Resources:
       ControlFindingGenerator: SECURITY_CONTROL
       EnableDefaultStandards: false
 
+  GuardDutyDetector:
+    Type: AWS::GuardDuty::Detector
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      Enable: true
+      FindingPublishingFrequency: FIFTEEN_MINUTES
+      Features:
+        - Name: S3_DATA_EVENTS
+          Status: DISABLED
+        - Name: EKS_AUDIT_LOGS
+          Status: DISABLED
+        - Name: EBS_MALWARE_PROTECTION
+          Status: DISABLED
+        - Name: RDS_LOGIN_EVENTS
+          Status: DISABLED
+        - Name: LAMBDA_NETWORK_LOGS
+          Status: DISABLED
+
   SecurityHubCisStandard:
     Type: AWS::SecurityHub::Standard
     DeletionPolicy: Retain

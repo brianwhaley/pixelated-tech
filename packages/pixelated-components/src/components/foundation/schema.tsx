@@ -1149,9 +1149,11 @@ export function ServicesSchema() {
 		id: siteInfo?.url ? `${siteInfo.url.replace(/\/$/, '')}/#organization` : undefined,
 		url: siteInfo?.url || '',
 		logo: siteInfo?.image ? buildImageObject({ siteInfo, id: 'organization-logo' }) : undefined,
+		image: siteInfo?.image,
 		telephone: siteInfo?.telephone,
 		email: siteInfo?.email,
 		address: siteInfo?.address,
+		priceRange: siteInfo?.priceRange,
 		...(sameAs && { sameAs }),
 		openingHours: siteInfo?.openingHours
 	};
@@ -1229,9 +1231,11 @@ export function ServicesSchema() {
 				name: provider.name,
 				url: provider.url,
 				...(provider.logo && { logo: provider.logo }),
+				...(provider.image && { image: provider.image }),
 				...(provider.telephone && { telephone: provider.telephone }),
 				...(provider.email && { email: provider.email }),
 				...(provider.address && { address: buildPostalAddress(provider.address) }),
+				...(provider.priceRange && { priceRange: provider.priceRange }),
 				...(siteInfo?.brand && { brand: siteInfo.brand }),
 				...(Array.isArray(provider.sameAs) && provider.sameAs.length > 0 && { sameAs: provider.sameAs }),
 				...(Array.isArray(provider.openingHours) && provider.openingHours.length > 0 && { openingHours: provider.openingHours })

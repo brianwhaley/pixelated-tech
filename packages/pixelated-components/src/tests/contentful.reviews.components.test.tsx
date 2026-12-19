@@ -70,6 +70,38 @@ describe('ContentfulReviewsCarousel Component', () => {
 		});
 	});
 
+	it('passes the canonical business id to review schema generation', async () => {
+		vi.spyOn(contentfulDelivery, 'getContentfulEntriesByType').mockResolvedValue({
+			items: [
+				{
+					sys: { contentType: { sys: { id: 'feedback' } } },
+					fields: {
+						description: 'Excellent glass',
+						reviewer: 'Skylar',
+					},
+				},
+			],
+			includes: { Asset: [] },
+		});
+		const getReviewsSchema = vi.spyOn(contentfulDelivery, 'getContentfulReviewsSchema').mockResolvedValue([]);
+
+		renderWithProviders(
+			<ContentfulReviewsCarousel
+				reviewContentType="feedback"
+				itemName="PixelVivid Custom Sunglasses"
+			/>
+		);
+
+		await waitFor(() => {
+			expect(screen.getByTestId('carousel')).toBeInTheDocument();
+			expect(getReviewsSchema).toHaveBeenCalledWith(expect.objectContaining({
+				itemReviewed: expect.objectContaining({
+					'@id': expect.stringContaining('#organization'),
+				}),
+			}));
+		});
+	});
+
 	it('honors maxReviews and custom field names when mapping entries', async () => {
 		vi.spyOn(contentfulDelivery, 'getContentfulEntriesByType').mockResolvedValue({
 			items: [

@@ -26,6 +26,8 @@ export const variants = ['default', 'boxed', 'boxed grid', 'full', 'grid', 'over
 export const shapes = ['square', 'bevel', 'squircle', 'round'] as const;
 export const layouts = ['horizontal', 'vertical'] as const;
 export const directions = ['left', 'right'] as const;
+export const visualTones = ['neutral', 'info', 'success', 'warning', 'error'] as const;
+export type VisualTone = typeof visualTones[number];
 
 // TypeScript types from the const arrays
 export type ShapeType = typeof shapes[number];
@@ -302,4 +304,48 @@ export function CalloutButton( { title, url, target } : CalloutButtonType) {
 			}
 		</div>
 	);
+}
+
+const toneClasses: Record<VisualTone, string> = {
+	neutral: 'tone-neutral',
+	info: 'tone-info',
+	success: 'tone-success',
+	warning: 'tone-warning',
+	error: 'tone-error',
+};
+
+/** MetricCard presents a labeled value using the shared visual tone vocabulary. */
+MetricCard.propTypes = {
+	/** Label displayed above the value. */
+	label: PropTypes.string.isRequired,
+	/** Value displayed prominently. */
+	value: PropTypes.oneOfType([PropTypes.string, PropTypes.number, PropTypes.node]).isRequired,
+	/** Optional supporting text. */
+	supportingText: PropTypes.string,
+	/** Shared semantic tone. */
+	tone: PropTypes.oneOf([...visualTones]),
+};
+export type MetricCardType = InferProps<typeof MetricCard.propTypes>;
+export function MetricCard({ label, value, supportingText, tone: providedTone = 'neutral' }: MetricCardType) {
+	const tone = providedTone ?? 'neutral';
+	return (
+		<div className={`metric-card ${toneClasses[tone]}`}>
+			<span className="metric-card-label">{label}</span>
+			<strong className="metric-card-value">{value}</strong>
+			{supportingText && <span className="metric-card-supporting-text">{supportingText}</span>}
+		</div>
+	);
+}
+
+/** StatusBadge presents a compact semantic status label. */
+StatusBadge.propTypes = {
+	/** Status text. */
+	label: PropTypes.string.isRequired,
+	/** Shared semantic tone. */
+	tone: PropTypes.oneOf([...visualTones]),
+};
+export type StatusBadgeType = InferProps<typeof StatusBadge.propTypes>;
+export function StatusBadge({ label, tone: providedTone = 'neutral' }: StatusBadgeType) {
+	const tone = providedTone ?? 'neutral';
+	return <span className={`status-badge ${toneClasses[tone]}`}>{label}</span>;
 }

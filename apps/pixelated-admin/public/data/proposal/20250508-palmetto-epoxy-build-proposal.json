@@ -29,33 +29,38 @@
   ],
   "features": [
     {
+      "type": "Build",
       "feature": "Website Structure",
       "description": ["Home", "About", "Services", "Projects", "FAQs", "Service Areas", "Blog", "Contact", "Responsive mobile and desktop layouts"]
     },
     {
+      "type": "Build",
       "feature": "Service and Project Content",
       "description": ["Residential and commercial flooring", "Epoxy garage floors", "Resin countertops", "Paver sealing", "Driveway coatings", "Concrete polishing", "Project evidence with client-approved photography and details"]
     },
     {
+      "type": "Build",
       "feature": "SEO and Accessibility Foundation",
       "description": ["Page titles and descriptions", "Sitemap and robots directives", "Structured data appropriate to verified content", "Accessible headings, links, forms, image alternatives, and contrast", "Internal links between services, projects, FAQs, service areas, and blog content"]
     },
     {
+      "type": "Build",
       "feature": "Lead Conversion",
       "description": ["Estimate-focused calls to action", "Contact form with verified delivery path", "Visible phone and email details", "Clear expectations for the estimate process", "Conversion tracking subject to approved analytics access"]
     },
     {
+      "type": "Build",
       "feature": "Hosting and Launch",
       "description": ["Deployment to the approved hosting platform", "SSL and domain coordination subject to account access", "Performance and browser QA", "Launch checklist and handoff"]
     }
   ],
   "startDate": "To be scheduled after approval and content receipt",
   "milestones": [
-    {"milestone":"Assessment review, scope confirmation, and information architecture approval","date":"Week 1 after approval"},
-    {"milestone":"Visual direction and responsive page prototypes","date":"Week 2"},
-    {"milestone":"Initial website implementation and content population","date":"Weeks 3-4"},
-    {"milestone":"Client review, accessibility, SEO, form, and performance QA","date":"Week 5"},
-    {"milestone":"Launch, verification, and handoff","date":"Week 6"}
+    {"milestone":"Assessment review, scope confirmation, and information architecture approval","date":"Week 1 after approval","type":"Build"},
+    {"milestone":"Visual direction and responsive page prototypes","date":"Week 2","type":"Build"},
+    {"milestone":"Initial website implementation and content population","date":"Weeks 3-4","type":"Build"},
+    {"milestone":"Client review, accessibility, SEO, form, and performance QA","date":"Week 5","type":"Build"},
+    {"milestone":"Launch, verification, and handoff","date":"Week 6","type":"Build"}
   ],
   "paymentFees": [{
     "type": "Build",

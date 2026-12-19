@@ -36,6 +36,11 @@ test("owns the worker image repository and deployment project", () => {
 	const project = resourceBlock("SocialPublishCodeBuild");
 	const role = resourceBlock("SocialPublishCodeBuildRole");
 	assert.match(repository, /Type: AWS::ECR::Repository/);
+	assert.match(repository, /ImageTagMutability: IMMUTABLE/);
+	assert.match(repository, /LifecyclePolicy:/);
+	assert.match(repository, /Expire untagged images after one day/);
+	assert.match(repository, /Retain the newest ten tagged images/);
+	assert.match(repository, /"countNumber": 10/);
 	assert.match(project, /Type: AWS::CodeBuild::Project/);
 	assert.match(project, /BuildSpec: aws\/services\/social-publish-worker\/buildspec\.yml/);
 	assert.match(project, /Pattern: \^refs\/heads\/main\$/);

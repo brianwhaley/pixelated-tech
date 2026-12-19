@@ -80,6 +80,7 @@ export function PageDataProvider(props: PageDataProviderType) {
  * @param {function} [props.onDeleteComponent] - Callback to delete a component at a given path.
  * @param {function} [props.onMoveUp] - Callback to move a component up within its siblings.
  * @param {function} [props.onMoveDown] - Callback to move a component down within its siblings.
+ * @param {object} [props.handlers] - Named runtime callbacks for serialized event props.
  */
 PageEngine.propTypes = {
 /** Page JSON with components array */
@@ -106,10 +107,12 @@ PageEngine.propTypes = {
 	onMoveUp: PropTypes.func,
 	/** Move component down */
 	onMoveDown: PropTypes.func,
+	/** Named runtime callbacks used by serialized event props such as onClick and onSubmitHandler */
+	handlers: PropTypes.object,
 };
 export type PageEngineType = InferProps<typeof PageEngine.propTypes>;
 export function PageEngine(props: PageEngineType) {
-	const { editMode = false, selectedPath, onEditComponent, onSelectComponent, onDeleteComponent, onMoveUp, onMoveDown } = props;
+	const { editMode = false, selectedPath, onEditComponent, onSelectComponent, onDeleteComponent, onMoveUp, onMoveDown, handlers } = props;
 	const contextData = usePageData();
 
 	// Helper to resolve {{token}} strings in props
@@ -119,7 +122,7 @@ export function PageEngine(props: PageEngineType) {
 		// 1. If the value is EXACTLY a unique token like "{{some.path}}", 
 		// we return the raw object/value instead of stringifying it.
 		// This is critical for array/object props like faqsData.
-		const fullTokenMatch = value.match(/^\{\{([\w.]+)\}\}$/);
+		const fullTokenMatch = value.match(/^\{\{([\w.-]+)\}\}$/);
 		if (fullTokenMatch) {
 			const path = fullTokenMatch[1];
 			const parts = path.split('.');
@@ -135,7 +138,7 @@ export function PageEngine(props: PageEngineType) {
 		}
 
 		// 2. Otherwise, perform string replacement for mixed content
-		const tokenRegex = /\{\{([\w.]+)\}\}/g;
+		const tokenRegex = /\{\{([\w.-]+)\}\}/g;
 		if (!tokenRegex.test(value)) return value;
 
 		return value.replace(tokenRegex, (_, path) => {
@@ -165,10 +168,18 @@ export function PageEngine(props: PageEngineType) {
 		
 		Object.keys(rawProps).forEach(key => {
 			if (key !== 'type') {
-				componentProps[key] = resolveValue(rawProps[key]);
+				const rawValue = rawProps[key];
+				if ((key === 'onClick' || key === 'onSubmitHandler') && typeof rawValue === 'string') {
+					const resolvedHandler = (handlers as Record<string, unknown> | undefined)?.[rawValue];
+					if (typeof resolvedHandler === 'function') {
+						componentProps[key] = resolvedHandler;
+					}
+				} else {
+					componentProps[key] = resolveValue(rawValue);
+				}
 			}
 		});
-		
+
 		const componentType = (componentMap as Record<string, React.ElementType>)[componentName];
 		const currentPath = `${path}[${index}]`;
 		const isLayout = isLayoutComponent(componentName);

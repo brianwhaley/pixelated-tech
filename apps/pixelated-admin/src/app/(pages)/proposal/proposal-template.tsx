@@ -26,8 +26,8 @@ type ProposalData = {
 	phone?: string;
 	goal: string[];
 	deliverables: string[];
-	features: { feature: string; description: string[] }[];
-	milestones: { date: string; milestone: string }[];
+	features: { type: ProposalType; feature: string; description: string[] }[];
+	milestones: { type: ProposalType; date: string; milestone: string }[];
 	startDate?: string;
 	paymentFees: {
 		type: ProposalType;
@@ -117,6 +117,18 @@ function Proposal(props: { proposal: ProposalData }) {
 	const milestonePayment = milestonePercent / 100; // decimal per milestone
 	const lastMilestonePayment = 1 - initialDeposit - (milestonePayment * (milestonesCount - 1)); // remaining percentage for last milestone
 	const paymentScheduleType = proposal.paymentSchedule?.paymentScheduleType ?? 'milestone';
+	const featureGroups = proposal.paymentFees
+		.map((fee) => ({
+			type: fee.type,
+			features: proposal.features.filter((feature) => feature.type === fee.type),
+		}))
+		.filter((group, index, groups) => groups.findIndex((candidate) => candidate.type === group.type) === index);
+	const milestoneGroups = proposal.paymentFees
+		.map((fee) => ({
+			type: fee.type,
+			milestones: proposal.milestones.filter((milestone) => milestone.type === fee.type),
+		}))
+		.filter((group, index, groups) => groups.findIndex((candidate) => candidate.type === group.type) === index);
 
 	return (
 		<>
@@ -169,30 +181,34 @@ function Proposal(props: { proposal: ProposalData }) {
 				</div>
 				<div className="no-break">
 					<h3>Key Business Features:</h3>
-					<table>
-						<thead><tr><th>Feature</th>
-							<th>Description</th></tr></thead>
-						<tbody>
-							{proposal.features.map((feature, index) => (
-								<tr key={index}>
-									<td>{feature.feature}</td>
-									<td><ul>{feature.description.map((desc: string, i: number) => (
-										<li key={i}>{desc}</li>
-									))}</ul></td>
-								</tr>
-							))}
-							{proposal.proposalTypes.includes('Maintenance') && (
-								<tr>
-									<td colSpan={2} style={{ fontSize: '0.9rem', fontWeight: 'bold', fontStyle: 'italic' }}>Note:
-										<ul>
-											<li>The GROWTH Package includes all features from the ESSENTIAL and GROWTH features.</li>
-											<li>The PREMIUM Package includes all features from the ESSENTIAL and PREMIUM features.</li>
-										</ul>
-									</td>
-								</tr>
+					{featureGroups.map((group) => group.features.length > 0 && (
+						<div key={group.type} className="no-break">
+							<h4>{group.type} Features</h4>
+							<table>
+								<thead><tr><th>Feature</th>
+									<th>Description</th></tr></thead>
+								<tbody>
+									{group.features.map((feature, index) => (
+										<tr key={`${group.type}-${index}`}>
+											<td>{feature.feature}</td>
+											<td><ul>{feature.description.map((desc: string, i: number) => (
+												<li key={i}>{desc}</li>
+											))}</ul></td>
+										</tr>
+									))}
+								</tbody>
+							</table>
+							{group.type === 'Maintenance' && (
+								<div style={{ fontSize: '0.9rem', fontWeight: 'bold', fontStyle: 'italic' }}>
+									Note:
+									<ul>
+										<li>The GROWTH Package includes all features from the ESSENTIAL and GROWTH features.</li>
+										<li>The PREMIUM Package includes all features from the ESSENTIAL and PREMIUM features.</li>
+									</ul>
+								</div>
 							)}
-						</tbody>
-					</table>
+						</div>
+					))}
 				</div>
 			</PageSection>
 
@@ -200,10 +216,17 @@ function Proposal(props: { proposal: ProposalData }) {
 				<h2>{sectionCounter+=1}. TIMELINE & MILESTONES</h2>
 				<ul>
 					<li>Start Date: {proposal.startDate} or date of signature, whichever is soonest</li>
-					{proposal.milestones.map((milestone, index) => (
-						<li key={index}>Milestone {index + 1} - {milestone.date} - {milestone.milestone}</li>
-					))}
 				</ul>
+				{milestoneGroups.map((group) => group.milestones.length > 0 && (
+					<div key={group.type}>
+						<h3>{group.type} Milestones</h3>
+						<ul>
+							{group.milestones.map((milestone, index) => (
+								<li key={`${group.type}-${index}`}>{group.type} Milestone {index + 1} - {milestone.date} - {milestone.milestone}</li>
+							))}
+						</ul>
+					</div>
+				))}
 			</PageSection>
 
 			<PageSection id="proposal-payment-section" className="no-break" columns={1} maxWidth="1024px">

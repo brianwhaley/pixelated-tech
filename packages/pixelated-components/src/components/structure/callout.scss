@@ -311,6 +311,48 @@
     padding: 5px 20px;
 }
 
+.metric-card {
+	display: flex;
+	flex-direction: column;
+	gap: 0.35rem;
+	padding: 1rem;
+	border: 1px solid var(--color-border, #e4ddeb);
+	border-radius: 0.75rem;
+	background: var(--color-background, #fff);
+}
+
+.metric-card-label,
+.metric-card-supporting-text {
+	color: var(--color-text-secondary, #756b80);
+	font-size: 0.875rem;
+}
+
+.metric-card-value {
+	color: var(--color-text-primary, #30283a);
+	font-size: 1.75rem;
+}
+
+.metric-card.tone-success,
+.status-badge.tone-success { border-color: var(--color-success, #31855b); }
+.metric-card.tone-warning,
+.status-badge.tone-warning { border-color: var(--color-warning, #b7791f); }
+.metric-card.tone-error,
+.status-badge.tone-error { border-color: var(--color-error, #b23a48); }
+.metric-card.tone-info,
+.status-badge.tone-info { border-color: var(--color-info, #336699); }
+
+.status-badge {
+	display: inline-flex;
+	width: fit-content;
+	padding: 0.2rem 0.55rem;
+	border: 1px solid var(--color-border, #d6ccd9);
+	border-radius: 999px;
+	background: var(--color-background, #fff);
+	color: var(--color-text-primary, #30283a);
+	font-size: 0.8rem;
+	font-weight: 600;
+}
+
 /* ========================================
 =========  CALLOUT MEDIA QUERIES  =========
 ======================================== */

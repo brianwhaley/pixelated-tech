@@ -20,4 +20,5 @@ export * from './smartvideo';
 export * from './socialtags';
 export * from './tab';
 export * from './table';
+export * from './progress-bar';
 export * from './tiles';

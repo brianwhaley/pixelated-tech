@@ -1,6 +1,6 @@
 {
   "name": "PixelVivid",
-  "version": "3.7.58",
+  "version": "3.7.59",
   "private": true,
   "author": {
     "name": "Pixelated Technologies",
@@ -36,6 +36,7 @@
     "@eslint/js": "9.39.4",
     "@eslint/json": "^2.0.0",
     "@next/eslint-plugin-next": "^16.2.9",
+    "@storybook/react-dom-shim": "^10.6.10",
     "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/react": "^16.3.2",
     "@types/estree": "^1.0.11",
@@ -51,10 +52,10 @@
     "css-loader": "^7.1.4",
     "eslint": "9.39.4",
     "eslint-config-next": "^16.2.9",
-    "glob": "^15.0.3",
+    "glob": "^15.0.9",
     "html-entities": "^2.3.3",
     "react-dom": "^19.2.6",
-    "sass": "^1.99.0",
+    "sass": "^2.2.0",
     "sass-loader": "^17.0.0",
     "style-loader": "^4.0.0",
     "typescript": "6.0.2",
@@ -62,5 +63,5 @@
     "vitest": "^5.1.2"
   },
   "overrides": {},
-  "deployMarker": "2026-12-12T05:21:56.751Z"
+  "deployMarker": "2026-12-19T13:38:45.389Z"
 }

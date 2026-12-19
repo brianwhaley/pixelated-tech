@@ -1,0 +1,1 @@
+{"title":"New Alteration Order","description":"Capture a customer order and one or more garments.","components":[{"component":"PageSection","props":{"id":"new-order-form","columns":1},"children":[{"component":"FormEngine","props":{"formData":"{{forms.alteration-intake}}","onSubmitHandler":"createOrder"}}]}]}

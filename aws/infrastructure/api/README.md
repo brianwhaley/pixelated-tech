@@ -30,4 +30,4 @@ Deploy with `CreateDnsRecord=false` first. The API Gateway custom domain and bas
 
 Existing service stacks and their custom domains are deliberately untouched, so consumers can migrate one endpoint at a time.
 
-The dedicated DynDNS and Sendmail SAM configs set `RetireApi=true`. Deploy those stacks after the unified API is validated to remove their API Gateway resources and API-specific observability while preserving the service Lambdas and Lambda-level monitoring. `dyn.pixelated.tech` is intentionally preserved because the DynDNS Lambda updates it. The Sendmail custom-domain DNS record is outside that template and must be removed separately after the Sendmail stack cleanup.
+The dedicated DynDNS SAM config sets `RetireApi=true` so its legacy API Gateway resources can be retired while preserving the DynDNS Lambda and Lambda-level monitoring. `dyn.pixelated.tech` is intentionally preserved because the DynDNS Lambda updates it. Sendmail delivery is provided by the `sendmail` Lambda in the `pixelated-sendmail` stack, while its public `POST /sendmail` route is owned by this unified API stack.

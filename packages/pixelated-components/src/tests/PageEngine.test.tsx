@@ -4,11 +4,18 @@ import { render } from '../test/test-utils';
 import { mockPageEngineData } from '../test/test-data';
 import { screen, fireEvent } from '@testing-library/react';
 
+const captured = vi.hoisted(() => ({ formEngineProps: null as Record<string, unknown> | null }));
+
 vi.mock('../components/sitebuilder/page/lib/componentMap', () => ({
   componentMap: {
-    TestComponent: ({ label }: any) => <div>{label}</div>,
+    TestComponent: ({ label }: any) => <div>{typeof label === 'string' ? label : JSON.stringify(label)}</div>,
     Callout: ({ title }: any) => <div>{title}</div>,
     LayoutWrapper: ({ label, children }: any) => <div>{label}{children}</div>,
+    FormEngine: (props: Record<string, unknown>) => {
+      captured.formEngineProps = props;
+      return <div>Form engine</div>;
+    },
+    ActionButton: ({ text }: any) => <button>{text}</button>,
   },
   layoutComponents: ['LayoutWrapper'],
   isLayoutComponent: (name: string) => name === 'LayoutWrapper',
@@ -29,6 +36,36 @@ describe('PageEngine', () => {
     );
 
     expect(screen.getByText('Hello World')).toBeInTheDocument();
+  });
+
+  it('resolves shared form components from the default registry', () => {
+    render(
+      <PageEngine
+        pageData={{
+          components: [
+            { component: 'FormEngine', props: {} },
+            { component: 'ActionButton', props: { text: 'Reset fixture data' } },
+          ],
+        }}
+      />
+    );
+
+    expect(screen.getByText('Form engine')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Reset fixture data' })).toBeInTheDocument();
+  });
+
+  it('resolves named form handlers from the explicit handlers registry', () => {
+    const submitHandler = vi.fn();
+
+    render(<PageEngine
+      handlers={{ saveForm: submitHandler }}
+      pageData={{
+        components: [{ component: 'FormEngine', props: { onSubmitHandler: 'saveForm' } }],
+      }}
+    />);
+
+    expect(captured.formEngineProps?.onSubmitHandler).toBe(submitHandler);
+    expect(captured.formEngineProps?.onClick).toBeUndefined();
   });
 
   it('renders unknown component fallback when componentMap is missing', () => {
@@ -128,6 +165,25 @@ describe('PageEngine', () => {
     );
 
     expect(screen.getByText('Pixelated Inc.')).toBeInTheDocument();
+  });
+
+  it('resolves exact token paths containing hyphens', () => {
+    render(
+      <PageDataProvider data={{ forms: { 'garment-update': { fields: [] } } }}>
+        <PageEngine
+          pageData={{
+            components: [
+              {
+                component: 'TestComponent',
+                props: { label: '{{forms.garment-update}}' },
+              },
+            ],
+          }}
+        />
+      </PageDataProvider>
+    );
+
+    expect(screen.getByText('{"fields":[]}')).toBeInTheDocument();
   });
 
   it('replaces missing token values with undefined placeholder text', () => {

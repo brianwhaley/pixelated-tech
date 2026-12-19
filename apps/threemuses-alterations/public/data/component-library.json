@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 2,
+  "source": "Three Muses Alterations Manager front-end prototype",
+  "composition": {
+    "rule": "Pages are JSON trees of small shared components. Do not create page-sized components.",
+    "dataBinding": "Use {{path.to.value}} to read values from the application data provider.",
+    "handlers": "Use named onClick or onSubmitHandler strings in JSON. Application code supplies matching functions through the PageEngine handlers prop."
+  },
+  "components": [
+    { "name": "PageSection", "category": "structure", "canHaveChildren": true, "props": { "id": "string", "columns": "number" } },
+    { "name": "PageSectionHeader", "category": "structure", "canHaveChildren": false, "props": { "title": "string", "description": "string" } },
+    { "name": "Callout", "category": "structure", "canHaveChildren": true, "props": { "variant": "string", "title": "string", "content": "string" } },
+    { "name": "MetricCard", "category": "structure", "canHaveChildren": false, "props": { "label": "string", "value": "string | number", "tone": "neutral | info | success | warning | error" } },
+    { "name": "StatusBadge", "category": "structure", "canHaveChildren": false, "props": { "label": "string", "tone": "neutral | info | success | warning | error" } },
+    { "name": "Table", "category": "elements", "canHaveChildren": false, "props": { "id": "string", "data": "object[]", "sortable": "boolean" } },
+    { "name": "ProgressBar", "category": "elements", "canHaveChildren": false, "props": { "label": "string", "value": "number", "max": "number", "tone": "neutral | info | success | warning | error" } },
+    { "name": "SmartImage", "category": "elements", "canHaveChildren": false, "props": { "src": "string", "alt": "string" } },
+    { "name": "FormEngine", "category": "forms", "canHaveChildren": false, "props": { "formData": "object", "onSubmitHandler": "string (named callback)" } },
+    { "name": "ActionButton", "category": "forms", "canHaveChildren": false, "props": { "id": "string", "text": "string", "onClick": "string (named callback)", "disabled": "boolean" } }
+  ],
+  "applicationContracts": {
+    "fixtureData": "Application-owned data may be exposed to JSON through the PageDataProvider.",
+    "namedHandlers": ["resetFixtures", "createOrder"],
+    "businessRules": "Production transitions, permissions, integrations, and commercial persistence remain application-owned."
+  }
+}

@@ -2,6 +2,8 @@
 // Use this entry point for Next.js server components, API routes, and build-time code
 // Note: Client components (with JSX, CSS imports, browser APIs) are NOT exported here.
 // Import those from the main package entry point: @pixelated-tech/components
+// TODO: Export a future server-safe PageBuilder barrel here after separating
+// page types/storage adapters from component registry and UI introspection code.
 
 export * from './components/admin/sites/sites.integration';
 

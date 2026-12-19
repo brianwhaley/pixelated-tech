@@ -21,8 +21,8 @@ type TestProposal = {
 	phone: string;
 	goal: string[];
 	deliverables: string[];
-	features: { feature: string; description: string[] }[];
-	milestones: { date: string; milestone: string }[];
+	features: { type: string; feature: string; description: string[] }[];
+	milestones: { type: string; date: string; milestone: string }[];
 	paymentFees: TestPaymentFee[];
 	paymentSchedule?: {
 		paymentScheduleType: 'milestone' | 'custom';
@@ -40,8 +40,8 @@ const sampleProposal: TestProposal = {
 	phone: '555',
 	goal: ['g1'],
 	deliverables: ['d1'],
-	features: [{ feature: 'f1', description: ['desc'] }],
-	milestones: [{ date: '2025-02-01', milestone: 'Start' }],
+	features: [{ type: 'Build', feature: 'f1', description: ['desc'] }],
+	milestones: [{ type: 'Build', date: '2025-02-01', milestone: 'Start' }],
 	paymentFees: [{ type: 'Build', amount: 1000, amountNote: 'One-time', isDiscounted: false, description: ['desc'] }],
 };
 
@@ -145,6 +145,76 @@ describe('Proposal page', () => {
 		expect(container).toHaveTextContent('Build: $500 (One-time)');
 		expect(container).toHaveTextContent('Maintenance: $200 (Monthly)');
 		expect(container).toHaveTextContent('Other: $300 (Client-paid monthly budget)');
+	});
+
+	it('groups features in payment fee order while preserving feature order within each group', async () => {
+		activeProposal = {
+			...sampleProposal,
+			proposalTypes: ['Build', 'Maintenance'],
+			features: [
+				{ type: 'Maintenance', feature: 'Maintenance feature', description: ['maintenance'] },
+				{ type: 'Build', feature: 'First build feature', description: ['build 1'] },
+				{ type: 'Build', feature: 'Second build feature', description: ['build 2'] },
+			],
+			paymentFees: [
+				{ type: 'Build', amount: 500, amountNote: 'One-time', isDiscounted: false, description: ['Build description'] },
+				{ type: 'Maintenance', amount: 200, amountNote: 'Monthly', isDiscounted: false, description: ['Maintenance description'] },
+			],
+		};
+		const { default: Page } = await import('../../src/app/(pages)/proposal/proposal-template');
+		const { container } = render(<Page files={['sample-proposal.json']} />);
+
+		await waitFor(() => expect(container.querySelector('#proposal-deliverables-section')).toBeTruthy());
+		const tables = Array.from(container.querySelectorAll('#proposal-deliverables-section table'));
+		expect(tables).toHaveLength(2);
+		expect(Array.from(container.querySelectorAll('#proposal-deliverables-section h4')).map((heading) => heading.textContent))
+			.toEqual(['Build Features', 'Maintenance Features']);
+		expect(tables.map((table) => Array.from(table.querySelectorAll('thead th')).map((heading) => heading.textContent)))
+			.toEqual([['Feature', 'Description'], ['Feature', 'Description']]);
+		const featureSections = Array.from(container.querySelectorAll('#proposal-deliverables-section h4'))
+			.map((heading) => heading.parentElement);
+		expect(featureSections[0]).not.toHaveTextContent('The GROWTH Package includes all features');
+		expect(featureSections[1]).toHaveTextContent('The GROWTH Package includes all features from the ESSENTIAL and GROWTH features.');
+		const rows = tables.flatMap((table) => Array.from(table.querySelectorAll('tbody tr')))
+			.map((row) => row.textContent?.trim());
+		expect(rows).toEqual([
+			'First build featurebuild 1',
+			'Second build featurebuild 2',
+			'Maintenance featuremaintenance',
+		]);
+	});
+
+	it('groups milestones in payment fee order while preserving milestone order within each group', async () => {
+		activeProposal = {
+			...sampleProposal,
+			proposalTypes: ['Build', 'Maintenance'],
+			milestones: [
+				{ type: 'Maintenance', date: 'Month 1', milestone: 'Maintenance start' },
+				{ type: 'Build', date: 'Week 1', milestone: 'Build start' },
+				{ type: 'Build', date: 'Week 2', milestone: 'Build review' },
+			],
+			paymentFees: [
+				{ type: 'Build', amount: 500, amountNote: 'One-time', isDiscounted: false, description: ['Build description'] },
+				{ type: 'Maintenance', amount: 200, amountNote: 'Monthly', isDiscounted: false, description: ['Maintenance description'] },
+			],
+		};
+		const { default: Page } = await import('../../src/app/(pages)/proposal/proposal-template');
+		const { container } = render(<Page files={['sample-proposal.json']} />);
+
+		await waitFor(() => expect(container.querySelector('#proposal-milestones-section')).toBeTruthy());
+		expect(Array.from(container.querySelectorAll('#proposal-milestones-section h3')).map((heading) => heading.textContent))
+			.toEqual(['Build Milestones', 'Maintenance Milestones']);
+		expect(container.querySelector('#proposal-milestones-section')).toHaveTextContent('Build Milestone 1 - Week 1 - Build start');
+		expect(container.querySelector('#proposal-milestones-section')).toHaveTextContent('Build Milestone 2 - Week 2 - Build review');
+		expect(container.querySelector('#proposal-milestones-section')).toHaveTextContent('Maintenance Milestone 1 - Month 1 - Maintenance start');
+	});
+
+	it('does not render the maintenance package note for a build-only proposal', async () => {
+		const { default: Page } = await import('../../src/app/(pages)/proposal/proposal-template');
+		const { container } = render(<Page files={['sample-proposal.json']} />);
+
+		await waitFor(() => expect(container.querySelector('#proposal-deliverables-section')).toBeTruthy());
+		expect(container.querySelector('#proposal-deliverables-section')).not.toHaveTextContent('The GROWTH Package includes all features');
 	});
 
 	it('renders custom payment schedule details for non-build proposals', async () => {

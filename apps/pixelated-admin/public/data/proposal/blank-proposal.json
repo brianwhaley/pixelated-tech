@@ -1,0 +1,258 @@
+{
+	"companyName": "",
+	"companyContact": "",
+	"date": "",
+	"email": "",
+	"phone": "",
+	"address": {
+		"streetAddress": "",
+		"addressLocality": "",
+		"addressRegion": "",
+		"postalCode": "",
+		"addressCountry": ""
+	},
+	"proposalTitle": "Website Build and Maintenance Proposal",
+	"proposalTypes": ["Build", "Maintenance"],
+	"maintenancePackage": "PREMIUM",
+	"goal": [
+		"To uplift and redesign a modern, professional, and visually appealing web presence for XYZ Company",
+		"To create a modern, professional, and visually appealing web presence for XYZ Company",
+		"To keep XYZ Service web site healthy, engaging, and updated with regular maintenance and updates."
+	],
+	"deliverables": [
+		"Newly redesigned web site for XYZ Company",
+		"Newly created web site for XYZ Company",
+		"The features listed below apply to each of the web sites - XYZ Company",
+		"Monthly PREMIUM Package for xyz.com"
+	],
+	"features": [
+		{
+			"type": "Build",
+			"feature": "Web Site",
+			"description": [
+				"Home Page",
+				"About Us",
+				"Services",
+				"Our Process",
+				"Testimonials",
+				"Service Area",
+				"Gallery (Photos / Videos)",
+				"Frequently Asked Questions",
+				"Blog",
+				"Contact Us"
+			]
+		},
+		{
+			"type": "Build",
+			"feature": "Content Management",
+			"description": [
+				"Storage of scalable content and images in Contentful Content Management System",
+				"Hosting, Domain, and Template usage costs for Blog on WordPress platform",
+				"Stock Photography usage and licensing"
+			]
+		},
+		{
+			"type": "Build",
+			"feature": "Search Engine Optimization",
+			"description": [
+				"Meta tags - title, description, keywords, and Open Graph tags for social media sharing",
+				"Foundational files - sitemap.xml, sitemap.json, rss.xml, robots.txt, not-found.html, manifest.webmanifest, humans.txt, security.txt, well-known.txt, Loading page, Global Errors page, Style Guide page",
+				"Rich Schemas for AI - Blog Posting, Breadcrumbs, FAQs, LocalBusiness, Podcast (if used), Product, Recipe, Review, Services, Website",
+				"Additional files for AI - llms.txt, ai.txt"
+			]
+		},
+		{
+			"type": "Build",
+			"feature": "Hosting",
+			"description": [
+				"Hosting via Amazon Web Services (AWS).  Services include AWS Amplify, AWS CloudFront CDN, AWS Route 53 DNS including SSL Certificate, AWS CloudWatch Logging",
+				"Distribution of images in Cloudinary Content Delivery System"
+			]
+		},
+		{
+			"type": "Build",
+			"feature": "Social Media Accounts",
+			"description": [
+				"Create new social media accounts:",
+				"Google Business, Facebook, Instagram, Threads, Twitter, LinkedIn, Nextdoor, Yelp, Reddit",
+				"Links of new / existing social media accounts added to the web site"
+			]
+		},
+		{
+			"type": "Maintenance",
+			"feature": "ESSENTIAL: Site Hosting",
+			"description": [
+				"Use of Amazon Web Services and the Monthly Costs for:",
+				"AWS Amplify - Hosting, Deployment Management, Storage, and SSL Certificate Management and renewal",
+				"AWS Route53 - Domain Name Management and monitoring",
+				"AWS CloudWatch - Web Site Event Logging",
+				"AWS CloudFront - Content Delivery Network for fast speeds to web site users"
+			]
+		},
+		{
+			"type": "Maintenance",
+			"feature": "ESSENTIAL: Site Security",
+			"description": [
+				"Monitor and resolve security vulnerabilities",
+				"Dependency Vulnerability updates and patch management",
+				"Malware scanning and protection",
+				"Brute Force protection",
+				"Security Log Monitoring"
+			]
+		},
+		{
+			"type": "Maintenance",
+			"feature": "ESSENTIAL: Software Integration",
+			"description": [
+				"Maintenance of:",
+				"Cloudinary Image Content Delivery Network",
+				"Contentful Content management System",
+				"WordPress Blog Site (if applicable)",
+				"WordPress Themes and Plugins (if applicable)",
+				"Gravatar Profile"
+			]
+		},
+		{
+			"type": "Maintenance",
+			"feature": "ESSENTIAL: Site Performance",
+			"description": [
+				"Page Speed Monitoring via Lighthouse and PageSpeed CWV",
+				"Caching strategy, configuration, and tuning",
+				"Content Delivery Strategy, tuning, and maintenance"
+			]
+		},
+		{
+			"type": "Maintenance",
+			"feature": "ESSENTIAL: Search Engine Monitoring",
+			"description": [
+				"Review indexed pages and errors on Google Search Console",
+				"Make adjustments to the web site and sitemap to increase search accuracy"
+			]
+		},
+		{
+			"type": "Maintenance",
+			"feature": "ESSENTIAL: Analytics Monitoring",
+			"description": [
+				"Review site traffic and activity, engagement, and clickthrough patterns on Google Analytics",
+				"Monitor for crawl errors and fixes",
+				"Make adjustments to the web site to improve user experience",
+				"Sitemap.xml Health Check",
+				"Robots.txt health check",
+				"Schema validation checks"
+			]
+		},
+		{
+			"type": "Maintenance",
+			"feature": "ESSENTIAL: Content Management",
+			"description": [
+				"Covers the cost of licensed images and photographs",
+				"Review web site and create new content in content-rich pages.  This could include posting images, creating new projects in the Projects section, adding new Reviews",
+				"This is based on content shared from the client from business activity over the last month.  If no content (i.e. reviews, images, etc.) are shared, no content may be created."
+			]
+		},
+		{
+			"type": "Maintenance",
+			"feature": "GROWTH Package Features",
+			"description": [
+				"Write 1 new blog posts per month on current topics related to offered services, company updates, customer profiles, new projects, relevant seasonal content, updates and offers, staff spotlights and more.",
+				"Create 1 new social media post and share on company social media accounts.  This includes Google Business Profile, Facebook, Instagram, Threads, X / Twitter, LinkedIn, Yelp, Nextdoor.  New post topics include blog post announcements, new projects, shared photos, customer spotlights, company announcements, relevant news articles, seasonal content, updates and offers, staff spotlights, and more. Review traffic generated by posts."
+			]
+		},
+		{
+			"type": "Maintenance",
+			"feature": "PREMIUM Package Features",
+			"description": [
+				"Write 4 new blog posts on average per month, for a total of 52 posts annually (1 per week), on current topics related to offered services, company updates, customer profiles, new projects, relevant seasonal content, updates and offers, staff spotlights and more.",
+				"Create 4 new social media posts on average per month and share on company social media accounts.  This includes Google Business Profile, Facebook, Instagram, Threads, X / Twitter, LinkedIn, Yelp, Nextdoor.  New post topics include blog post announcements, new projects, shared photos, customer spotlights, company announcements, relevant news articles, seasonal content, updates and offers, staff spotlights, and more. Review traffic generated by posts.",
+				"Reasonable minor modifications to the web site content and structure.  This includes updating text, images, links, and single page additions as needed to reflect current business activity and offerings.",
+				"Management of digital marketing campaigns, including planning, execution, monitoring, and optimization of online advertising efforts across various platforms.  This does not include the cost of paid advertising spend, which is aggreed upon beforehand and is the responsibility of the client.",
+				"Work Items from the PREMIUM package can be exchanged for other equivalent services or deliverables, as agreed upon between Client and Developer in writing."
+			]
+		},
+		{
+			"type": "Maintenance",
+			"feature": "Additional CUSTOM Features",
+			"description": [
+				"One Time Citation Management for business listings across various online directories to ensure accurate and consistent information.",
+				"On Demand Press Release Creation and Distribution to relevant media outlets to promote company news, updates, and events.",
+				"Mail List Management to maintain and update the company's email customer and subscriber lists, ensuring accurate and targeted communication.",
+				"Email Marketing Campaigns to engage with the company's audience through targeted email communications, including newsletters, promotions, and updates.",
+				"Monthly Reputation and Review Management to ask customers for new reviews, and monitor newly submitted reviews, based upon updates of new customer list."
+			]
+		}
+	],
+	"startDate": "7/27/2026",
+	"milestones": [
+		{
+			"milestone": "Information Architecture and design agreement",
+			"date": "8/7/2026",
+			"type": "Build"
+		},
+		{
+			"milestone": "Initial Site Build - xyz.com",
+			"date": "8/14/2026",
+			"type": "Build"
+		},
+		{
+			"milestone": "Site Launch and New Social Media accounts created - xyz.com",
+			"date": "8/21/2026",
+			"type": "Build"
+		},
+		{
+			"milestone": "Blog Post 1 and Social Media Post 1",
+			"date": "Week 1",
+			"type": "Maintenance"
+		},
+		{
+			"milestone": "Blog Post 2 and Social Media Post 2",
+			"date": "Week 2",
+			"type": "Maintenance"
+		},
+		{
+			"milestone": "Blog Post 3 and Social Media Post 3",
+			"date": "Week 3",
+			"type": "Maintenance"
+		},
+		{
+			"milestone": "Blog Post 4 and Social Media Post 4",
+			"date": "Week 4",
+			"type": "Maintenance"
+		},
+		{
+			"milestone": "Site Performance review and updates",
+			"date": "As Needed",
+			"type": "Maintenance"
+		},
+		{
+			"milestone": "Search Engine Optimization review and updates ",
+			"date": "As Needed",
+			"type": "Maintenance"
+		},
+		{
+			"milestone": "Analytics review and updates",
+			"date": "As Needed",
+			"type": "Maintenance"
+		}
+	],
+	"paymentFees": [
+		{
+			"type": "Build",
+			"amount": 3000,
+			"amountNote": "One-time",
+			"isDiscounted": true,
+			"description": [
+				"Initial base pricing for building the web site: xyz.com is $3500."
+			]
+		},
+		{
+			"type": "Maintenance",
+			"amount": 500,
+			"amountNote": "Monthly",
+			"isDiscounted": false,
+			"description": [
+				"Monthly Maintenance Fee is for the web site: xyz.com",
+				"The proposal is for a monthly maintenance package for xyz.com as PREMIUM."
+			]
+		}
+	]
+}

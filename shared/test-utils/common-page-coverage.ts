@@ -340,7 +340,7 @@ export function runCommonPageCoverage({
 				const importedModule = await importModule(filePath!);
 				const response = await importedModule.GET({ url: 'https://example.com/humans.txt' } as any);
 				if (typeof Response !== 'undefined' && response instanceof Response) {
-					expect(await response.text()).toContain('humans');
+					expect(await response.text()).toContain('HUMAN-READABLE SITE INFORMATION');
 				} else {
 					expect(response).toEqual({ type: 'humans', url: 'https://example.com/humans.txt' });
 				}

@@ -993,11 +993,62 @@ describe('Contentful Delivery API', () => {
 			const result = await contentfulModule.getContentfulReviewsSchema({
 				apiProps: mockContentfulApiProps as any,
 				itemName: 'Test Product',
+				itemReviewed: {
+					image: 'https://example.com/product.jpg',
+					priceRange: '$$',
+					telephone: '+1-555-0123',
+					address: {
+						'@type': 'PostalAddress',
+						addressLocality: 'Denville',
+					},
+				},
 				publisherName: 'Test Publisher'
 			});
 
 			expect(Array.isArray(result)).toBe(true);
 			expect(result.length).toBe(1);
+			expect(result[0].itemReviewed).toEqual(expect.objectContaining({
+				image: 'https://example.com/product.jpg',
+				priceRange: '$$',
+				telephone: '+1-555-0123',
+				address: {
+					'@type': 'PostalAddress',
+					addressLocality: 'Denville',
+				},
+			}));
+		});
+
+		it('references the canonical reviewed entity when an id is provided', async () => {
+			const mockResponse = {
+				items: [
+					{
+						sys: {
+							contentType: { sys: { id: 'reviews' } },
+							createdAt: '2026-02-28T10:00:00.000Z'
+						},
+						fields: {
+							description: '"Great service!"',
+							reviewer: ' - Jane Smith'
+						}
+					}
+				]
+			};
+
+			(global.fetch as any).mockResolvedValueOnce({
+				ok: true,
+				json: async () => mockResponse
+			});
+
+			const result = await contentfulModule.getContentfulReviewsSchema({
+				apiProps: mockContentfulApiProps as any,
+				itemName: 'Epoxy Flooring Service',
+				itemType: 'Service',
+				itemReviewed: { '@id': 'https://www.palmetto-epoxy.com/#organization' },
+			});
+
+			expect(result[0].itemReviewed).toEqual({
+				'@id': 'https://www.palmetto-epoxy.com/#organization',
+			});
 		});
 
 		it('should convert review to Review schema type', async () => {

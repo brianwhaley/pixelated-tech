@@ -28,36 +28,42 @@
   ],
   "features": [
     {
+      "type": "Build",
       "feature": "Target Audience",
       "description": ["Residents of Sun City West", "Initial direct-mail list of 275 residents", "300 postcards for the direct-mail campaign"]
     },
     {
+      "type": "Build",
       "feature": "Mailing List Creation",
       "description": ["Construction of a mailing list for 275 Sun City West residents"]
     },
     {
+      "type": "Build",
       "feature": "Postcard Design",
       "description": ["Design of a direct-mail postcard using client-approved content and branding"]
     },
     {
+      "type": "Build",
       "feature": "VistaPrint Mailing Service Postcard",
       "description": ["300 direct-mailer cards via VistaPrint:", "Turn a list of addresses into a line of customers with our one-stop shop for direct mail postcards. We'll print, address and mail your cards."]
     },
     {
+      "type": "Build",
       "feature": "Targeted Email Campaign",
       "description": ["One targeted email campaign", "Campaign content and recipient list subject to client approval", "Email delivery costs and platform limitations subject to the selected service"]
     },
     {
+      "type": "Build",
       "feature": "Facebook Ad Campaign",
       "description": ["New Facebook ad campaign with new creative design, and targeting for new home buyers within Sun City West"]
     }
   ],
   "startDate": "10/28/2026",
   "milestones": [
-    {"milestone":"Approve Design","date":"11/13/2026"},
-    {"milestone":"Launch Direct Mail Campaign","date":"11/20/2026"},
-    {"milestone":"Launch Facebook Ad Campaign","date":"11/20/2026"},
-    {"milestone":"Launch Email Campaign","date":"12/4/2026"}
+    {"milestone":"Approve Design","date":"11/13/2026","type":"Build"},
+    {"milestone":"Launch Direct Mail Campaign","date":"11/20/2026","type":"Build"},
+    {"milestone":"Launch Facebook Ad Campaign","date":"11/20/2026","type":"Build"},
+    {"milestone":"Launch Email Campaign","date":"12/4/2026","type":"Build"}
   ],
   "paymentFees": [{
     "type": "Build",

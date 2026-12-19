@@ -1,0 +1,7 @@
+.progress-bar { display: grid; gap: 0.35rem; }
+.progress-bar-label { display: flex; justify-content: space-between; gap: 1rem; font-size: 0.875rem; }
+.progress-bar progress { width: 100%; accent-color: var(--color-info, #336699); }
+.progress-bar-value { color: var(--color-text-secondary, #756b80); font-size: 0.8rem; }
+.progress-bar.tone-success progress { accent-color: var(--color-success, #31855b); }
+.progress-bar.tone-warning progress { accent-color: var(--color-warning, #b7791f); }
+.progress-bar.tone-error progress { accent-color: var(--color-error, #b23a48); }

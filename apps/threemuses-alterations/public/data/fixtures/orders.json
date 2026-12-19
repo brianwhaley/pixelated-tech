@@ -1,0 +1,5 @@
+[
+  { "id": "ALT-1001", "customer": "Morgan Ellis", "status": "Ready for Fitting" },
+  { "id": "ALT-1002", "customer": "Jamie Rivera", "status": "Blocked" },
+  { "id": "ALT-1003", "customer": "Taylor Brooks", "status": "Quality Control" }
+]

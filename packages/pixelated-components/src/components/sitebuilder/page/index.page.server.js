@@ -1,3 +1,6 @@
+// PageBuilder server utilities are exposed through the admin server barrel,
+// not the general package server entry.
+
 export * from './lib/componentGeneration';
 export * from './lib/componentMap';
 export * from './lib/componentMetadata';

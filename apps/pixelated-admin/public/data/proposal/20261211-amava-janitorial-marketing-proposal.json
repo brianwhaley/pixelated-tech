@@ -30,6 +30,7 @@
 	],
 	"features": [
 		{
+			"type": "Build",
 			"feature": "Google Business Profile",
 			"description": [
 				"Create or claim the Google Business Profile account, subject to Google's verification requirements",
@@ -38,6 +39,7 @@
 			]
 		},
 		{
+			"type": "Maintenance",
 			"feature": "Review Management Program",
 			"description": [
 				"Organize and prepare AMAVA's existing customer list for review outreach",
@@ -48,6 +50,7 @@
 			]
 		},
 		{
+			"type": "Build",
 			"feature": "Business Directory Listings (Citation Management)",
 			"description": [
 				"Create or update approximately 30 - 35 relevant business-directory listings across various online directories",
@@ -56,6 +59,7 @@
 			]
 		},
 		{
+			"type": "Build",
 			"feature": "Press Release",
 			"description": [
 				"Write and distribute a press release announcing the new AMAVA website and expanded social media presence",
@@ -67,6 +71,7 @@
 			]
 		},
 		{
+			"type": "Maintenance",
 			"feature": "Facebook Advertising Campaign",
 			"description": [
 				"Set up Facebook advertising for commercial audience tiers:",
@@ -79,6 +84,7 @@
 			]
 		},
 		{
+			"type": "Maintenance",
 			"feature": "Email Marketing Campaign",
 			"description": [
 				"Organize and prepare AMAVA's existing prospect list for a targeted email campaign",
@@ -89,6 +95,7 @@
 			]
 		},
 		{
+			"type": "Maintenance",
 			"feature": "New Prospect List Generation",
 			"description": [
 				"Generate new business prospect lists for all approved AMAVA services and service areas",
@@ -102,20 +109,29 @@
 	"startDate": "Upon approval and receipt of required access, lists, and approvals",
 	"milestones": [
 		{
-			"milestone": "Google Business Profile setup, Existing Customer List review, Review Management email campaign",
-			"date": "January 2027"
+			"milestone": "Google Business Profile setup",
+			"date": "January 2027",
+			"type": "Build"
+		},
+		{
+			"milestone": "Existing Customer List review and Review Management email campaign",
+			"date": "January 2027",
+			"type": "Maintenance"
 		},
 		{
 			"milestone": "Business Directory Listings; Press Release preparation and distribution",
-			"date": "January 2027"
+			"date": "January 2027",
+			"type": "Build"
 		},
 		{
 			"milestone": "Facebook audience development; campaign setup; ad mockups; campaign launch",
-			"date": "February 2027"
+			"date": "February 2027",
+			"type": "Maintenance"
 		},
 		{
 			"milestone": "Initial email campaign materials, new prospect list research and generation, and email campaign launch",
-			"date": "February / March 2027"
+			"date": "February / March 2027",
+			"type": "Maintenance"
 		}
 	],
 	"paymentFees": [

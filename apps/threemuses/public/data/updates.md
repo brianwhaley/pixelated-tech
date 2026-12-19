@@ -1,5 +1,43 @@
 # The Three Muses of Bluffton -- Updates
 
+## 2026-12-02 Alteration Management
+https://chatgpt.com/share/6b1038ae-970c-83ea-af65-9afc5fff3fe0
+
+### Premise:
+* Square: the commercial system of record: CRM, customers, catalog/products, prices, orders, invoices, payments, appointments, receipts, and customer-facing commerce communication. 
+* Square answers “who is the customer, what was purchased, what is owed, and what appointment or communication applies?”
+* Custom Alteration Management App: operational system: intake experience, garment/work coordination, assignments, production status, time tracking, productivity, capacity, quality control, staff workflow, customer experience, and management reporting. The custom system should make Square easier to use for alterations rather than compete with or duplicate Square.
+* The alteration system answers “what work must happen, who is doing it, how efficiently is it progressing, what needs attention, and how do we make the experience simple for staff and customers?”
+
+### Square Plugins
+* Stitches - alteration management
+* Cleantie - for dry cleaners, not recommended
+
+### Stitches:
+* Starter $29/month for 300 orders, 3 users, and 1 branch
+* Growth $69/month for 1,000 orders, 8 users, and 1 branch
+* Pro $99/month for unlimited orders, 15 users, and 2 branches
+* Multi $149/month for unlimited orders, 30 users, and 5 branches. 
+* Plus SMS and additional orders if you go over
+
+### Proposed Solution
+
+### Questions
+* Do you want to maintain the solution via ChatGPT?
+
+### Cost
+* Accelerate leveraging the UI work already completed by ChatGPT
+* Already have some integration with Square
+* 
+
+### Other topics to cover
+* [  ] Review Management
+* [  ] Citation Management
+* [  ] Press Release
+* [  ] Emails to dance company owners
+* [  ] Email to Jane Richardson Studios - loves the way Katie fits pointe shoes
+* [  ] Email to Bluffton School of Dance - close relationship
+
 
 ## 2026-11-25
 * [ X ] Set up recurring bi-weekly meetings monday 8am

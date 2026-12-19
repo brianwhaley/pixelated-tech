@@ -127,52 +127,6 @@ Resources:
         - BranchName: main
           Prefix: www
 
-  AdminHealthCheck:
-    Type: AWS::Route53::HealthCheck
-    DeletionPolicy: Retain
-    UpdateReplacePolicy: Retain
-    Properties:
-      HealthCheckConfig:
-        Port: 443
-        Type: HTTPS
-        ResourcePath: /health
-        FullyQualifiedDomainName: admin.pixelated.tech
-        RequestInterval: 30
-        FailureThreshold: 3
-        MeasureLatency: false
-        Inverted: false
-        EnableSNI: true
-        Regions:
-          - ap-northeast-1
-          - ap-southeast-1
-          - ap-southeast-2
-          - eu-west-1
-          - sa-east-1
-          - us-east-1
-          - us-west-1
-          - us-west-2
-
-  AdminHealthCheckAlarm:
-    Type: AWS::CloudWatch::Alarm
-    Properties:
-      AlarmName: pixelated-admin Health Check Alarm
-      AlarmDescription: Alerts when the Route 53 health check for admin.pixelated.tech is unhealthy.
-      ActionsEnabled: true
-      AlarmActions:
-        - !Ref CloudWatchAlarmsTopicArn
-      Namespace: AWS/Route53
-      MetricName: HealthCheckStatus
-      Dimensions:
-        - Name: HealthCheckId
-          Value: !Ref AdminHealthCheck
-      Statistic: Minimum
-      Period: 60
-      EvaluationPeriods: 3
-      DatapointsToAlarm: 3
-      Threshold: 1
-      ComparisonOperator: LessThanThreshold
-      TreatMissingData: breaching
-
   AdminAmplifyApp:
     Type: AWS::Amplify::App
     DeletionPolicy: Retain
@@ -214,52 +168,6 @@ Resources:
       SubDomainSettings:
         - BranchName: main
           Prefix: ''
-
-  ComponentsHealthCheck:
-    Type: AWS::Route53::HealthCheck
-    DeletionPolicy: Retain
-    UpdateReplacePolicy: Retain
-    Properties:
-      HealthCheckConfig:
-        Port: 80
-        Type: HTTP
-        ResourcePath: /
-        FullyQualifiedDomainName: storybook.pixelated.tech
-        RequestInterval: 30
-        FailureThreshold: 3
-        MeasureLatency: false
-        Inverted: false
-        EnableSNI: false
-        Regions:
-          - ap-northeast-1
-          - ap-southeast-1
-          - ap-southeast-2
-          - eu-west-1
-          - sa-east-1
-          - us-east-1
-          - us-west-1
-          - us-west-2
-
-  ComponentsHealthCheckAlarm:
-    Type: AWS::CloudWatch::Alarm
-    Properties:
-      AlarmName: pixelated-components Health Check Alarm
-      AlarmDescription: Alerts when the Route 53 health check for storybook.pixelated.tech is unhealthy.
-      ActionsEnabled: true
-      AlarmActions:
-        - !Ref CloudWatchAlarmsTopicArn
-      Namespace: AWS/Route53
-      MetricName: HealthCheckStatus
-      Dimensions:
-        - Name: HealthCheckId
-          Value: !Ref ComponentsHealthCheck
-      Statistic: Minimum
-      Period: 60
-      EvaluationPeriods: 3
-      DatapointsToAlarm: 3
-      Threshold: 1
-      ComparisonOperator: LessThanThreshold
-      TreatMissingData: breaching
 
   ComponentsAmplifyApp:
     Type: AWS::Amplify::App

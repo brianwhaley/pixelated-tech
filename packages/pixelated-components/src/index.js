@@ -4,7 +4,6 @@
 // - *.server.ts / *.server.tsx: server-only modules
 // - *.integration.ts: legacy server-side integration modules (treated as server-only)
 
-
 // sorted alphabetically and grouped by folder for easier reading
 
 export * from './components/config/config.client';
@@ -30,5 +29,9 @@ export * from './components/structure/index.structure';
 export * as StructureComponents from './components/structure/index.structure';
 
 export * from './components/sitebuilder/form/index.form';
+
+// PageBuilder is an internal admin capability.  
+// It is exported through the admin client barrel 
+// rather than the general component entry point.
 
 export * from './version';

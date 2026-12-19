@@ -23,6 +23,7 @@
 	],
 	"features": [
 		{
+			"type": "Security System Installation",
 			"feature": "Ring Cameras",
 			"description": [
 				"Front door - Ring Wired Doorbell 2k - $179.99", 
@@ -35,6 +36,7 @@
 				"Cameras Subtotal: $774.93"
 			]
 		},{
+			"type": "Security System Installation",
 			"feature": "Doors, Windows, and Garage Doors",
 			"description": [
 				"Window Sensor 6pk - $139.99 X 2 = $279.98",
@@ -45,6 +47,7 @@
 				"Sensors Subtotal: $489.95"
 			]
 		},{
+			"type": "Security System Installation",
 			"feature": "Other Equipment",
 			"description": [
 				"Flood & Freeze Sensor $39.99 X 4 = $159.96",
@@ -52,6 +55,7 @@
 				"Other Subtotal: $159.96"
 			]
 		},{
+			"type": "Security System Installation",
 			"feature": "Not Included in Proposal",
 			"description": [
 				"Door Locks",
@@ -62,6 +66,7 @@
 				"Other Smart Home Devices"
 			]
 		},{
+			"type": "Security System Installation",
 			"feature": "Equipment Total Cost",
 			"description": [
 				"Ring Cameras Total Cost: $774.93",
@@ -70,12 +75,14 @@
 				"Sub Total: $1,424.84"
 			]
 		},{
+			"type": "Security System Installation",
 			"feature": "Installation Cost",
 			"description": [
 				"Installation of Ring Cameras, Door / Window Sensors, and Flood / Freeze Sensors",
 				"Subtotal - $1,200.00"
 			]
 		},{
+			"type": "Security System Installation",
 			"feature": "Grand Total Cost",
 			"description": [
 				"Grand Total: $2,624.84"
@@ -86,13 +93,16 @@
 	"milestones": [
 		{
 			"milestone": "Purchase of Equipment",
-			"date": "October Week 1"
+			"date": "October Week 1",
+			"type": "Security System Installation"
 		},{
 			"milestone": "Electrician to install for exterior cameras (or use existing outlets)",
-			"date": "October Week 2"
+			"date": "October Week 2",
+			"type": "Security System Installation"
 		},{
 			"milestone": "Install Ring Camera System and Sensors",
-			"date": "October Week 3"
+			"date": "October Week 3",
+			"type": "Security System Installation"
 		}
 	],
 	"paymentFees": [{

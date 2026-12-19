@@ -26,6 +26,7 @@
 	],
 	"features": [
 		{
+			"type": "Build",
 			"feature": "Create Social Media Accounts",
 			"description": [
 				"Facebook Business Page",
@@ -36,12 +37,14 @@
 				"Google Business Profile"
 			]
 		},{
+			"type": "Build",
 			"feature": "Update Web Site to Include Social Media Links and Feeds",
 			"description": [
 				"Add new social media links to the web site in the footer, appearing on all pages"
 
 			]
 		},{
+			"type": "Build",
 			"feature": "Create Blog",
 			"description": [
 				"Create new blog on Wordpress platform and link to social media accounts",
@@ -50,12 +53,14 @@
 				"Add Blog page to the web site and link to social media accounts"
 			]
 		},{
+			"type": "Build",
 			"feature": "Upgrade Maintenance Plan to Growth",
 			"description": [
 				"Upgrade the current maintenance plan for simpledayconcierge.com to the GROWTH package to include 1 blog post per month and 1 social media post per month.",
 				"NOTE: Monthly maintenance cost does not include the cost of advertising campaigns."
 			]
 		},{
+			"type": "Build",
 			"feature": "Discuss advertising budget and implement Digital Advertising Campaign",
 			"description": [
 				"Discuss and set the advertising budget for simpledayconcierge.com",
@@ -68,10 +73,12 @@
 	"milestones": [
 		{
 			"milestone": "Create Social Media Accounts and Blog",
-			"date": "October Week 1"
+			"date": "October Week 1",
+			"type": "Build"
 		},{
 			"milestone": "Update Web Site to Include Social Media Links, Blog page, and blog feeds.  Implement Digital advertising campaign",
-			"date": "October Week 2"
+			"date": "October Week 2",
+			"type": "Build"
 		}
 	],
 	"paymentFees": [{

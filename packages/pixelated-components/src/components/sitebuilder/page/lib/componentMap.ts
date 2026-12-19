@@ -3,6 +3,7 @@ import * as ElementsComponents from "../../../elements/index.elements";
 import * as IntegrationsComponents from "../../../integrations/index.integrations";
 import * as PixelatedComponents from "../../../pixelated/index.pixelated";
 import * as ShoppingCartComponents from "../../../shoppingcart/index.shoppingcart";
+import * as FormComponents from "../../form/index.form";
 
 /**
  * Check if a name looks like a component (starts with uppercase)
@@ -24,6 +25,7 @@ export const componentCategories = {
 	'Integrations': getComponents(IntegrationsComponents),
 	'Pixelated': getComponents(PixelatedComponents),
 	'Shopping Cart': getComponents(ShoppingCartComponents),
+	'Forms': getComponents(FormComponents),
 };
 
 /**
@@ -37,6 +39,7 @@ export const componentMap: Record<string, any> = {
 	...IntegrationsComponents,
 	...PixelatedComponents,
 	...ShoppingCartComponents,
+	...FormComponents,
 };
 
 export const componentTypes = Object.keys(componentMap).toString();

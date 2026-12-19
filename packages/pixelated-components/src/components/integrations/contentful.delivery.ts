@@ -644,6 +644,8 @@ getContentfulReviewsSchema.propTypes = {
 	itemType: PropTypes.string,
 	/** Name of the organization publishing the reviews */
 	publisherName: PropTypes.string,
+	/** Additional structured-data properties for the reviewed item. */
+	itemReviewed: PropTypes.object,
 };
 export type getContentfulReviewsSchemaType = InferProps<typeof getContentfulReviewsSchema.propTypes>;
 export async function getContentfulReviewsSchema(props: getContentfulReviewsSchemaType) {
@@ -651,6 +653,7 @@ export async function getContentfulReviewsSchema(props: getContentfulReviewsSche
 	const itemName = props.itemName;
 	const itemType = ['Product', 'LocalBusiness', 'Organization'].includes(props.itemType ?? '') ? props.itemType : "LocalBusiness";
 	const publisherName = props.publisherName;
+	const itemReviewed = props.itemReviewed as ({ '@id'?: string } & Record<string, unknown> | null | undefined);
 
 	try {
 		if (debug) console.log("Fetching Reviews and converting to schema");
@@ -683,10 +686,13 @@ export async function getContentfulReviewsSchema(props: getContentfulReviewsSche
 					"@type": "Person",
 					"name": reviewerName
 				},
-				"itemReviewed": {
-					"@type": itemType,
-					"name": itemName
-				},
+				"itemReviewed": itemReviewed?.['@id']
+					? { '@id': itemReviewed['@id'] }
+					: {
+						"@type": itemType,
+						"name": itemName,
+						...(itemReviewed ?? {})
+					},
 				"reviewRating": {
 					"@type": "Rating",
 					"ratingValue": "5",

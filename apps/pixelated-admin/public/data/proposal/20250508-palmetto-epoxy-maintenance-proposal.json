@@ -27,17 +27,17 @@
     "Monthly summary of completed work, open issues, and recommended next actions."
   ],
   "features": [
-    {"feature":"ESSENTIAL: Site Hosting and Security","description":["Monitor hosting and SSL health", "Review security updates and dependency risks", "Monitor form and lead-path availability", "Review relevant logs and failures"]},
-    {"feature":"ESSENTIAL: Site Performance and Search","description":["Review page performance and key user paths", "Check sitemap and robots health", "Review indexed-page and crawl issues when access is provided", "Validate important structured content"]},
-    {"feature":"ESSENTIAL: Content Management","description":["Apply client-supplied updates to services, projects, reviews, contact details, and approved media", "Keep third-party links and social profiles current", "No content is invented when source material is not supplied"]},
-    {"feature":"GROWTH: Editorial and Social Content","description":["Write up to one new blog post per month from the approved calendar", "Prepare up to one coordinated social-content package per month", "Use verified claims, approved imagery, and links to relevant services", "Review performance signals when analytics access is available"]}
+    {"type":"Maintenance","feature":"ESSENTIAL: Site Hosting and Security","description":["Monitor hosting and SSL health", "Review security updates and dependency risks", "Monitor form and lead-path availability", "Review relevant logs and failures"]},
+    {"type":"Maintenance","feature":"ESSENTIAL: Site Performance and Search","description":["Review page performance and key user paths", "Check sitemap and robots health", "Review indexed-page and crawl issues when access is provided", "Validate important structured content"]},
+    {"type":"Maintenance","feature":"ESSENTIAL: Content Management","description":["Apply client-supplied updates to services, projects, reviews, contact details, and approved media", "Keep third-party links and social profiles current", "No content is invented when source material is not supplied"]},
+    {"type":"Maintenance","feature":"GROWTH: Editorial and Social Content","description":["Write up to one new blog post per month from the approved calendar", "Prepare up to one coordinated social-content package per month", "Use verified claims, approved imagery, and links to relevant services", "Review performance signals when analytics access is available"]}
   ],
   "startDate": "To be scheduled after the website launch or maintenance approval",
   "milestones": [
-    {"milestone":"Access, baseline audit, and maintenance priorities","date":"Month 1"},
-    {"milestone":"First approved content update and reporting cycle","date":"Month 1"},
-    {"milestone":"Technical health, search, analytics, and conversion review","date":"Monthly"},
-    {"milestone":"Calendar-based editorial and social planning","date":"Monthly"}
+    {"milestone":"Access, baseline audit, and maintenance priorities","date":"Month 1","type":"Maintenance"},
+    {"milestone":"First approved content update and reporting cycle","date":"Month 1","type":"Maintenance"},
+    {"milestone":"Technical health, search, analytics, and conversion review","date":"Monthly","type":"Maintenance"},
+    {"milestone":"Calendar-based editorial and social planning","date":"Monthly","type":"Maintenance"}
   ],
   "paymentFees": [{
     "type": "Maintenance",

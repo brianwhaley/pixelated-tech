@@ -1,0 +1,251 @@
+{
+	"companyName": "Medicare In A Box",
+	"companyContact": "Priscilla Johnson",
+	"date": "08/30/2026",
+	"email": "info@medicareinabox.org",
+	"phone": "866-250-5738",
+	"address": {
+		"streetAddress": "PO Box 1260",
+		"addressLocality": "Bluffton",
+		"addressRegion": "SC",
+		"postalCode": "29910",
+		"addressCountry": "USA"
+	},
+	"proposalTitle": "Website Build and Maintenance Proposal",
+	"proposalTypes": ["Build", "Maintenance"],
+	"maintenancePackage": "GROWTH",
+	"goal": [
+		"To design and build a modern, professional, and visually appealing web presence for Medicare In A Box.",
+		"To keep Medicare In A Box web site healthy, engaging, and updated with regular maintenance and updates."
+	],
+	"deliverables": [
+		"Newly redesigned web site for medicareinabox.org",
+		"Monthly GROWTH Package for medicareinabox.org",
+		"The features listed below apply to the web site - medicareinabox.org"
+	],
+	"features": [
+		{
+			"type": "Build",
+			"feature": "Web Site",
+			"description": [
+				"Home Page",
+				"Why Medicare In A Box",
+				"Products",
+				"Product - Medicare in a Box",
+				"Product - Bulk Orders",
+				"Product - Co-Branding",
+				"Product - Licensing",
+				"I Have the Kit",
+				"About Us",
+				"Service Areas",
+				"Frequently Asked Questions",
+				"Blog",
+				"Privacy Policy",
+				"Refund Policy",
+				"Terms of Service",
+				"Shipping Policy",
+				"Cancellation Policy",
+				"Contact Us"
+			]
+		},
+		{
+			"type": "Build",
+			"feature": "E-Commerce",
+			"description": [
+				"Integrate with existing Shopify e-commerce platform account for product catalog, shopping cart management, payment processing, fulfillment, and order tracking"
+			]
+		},
+		{
+			"type": "Build",
+			"feature": "Content Management",
+			"description": [
+				"Storage of scalable content and images in Contentful Content Management System",
+				"Hosting, Domain, and Template usage costs for Blog on WordPress platform",
+				"Stock Photography usage and licensing"
+			]
+		},
+		{
+			"type": "Build",
+			"feature": "Search Engine Optimization",
+			"description": [
+				"Meta tags - title, description, keywords, and Open Graph tags for social media sharing",
+				"Foundational files - sitemap.xml, sitemap.json, rss.xml, robots.txt, not-found.html, manifest.webmanifest, humans.txt, security.txt, well-known.txt, Loading page, Global Errors page, Style Guide page",
+				"Rich Schemas for AI - Blog Posting, Breadcrumbs, FAQs, LocalBusiness, Podcast (if used), Product, Recipe, Review, Services, Website",
+				"Additional files for AI - llms.txt, ai.txt"
+			]
+		},
+		{
+			"type": "Build",
+			"feature": "Hosting",
+			"description": [
+				"Hosting via Amazon Web Services (AWS).  Services include AWS Amplify, AWS CloudFront CDN, AWS Route 53 DNS including SSL Certificate, AWS CloudWatch Logging",
+				"Distribution of images in Cloudinary Content Delivery System"
+			]
+		},
+		{
+			"type": "Build",
+			"feature": "Social Media Accounts",
+			"description": [
+				"Create new social media accounts:",
+				"Google Business, Threads, LinkedIn",
+				"Links of new / existing social media accounts added to the web site"
+			]
+		},
+		{
+			"type": "Maintenance",
+			"feature": "ESSENTIAL: Site Hosting",
+			"description": [
+				"Use of Amazon Web Services and the Monthly Costs for:",
+				"AWS Amplify - Hosting, Deployment Management, Storage, and SSL Certificate Management and renewal",
+				"AWS Route53 - Domain Name Management and monitoring",
+				"AWS CloudWatch - Web Site Event Logging",
+				"AWS CloudFront - Content Delivery Network for fast speeds to web site users"
+			]
+		},
+		{
+			"type": "Maintenance",
+			"feature": "ESSENTIAL: Site Security",
+			"description": [
+				"Monitor and resolve security vulnerabilities",
+				"Dependency Vulnerability updates and patch management",
+				"Malware scanning and protection",
+				"Brute Force protection",
+				"Security Log Monitoring"
+			]
+		},
+		{
+			"type": "Maintenance",
+			"feature": "ESSENTIAL: Software Integration",
+			"description": [
+				"Maintenance of:",
+				"Cloudinary Image Content Delivery Network",
+				"Contentful Content management System",
+				"WordPress Blog Site (if applicable)",
+				"WordPress Themes and Plugins (if applicable)",
+				"Gravatar Profile"
+			]
+		},
+		{
+			"type": "Maintenance",
+			"feature": "ESSENTIAL: Site Performance",
+			"description": [
+				"Page Speed Monitoring via Lighthouse and PageSpeed CWV",
+				"Caching strategy, configuration, and tuning",
+				"Content Delivery Strategy, tuning, and maintenance"
+			]
+		},
+		{
+			"type": "Maintenance",
+			"feature": "ESSENTIAL: Search Engine Monitoring",
+			"description": [
+				"Review indexed pages and errors on Google Search Console",
+				"Make adjustments to the web site and sitemap to increase search accuracy"
+			]
+		},
+		{
+			"type": "Maintenance",
+			"feature": "ESSENTIAL: Analytics Monitoring",
+			"description": [
+				"Review site traffic and activity, engagement, and clickthrough patterns on Google Analytics",
+				"Monitor for crawl errors and fixes",
+				"Make adjustments to the web site to improve user experience",
+				"Sitemap.xml Health Check",
+				"Robots.txt health check",
+				"Schema validation checks"
+			]
+		},
+		{
+			"type": "Maintenance",
+			"feature": "ESSENTIAL: Content Management",
+			"description": [
+				"Covers the cost of licensed images and photographs",
+				"Review web site and create new content in content-rich pages.  This could include posting images, creating new projects in the Projects section, adding new Reviews",
+				"This is based on content shared from the client from business activity over the last month.  If no content (i.e. reviews, images, etc.) are shared, no content may be created."
+			]
+		},
+		{
+			"type": "Maintenance",
+			"feature": "GROWTH Package Features",
+			"description": [
+				"Write 1 new blog posts per month on current topics related to offered services, company updates, customer profiles, new projects, relevant seasonal content, updates and offers, staff spotlights and more.",
+				"Create 1 new social media post and share on company social media accounts.  This includes Google Business Profile, Facebook, Instagram, Threads, X / Twitter, LinkedIn, Yelp, Nextdoor.  New post topics include blog post announcements, new projects, shared photos, customer spotlights, company announcements, relevant news articles, seasonal content, updates and offers, staff spotlights, and more. Review traffic generated by posts."
+			]
+		},
+		{
+			"type": "Maintenance",
+			"feature": "PREMIUM Package Features",
+			"description": [
+				"Write up to 4 new blog posts per month on current topics related to offered services, company updates, customer profiles, new projects, relevant seasonal content, updates and offers, staff spotlights and more.",
+				"Create up to 4 new social media posts and share on company social media accounts.  This includes Google Business Profile, Facebook, Instagram, Threads, X / Twitter, LinkedIn, Yelp, Nextdoor.  New post topics include blog post announcements, new projects, shared photos, customer spotlights, company announcements, relevant news articles, seasonal content, updates and offers, staff spotlights, and more. Review traffic generated by posts."
+			]
+		}
+	],
+	"startDate": "10/1/2026",
+	"milestones": [
+		{
+			"milestone": "Information Architecture and design agreement",
+			"date": "10/9/2026",
+			"type": "Build"
+		},
+		{
+			"milestone": "Initial Site Build - medicareinabox.org",
+			"date": "10/16/2026",
+			"type": "Build"
+		},
+		{
+			"milestone": "Site Launch - medicareinabox.org",
+			"date": "10/23/2026",
+			"type": "Build"
+		},
+		{
+			"milestone": "New Social Media accounts created",
+			"date": "10/30/2026",
+			"type": "Build"
+		},
+		{
+			"milestone": "Blog Post 1 and Social Media Post 1",
+			"date": "Week 2",
+			"type": "Maintenance"
+		},
+		{
+			"milestone": "Site Performance review and updates",
+			"date": "As Needed",
+			"type": "Maintenance"
+		},
+		{
+			"milestone": "Search Engine Optimization review and updates ",
+			"date": "As Needed",
+			"type": "Maintenance"
+		},
+		{
+			"milestone": "Analytics review and updates",
+			"date": "As Needed",
+			"type": "Maintenance"
+		}
+	],
+	"paymentFees": [
+		{
+			"type": "Build",
+			"amount": 4000,
+			"amountNote": "One-time",
+			"isDiscounted": true,
+			"description": [
+				"Initial base pricing for building the web site: medicareinabox.org and creating new social media accounts is $5000.",
+				"Typical pricing for a small brochure site is $3,000.",
+				"Pricing for medicareinabox.org is based upon a much larger site, with more complexity including e-commerce integration with Shopify.",
+				"Discounting is applied based on building for both medicareinabox.org and simplystatedwb.com."
+			]
+		},
+		{
+			"type": "Maintenance",
+			"amount": 300,
+			"amountNote": "Monthly",
+			"isDiscounted": true,
+			"description": [
+				"The proposal is for a monthly maintenance package for medicareinabox.org as GROWTH.",
+				"Since Medicare In A Box is a national brand, with national press coverage and national partners, the recommendation is to build a strong social media brand.",
+				"Since this proposal is a part of a package, the maintenance package has been discounted."
+			]
+		}
+	]
+}

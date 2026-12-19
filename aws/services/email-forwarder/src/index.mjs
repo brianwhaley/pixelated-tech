@@ -129,7 +129,7 @@ export const handler = async (event) => {
 					await ses.send(
 						new SendEmailCommand({
 							Source: `relay@${FORWARDING_DOMAIN}`,
-							Destination: { ToAddresses: [destination] },
+							Destination: { ToAddresses: Array.isArray(destination) ? destination : [destination] },
 							Message: {
 								Subject: { Data: `[Undelivered Mail Alert] Large email from ${extractCleanDisplayName(rawFrom)}` },
 								Body: {
@@ -292,7 +292,7 @@ export const handler = async (event) => {
 			await ses.send(
 				new SendRawEmailCommand({
 					Source: `relay@${FORWARDING_DOMAIN}`,
-					Destinations: [destination],
+					Destinations: Array.isArray(destination) ? destination : [destination],
 					RawMessage: { Data: Buffer.from(workingEmail, "utf-8") }
 				})
 			);

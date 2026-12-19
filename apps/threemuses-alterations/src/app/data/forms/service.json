@@ -1,0 +1,111 @@
+{
+	"properties": {
+		"name": "service",
+		"id": "service"
+	},
+	"fields": [
+		{
+			"component": "FormInput",
+			"props": {
+				"id": "name",
+				"name": "name",
+				"label": "Service name",
+				"type": "text",
+				"required": true
+			}
+		},
+		{
+			"component": "FormSelect",
+			"props": {
+				"id": "category",
+				"name": "category",
+				"label": "Category",
+				"options": [
+					{
+						"value": "Everyday",
+						"label": "Everyday"
+					},
+					{
+						"value": "Formalwear",
+						"label": "Formalwear"
+					},
+					{
+						"value": "Bridal",
+						"label": "Bridal"
+					}
+				]
+			}
+		},
+		{
+			"component": "FormInput",
+			"props": {
+				"id": "minutes",
+				"name": "minutes",
+				"label": "Estimated minutes",
+				"type": "number",
+				"min": 1,
+				"required": true
+			}
+		},
+		{
+			"component": "FormInput",
+			"props": {
+				"id": "price",
+				"name": "price",
+				"label": "Price",
+				"type": "number",
+				"min": 0,
+				"step": "0.01",
+				"required": true
+			}
+		},
+		{
+			"component": "FormInput",
+			"props": {
+				"id": "materialsCost",
+				"name": "materialsCost",
+				"label": "Materials cost",
+				"type": "number",
+				"min": 0,
+				"step": "0.01"
+			}
+		},
+		{
+			"component": "FormInput",
+			"props": {
+				"id": "complexityGuidance",
+				"name": "complexityGuidance",
+				"label": "Complexity guidance",
+				"type": "text"
+			}
+		},
+		{
+			"component": "FormInput",
+			"props": {
+				"id": "garmentCategories",
+				"name": "garmentCategories",
+				"label": "Garment categories (comma separated)",
+				"type": "text"
+			}
+		},
+		{
+			"component": "FormInput",
+			"props": {
+				"id": "active",
+				"name": "active",
+				"label": "Active service",
+				"type": "checkbox"
+			}
+		},
+		{
+			"component": "FormButton",
+			"props": {
+				"id": "save-service",
+				"name": "save",
+				"label": "Save service",
+				"type": "submit",
+				"text": "Save service"
+			}
+		}
+	]
+}

@@ -1,6 +1,6 @@
 {
   "name": "AMAVA-Janitorial",
-  "version": "0.8.36",
+  "version": "0.8.37",
   "private": true,
   "description": "Pixelated starter template for Next.js, Typescript, and common configs",
   "license": "MIT",
@@ -35,6 +35,7 @@
   },
   "devDependencies": {
     "@eslint/js": "9.39.4",
+    "@storybook/react-dom-shim": "^10.6.10",
     "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/react": "^16.3.2",
     "@types/node": "^26.0.0",
@@ -43,16 +44,16 @@
     "@vitest/coverage-v8": "^5.1.2",
     "@vitest/ui": "^5.1.2",
     "eslint": "9.39.4",
-    "eslint-config-next": "^16.5.1",
+    "eslint-config-next": "^16.5.3",
     "eslint-import-resolver-typescript": "^4.4.6",
-    "glob": "^15.0.3",
+    "glob": "^15.0.9",
     "html-entities": "^2.3.3",
-    "nodemailer": "^10.6.4",
+    "nodemailer": "^10.6.8",
     "react-dom": "^19.2.6",
-    "sass": "^1.104.0",
+    "sass": "^2.2.0",
     "typescript": "6.0.2",
     "vitest": "^5.1.2"
   },
   "overrides": {},
-  "deployMarker": "2026-12-12T05:21:56.463Z"
+  "deployMarker": "2026-12-19T13:38:45.075Z"
 }
