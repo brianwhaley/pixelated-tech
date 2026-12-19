@@ -1,6 +1,6 @@
 {
   "name": "informationfocus",
-  "version": "2.9.45",
+  "version": "2.9.46",
   "private": true,
   "author": {
     "name": "Pixelated Technologies",
@@ -50,5 +50,5 @@
     "vitest": "^5.1.2"
   },
   "overrides": {},
-  "deployMarker": "2026-12-19T13:38:45.153Z"
+  "deployMarker": "2026-12-19T14:03:20.610Z"
 }

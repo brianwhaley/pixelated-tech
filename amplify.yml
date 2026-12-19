@@ -14,7 +14,8 @@ applications:
             - 'echo "Artifact app root: $APP_ROOT"'
             - 'echo "Installing dependencies for monorepo: $AMPLIFY_MONOREPO_APP_ROOT ..."'
             - 'cd ../../ && pwd'
-            - 'npm install --force'
+            # - 'npm install --force'
+            - 'npm ci --include=dev'
         build:
           commands:
             - 'REPO_ROOT="$(git rev-parse --show-toplevel)"; export REPO_ROOT;'
@@ -46,7 +47,7 @@ applications:
         paths:
           - .next/cache/**/*
           - .next/static/**/*
-          - node_modules/**/*
+          # - node_modules/**/*
 
   - appRoot: apps/amava-janitorial
     frontend: *shared_frontend
@@ -93,7 +94,8 @@ applications:
             - 'for NEXT_ROOT in "$REPO_ROOT/.next" "$APP_ROOT/.next"; do for NEXT_FOLDER in cache dev diagnostics types trace trace-build; do echo "Removing preBuild Next.js directory: $NEXT_ROOT/$NEXT_FOLDER"; rm -rf "$NEXT_ROOT/$NEXT_FOLDER"; done; done'
             - 'for NEXT_ROOT in "$REPO_ROOT/.next" "$APP_ROOT/.next"; do for NEXT_FOLDER in cache dev diagnostics types trace trace-build; do test ! -e "$NEXT_ROOT/$NEXT_FOLDER" || { echo "Next.js directory remains after preBuild cleanup: $NEXT_ROOT/$NEXT_FOLDER"; exit 1; }; done; done'
             - 'echo "Installing dependencies for Admin: $AMPLIFY_MONOREPO_APP_ROOT ..."'
-            - 'cd "$REPO_ROOT" && npm ci'
+            # - 'cd "$REPO_ROOT" && npm ci'
+            - 'cd "$REPO_ROOT" && npm ci --include=dev'
         build:
           commands:
             - 'REPO_ROOT="$(git rev-parse --show-toplevel)"; export REPO_ROOT;'
@@ -151,7 +153,8 @@ applications:
             - 'echo "Artifact app root: $APP_ROOT"'
             - 'echo "Installing dependencies for monorepo: $AMPLIFY_MONOREPO_APP_ROOT ..."'
             - 'cd ../../ && pwd'
-            - 'npm install --force'
+            # - 'npm install --force'
+            - 'npm ci --include=dev'
         build:
           commands:
             - 'REPO_ROOT="$(git rev-parse --show-toplevel)"; export REPO_ROOT;'
@@ -183,7 +186,7 @@ applications:
       cache:
         paths:
           - node_modules/.cache/**/*
-          - node_modules/**/*
+          # - node_modules/**/*
 
   - appRoot: apps/pixelvivid
     frontend: *shared_frontend

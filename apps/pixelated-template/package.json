@@ -1,6 +1,6 @@
 {
   "name": "pixelated-template",
-  "version": "0.7.63",
+  "version": "0.7.64",
   "private": true,
   "description": "Pixelated starter template for Next.js, Typescript, and common configs",
   "license": "MIT",
@@ -51,5 +51,5 @@
     "vitest": "^5.1.2"
   },
   "overrides": {},
-  "deployMarker": "2026-12-19T13:38:45.362Z"
+  "deployMarker": "2026-12-19T14:03:20.849Z"
 }
