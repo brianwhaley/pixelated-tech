@@ -1,6 +1,6 @@
 "use client";
 
-import { PageSection, usePixelatedConfig } from "@pixelated-tech/components";
+import { PageSection, SmartImage, usePixelatedConfig } from "@pixelated-tech/components";
 import { MenuAccordion, MenuAccordionButton } from "@pixelated-tech/components";
 
 export default function Header() {
@@ -13,7 +13,7 @@ export default function Header() {
 			<MenuAccordion menuItems={routes} />
 			<PageSection columns={1} id="header-section">
 				<a href="/">
-					<strong>{config?.siteInfo?.name || "Marvelous Painting"}</strong>
+					<SmartImage src="/images/logo.webp" alt={config?.siteInfo?.name || "Marvelous Painting"} width={240} height={80} />
 				</a>
 			</PageSection>
 		</>

@@ -5,6 +5,9 @@ import type {
   GitData,
   UptimeData
 } from '../../components/admin/site-health/site-health-types';
+import { pixelatedConfig } from '../../test/test-data';
+
+const wordpressSite = pixelatedConfig.integrations?.wordpress?.site;
 
 const baseTime = '2026-01-05T14:00:00.000Z';
 
@@ -108,7 +111,7 @@ export const mockCoreWebVitalsResponse: CoreWebVitalsResponse = {
   success: true,
   data: [
     {
-      site: 'pixelated-tech',
+      site: wordpressSite,
       url: 'https://www.pixelated.tech',
       metrics: {
         cls: 0.03,
@@ -174,7 +177,7 @@ export const mockAxeCoreResponse: AxeCoreResponse = {
   success: true,
   data: [
     {
-      site: 'pixelated-tech',
+      site: wordpressSite,
       url: 'https://www.pixelated.tech',
       result: {
         violations: [
@@ -328,7 +331,7 @@ export const mockUptimeData: UptimeData = {
 };
 
 export const mockOnSiteSEOData = {
-  site: 'pixelated-tech',
+  site: wordpressSite,
   url: 'https://www.pixelated.tech',
   overallScore: 0.92,
   pagesAnalyzed: [

@@ -1,4 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { pixelatedConfig, pixelatedConfigFail } from '../test/test-data';
+
+const geminiApiKey = pixelatedConfig.integrations?.googleGemini?.api_key ?? '';
 
 vi.mock('../components/foundation/smartfetch', () => ({
 	smartFetch: vi.fn(),
@@ -47,7 +50,7 @@ describe('googleSearchWithGeminiGrounding', () => {
 		});
 
 		const results = await googleSearchWithGeminiGrounding({
-			apiKey: 'api-key',
+			apiKey: geminiApiKey,
 			criteria: ['Basement waterproofing', 'South Carolina'],
 			count: 25,
 		});
@@ -64,20 +67,20 @@ describe('googleSearchWithGeminiGrounding', () => {
 	});
 
 	it('returns no results without usable search configuration', async () => {
-		await expect(googleSearchWithGeminiGrounding({ apiKey: ' ', criteria: 'topic' })).resolves.toEqual([]);
+		await expect(googleSearchWithGeminiGrounding({ apiKey: pixelatedConfigFail.integrations?.calendly?.url, criteria: 'topic' })).resolves.toEqual([]);
 		expect(mockSmartFetch).not.toHaveBeenCalled();
 	});
 
 	it('returns no results when the search request fails', async () => {
 		mockSmartFetch.mockRejectedValue(new Error('Search unavailable'));
 
-		await expect(googleSearchWithGeminiGrounding({ apiKey: 'api-key', criteria: 'topic' })).resolves.toEqual([]);
+		await expect(googleSearchWithGeminiGrounding({ apiKey: geminiApiKey, criteria: 'topic' })).resolves.toEqual([]);
 	});
 
 	it('accepts the debug option without changing the result contract', async () => {
 		mockSmartFetch.mockResolvedValue({ candidates: [{ content: { parts: [{ text: 'No grounded sources were found.' }] }, groundingMetadata: { groundingChunks: [] } }] });
 
-		await expect(googleSearchWithGeminiGrounding({ apiKey: 'api-key', criteria: 'topic', debug: true })).resolves.toEqual([]);
+		await expect(googleSearchWithGeminiGrounding({ apiKey: geminiApiKey, criteria: 'topic', debug: true })).resolves.toEqual([]);
 	});
 
 	it('falls back to verified grounding sources when structured output is unavailable', async () => {
@@ -85,7 +88,7 @@ describe('googleSearchWithGeminiGrounding', () => {
 			candidates: [{ content: { parts: [{ text: 'Search completed.' }] }, groundingMetadata: { groundingChunks: [{ web: { title: 'Official guidance', uri: 'https://example.com/guidance' } }] } }],
 		});
 
-		await expect(googleSearchWithGeminiGrounding({ apiKey: 'api-key', criteria: 'topic' })).resolves.toEqual([{ title: 'Official guidance', url: 'https://example.com/guidance', snippet: 'Search completed.' }]);
+		await expect(googleSearchWithGeminiGrounding({ apiKey: geminiApiKey, criteria: 'topic' })).resolves.toEqual([{ title: 'Official guidance', url: 'https://example.com/guidance', snippet: 'Search completed.' }]);
 	});
 
 	it('parses a captured Gemini grounding response with multiple sources', async () => {
@@ -96,7 +99,7 @@ describe('googleSearchWithGeminiGrounding', () => {
 			},
 		}));
 
-		await expect(googleSearchWithGeminiGrounding({ apiKey: 'api-key', criteria: 'home maintenance' })).resolves.toEqual([
+		await expect(googleSearchWithGeminiGrounding({ apiKey: geminiApiKey, criteria: 'home maintenance' })).resolves.toEqual([
 			{ title: 'Grounded source one', url: 'https://source-one.example/article', snippet: 'Grounded research identifies official guidance and current standards.' },
 			{ title: 'Grounded source two', url: 'https://source-two.example/article', snippet: 'Grounded research identifies official guidance and current standards.' },
 		]);
@@ -107,20 +110,20 @@ describe('googleSearchWithGeminiGrounding', () => {
 		mockSmartFetch.mockResolvedValue({ candidates: [{ content: { parts: [{ text: 'Summary.' }] }, groundingMetadata: { groundingChunks: [{ web: { title: 'Unavailable source', uri: 'https://vertexaisearch.cloud.google.com/grounding-api-redirect/missing' } }] } }] });
 		mockFetch.mockResolvedValue({ headers: { get: () => null } });
 
-		await expect(googleSearchWithGeminiGrounding({ apiKey: 'api-key', criteria: 'topic' })).resolves.toEqual([]);
+		await expect(googleSearchWithGeminiGrounding({ apiKey: geminiApiKey, criteria: 'topic' })).resolves.toEqual([]);
 	});
 
 	it('returns no results when Gemini returns no candidates or metadata', async () => {
 		for (const response of [{}, { candidates: [] }, { candidates: [{ content: { parts: [{ text: 'No sources.' }] } }] }]) {
 			mockSmartFetch.mockResolvedValueOnce(response);
-			await expect(googleSearchWithGeminiGrounding({ apiKey: 'api-key', criteria: 'topic' })).resolves.toEqual([]);
+			await expect(googleSearchWithGeminiGrounding({ apiKey: geminiApiKey, criteria: 'topic' })).resolves.toEqual([]);
 		}
 	});
 
 	it('does not retry a RECITATION response', async () => {
 		mockSmartFetch.mockResolvedValue({ candidates: [{ finishReason: 'RECITATION', content: { parts: [] }, groundingMetadata: { groundingChunks: [] } }] });
 
-		await expect(googleSearchWithGeminiGrounding({ apiKey: 'api-key', criteria: 'topic' })).resolves.toEqual([]);
+		await expect(googleSearchWithGeminiGrounding({ apiKey: geminiApiKey, criteria: 'topic' })).resolves.toEqual([]);
 		expect(mockSmartFetch).toHaveBeenCalledTimes(1);
 	});
 
@@ -139,7 +142,7 @@ describe('googleSearchWithGeminiGrounding', () => {
 			}],
 		});
 
-		await expect(googleSearchWithGeminiGrounding({ apiKey: 'api-key', criteria: 'topic' })).resolves.toEqual([{ title: 'Valid source', url: 'https://example.com/valid', snippet: 'Search completed.' }]);
+		await expect(googleSearchWithGeminiGrounding({ apiKey: geminiApiKey, criteria: 'topic' })).resolves.toEqual([{ title: 'Valid source', url: 'https://example.com/valid', snippet: 'Search completed.' }]);
 	});
 
 	it('uses response text as context while returning only grounded URLs', async () => {
@@ -153,13 +156,13 @@ describe('googleSearchWithGeminiGrounding', () => {
 			}],
 		});
 
-		await expect(googleSearchWithGeminiGrounding({ apiKey: 'api-key', criteria: 'topic' })).resolves.toEqual([{ title: 'Grounded title', url: 'https://example.com/grounded', snippet: 'Grounded research supports regular inspections. Use current local guidance.' }]);
+		await expect(googleSearchWithGeminiGrounding({ apiKey: geminiApiKey, criteria: 'topic' })).resolves.toEqual([{ title: 'Grounded title', url: 'https://example.com/grounded', snippet: 'Grounded research supports regular inspections. Use current local guidance.' }]);
 	});
 
 	it('uses an empty snippet when Gemini returns no summary text', async () => {
 		mockSmartFetch.mockResolvedValue({ candidates: [{ content: { parts: [] }, groundingMetadata: { groundingChunks: [{ web: { title: 'First source', uri: 'https://example.com/first' } }] } }] });
 
-		await expect(googleSearchWithGeminiGrounding({ apiKey: 'api-key', criteria: 'topic' })).resolves.toEqual([{ title: 'First source', url: 'https://example.com/first', snippet: '' }]);
+		await expect(googleSearchWithGeminiGrounding({ apiKey: geminiApiKey, criteria: 'topic' })).resolves.toEqual([{ title: 'First source', url: 'https://example.com/first', snippet: '' }]);
 	});
 
 	it('normalizes lower, fractional, negative, and oversized counts', async () => {
@@ -170,10 +173,10 @@ describe('googleSearchWithGeminiGrounding', () => {
 			] } }],
 		});
 
-		await expect(googleSearchWithGeminiGrounding({ apiKey: 'api-key', criteria: 'topic', count: 0 })).resolves.toHaveLength(1);
-		await expect(googleSearchWithGeminiGrounding({ apiKey: 'api-key', criteria: 'topic', count: -2 })).resolves.toHaveLength(1);
-		await expect(googleSearchWithGeminiGrounding({ apiKey: 'api-key', criteria: 'topic', count: 1.9 })).resolves.toHaveLength(1);
-		await expect(googleSearchWithGeminiGrounding({ apiKey: 'api-key', criteria: 'topic', count: 99 })).resolves.toHaveLength(2);
+		await expect(googleSearchWithGeminiGrounding({ apiKey: geminiApiKey, criteria: 'topic', count: 0 })).resolves.toHaveLength(1);
+		await expect(googleSearchWithGeminiGrounding({ apiKey: geminiApiKey, criteria: 'topic', count: -2 })).resolves.toHaveLength(1);
+		await expect(googleSearchWithGeminiGrounding({ apiKey: geminiApiKey, criteria: 'topic', count: 1.9 })).resolves.toHaveLength(1);
+		await expect(googleSearchWithGeminiGrounding({ apiKey: geminiApiKey, criteria: 'topic', count: 99 })).resolves.toHaveLength(2);
 	});
 
 	it('logs raw response diagnostics without changing the debug result contract', async () => {
@@ -186,7 +189,7 @@ describe('googleSearchWithGeminiGrounding', () => {
 		}));
 
 		try {
-			const results = await googleSearchWithGeminiGrounding({ apiKey: 'api-key', criteria: 'topic', debug: true });
+			const results = await googleSearchWithGeminiGrounding({ apiKey: geminiApiKey, criteria: 'topic', debug: true });
 			expect(results).toHaveLength(2);
 			const diagnosticCall = consoleInfo.mock.calls.find(([message]) => message === '[google-search-gemini] Raw response diagnostics');
 			expect(diagnosticCall).toBeDefined();

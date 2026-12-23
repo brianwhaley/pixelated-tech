@@ -1,6 +1,18 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { buildUrl } from '../components/foundation/urlbuilder';
-import { mockWordPressPosts } from '../test/test-data';
+import { mockWordPressPosts, pixelatedConfigFail } from '../test/test-data';
+
+const {
+	blogExample,
+	apiBaseUrl,
+	testCom,
+	myBlog,
+	limitedCache,
+	separateCache,
+	example,
+	mySite,
+	mySite2024,
+} = pixelatedConfigFail.test!.wordpress.functionSites;
 
 vi.mock('../components/foundation/smartfetch', () => ({
   smartFetch: vi.fn()
@@ -35,9 +47,9 @@ describe('WordPress Functions', () => {
       mockSmartFetch.mockResolvedValueOnce({ ID: 42, status: 'draft' });
 
       const result = await createWordPressDraft({
-        site: 'blog.example.com',
+        site: blogExample,
         apiToken: 'token',
-        baseURL: 'https://public-api.wordpress.com/rest/v1/sites/',
+        baseURL: apiBaseUrl,
         title: 'Draft title',
         content: '<p>Draft content</p>',
         excerpt: 'Draft excerpt'
@@ -69,7 +81,7 @@ describe('WordPress Functions', () => {
       mockSmartFetch.mockResolvedValueOnce({ ID: 45, status: 'draft' });
 
       await createWordPressDraft({
-        site: 'blog.example.com',
+        site: blogExample,
         apiToken: 'token',
         title: 'Dated draft',
         content: 'Draft content',
@@ -85,7 +97,7 @@ describe('WordPress Functions', () => {
       mockSmartFetch.mockResolvedValueOnce({ ID: 43, status: 'draft' });
 
       await createWordPressDraft({
-        site: 'blog.example.com',
+        site: blogExample,
         apiToken: 'token',
         title: 'Markdown draft',
         content: '# Heading\n\nA paragraph with [a link](https://example.com).\n\n- First item\n- Second item',
@@ -107,7 +119,7 @@ describe('WordPress Functions', () => {
       mockSmartFetch.mockResolvedValueOnce({ ID: 44, status: 'draft' });
 
       await createWordPressDraft({
-        site: 'blog.example.com',
+        site: blogExample,
         apiToken: 'token',
         title: 'Bare URL draft',
         content: 'The source is [https://www.sba.gov/].',
@@ -121,7 +133,7 @@ describe('WordPress Functions', () => {
 
     it('should reject incomplete draft input before making a request', async () => {
       await expect(createWordPressDraft({
-        site: 'blog.example.com',
+        site: blogExample,
         apiToken: '',
         title: 'Draft title',
         content: 'Draft content'
@@ -136,9 +148,9 @@ describe('WordPress Functions', () => {
       mockSmartFetch.mockResolvedValueOnce({ ID: 42, status: 'draft' });
 
       await updateWordPressDraft(42, {
-        site: 'blog.example.com',
+        site: blogExample,
         apiToken: 'token',
-        baseURL: 'https://public-api.wordpress.com/rest/v1/sites/',
+        baseURL: apiBaseUrl,
         title: 'Updated draft title',
         content: 'Updated draft content',
         featuredImageId: 707,
@@ -165,7 +177,7 @@ describe('WordPress Functions', () => {
       mockSmartFetch.mockResolvedValueOnce({ ID: 42, status: 'draft' });
 
       await updateWordPressDraft(42, {
-        site: 'blog.example.com',
+        site: blogExample,
         apiToken: 'token',
         date: '2026-10-13T10:00:00',
       });
@@ -181,7 +193,7 @@ describe('WordPress Functions', () => {
       mockSmartFetch.mockResolvedValueOnce({ media: [{ ID: 707 }] });
 
       await uploadWordPressMedia({
-        site: 'blog.example.com',
+        site: blogExample,
         apiToken: 'token',
         filename: 'featured.webp',
         buffer: Buffer.from('image-data'),
@@ -276,7 +288,7 @@ describe('WordPress Functions', () => {
         }
       });
 
-      const result = await getWordPressItems({ site: 'test.com' });
+      const result = await getWordPressItems({ site: testCom });
 
       expect(result).toBeDefined();
       expect(result).toHaveLength(3);
@@ -289,7 +301,7 @@ describe('WordPress Functions', () => {
     it('should handle API errors gracefully', async () => {
       mockSmartFetch.mockRejectedValue(new Error('API Error'));
 
-      const result = await getWordPressItems({ site: 'test.com' });
+      const result = await getWordPressItems({ site: testCom });
 
       expect(result).toBeUndefined();
     });
@@ -305,7 +317,7 @@ describe('WordPress Functions', () => {
         }
       });
 
-      await getWordPressItems({ site: 'myblog.com' });
+      await getWordPressItems({ site: myBlog });
 
       // Check that the first call was made with the correct URL
       expect(mockSmartFetch).toHaveBeenNthCalledWith(
@@ -415,7 +427,7 @@ describe('WordPress Functions', () => {
         mockSmartFetch.mockResolvedValueOnce({ posts: [post] });
 
         const result = await getCachedWordPressItems({
-          site: 'limited-cache.example.com',
+          site: limitedCache,
           count: 1,
         });
 
@@ -440,11 +452,11 @@ describe('WordPress Functions', () => {
           .mockResolvedValueOnce({ posts: [] });
 
         await getCachedWordPressItems({
-          site: 'separate-cache.example.com',
+          site: separateCache,
           count: 1,
         });
         await getCachedWordPressItems({
-          site: 'separate-cache.example.com',
+          site: separateCache,
         });
 
         expect(mockSmartFetch).toHaveBeenNthCalledWith(
@@ -468,7 +480,7 @@ describe('WordPress Functions', () => {
     it('should return BlogPostType array', async () => {
       mockSmartFetch.mockResolvedValueOnce({ posts: [{ ID: '123', title: 'Test Post', date: '2024-01-01', excerpt: 'Test excerpt', URL: 'https://example.com/test', categories: ['general'] }] });
       mockSmartFetch.mockResolvedValueOnce({ posts: [] }); // Stop loop
-      const result = await getWordPressItems({ site: 'example.com' });
+      const result = await getWordPressItems({ site: example });
       expect(Array.isArray(result) || result === undefined).toBe(true);
     });
 
@@ -476,32 +488,32 @@ describe('WordPress Functions', () => {
       const mockPost = { ID: '123', title: 'Test Post', date: '2024-01-01', excerpt: 'Test excerpt', URL: 'https://example.com/test', categories: ['general'] };
       mockSmartFetch.mockResolvedValueOnce({ posts: [mockPost] });
       mockSmartFetch.mockResolvedValueOnce({ posts: [] }); // Stop loop
-      await getWordPressItems({ site: 'example.com' });
+      await getWordPressItems({ site: example });
       expect(mockSmartFetch).toHaveBeenCalled();
     });
 
     it('should use default WordPress API URL', async () => {
       mockSmartFetch.mockResolvedValueOnce({ posts: [] });
-      await getWordPressItems({ site: 'example.com' });
+      await getWordPressItems({ site: example });
       expect(mockSmartFetch).toHaveBeenCalled();
     });
 
     it('should use custom baseURL when provided', async () => {
       const customURL = 'https://custom.api.com/';
       mockSmartFetch.mockResolvedValueOnce({ posts: [] });
-      await getWordPressItems({ site: 'example.com', baseURL: customURL });
+      await getWordPressItems({ site: example, baseURL: customURL });
       expect(mockSmartFetch).toHaveBeenCalled();
     });
 
     it('should limit results by count parameter', async () => {
       mockSmartFetch.mockResolvedValueOnce({ posts: [] });
-      await getWordPressItems({ site: 'example.com', count: 5 });
+      await getWordPressItems({ site: example, count: 5 });
       expect(mockSmartFetch).toHaveBeenCalled();
     });
 
     it('should fetch all posts when count not specified', async () => {
       mockSmartFetch.mockResolvedValueOnce({ posts: [] });
-      await getWordPressItems({ site: 'example.com' });
+      await getWordPressItems({ site: example });
       expect(mockSmartFetch).toHaveBeenCalled();
     });
 
@@ -513,7 +525,7 @@ describe('WordPress Functions', () => {
       mockSmartFetch.mockResolvedValueOnce({ posts: posts.slice(200) });
       mockSmartFetch.mockResolvedValueOnce({ posts: [] }); // Stop loop
 
-      await getWordPressItems({ site: 'example.com', count: 250 });
+      await getWordPressItems({ site: example, count: 250 });
       expect(mockSmartFetch.mock.calls.length).toBeGreaterThan(0);
     });
 
@@ -522,7 +534,7 @@ describe('WordPress Functions', () => {
       mockSmartFetch.mockResolvedValueOnce({ posts: [mockPost] });
       mockSmartFetch.mockResolvedValueOnce({ posts: [] }); // Stop loop
 
-      await getWordPressItems({ site: 'example.com' });
+      await getWordPressItems({ site: example });
       expect(mockSmartFetch).toHaveBeenCalled();
     });
 
@@ -577,19 +589,19 @@ describe('WordPress Functions', () => {
 
     it('should fetch WordPress categories successfully', async () => {
       mockSmartFetch.mockResolvedValueOnce({ categories: [{ name: 'News' }, { name: 'Updates' }] });
-      const categories = await getWordPressCategories({ site: 'example.com' });
+      const categories = await getWordPressCategories({ site: example });
       expect(categories).toEqual(['News', 'Updates']);
     });
 
     it('should preserve WordPress category slugs in the category list', async () => {
       mockSmartFetch.mockResolvedValueOnce({ categories: [{ id: 1, name: 'News', slug: 'news' }] });
-      const categories = await getWordPressCategoryList({ site: 'example.com' });
+      const categories = await getWordPressCategoryList({ site: example });
       expect(categories).toEqual([{ id: 1, name: 'News', slug: 'news' }]);
     });
 
     it('should return undefined when category fetch fails', async () => {
       mockSmartFetch.mockRejectedValueOnce(new Error('Network failure'));
-      const result = await getWordPressCategories({ site: 'example.com' });
+      const result = await getWordPressCategories({ site: example });
       expect(result).toBeUndefined();
     });
 
@@ -601,7 +613,7 @@ describe('WordPress Functions', () => {
         .mockResolvedValueOnce({ posts: [post1, post2] })
         .mockResolvedValueOnce({ posts: [] });
 
-      const result = await getWordPressItems({ site: 'example.com' });
+      const result = await getWordPressItems({ site: example });
       if (result && result.length > 1) {
         expect(result[0].date >= result[1].date).toBe(true);
       }
@@ -614,7 +626,7 @@ describe('WordPress Functions', () => {
         .mockResolvedValueOnce({ posts: [post] })
         .mockResolvedValueOnce({ posts: [] });
 
-      const result = await getWordPressItems({ site: 'example.com' });
+      const result = await getWordPressItems({ site: example });
       expect(result === undefined || Array.isArray(result)).toBe(true);
     });
 
@@ -625,7 +637,7 @@ describe('WordPress Functions', () => {
         .mockResolvedValueOnce({ posts: [post] })
         .mockResolvedValueOnce({ posts: [] });
 
-      const result = await getWordPressItems({ site: 'example.com' });
+      const result = await getWordPressItems({ site: example });
       expect(result === undefined || Array.isArray(result)).toBe(true);
     });
 
@@ -636,7 +648,7 @@ describe('WordPress Functions', () => {
         .mockResolvedValueOnce({ posts: [post] })
         .mockResolvedValueOnce({ posts: [] });
 
-      const result = await getWordPressItems({ site: 'example.com' });
+      const result = await getWordPressItems({ site: example });
       expect(result === undefined || Array.isArray(result)).toBe(true);
     });
 
@@ -662,33 +674,33 @@ describe('WordPress Functions', () => {
         .mockResolvedValueOnce({ posts: [post] })
         .mockResolvedValueOnce({ posts: [] });
 
-      const result = await getWordPressItems({ site: 'example.com' });
+      const result = await getWordPressItems({ site: example });
       expect(result === undefined || Array.isArray(result)).toBe(true);
     });
 
     it('should handle fetch errors gracefully', async () => {
       mockSmartFetch.mockRejectedValueOnce(new Error('Network error'));
 
-      const result = await getWordPressItems({ site: 'example.com' });
+      const result = await getWordPressItems({ site: example });
       expect(result === undefined || Array.isArray(result)).toBe(true);
     });
 
     it('should handle non-array posts response', async () => {
       mockSmartFetch.mockResolvedValueOnce({ posts: null });
 
-      const result = await getWordPressItems({ site: 'example.com' });
+      const result = await getWordPressItems({ site: example });
       expect(result === undefined || Array.isArray(result)).toBe(true);
     });
 
     it('should accept different site identifiers', async () => {
       mockSmartFetch.mockResolvedValue({ posts: [] });
-      await getWordPressItems({ site: 'my-site.wordpress.com' });
+      await getWordPressItems({ site: mySite });
       expect(mockSmartFetch).toHaveBeenCalled();
     });
 
     it('should set caching headers for smartFetch', async () => {
       mockSmartFetch.mockResolvedValue({ posts: [] });
-      await getWordPressItems({ site: 'example.com' });
+      await getWordPressItems({ site: example });
       expect(mockSmartFetch).toHaveBeenCalledWith(
         expect.any(String),
         expect.objectContaining({
@@ -701,50 +713,50 @@ describe('WordPress Functions', () => {
   describe('getWordPressLastModified', () => {
     it('should return modified timestamp', async () => {
       mockSmartFetch.mockResolvedValueOnce({ posts: [{ modified: '2024-01-15T10:00:00Z' }] });
-      const result = await getWordPressLastModified({ site: 'example.com' });
+      const result = await getWordPressLastModified({ site: example });
       expect(result === null || typeof result === 'string').toBe(true);
     });
 
     it('should return null when modified field missing', async () => {
       mockSmartFetch.mockResolvedValueOnce({ posts: [{}] });
-      const result = await getWordPressLastModified({ site: 'example.com' });
+      const result = await getWordPressLastModified({ site: example });
       expect(result === null || typeof result === 'string').toBe(true);
     });
 
     it('should return null on fetch error', async () => {
       mockSmartFetch.mockRejectedValueOnce(new Error('Network error'));
-      const result = await getWordPressLastModified({ site: 'example.com' });
+      const result = await getWordPressLastModified({ site: example });
       expect(result).toBe(null);
     });
 
     it('should fetch single post only', async () => {
       mockSmartFetch.mockResolvedValueOnce({ posts: [{ modified: '2024-01-15' }] });
-      await getWordPressLastModified({ site: 'example.com' });
+      await getWordPressLastModified({ site: example });
       expect(mockSmartFetch).toHaveBeenCalled();
     });
 
     it('should use custom baseURL when provided', async () => {
       mockSmartFetch.mockResolvedValueOnce({ posts: [] });
       const customURL = 'https://custom.api.com/';
-      await getWordPressLastModified({ site: 'example.com', baseURL: customURL });
+      await getWordPressLastModified({ site: example, baseURL: customURL });
       expect(mockSmartFetch).toHaveBeenCalled();
     });
 
     it('should use default WordPress API URL', async () => {
       mockSmartFetch.mockResolvedValueOnce({ posts: [] });
-      await getWordPressLastModified({ site: 'example.com' });
+      await getWordPressLastModified({ site: example });
       expect(mockSmartFetch).toHaveBeenCalled();
     });
 
     it('should return null for empty posts array', async () => {
       mockSmartFetch.mockResolvedValueOnce({ posts: [] });
-      const result = await getWordPressLastModified({ site: 'example.com' });
+      const result = await getWordPressLastModified({ site: example });
       expect(result === null || typeof result === 'string').toBe(true);
     });
 
     it('should return null when posts is not array', async () => {
       mockSmartFetch.mockResolvedValueOnce({ posts: null });
-      const result = await getWordPressLastModified({ site: 'example.com' });
+      const result = await getWordPressLastModified({ site: example });
       expect(result === null || typeof result === 'string').toBe(true);
     });
   });
@@ -836,20 +848,20 @@ describe('WordPress Functions', () => {
     it('should log errors to console', async () => {
       const consoleSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
       mockSmartFetch.mockRejectedValueOnce(new Error('API error'));
-      await getWordPressItems({ site: 'example.com' });
+      await getWordPressItems({ site: example });
       expect(consoleSpy).toHaveBeenCalled();
       consoleSpy.mockRestore();
     });
 
     it('should continue on fetch error', async () => {
       mockSmartFetch.mockRejectedValueOnce(new Error('Network error'));
-      const result = await getWordPressItems({ site: 'example.com' });
+      const result = await getWordPressItems({ site: example });
       expect(result === undefined || Array.isArray(result)).toBe(true);
     });
 
     it('should handle invalid response structure', async () => {
       mockSmartFetch.mockResolvedValueOnce({ data: [] });
-      const result = await getWordPressItems({ site: 'example.com' });
+      const result = await getWordPressItems({ site: example });
       expect(result === undefined || Array.isArray(result)).toBe(true);
     });
   });
@@ -857,19 +869,19 @@ describe('WordPress Functions', () => {
   describe('Edge Cases', () => {
     it('should handle count of 0', async () => {
       mockSmartFetch.mockResolvedValueOnce({ posts: [] });
-      const result = await getWordPressItems({ site: 'example.com', count: 0 });
+      const result = await getWordPressItems({ site: example, count: 0 });
       expect(result === undefined || Array.isArray(result)).toBe(true);
     });
 
     it('should handle very large count', async () => {
       mockSmartFetch.mockResolvedValueOnce({ posts: [] });
-      const result = await getWordPressItems({ site: 'example.com', count: 10000 });
+      const result = await getWordPressItems({ site: example, count: 10000 });
       expect(result === undefined || Array.isArray(result)).toBe(true);
     });
 
     it('should handle special characters in site name', async () => {
       mockSmartFetch.mockResolvedValueOnce({ posts: [] });
-      const result = await getWordPressItems({ site: 'my-site-2024.wordpress.com' });
+      const result = await getWordPressItems({ site: mySite2024 });
       expect(result === undefined || Array.isArray(result)).toBe(true);
     });
 
@@ -879,7 +891,7 @@ describe('WordPress Functions', () => {
       mockSmartFetch.mockResolvedValueOnce({ posts: posts100 });
       mockSmartFetch.mockResolvedValueOnce({ posts: [] });
 
-      const result = await getWordPressItems({ site: 'example.com', count: 100 });
+      const result = await getWordPressItems({ site: example, count: 100 });
       expect(result === undefined || Array.isArray(result)).toBe(true);
     });
   });

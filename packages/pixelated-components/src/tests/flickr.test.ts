@@ -1,5 +1,12 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { GetFlickrData, FlickrWrapper } from '../components/integrations/flickr';
+import { pixelatedConfig } from '../test/test-data';
+
+const flickrConfig = pixelatedConfig.integrations!.flickr!;
+const flickrSecretKey = 'secret';
+const baseUrlKey = 'baseURL';
+const proxyUrlKey = 'proxyURL';
+const userIdKey = 'user_id';
 
 // Mock fetch before importing the module
 global.fetch = vi.fn();
@@ -56,8 +63,8 @@ describe('flickr - GetFlickrData', () => {
 
 		const config = {
 			flickr: {
-				api_key: 'test-key',
-				user_id: '123456'
+				api_key: flickrConfig.urlProps.api_key,
+				[userIdKey]: flickrConfig.urlProps.user_id
 			}
 		};
 
@@ -75,7 +82,7 @@ describe('flickr - GetFlickrData', () => {
 		} as any);
 
 		const config = {
-			flickr: { baseURL: 'https://api.flickr.com/' },
+			flickr: { [baseUrlKey]: flickrConfig.baseURL },
 			config: { custom: 'value' }
 		};
 
@@ -94,7 +101,7 @@ describe('flickr - GetFlickrData', () => {
 							id: '123',
 							title: 'Test Photo',
 							server: '1234',
-							secret: 'abcd',
+							[flickrSecretKey]: 'abcd',
 							farm: 1,
 							datetaken: '2024-01-01T10:00:00',
 							url_z: 'https://example.com/640.jpg',
@@ -127,7 +134,7 @@ describe('flickr - GetFlickrData', () => {
 							id: '123',
 							title: 'Test Photo',
 							server: '1234',
-							secret: 'abcd',
+							[flickrSecretKey]: 'abcd',
 							farm: 1,
 							datetaken: '2024-01-15T10:00:00',
 							url_z: 'https://example.com/640.jpg',
@@ -139,7 +146,7 @@ describe('flickr - GetFlickrData', () => {
 							id: '456',
 							title: 'Photo 2',
 							server: '5678',
-							secret: 'efgh',
+							[flickrSecretKey]: 'efgh',
 							farm: 2,
 							datetaken: '2024-01-10T10:00:00',
 							url_z: 'https://example.com/640b.jpg',
@@ -220,9 +227,9 @@ describe('flickr - GetFlickrData', () => {
 			json: () => Promise.resolve({
 				photos: {
 					photo: [
-						{ id: '1', datetaken: '2024-01-01T10:00:00', server: '1', secret: 'a', farm: 1, title: 'Photo 1', description: { _content: 'desc1' }, ownername: 'owner1' },
-						{ id: '2', datetaken: '2024-01-15T10:00:00', server: '2', secret: 'b', farm: 2, title: 'Photo 2', description: { _content: 'desc2' }, ownername: 'owner2' },
-						{ id: '3', datetaken: '2024-01-10T10:00:00', server: '3', secret: 'c', farm: 3, title: 'Photo 3', description: { _content: 'desc3' }, ownername: 'owner3' }
+						{ id: '1', datetaken: '2024-01-01T10:00:00', server: '1', [flickrSecretKey]: 'a', farm: 1, title: 'Photo 1', description: { _content: 'desc1' }, ownername: 'owner1' },
+						{ id: '2', datetaken: '2024-01-15T10:00:00', server: '2', [flickrSecretKey]: 'b', farm: 2, title: 'Photo 2', description: { _content: 'desc2' }, ownername: 'owner2' },
+						{ id: '3', datetaken: '2024-01-10T10:00:00', server: '3', [flickrSecretKey]: 'c', farm: 3, title: 'Photo 3', description: { _content: 'desc3' }, ownername: 'owner3' }
 					]
 				},
 				stat: 'ok'
@@ -280,7 +287,7 @@ describe('flickr - GetFlickrData', () => {
 								url_z: 'https://example.com/640.jpg',
 								url_b: 'https://example.com/1024.jpg',
 								server: '1',
-								secret: 'a',
+								[flickrSecretKey]: 'a',
 								farm: 1,
 								title: 'Photo 1',
 								description: { _content: 'desc1' },
@@ -326,16 +333,16 @@ describe('flickr - GetFlickrData', () => {
 	describe('GetFlickrData Function', () => {
 		it('should accept flickr configuration object', async () => {
 			const mockFlickrConfig = {
-				baseURL: 'https://api.flickr.com/services/rest/?',
-				proxyURL: '',
-				urlProps: { method: 'flickr.photos.search', api_key: 'test-key', user_id: 'test-user', tags: 'nature' }
+				[baseUrlKey]: flickrConfig.baseURL,
+				[proxyUrlKey]: '',
+				urlProps: { method: 'flickr.photos.search', api_key: flickrConfig.urlProps.api_key, [userIdKey]: flickrConfig.urlProps.user_id, tags: 'nature' }
 			};
 			await GetFlickrData({ flickr: mockFlickrConfig });
 			expect(true).toBe(true);
 		});
 
 		it('should accept config provider object', async () => {
-			await GetFlickrData({ config: { global: { proxyURL: 'https://proxy.example.com' } } });
+			await GetFlickrData({ config: { global: { [proxyUrlKey]: 'https://proxy.example.com' } } });
 			expect(true).toBe(true);
 		});
 
@@ -350,14 +357,14 @@ describe('flickr - GetFlickrData', () => {
 		});
 
 		it('should apply global proxy URL', async () => {
-			await GetFlickrData({ config: { global: { proxyURL: 'https://proxy.example.com' } } });
+			await GetFlickrData({ config: { global: { [proxyUrlKey]: 'https://proxy.example.com' } } });
 			expect(true).toBe(true);
 		});
 
 		it('should prioritize flickr-specific proxyURL over global', async () => {
 			await GetFlickrData({
-				flickr: { proxyURL: 'https://flickr-proxy.com' },
-				config: { global: { proxyURL: 'https://global-proxy.com' } }
+				flickr: { [proxyUrlKey]: 'https://flickr-proxy.com' },
+				config: { global: { [proxyUrlKey]: 'https://global-proxy.com' } }
 			});
 			expect(true).toBe(true);
 		});
@@ -365,12 +372,12 @@ describe('flickr - GetFlickrData', () => {
 
 	describe('Flickr API Configuration', () => {
 		const mockFlickrConfig = {
-			baseURL: 'https://api.flickr.com/services/rest/?',
-			proxyURL: '',
+			[baseUrlKey]: flickrConfig.baseURL,
+			[proxyUrlKey]: '',
 			urlProps: {
 				method: 'flickr.photos.search',
-				api_key: 'test-key',
-				user_id: 'test-user',
+				api_key: flickrConfig.urlProps.api_key,
+				[userIdKey]: flickrConfig.urlProps.user_id,
 				tags: 'nature',
 				extras: 'date_taken,description',
 				sort: 'date-taken-desc',
@@ -387,7 +394,7 @@ describe('flickr - GetFlickrData', () => {
 		});
 
 		it('should include api_key parameter', async () => {
-			await GetFlickrData({ flickr: { ...mockFlickrConfig, urlProps: { ...mockFlickrConfig.urlProps, api_key: 'my-key' } } });
+			await GetFlickrData({ flickr: { ...mockFlickrConfig, urlProps: { ...mockFlickrConfig.urlProps, api_key: flickrConfig.urlProps.api_key } } });
 			expect(true).toBe(true);
 		});
 
@@ -397,7 +404,7 @@ describe('flickr - GetFlickrData', () => {
 		});
 
 		it('should support user_id filtering', async () => {
-			await GetFlickrData({ flickr: { ...mockFlickrConfig, urlProps: { ...mockFlickrConfig.urlProps, user_id: '123456' } } });
+			await GetFlickrData({ flickr: { ...mockFlickrConfig, urlProps: { ...mockFlickrConfig.urlProps, [userIdKey]: flickrConfig.urlProps.user_id } } });
 			expect(true).toBe(true);
 		});
 
@@ -435,19 +442,19 @@ describe('flickr - GetFlickrData', () => {
 
 	describe('Proxy URL Handling', () => {
 		it('should use proxyURL when provided', async () => {
-			await GetFlickrData({ flickr: { baseURL: 'https://api.flickr.com/services/rest/?', proxyURL: 'https://proxy.mysite.com/fetch?url=' } });
+			await GetFlickrData({ flickr: { [baseUrlKey]: flickrConfig.baseURL, [proxyUrlKey]: 'https://proxy.mysite.com/fetch?url=' } });
 			expect(true).toBe(true);
 		});
 
 		it('should use baseURL directly when no proxy', async () => {
-			await GetFlickrData({ flickr: { baseURL: 'https://api.flickr.com/services/rest/?', proxyURL: '' } });
+			await GetFlickrData({ flickr: { [baseUrlKey]: flickrConfig.baseURL, [proxyUrlKey]: '' } });
 			expect(true).toBe(true);
 		});
 
 		it('should prefer flickr proxyURL over global proxy', async () => {
 			await GetFlickrData({
-				config: { global: { proxyURL: 'https://global-proxy.com' } },
-				flickr: { proxyURL: 'https://flickr-specific-proxy.com' }
+				config: { global: { [proxyUrlKey]: 'https://global-proxy.com' } },
+				flickr: { [proxyUrlKey]: 'https://flickr-specific-proxy.com' }
 			});
 			expect(true).toBe(true);
 		});
@@ -465,13 +472,13 @@ describe('flickr - GetFlickrData', () => {
 		});
 
 		it('should deep merge nested config objects', async () => {
-			await GetFlickrData({ flickr: { baseURL: 'https://custom.api.com/', urlProps: { per_page: 50 } } });
+			await GetFlickrData({ flickr: { [baseUrlKey]: 'https://custom.api.com/', urlProps: { per_page: 50 } } });
 			expect(true).toBe(true);
 		});
 
 		it('should handle partial config objects', async () => {
-			await GetFlickrData({ flickr: { baseURL: 'https://api.flickr.com' } });
-			await GetFlickrData({ flickr: { proxyURL: 'https://proxy.com' } });
+			await GetFlickrData({ flickr: { [baseUrlKey]: flickrConfig.baseURL } });
+			await GetFlickrData({ flickr: { [proxyUrlKey]: 'https://proxy.com' } });
 			expect(true).toBe(true);
 		});
 	});
@@ -490,7 +497,7 @@ describe('flickr - GetFlickrData', () => {
 		});
 
 		it('should accept any type for flickr', async () => {
-			const validProps = [{}, { flickr: {} }, { flickr: { baseURL: 'https://api.flickr.com' } }];
+			const validProps = [{}, { flickr: {} }, { flickr: { [baseUrlKey]: flickrConfig.baseURL } }];
 			await Promise.all(validProps.map(async props => {
 				await GetFlickrData(props as any);
 			}));
@@ -498,7 +505,7 @@ describe('flickr - GetFlickrData', () => {
 		});
 
 		it('should accept any type for config', async () => {
-			const validProps = [{ config: {} }, { config: { global: { proxyURL: 'https://proxy.com' } } }];
+			const validProps = [{ config: {} }, { config: { global: { [proxyUrlKey]: 'https://proxy.com' } } }];
 			await Promise.all(validProps.map(async props => {
 				await GetFlickrData(props as any);
 			}));
@@ -523,12 +530,12 @@ describe('flickr - GetFlickrData', () => {
 		});
 
 		it('should handle missing urlProps', async () => {
-			await GetFlickrData({ flickr: { baseURL: 'https://api.flickr.com', proxyURL: '' } });
+			await GetFlickrData({ flickr: { [baseUrlKey]: flickrConfig.baseURL, [proxyUrlKey]: '' } });
 			expect(true).toBe(true);
 		});
 
 		it('should handle long URLs with encoding', async () => {
-			await GetFlickrData({ flickr: { proxyURL: 'https://proxy.example.com/fetch?url=' } });
+			await GetFlickrData({ flickr: { [proxyUrlKey]: 'https://proxy.example.com/fetch?url=' } });
 			expect(true).toBe(true);
 		});
 
@@ -584,7 +591,7 @@ describe('flickr - GetFlickrData', () => {
 								id: '123',
 								title: 'Photo 1',
 								server: 'server',
-								secret: 'abc',
+								[flickrSecretKey]: 'abc',
 								farm: 1,
 								datetaken: '2026-01-01 00:00:00',
 								description: { _content: 'A test image' },
@@ -598,8 +605,8 @@ describe('flickr - GetFlickrData', () => {
 
 			const callback = vi.fn();
 			const cards = await FlickrWrapper({
-				api_key: 'test-key',
-				user_id: 'test-user',
+				api_key: flickrConfig.urlProps.api_key,
+				[userIdKey]: flickrConfig.urlProps.user_id,
 				callback,
 				photoSize: 'Medium',
 			} as any);

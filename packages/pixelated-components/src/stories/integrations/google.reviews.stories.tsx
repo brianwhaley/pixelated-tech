@@ -71,7 +71,7 @@ export default {
 	},
 };
 
-const Template = (args: any) => <GoogleReviewsCard {...args} />;
-
-export const GoogleReviewsDefault: any = Template.bind({});
+export const GoogleReviewsDefault: any = {
+	render: (args: any) => <GoogleReviewsCard {...args} />,
+};
 GoogleReviewsDefault.storyName = 'Google Reviews';

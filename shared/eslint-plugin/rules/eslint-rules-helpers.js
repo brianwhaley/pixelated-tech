@@ -297,7 +297,7 @@ export function isDevFile(filename) {
 
 	const patterns = [
 		/(?:^|\/)scripts\//,
-		/\b(?:jest|vite|webpack|rollup|tailwind|postcss|tsconfig|swc|vitest|eslint)\.(?:js|cjs|mjs|ts|tsx|json)$/i,
+		/\b(?:jest|vite|webpack|rollup|postcss|tsconfig|swc|vitest|eslint)\.(?:js|cjs|mjs|ts|tsx|json)$/i,
 	];
 	return patterns.some(re => re.test(relative));
 }

@@ -2,6 +2,7 @@ import { vi, describe, it, expect, beforeEach, afterEach } from 'vitest';
 import fs from 'fs';
 import path from 'path';
 import { encrypt } from '../components/config/crypto';
+import { pixelatedConfig } from '../test/test-data';
 
 let configModule: typeof import('../components/config/config');
 
@@ -131,14 +132,14 @@ describe('config core logic', () => {
 				integrations: {
 					global: { proxyUrl: 'test' },
 					cloudinary: {
-						product_env: 'prod',
-						api_secret: 'top-secret'
+						['product_env']: pixelatedConfig.integrations!.cloudinary!.product_env,
+						['api_secret']: pixelatedConfig.integrations!.cloudinary!.api_secret,
 					},
 					paypal: {
-						sandboxPayPalApiKey: 'sandbox-client-id',
-						sandboxPayPalSecret: 'sandbox-secret',
-						payPalApiKey: 'prod-client-id',
-						payPalSecret: 'prod-secret'
+						['sandboxPayPalApiKey']: pixelatedConfig.integrations!.paypal!.sandboxPayPalApiKey,
+						['sandboxPayPalSecret']: pixelatedConfig.integrations!.paypal!.sandboxPayPalSecret,
+						['payPalApiKey']: pixelatedConfig.integrations!.paypal!.payPalApiKey,
+						['payPalSecret']: pixelatedConfig.integrations!.paypal!.payPalSecret,
 					},
 					socialPublish: {
 						nextdoor: {
@@ -161,8 +162,8 @@ describe('config core logic', () => {
 			expect(client.integrations?.cloudinary).toBeDefined();
 			expect((client.integrations?.cloudinary as any).api_secret).toBeUndefined();
 			expect(client.integrations?.paypal).toBeDefined();
-			expect((client.integrations?.paypal as any).sandboxPayPalApiKey).toBe('sandbox-client-id');
-			expect((client.integrations?.paypal as any).payPalApiKey).toBe('prod-client-id');
+			expect((client.integrations?.paypal as any).sandboxPayPalApiKey).toBe(pixelatedConfig.integrations!.paypal!.sandboxPayPalApiKey);
+			expect((client.integrations?.paypal as any).payPalApiKey).toBe(pixelatedConfig.integrations!.paypal!.payPalApiKey);
 			expect((client.integrations?.paypal as any).sandboxPayPalSecret).toBeUndefined();
 			expect((client.integrations?.paypal as any).payPalSecret).toBeUndefined();
 			expect((client.integrations?.socialPublish?.nextdoor?.sites?.example as any).username).toBe('user@example.com');

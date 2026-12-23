@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
 import { Callout } from "@/components/structure/callout";
+import { SmartImage } from "@/components/elements/smartimage";
 const cloudinaryAPI = "https://res.cloudinary.com/pixelated-tech/image/fetch/w_600,h_600,c_fill,q_auto,f_auto/";
 import { MicroInteractions } from "@/components/foundation/microinteractions";
 import "@/css/pixelated.grid.scss";
@@ -48,7 +49,7 @@ const PageMicroInteractions = () => {
 
 			<div>imghue : </div>
 			<div>imgtwist : </div>
-			<img 
+			<SmartImage 
 				src="https://www.pixelated.tech/images/pix/pix-bg-512.png" 
 				title="Image Hue" 
 				alt="Image Hue" 

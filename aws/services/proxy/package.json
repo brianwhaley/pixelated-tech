@@ -6,7 +6,8 @@
   "main": "index.mjs",
   "scripts": {
     "build": "node --check index.mjs",
-    "lint": "eslint --fix",
+    "lint": "eslint --fix && npm run lint:typescript",
+    "lint:typescript": "oxlint --quiet --no-error-on-unmatched-pattern --ignore-pattern \"**/*.js\" --ignore-pattern \"**/*.jsx\" --ignore-pattern \"**/*.mjs\" --ignore-pattern \"**/*.mjsx\" --ignore-pattern \"**/*.cjs\" --ignore-pattern \"**/*.cjsx\" --ignore-pattern \"**/*.json\" .",
     "test": "node --test proxy.test.mjs"
   },
   "dependencies": {

@@ -3,7 +3,8 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "lint": "eslint --fix",
+    "lint": "eslint --fix && npm run lint:typescript",
+    "lint:typescript": "oxlint --quiet --no-error-on-unmatched-pattern --ignore-pattern \"**/*.js\" --ignore-pattern \"**/*.jsx\" --ignore-pattern \"**/*.mjs\" --ignore-pattern \"**/*.mjsx\" --ignore-pattern \"**/*.cjs\" --ignore-pattern \"**/*.cjsx\" --ignore-pattern \"**/*.json\" .",
     "test": "python3 -m unittest test_lambda.py"
   },
   "deployMarker": "2026-12-12T05:20:55.448Z"

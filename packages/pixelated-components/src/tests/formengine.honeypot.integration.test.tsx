@@ -21,11 +21,9 @@ describe('FormEngine → processFormData integration (honeypot)', () => {
       ]
     } as any;
 
-    const Wrapper = () => (
+    const { container } = render(
       <FormEngine id="integrationForm" name="integrationForm" formData={localForm} onSubmitHandler={(e: Event) => processFormData(e, mockCallback as any)} />
     );
-
-    const { container } = render(<Wrapper />);
 
     // set honeypot DOM value (simulate bot)
     const hp = container.querySelector('#winnie') as HTMLInputElement | null;

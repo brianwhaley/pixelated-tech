@@ -2,6 +2,11 @@ import React from 'react';
 import { describe, it, expect } from 'vitest';
 import { PixelatedServerConfigProvider } from '../components/config/config.server';
 import { createMockConfig } from '../test/test-utils';
+import { pixelatedConfig } from '../test/test-data';
+
+const cloudinaryProductEnv = pixelatedConfig.integrations?.cloudinary?.product_env;
+const contentfulConfig = pixelatedConfig.integrations?.contentful;
+const wordpressConfig = pixelatedConfig.integrations?.wordpress;
 
 describe('PixelatedServerConfigProvider', () => {
   describe('Server provider rendering', () => {
@@ -17,7 +22,7 @@ describe('PixelatedServerConfigProvider', () => {
 
     it('should accept children prop', async () => {
       const config = {
-        cloudinary: { product_env: 'production' }
+        cloudinary: { product_env: cloudinaryProductEnv }
       };
 
       const children = <div>Content</div>;
@@ -37,7 +42,7 @@ describe('PixelatedServerConfigProvider', () => {
 
     it('should handle multiple children', async () => {
       const config = {
-        cloudinary: { product_env: 'production' }
+        cloudinary: { product_env: cloudinaryProductEnv }
       };
 
       const children = (
@@ -55,7 +60,7 @@ describe('PixelatedServerConfigProvider', () => {
 
     it('should return a React element', async () => {
       const config = {
-        cloudinary: { product_env: 'production' }
+        cloudinary: { product_env: cloudinaryProductEnv }
       };
 
       const children = <div>Content</div>;
@@ -67,22 +72,20 @@ describe('PixelatedServerConfigProvider', () => {
 
     it('should work with complex child components', async () => {
       const config = {
-        cloudinary: { product_env: 'production' }
+        cloudinary: { product_env: cloudinaryProductEnv }
       };
-
-      const ComplexChild = () => (
-        <div>
-          <header>Header</header>
-          <main>
-            <section>Section</section>
-          </main>
-          <footer>Footer</footer>
-        </div>
-      );
 
       const result = PixelatedServerConfigProvider({
         config,
-        children: <ComplexChild />
+        children: (
+          <div>
+            <header>Header</header>
+            <main>
+              <section id="complex-child-section">Section</section>
+            </main>
+            <footer>Footer</footer>
+          </div>
+        )
       });
 
       expect(result).toBeDefined();
@@ -92,7 +95,7 @@ describe('PixelatedServerConfigProvider', () => {
   describe('Config handling', () => {
     it('should accept and use provided config', async () => {
       const config = {
-        cloudinary: { product_env: 'production' },
+        cloudinary: { product_env: cloudinaryProductEnv },
         global: { proxyUrl: "test" },
       };
 
@@ -115,9 +118,9 @@ describe('PixelatedServerConfigProvider', () => {
 
     it('should handle config with multiple properties', async () => {
       const config = {
-        cloudinary: { product_env: 'production' },
-        contentful: { base_url: 'https://example.com', space_id: 'test', environment: 'master' },
-        wordpress: { baseURL: 'https://blog.example.com', site: 'example.com' }
+        cloudinary: { product_env: cloudinaryProductEnv },
+        contentful: contentfulConfig,
+        wordpress: wordpressConfig
       };
 
       const children = <div>Content</div>;
@@ -151,7 +154,7 @@ describe('PixelatedServerConfigProvider', () => {
   describe('Server-side rendering', () => {
     it('should work as a server component', async () => {
       const config = {
-        cloudinary: { product_env: 'production' }
+        cloudinary: { product_env: cloudinaryProductEnv }
       };
 
       const children = <div>Content</div>;
@@ -163,7 +166,7 @@ describe('PixelatedServerConfigProvider', () => {
 
     it('should pass config to client provider', async () => {
       const config = {
-        cloudinary: { product_env: 'production' },
+        cloudinary: { product_env: cloudinaryProductEnv },
         global: { proxyUrl: "test" },
       };
 
@@ -176,7 +179,7 @@ describe('PixelatedServerConfigProvider', () => {
 
     it('should wrap client provider with config', async () => {
       const config = {
-        cloudinary: { product_env: 'production' }
+        cloudinary: { product_env: cloudinaryProductEnv }
       };
 
       const children = <div>Content</div>;
@@ -188,7 +191,7 @@ describe('PixelatedServerConfigProvider', () => {
 
     it('should support nested server components', async () => {
       const config = {
-        cloudinary: { product_env: 'production' }
+        cloudinary: { product_env: cloudinaryProductEnv }
       };
 
       const NestedComponent = ({ children }: { children: React.ReactNode }) => (
@@ -206,7 +209,7 @@ describe('PixelatedServerConfigProvider', () => {
   describe('Edge cases', () => {
     it('should handle rapid successive calls', async () => {
       const config = {
-        cloudinary: { product_env: 'production' }
+        cloudinary: { product_env: cloudinaryProductEnv }
       };
 
       const children = <div>Content</div>;
@@ -222,9 +225,9 @@ describe('PixelatedServerConfigProvider', () => {
 
     it('should handle different configs in sequence', async () => {
       const configs = [
-        { cloudinary: { product_env: 'dev' } },
-        { cloudinary: { product_env: 'staging' } },
-        { cloudinary: { product_env: 'prod' } }
+        { cloudinary: { product_env: cloudinaryProductEnv } },
+        { cloudinary: { product_env: cloudinaryProductEnv } },
+        { cloudinary: { product_env: cloudinaryProductEnv } }
       ];
 
       const children = <div>Content</div>;
@@ -237,7 +240,7 @@ describe('PixelatedServerConfigProvider', () => {
 
     it('should handle deeply nested JSX structures', async () => {
       const config = {
-        cloudinary: { product_env: 'production' }
+        cloudinary: { product_env: cloudinaryProductEnv }
       };
 
       const children = (
@@ -259,7 +262,7 @@ describe('PixelatedServerConfigProvider', () => {
 
     it('should handle JSX with many elements', async () => {
       const config = {
-        cloudinary: { product_env: 'production' }
+        cloudinary: { product_env: cloudinaryProductEnv }
       };
 
       const children = (
@@ -277,7 +280,7 @@ describe('PixelatedServerConfigProvider', () => {
   describe('Props structure', () => {
     it('should accept object with config and children', async () => {
       const props = {
-        config: { cloudinary: { product_env: 'production' } },
+        config: { cloudinary: { product_env: cloudinaryProductEnv } },
         children: <div>Content</div>
       };
 
@@ -297,7 +300,7 @@ describe('PixelatedServerConfigProvider', () => {
     });
 
     it('should handle destructured props', async () => {
-      const config = { cloudinary: { product_env: 'production' } };
+      const config = { cloudinary: { product_env: cloudinaryProductEnv } };
       const children = <div>Content</div>;
 
       const result = PixelatedServerConfigProvider({ config, children });
@@ -317,7 +320,7 @@ describe('PixelatedServerConfigProvider', () => {
 
     it('should prefer provided config over fallback', async () => {
       const config = {
-        cloudinary: { product_env: 'production' }
+        cloudinary: { product_env: cloudinaryProductEnv }
       };
 
       const children = <div>Content</div>;

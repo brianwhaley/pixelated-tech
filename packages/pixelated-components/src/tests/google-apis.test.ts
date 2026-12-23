@@ -3,6 +3,9 @@ import { buildUrl } from '../components/foundation/urlbuilder';
 import { getGoogleReviewsByPlaceId } from '../components/integrations/google.reviews.functions';
 import { GooglePlacesService } from '../components/integrations/googleplaces';
 import { smartFetch } from '../components/foundation/smartfetch';
+import { pixelatedConfig } from '../test/test-data';
+
+const googleMapsApiKey = pixelatedConfig.integrations?.googleMaps?.apiKey ?? '';
 
 // Mock smartFetch for all tests
 vi.mock('../components/foundation/smartfetch', () => ({
@@ -13,7 +16,7 @@ describe('Google APIs - URL Building with buildUrl', () => {
 	describe('Google Places Autocomplete API', () => {
 		it('should construct autocomplete URL with buildUrl pattern', () => {
 			const input = 'New York';
-			const apiKey = 'test-key-123';
+			const apiKey = googleMapsApiKey;
 			const sessionToken = 'session-456';
 
 			const url = buildUrl({
@@ -30,7 +33,7 @@ describe('Google APIs - URL Building with buildUrl', () => {
 			expect(url).toContain('https://maps.googleapis.com');
 			expect(url).toContain('maps/api/place/autocomplete/json');
 			expect(url).toContain('input=New+York');
-			expect(url).toContain('key=test-key-123');
+			expect(url).toContain(`key=${googleMapsApiKey}`);
 			expect(url).toContain('sessiontoken=session-456');
 			expect(url).toContain('components=country%3Aus');
 		});
@@ -56,7 +59,7 @@ describe('Google APIs - URL Building with buildUrl', () => {
 	describe('Google Places Details API', () => {
 		it('should construct details URL with buildUrl pattern', () => {
 			const placeId = 'ChIJ1234567890';
-			const apiKey = 'test-key-123';
+			const apiKey = googleMapsApiKey;
 			const sessionToken = 'session-456';
 
 			const url = buildUrl({
@@ -73,7 +76,7 @@ describe('Google APIs - URL Building with buildUrl', () => {
 			expect(url).toContain('https://maps.googleapis.com');
 			expect(url).toContain('maps/api/place/details/json');
 			expect(url).toContain('place_id=ChIJ1234567890');
-			expect(url).toContain('key=test-key-123');
+			expect(url).toContain(`key=${googleMapsApiKey}`);
 			expect(url).toContain('fields=address_component%2Cformatted_address');
 		});
 	});
@@ -81,7 +84,7 @@ describe('Google APIs - URL Building with buildUrl', () => {
 	describe('Google Places Reviews API', () => {
 		it('should construct reviews URL with buildUrl pattern', () => {
 			const placeId = 'ChIJ1234567890';
-			const apiKey = 'test-key-123';
+			const apiKey = googleMapsApiKey;
 
 			const url = buildUrl({
 				baseUrl: 'https://maps.googleapis.com',
@@ -103,7 +106,7 @@ describe('Google APIs - URL Building with buildUrl', () => {
 
 		it('should construct reviews URL without language param', () => {
 			const placeId = 'ChIJ1234567890';
-			const apiKey = 'test-key-123';
+			const apiKey = googleMapsApiKey;
 
 			const url = buildUrl({
 				baseUrl: 'https://maps.googleapis.com',
@@ -125,7 +128,7 @@ describe('Google APIs - URL Building with buildUrl', () => {
 
 			const result = await getGoogleReviewsByPlaceId({
 				placeId: 'place-123',
-				apiKey: 'test-key',
+				apiKey: googleMapsApiKey,
 			});
 
 			expect(result.reviews).toEqual([]);
@@ -138,7 +141,7 @@ describe('Google APIs - URL Building with buildUrl', () => {
 
 			const result = await getGoogleReviewsByPlaceId({
 				placeId: 'place-123',
-				apiKey: 'test-key',
+				apiKey: googleMapsApiKey,
 			});
 
 			expect(result.reviews).toEqual([]);
@@ -162,7 +165,7 @@ describe('Google APIs - URL Building with buildUrl', () => {
 
 			const result = await getGoogleReviewsByPlaceId({
 				placeId: 'place-123',
-				apiKey: 'test-key',
+				apiKey: googleMapsApiKey,
 				proxyBase: 'https://proxy.example.com',
 				maxReviews: 1,
 			});
@@ -174,7 +177,7 @@ describe('Google APIs - URL Building with buildUrl', () => {
 
 	describe('Google Places v1 API', () => {
 		it('should construct places v1 text search URL with buildUrl', () => {
-			const apiKey = 'test-key-123';
+			const apiKey = googleMapsApiKey;
 
 			const url = buildUrl({
 				baseUrl: 'https://places.googleapis.com',
@@ -184,11 +187,11 @@ describe('Google APIs - URL Building with buildUrl', () => {
 
 			expect(url).toContain('https://places.googleapis.com');
 			expect(url).toContain('v1/places:searchText');
-			expect(url).toContain('key=test-key-123');
+			expect(url).toContain(`key=${googleMapsApiKey}`);
 		});
 
 		it('should construct places v1 text search URL with pagination token', () => {
-			const apiKey = 'test-key-123';
+			const apiKey = googleMapsApiKey;
 			const pageToken = 'AAAAAA_token_123';
 
 			const url = buildUrl({
@@ -201,7 +204,7 @@ describe('Google APIs - URL Building with buildUrl', () => {
 			});
 
 			expect(url).toContain('v1/places:searchText');
-			expect(url).toContain('key=test-key-123');
+			expect(url).toContain(`key=${googleMapsApiKey}`);
 			expect(url).toContain('pageToken=AAAAAA_token_123');
 		});
 	});
@@ -209,7 +212,7 @@ describe('Google APIs - URL Building with buildUrl', () => {
 	describe('GooglePlacesService with buildUrl', () => {
 		it('should have correct API structure', () => {
 			const service = new GooglePlacesService({
-				apiKey: 'test-key'
+				apiKey: googleMapsApiKey
 			});
 
 			expect(service).toBeDefined();

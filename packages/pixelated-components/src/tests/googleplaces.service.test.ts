@@ -6,6 +6,9 @@ vi.mock('../components/foundation/smartfetch', () => ({
 
 import { smartFetch } from '../components/foundation/smartfetch';
 import { GooglePlacesService } from '../components/integrations/googleplaces';
+import { pixelatedConfigFail } from '../test/test-data';
+
+const googleMapsApiKey = pixelatedConfigFail.integrations!.googleMaps!.apiKey;
 
 describe('GooglePlacesService', () => {
 	beforeEach(() => {
@@ -13,7 +16,7 @@ describe('GooglePlacesService', () => {
 	});
 
 	it('returns an empty array for input shorter than 2 characters', async () => {
-		const service = new GooglePlacesService({ apiKey: 'test-key' });
+		const service = new GooglePlacesService({ apiKey: googleMapsApiKey });
 		const result = await service.getPlacePredictions('a');
 		expect(result).toEqual([]);
 	});
@@ -40,7 +43,7 @@ describe('GooglePlacesService', () => {
 		};
 		vi.mocked(smartFetch).mockResolvedValueOnce(mockResponse);
 
-		const service = new GooglePlacesService({ apiKey: 'test-key' });
+		const service = new GooglePlacesService({ apiKey: googleMapsApiKey });
 		const predictions = await service.getPlacePredictions('Austin');
 
 		expect(predictions).toHaveLength(1);
@@ -65,7 +68,7 @@ describe('GooglePlacesService', () => {
 		};
 		vi.mocked(smartFetch).mockResolvedValueOnce(mockResponse);
 
-		const service = new GooglePlacesService({ apiKey: 'test-key' });
+		const service = new GooglePlacesService({ apiKey: googleMapsApiKey });
 		const first = await service.getPlacePredictions('Austin');
 		const second = await service.getPlacePredictions('Austin');
 
@@ -76,7 +79,7 @@ describe('GooglePlacesService', () => {
 	it('returns an empty array when the autocomplete API status is not OK', async () => {
 		vi.mocked(smartFetch).mockResolvedValueOnce({ status: 'ZERO_RESULTS', error_message: 'No results' });
 
-		const service = new GooglePlacesService({ apiKey: 'test-key' });
+		const service = new GooglePlacesService({ apiKey: googleMapsApiKey });
 		const predictions = await service.getPlacePredictions('Austin');
 
 		expect(predictions).toEqual([]);
@@ -105,7 +108,7 @@ describe('GooglePlacesService', () => {
 		};
 		vi.mocked(smartFetch).mockResolvedValueOnce(mockResponse);
 
-		const service = new GooglePlacesService({ apiKey: 'test-key' });
+		const service = new GooglePlacesService({ apiKey: googleMapsApiKey });
 		const details = await service.getPlaceDetails('place-1');
 
 		expect(details).toEqual({
@@ -122,7 +125,7 @@ describe('GooglePlacesService', () => {
 	it('returns null for place details when the API returns an error status', async () => {
 		vi.mocked(smartFetch).mockResolvedValueOnce({ status: 'REQUEST_DENIED', error_message: 'Denied' });
 
-		const service = new GooglePlacesService({ apiKey: 'test-key' });
+		const service = new GooglePlacesService({ apiKey: googleMapsApiKey });
 		const details = await service.getPlaceDetails('place-1');
 
 		expect(details).toBeNull();

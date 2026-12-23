@@ -1,3 +1,5 @@
+/* oxlint-disable pixelated/enforce-single-h1 */
+
 // File naming conventions for this component library:
 // - *.components.tsx: client-side UI components
 // - *.functions.ts: shared helper functions usable by both frontend and server

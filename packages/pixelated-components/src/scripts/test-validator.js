@@ -38,15 +38,12 @@ async function readFiles(dir) {
   return files;
 }
 
-function stripComments(text) {
+function normalizeLiteral(text) {
   return text
     .replace(/\/\*[\s\S]*?\*\//g, '')
-    .replace(/\/\/.*$/gm, '');
-}
-
-function normalizeLiteral(text) {
-  const stripped = stripComments(text);
-  return stripped.replace(/\s+/g, ' ').trim();
+    .replace(/\/\/.*$/gm, '')
+    .replace(/\s+/g, ' ')
+    .trim();
 }
 
 function findLiteralBlocks(contents) {
@@ -223,15 +220,6 @@ function validateFocusedTests(file, contents) {
   }
 }
 
-function validateLocalTestUtilsImport(file, contents) {
-  if (/import .*['"]\.\/test-utils['"]/.test(contents)) {
-    failures.push(`${path.relative(root, file)} imports local ./test-utils instead of shared src/test/test-utils`);
-  }
-  if (/import .*['"]\.\.\/tests\/test-utils['"]/.test(contents)) {
-    failures.push(`${path.relative(root, file)} imports local ../tests/test-utils instead of shared src/test/test-utils`);
-  }
-}
-
 function validateSharedTestDataImport(file, contents) {
   // Flag any .json import/require unless the import path explicitly contains a `/test/` segment
   const jsonImportRegex = /(?:import\s+.*\s+from\s+['"]([^'"\\]+\.json)['"])|(?:require\(['"]([^'"\\]+\.json)['"]\))/g;
@@ -284,12 +272,6 @@ function validateDuplicateTestData(testFilesContents) {
   }
 }
 
-function getSharedTestUtilsImportMetric(testFilesContents) {
-  const pattern = /from\s+['"](?:\.\.\/test\/test-utils|@\/test\/test-utils)['"]/;
-  const count = testFilesContents.filter(({ contents }) => pattern.test(contents)).length;
-  return count / testFilesContents.length;
-}
-
 function getSharedRenderHarnessUsageMetric(testFilesContents) {
   const importPattern = /from\s+['"](?:\.\.\/test\/test-utils|@\/test\/test-utils)['"]/;
   const renderPattern = /(?:renderWithProviders|renderWithConfig|renderWithoutProviders|render)\s*\(/;
@@ -339,50 +321,6 @@ function getSharedTestDataImportMetric(testFilesContents) {
   return count / testFilesContents.length;
 }
 
-function getSharedDataFactoryUsageMetric(testFilesContents) {
-  const pattern = /from\s+['"](?:\.\.\/test\/test-data|@\/test\/test-data)['"]/;
-  const count = testFilesContents.filter(({ contents }) => pattern.test(contents)).length;
-  return count / testFilesContents.length;
-}
-
-function getSharedConfigFactoryUsageMetric(testFilesContents) {
-  const pattern = /\bcreate[A-Z][A-Za-z0-9]*Config\b/;
-  const count = testFilesContents.filter(({ contents }) => pattern.test(contents)).length;
-  return count / testFilesContents.length;
-}
-
-function getSharedFixtureImportUsageMetric(testFilesContents) {
-  const pattern = /from\s+['"](?:\.\.\/test\/(?:test-data|fixtures)|@\/test\/(?:test-data|fixtures))['"]/;
-  const count = testFilesContents.filter(({ contents }) => pattern.test(contents)).length;
-  return count / testFilesContents.length;
-}
-
-function getSharedAssertionUsageMetric(testFilesContents) {
-  const pattern = /\b(?:expectErrorFallback|expectJsonLdSchema|expectRenderSuccess|runScenarioTable|runConfigScenarioTests|runSmokeTest|runErrorStateTest)\b/;
-  const count = testFilesContents.filter(({ contents }) => pattern.test(contents)).length;
-  return count / testFilesContents.length;
-}
-
-function getNoDirectJsonImportMetric(testFilesContents) {
-  const directJsonImportPattern = /(?:import\s+.*\s+from\s+['"](?:\.\.\/test\/(?:data\/)?[^'"\\]+\.json|@\/test\/(?:data\/)?[^'"\\]+\.json)['"])|(?:require\(['"](?:\.\.\/test\/(?:data\/)?[^'"\\]+\.json|@\/test\/(?:data\/)?[^'"\\]+\.json)['"]\))/;
-  const count = testFilesContents.filter(({ contents }) => !directJsonImportPattern.test(contents)).length;
-  return count / testFilesContents.length;
-}
-
-function getInlineRenderConfigMetric(testFilesContents) {
-  const pattern = /(?:renderWithProviders|renderWithConfig)\s*\([\s\S]*?\bconfig\s*:\s*\{/;
-  const count = testFilesContents.filter(({ contents }) => !pattern.test(contents)).length;
-  return count / testFilesContents.length;
-}
-
-function getLargeInlineDataMetric(testFilesContents) {
-  const failingFiles = testFilesContents.filter(({ contents }) => {
-    const blocks = findLiteralBlocks(contents);
-    return blocks.some((block) => block.lines >= MAX_INLINE_DATA_LINES || block.chars >= MAX_INLINE_DATA_CHARS);
-  });
-  return 1 - (failingFiles.length / testFilesContents.length);
-}
-
 function getDuplicateInlineDataMetric(testFilesContents) {
   const seen = new Map();
 
@@ -416,10 +354,35 @@ function getDuplicateInlineDataMetric(testFilesContents) {
 }
 
 function validateThresholds(testFilesContents) {
+  const sharedTestUtilsImportRatio = testFilesContents.filter(({ contents }) =>
+    /from\s+['"](?:\.\.\/test\/test-utils|@\/test\/test-utils)['"]/.test(contents)
+  ).length / testFilesContents.length;
+  const sharedFixtureImportRatio = testFilesContents.filter(({ contents }) =>
+    /from\s+['"](?:\.\.\/test\/(?:test-data|fixtures)|@\/test\/(?:test-data|fixtures))['"]/.test(contents)
+  ).length / testFilesContents.length;
+  const sharedConfigFactoryRatio = testFilesContents.filter(({ contents }) =>
+    /\bcreate[A-Z][A-Za-z0-9]*Config\b/.test(contents)
+  ).length / testFilesContents.length;
+  const sharedAssertionRatio = testFilesContents.filter(({ contents }) =>
+    /\b(?:expectErrorFallback|expectJsonLdSchema|expectRenderSuccess|runScenarioTable|runConfigScenarioTests|runSmokeTest|runErrorStateTest)\b/.test(contents)
+  ).length / testFilesContents.length;
+  const noDirectJsonImportRatio = testFilesContents.filter(({ contents }) =>
+    !/(?:import\s+.*\s+from\s+['"](?:\.\.\/test\/(?:data\/)?[^'"\\]+\.json|@\/test\/(?:data\/)?[^'"\\]+\.json)['"])|(?:require\(['"](?:\.\.\/test\/(?:data\/)?[^'"\\]+\.json|@\/test\/(?:data\/)?[^'"\\]+\.json)['"]\))/.test(contents)
+  ).length / testFilesContents.length;
+  const inlineRenderConfigRatio = testFilesContents.filter(({ contents }) =>
+    !/(?:renderWithProviders|renderWithConfig)\s*\([\s\S]*?\bconfig\s*:\s*\{/.test(contents)
+  ).length / testFilesContents.length;
+  const sharedDataFactoryRatio = testFilesContents.filter(({ contents }) =>
+    /from\s+['"](?:\.\.\/test\/test-data|@\/test\/test-data)['"]/.test(contents)
+  ).length / testFilesContents.length;
+  const largeInlineDataFiles = testFilesContents.filter(({ contents }) =>
+    findLiteralBlocks(contents).some((block) => block.lines >= MAX_INLINE_DATA_LINES || block.chars >= MAX_INLINE_DATA_CHARS)
+  ).length;
+  const largeInlineDataRatio = 1 - (largeInlineDataFiles / testFilesContents.length);
   const metrics = [
     {
       name: 'shared test utils import',
-      ratio: getSharedTestUtilsImportMetric(testFilesContents),
+      ratio: sharedTestUtilsImportRatio,
       threshold: THRESHOLDS.sharedTestUtilsImport,
       message: 'Only a fraction of test files import shared src/test/test-utils; increase shared harness adoption.',
     },
@@ -437,43 +400,43 @@ function validateThresholds(testFilesContents) {
     },
     {
       name: 'shared fixture import usage',
-      ratio: getSharedFixtureImportUsageMetric(testFilesContents),
+      ratio: sharedFixtureImportRatio,
       threshold: THRESHOLDS.sharedFixtureImportUsage,
       message: 'Not enough test files import shared fixtures from src/test/test-data.ts or src/test/fixtures.ts.',
     },
     {
       name: 'shared configuration factory usage',
-      ratio: getSharedConfigFactoryUsageMetric(testFilesContents),
+      ratio: sharedConfigFactoryRatio,
       threshold: THRESHOLDS.sharedConfigFactoryUsage,
       message: 'Not enough test files use shared config factory helpers from src/test/test-utils.tsx.',
     },
     {
       name: 'shared assertion usage',
-      ratio: getSharedAssertionUsageMetric(testFilesContents),
+      ratio: sharedAssertionRatio,
       threshold: THRESHOLDS.sharedAssertionUsage,
       message: 'Not enough test files use shared assertion helpers from src/test/test-utils.tsx.',
     },
     {
       name: 'no direct JSON imports',
-      ratio: getNoDirectJsonImportMetric(testFilesContents),
+      ratio: noDirectJsonImportRatio,
       threshold: THRESHOLDS.noDirectJsonImport,
       message: 'Tests should not import raw JSON fixtures directly from src/test/data; use src/test/test-data.ts instead.',
     },
     {
       name: 'inline render config usage',
-      ratio: getInlineRenderConfigMetric(testFilesContents),
+      ratio: inlineRenderConfigRatio,
       threshold: THRESHOLDS.inlineRenderConfigUsage,
       message: 'Tests should avoid inline config literals in renderWithProviders/renderWithConfig; use shared config factories or shared fixture objects.',
     },
     {
       name: 'shared data factory usage',
-      ratio: getSharedDataFactoryUsageMetric(testFilesContents),
+      ratio: sharedDataFactoryRatio,
       threshold: THRESHOLDS.sharedDataFactoryUsage,
       message: 'Not enough test files use the shared data factory barrel at src/test/test-data.ts.',
     },
     {
       name: 'large inline data',
-      ratio: getLargeInlineDataMetric(testFilesContents),
+      ratio: largeInlineDataRatio,
       threshold: THRESHOLDS.largeInlineData,
       message: 'Large inline data literals should be moved to shared fixture files in src/test/fixtures.ts or src/test/test-data.ts.',
     },
@@ -508,7 +471,12 @@ async function validate() {
   for (const file of testFiles) {
     const contents = await fs.readFile(file, 'utf8');
     testFilesContents.push({ file, contents });
-    validateLocalTestUtilsImport(file, contents);
+    if (/import .*['"]\.\/test-utils['"]/.test(contents)) {
+      failures.push(`${path.relative(root, file)} imports local ./test-utils instead of shared src/test/test-utils`);
+    }
+    if (/import .*['"]\.\.\/tests\/test-utils['"]/.test(contents)) {
+      failures.push(`${path.relative(root, file)} imports local ../tests/test-utils instead of shared src/test/test-utils`);
+    }
     validateSharedTestDataImport(file, contents);
     validateFocusedTests(file, contents);
     validateLargeInlineDataBlocks(file, contents);

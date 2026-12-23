@@ -32,9 +32,12 @@ const nextConfig: NextConfig = {
 			{ source: '/interior-painters-new-jersey.html', destination: '/about', permanent: true },
 			{ source: '/professional-painters-new-jersey.html', destination: '/our-process', permanent: true },
 			{ source: '/commercial-residential-painters-new-jersey.html', destination: '/gallery', permanent: true },
+			{ source: '/house-painters-new-jersey.html', destination: '/service-areas', permanent: true },
 			{ source: '/best-painters-new-jersey.html', destination: '/contact', permanent: true },
 			{ source: '/color-selection.html', destination: '/contact', permanent: true },
 			{ source: '/commitment-to-quality.html', destination: '/about', permanent: true },
+			{ source: '/:city-commercial-painters-carpenters.html', destination: '/service-areas/:city', permanent: true },
+			{ source: '/bloomfield-commericial-painters-carpenters.html', destination: '/service-areas/bloomfield', permanent: true },
 			{ source: '/:city-painters-carpenters.html', destination: '/service-areas/:city', permanent: true },
 		];
 	},

@@ -47,14 +47,10 @@ export default {
 	}
 };
 
-const Template: React.FC<SmartImageType & React.ImgHTMLAttributes<HTMLImageElement>> = (args) => (
-	<SmartImage {...args} />
-);
-
 // --- Stories ---
 
 export const SmartImagePlayground = {
-	render: Template,
+	render: (args: SmartImageType & React.ImgHTMLAttributes<HTMLImageElement>) => <SmartImage alt={args.alt ?? ''} {...args} />,
 	args: {
         src: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&h=600&fit=crop',
         alt: 'Mountain landscape',

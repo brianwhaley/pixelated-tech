@@ -1,5 +1,8 @@
 import { describe, it, expect } from 'vitest';
 import { buildUrl } from '../components/foundation/urlbuilder';
+import { pixelatedConfig } from '../test/test-data';
+
+const flickrApiKey = pixelatedConfig.integrations!.flickr!.urlProps.api_key;
 
 describe('buildUrl', () => {
 	describe('simple query parameters', () => {
@@ -139,7 +142,7 @@ describe('buildUrl', () => {
 		it('should properly encode URL for proxy', () => {
 			const result = buildUrl({
 				baseUrl: 'https://www.flickr.com/services/rest',
-				params: { method: 'flickr.photos.search', api_key: 'key123' },
+				params: { method: 'flickr.photos.search', api_key: flickrApiKey },
 				proxyUrl: 'https://proxy.pixelated.tech/',
 			});
 			// Full URL should be encoded
@@ -197,7 +200,7 @@ describe('buildUrl', () => {
 				baseUrl: 'https://www.flickr.com/services/rest',
 				params: {
 					method: 'flickr.photos.search',
-					api_key: 'flickrkey123',
+					api_key: flickrApiKey,
 					tags: 'sunset,landscape',
 					format: 'json',
 				},

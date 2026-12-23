@@ -98,11 +98,11 @@ export const CalloutSplitWithChildren = {
 			buttonText=''
 		>
 			<div style={{ display: 'flex', flexDirection: 'column', gap: '2rem', padding: '2rem 0' }}>
-				<section>
+				<section id="callout-section-1">
 					<h3 style={{ marginTop: 0 }}>Section 1</h3>
 					<p>This demonstrates the split variant with rich content on the right side.</p>
 				</section>
-				<section style={{ 
+				<section id="callout-section-2" style={{ 
 					padding: '1.5rem', 
 					backgroundColor: '#f8f9fa', 
 					borderLeft: '4px solid #007bff' 
@@ -110,7 +110,7 @@ export const CalloutSplitWithChildren = {
 					<h3 style={{ marginTop: 0 }}>Section 2</h3>
 					<p>You can include any React components or HTML here.</p>
 				</section>
-				<section>
+				<section id="callout-section-3">
 					<h3>Section 3</h3>
 					<div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
 						<div style={{ padding: '1rem', backgroundColor: '#e9ecef', borderRadius: '4px' }}>

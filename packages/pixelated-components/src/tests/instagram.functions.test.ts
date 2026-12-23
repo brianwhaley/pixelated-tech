@@ -62,7 +62,7 @@ describe('Instagram Functions', () => {
 			const mockResponse = { data: [] };
 			mockSmartFetch.mockResolvedValue(mockResponse);
 
-			await getInstagramMedia({ accessToken: 'custom-token' });
+			await getInstagramMedia({ accessToken: pixelatedConfig.integrations!.instagram!.accessToken });
 			expect(mockSmartFetch).toHaveBeenCalled();
 		});
 

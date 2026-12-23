@@ -2,14 +2,17 @@
 
 import { readFile } from 'fs/promises';
 import path from 'path';
+import { decode } from 'html-entities';
 import { getFullPixelatedConfig } from '../../config/config';
 import { smartFetch } from '../../foundation/smartfetch';
 import { buildUrl } from '../../foundation/urlbuilder';
 import { getSiteConfig } from '../sites/sites.integration';
-import { createWordPressDraft, updateWordPressDraft, uploadWordPressMedia, type WordPressBlogLink, type WordPressDraftResponse } from '../../integrations/wordpress.functions';
-import { getWordPressFeedLinks } from '../../integrations/wordpress.server';
+import { type WordPressBlogLink, type WordPressBlogPostContext } from '../../integrations/wordpress.functions';
+import { getWordPressFeedPosts } from '../../integrations/wordpress.server';
 import { googleSearchWithGeminiGrounding, type GoogleSearchResult } from '../../integrations/gemini.search.server';
-import { findMagnificStockImage, prepareMagnificStockImage, type MagnificStockImage } from '../../integrations/magnific.server';
+import { findMagnificStockImage, type MagnificStockImage } from '../../integrations/magnific.server';
+import { getBlogDataPath, readLocalBlogPost, writeLocalBlogPost } from './blog-generator-local.server';
+import { publishWordPressBlogPost } from './blog-generator-wordpress.server';
 
 const debug = false;
 
@@ -23,7 +26,6 @@ const debug = false;
 
 
 type BlogCriteria = {
-	subjectiveCriteria?: string[];
 	objectiveCriteria?: {
 		[key: string]: number | boolean | string | undefined;
 		minimumWords?: number;
@@ -85,6 +87,74 @@ type SiteLink = {
 	url: string;
 };
 
+function extractXmlValue(xml: string, tagName: string): string {
+	const match = xml.match(new RegExp(`<${tagName}\\b[^>]*>([\\s\\S]*?)</${tagName}>`, 'i'));
+	if (!match) return '';
+	return decode(match[1].replace(/^<!\[CDATA\[([\s\S]*)\]\]>$/, '$1').replace(/<[^>]*>/g, '').trim());
+}
+
+async function getRssFeedPosts(feedUrl: string, count = 100, options: { includeContent?: boolean } = {}): Promise<Array<WordPressBlogLink | WordPressBlogPostContext>> {
+	const normalizedFeedUrl = feedUrl.trim();
+	if (!normalizedFeedUrl || count <= 0) return [];
+	try {
+		const xml = await smartFetch(normalizedFeedUrl, { responseType: 'text', timeout: 30000 }) as string;
+		const items = xml.match(/<item\b[^>]*>[\s\S]*?<\/item>/gi) || [];
+		const seenUrls = new Set<string>();
+		const posts: Array<WordPressBlogLink | WordPressBlogPostContext> = [];
+		for (const item of items) {
+			const title = extractXmlValue(item, 'title');
+			const url = extractXmlValue(item, 'link');
+			if (!title || !url || seenUrls.has(url)) continue;
+			try {
+				if (!['http:', 'https:'].includes(new URL(url).protocol)) continue;
+			} catch {
+				continue;
+			}
+			seenUrls.add(url);
+			posts.push(options.includeContent
+				? { title, url, content: extractXmlValue(item, 'description') }
+				: { title, url });
+			if (posts.length >= count) break;
+		}
+		return posts;
+	} catch (error) {
+		console.error('[blog-generator] Error fetching RSS feed links', error);
+		return [];
+	}
+}
+
+async function getSiteMapLinks(siteUrl: string): Promise<SiteLink[]> {
+	try {
+		const sitemapUrl = new URL('/sitemap.xml', siteUrl).toString();
+		const xml = await smartFetch(sitemapUrl, { responseType: 'text', timeout: 30000 }) as string;
+		const entries = xml.match(/<url\b[^>]*>[\s\S]*?<\/url>/gi) || [];
+		const links: SiteLink[] = [];
+		const seenUrls = new Set<string>();
+		for (const entry of entries) {
+			const url = extractXmlValue(entry, 'loc');
+			if (!url || seenUrls.has(url)) continue;
+			try {
+				const parsedUrl = new URL(url);
+				if (!['http:', 'https:'].includes(parsedUrl.protocol) || parsedUrl.pathname.toLowerCase().includes('blog')) continue;
+				const title = parsedUrl.pathname === '/'
+					? 'Home'
+					: decodeURIComponent(parsedUrl.pathname.split('/').filter(Boolean).at(-1) || '')
+						.replace(/[-_]+/g, ' ')
+						.replace(/\b\w/g, (letter) => letter.toUpperCase());
+				if (!title) continue;
+				seenUrls.add(url);
+				links.push({ title, url });
+			} catch {
+				continue;
+			}
+		}
+		return links;
+	} catch (error) {
+		console.error('[blog-generator] Error fetching sitemap links', error);
+		return [];
+	}
+}
+
 async function getSiteLinks(site: { localPath?: string } | null): Promise<SiteLink[]> {
 	if (!site?.localPath) return [];
 	try {
@@ -117,10 +187,11 @@ export type BlogCalendarEntry = {
 	title: string;
 	notes: string[];
 	status: string;
-	wordpressPostId?: string | number;
+	postId?: string | number;
 	imageStatus?: 'selected' | 'not-found';
 	imageBrief?: string;
 	imageSearchTerms?: string[];
+	imageAltText?: string;
 	magnificImage?: Omit<MagnificStockImage, 'sourceUrl'>;
 	wordpressMediaId?: string | number;
 };
@@ -149,8 +220,9 @@ export type BlogGenerationResult = {
 		calendarId: number;
 		title: string;
 		status: 'draft' | 'failed';
-		wordpressPostId?: string | number;
+		postId?: string | number;
 		imageStatus?: 'selected' | 'not-found';
+		assessment?: ArticleAssessment;
 		error?: string;
 	}>;
 	usage: GeminiUsage;
@@ -162,24 +234,31 @@ export type ExistingWordPressDraft = {
 	modified?: string;
 	url?: string;
 	featuredImage?: string;
+	content?: string;
 };
 
-type ArticleSelfAssessment = {
+type BlogPublishTarget = 'wordpress' | 'local';
+
+export type ArticleAssessment = {
 	passed?: boolean;
-	metrics?: Record<string, unknown> & {
-		objectiveCriteriaPassed?: boolean[];
-		subjectiveCriteriaPassed?: boolean[];
-	};
+	metrics?: Record<string, unknown>;
 	failures?: string[];
 };
 
 type GeneratedArticle = {
 	article: string;
-	selfAssessment: ArticleSelfAssessment;
+	assessment: ArticleAssessment;
+	requestCount: number;
 	imageBrief: string;
 	imageSearchTerms: string[];
 	imageAltText: string;
 	usage: Omit<GeminiUsage, 'model' | 'requestCount'>;
+};
+
+type ImageMetadata = {
+	imageBrief: string;
+	imageSearchTerms: string[];
+	imageAltText: string;
 };
 
 type GeminiRequestOptions = {
@@ -192,52 +271,6 @@ type GeminiRequestOptions = {
 type GeminiTextResponse = {
 	text: string;
 	usage: Omit<GeminiUsage, 'model' | 'requestCount'>;
-};
-
-const articleMetricsSchema = {
-	type: 'OBJECT',
-	properties: {
-		wordCount: { type: 'INTEGER' },
-		paragraphsIncluded: { type: 'INTEGER' },
-		bodyParagraphsIncluded: { type: 'INTEGER' },
-		contentParagraphSentenceCounts: { type: 'ARRAY', items: { type: 'INTEGER' } },
-		introductionIncluded: { type: 'BOOLEAN' },
-		conclusionIncluded: { type: 'BOOLEAN' },
-		listBlocksIncluded: { type: 'INTEGER' },
-		listItemsIncluded: { type: 'INTEGER' },
-		h2HeadingsIncluded: { type: 'INTEGER' },
-		blogLinksIncluded: { type: 'INTEGER' },
-		siteLinksIncluded: { type: 'INTEGER' },
-		externalLinksIncluded: { type: 'INTEGER' },
-		sentenceCount: { type: 'INTEGER' },
-		callToActionIncluded: { type: 'BOOLEAN' },
-		requiredCallToActionHeadingIncluded: { type: 'BOOLEAN' },
-		requiredCallToActionLinkIncluded: { type: 'BOOLEAN' },
-		wordpressBlocksIncluded: { type: 'BOOLEAN' },
-		objectiveCriteriaPassed: { type: 'ARRAY', items: { type: 'BOOLEAN' } },
-		subjectiveCriteriaPassed: { type: 'ARRAY', items: { type: 'BOOLEAN' } },
-	},
-	required: ['wordCount', 'paragraphsIncluded', 'bodyParagraphsIncluded', 'contentParagraphSentenceCounts', 'introductionIncluded', 'conclusionIncluded', 'listBlocksIncluded', 'listItemsIncluded', 'h2HeadingsIncluded', 'blogLinksIncluded', 'siteLinksIncluded', 'externalLinksIncluded', 'sentenceCount', 'callToActionIncluded', 'requiredCallToActionHeadingIncluded', 'requiredCallToActionLinkIncluded', 'wordpressBlocksIncluded', 'objectiveCriteriaPassed', 'subjectiveCriteriaPassed'],
-};
-
-const articleResponseSchema = {
-	type: 'OBJECT',
-	properties: {
-		article: { type: 'STRING' },
-		selfAssessment: {
-			type: 'OBJECT',
-			properties: {
-				passed: { type: 'BOOLEAN' },
-				metrics: articleMetricsSchema,
-				failures: { type: 'ARRAY', items: { type: 'STRING' } },
-			},
-			required: ['passed', 'metrics', 'failures'],
-		},
-		imageBrief: { type: 'STRING' },
-		imageSearchTerms: { type: 'ARRAY', items: { type: 'STRING' } },
-		imageAltText: { type: 'STRING' },
-	},
-	required: ['article', 'selfAssessment', 'imageBrief', 'imageSearchTerms', 'imageAltText'],
 };
 
 export async function getExistingWordPressDrafts(siteName: string): Promise<ExistingWordPressDraft[]> {
@@ -270,6 +303,7 @@ export async function getExistingWordPressDrafts(siteName: string): Promise<Exis
 			modified: typeof post.modified === 'string' ? post.modified : undefined,
 			url: typeof post.URL === 'string' ? post.URL : undefined,
 			featuredImage: typeof post.featured_image === 'string' ? post.featured_image : undefined,
+			content: typeof post.content === 'string' ? post.content : undefined,
 		}];
 	});
 }
@@ -346,111 +380,181 @@ async function requestGeminiText(apiKey: string, prompt: string, options: Gemini
 	};
 }
 
-function extractJsonObject(responseText: string): string {
+function parseImageMetadata(responseText: string): ImageMetadata {
 	const normalized = responseText.trim()
 		.replace(/^```(?:json)?\s*/i, '')
 		.replace(/\s*```$/i, '')
 		.trim();
-	for (let start = normalized.indexOf('{'); start >= 0; start = normalized.indexOf('{', start + 1)) {
-		let depth = 0;
-		let inString = false;
-		let escaped = false;
-		for (let index = start; index < normalized.length; index += 1) {
-			const character = normalized[index];
-			if (inString) {
-				if (escaped) escaped = false;
-				else if (character === '\\') escaped = true;
-				else if (character === '"') inString = false;
-				continue;
-			}
-			if (character === '"') inString = true;
-			else if (character === '{') depth += 1;
-			else if (character === '}' && --depth === 0) return normalized.slice(start, index + 1);
-		}
+	const parsed = JSON.parse(normalized) as Partial<ImageMetadata>;
+	const imageBrief = typeof parsed.imageBrief === 'string' ? parsed.imageBrief.trim() : '';
+	const imageSearchTerms = Array.isArray(parsed.imageSearchTerms)
+		? parsed.imageSearchTerms.filter((term): term is string => typeof term === 'string' && term.trim().length > 0).map((term) => term.trim())
+		: [];
+	const imageAltText = typeof parsed.imageAltText === 'string' ? parsed.imageAltText.trim() : '';
+	if (!imageBrief || imageSearchTerms.length < 3 || !imageAltText) {
+		throw new Error('Gemini image metadata was incomplete');
 	}
-	throw new Error('Gemini article response did not contain a complete JSON object');
+	return { imageBrief, imageSearchTerms, imageAltText };
 }
 
-function parseGeneratedArticle(responseText: string): Omit<GeneratedArticle, 'usage'> {
-	let parsed: unknown;
-	try {
-		parsed = JSON.parse(extractJsonObject(responseText));
-	} catch (error) {
-		throw new Error('Gemini article response was not valid JSON', { cause: error });
-	}
-	if (!parsed || typeof parsed !== 'object' || typeof (parsed as { article?: unknown }).article !== 'string') {
-		throw new Error('Gemini article response did not contain an article');
-	}
-	const response = parsed as { article: string; selfAssessment?: ArticleSelfAssessment; imageBrief?: string; imageSearchTerms?: string[]; imageAltText?: string };
-	if (!response.article.trim()) {
-		throw new Error('Gemini article response contained an empty article');
-	}
+async function generateImageMetadata(apiKey: string, entry: BlogCalendarEntry, article: string): Promise<GeminiTextResponse & ImageMetadata> {
+	const response = await requestGeminiText(apiKey, [
+		'Create image metadata for this completed blog post. Do not edit or summarize the article.',
+		'imageBrief must describe a realistic stock photograph suitable for the article.',
+		'imageSearchTerms must contain at least three concise stock-photo search terms.',
+		'Do not request or describe an AI-generated image.',
+		'imageAltText must be accessible alternative text for the selected stock image.',
+		'Return only a valid JSON object with exactly these properties: imageBrief, imageSearchTerms, and imageAltText.',
+		`Title: ${entry.title}`,
+		`Article:\n\n${article}`,
+	].join('\n\n'), {
+		maxOutputTokens: 2048,
+		responseMimeType: 'application/json',
+	});
 	return {
-		article: response.article.trim().replace(/\[((?:https?:\/\/)[^\]\s]+)\](?!\()/gi, '[$1]($1)'),
-		selfAssessment: response.selfAssessment || {},
-		imageBrief: response.imageBrief?.trim() || '',
-		imageSearchTerms: Array.isArray(response.imageSearchTerms)
-			? response.imageSearchTerms.filter((term): term is string => typeof term === 'string' && term.trim().length > 0).map((term) => term.trim())
-			: [],
-		imageAltText: response.imageAltText?.trim() || response.imageBrief?.trim() || '',
+		...response,
+		...parseImageMetadata(response.text),
 	};
 }
 
-async function generateArticle(entry: BlogCalendarEntry, calendar: BlogCalendarData, apiKey: string, blogLinkCatalog: WordPressBlogLink[] = [], siteLinkCatalog: SiteLink[] = [], externalSearchCatalog: GoogleSearchResult[] = []): Promise<GeneratedArticle> {
+async function generateArticle(entry: BlogCalendarEntry, calendar: BlogCalendarData, apiKey: string, blogLinkCatalog: WordPressBlogLink[] = [], siteLinkCatalog: SiteLink[] = [], externalSearchCatalog: GoogleSearchResult[] = [], repetitionContext: WordPressBlogPostContext[] = [], includeImageMetadata = true): Promise<GeneratedArticle> {
 	const criteria = calendar.blogCalendarConfig?.criteria || {};
-	const objectiveCriteria = criteria.objectiveCriteria || {};
-	const normalizedObjectiveCriteria = normalizeObjectiveCriteria(objectiveCriteria);
-	const subjectiveCriteria = criteria.subjectiveCriteria || [];
+	const normalizedObjectiveCriteria = normalizeObjectiveCriteria(criteria.objectiveCriteria || {});
 	const minimumWords = normalizedObjectiveCriteria.minimumWords ?? 1000;
 	const maximumWords = normalizedObjectiveCriteria.maximumWords ?? 1500;
-	const targetWords = Math.round((minimumWords + maximumWords) / 2);
 	const minimumBlogLinks = normalizedObjectiveCriteria.minimumBlogLinks ?? 0;
 	const minimumSiteLinks = normalizedObjectiveCriteria.minimumSiteLinks ?? 0;
 	const minimumExternalLinks = normalizedObjectiveCriteria.minimumExternalLinks ?? 0;
-	const objectivePrompt = Object.entries(objectiveCriteria).map(([name, value], index) => `${index + 1}. ${name}: ${String(value)}`).join('\n');
-	const subjectivePrompt = subjectiveCriteria.map((criterion, index) => `- ${index + 1}. ${criterion}`).join('\n');
-	const basePrompt = [
-		'Write a complete blog post for the following calendar topic.',
-		`Title: ${entry.title}`,
-		`Topic notes: ${entry.notes.join('\n')}`,
-		`Article length: Write between ${minimumWords} and ${maximumWords} words. Aim for approximately ${targetWords} words so the article stays safely inside the range.`,
-		`Objective criteria, evaluate each in order:\n${objectivePrompt}`,
-		`Subjective criteria, evaluate each in order:\n${subjectivePrompt}`,
-		'Use the criteria lists above to write the article and to set the two ordered pass/fail arrays in selfAssessment.metrics. Do not provide evidence text.',
-		'Return exactly five top-level JSON properties: article, selfAssessment, imageBrief, imageSearchTerms, and imageAltText.',
-		'Respond ONLY with raw JSON, starting with { and ending with }. You MUST return your response exclusively as a valid, raw JSON object. Do NOT wrap the response in markdown code blocks like ```json ... ```. Do NOT include any introductory or trailing conversational text outside the JSON object. Ensure all internal and external link strings are valid JSON strings inside the output structure.',
-		`Include at least ${minimumBlogLinks} relevant blog links, at least ${minimumSiteLinks} relevant site links, and at least ${minimumExternalLinks} relevant external links in the Markdown article when those minimums are greater than zero. External links must use real, authoritative URLs; never invent URLs or merely name a source without linking it.`,
-		'imageBrief must describe a realistic stock photograph suitable for the article. imageSearchTerms must contain at least three concise stock-photo search terms. Do not request or describe an AI-generated image. imageAltText must be accessible alternative text for the selected stock image.',
-		'The article property must contain the complete article body as Markdown. The application will convert it to HTML before sending it to WordPress.',
-		'The selfAssessment property must contain passed, metrics, and failures. Metrics must include the measured counts plus objectiveCriteriaPassed and subjectiveCriteriaPassed arrays in the same order as the criteria lists.',
-		'Failures must be a short array of strings. Set passed to true only when every objective and subjective criterion passes.',
-		'Do not include <!DOCTYPE html>, <html>, <head>, or <body> tags; Markdown code fences; a separate title; or an # h1 heading.',
-		blogLinkCatalog.length > 0
-			? `Blog-link rules: You may link only to posts in the following published-post array. Use the exact title and exact URL from the array. Never fabricate, modify, infer, shorten, or search for a blog URL. If no post is relevant, do not add a blog link. Published-post array:
-${JSON.stringify(blogLinkCatalog)}`
-			: 'Blog-link rules: No published-post array was provided, so do not add blog links. Never fabricate or infer a blog URL.',
-		siteLinkCatalog.length > 0
-			? `Site-link rules: You may link only to pages in the following site-page array. Use the exact title and exact URL from the array. Never fabricate, modify, infer, shorten, or search for a site URL. If no page is relevant, do not add a site link. Site-page array:
-${JSON.stringify(siteLinkCatalog)}`
-			: 'Site-link rules: No site-page array was provided, so do not add site links. Never fabricate or infer a site URL.',
-		externalSearchCatalog.length > 0
-			? `External-source rules: You may link only to exact URLs in the following Google search-result array. Match the source title and snippet to the claim. Never invent, guess, reconstruct, shorten, modify, or search for another URL. If no supplied result supports a claim, omit the external link and unsupported statistic. Google search-result array:
-${JSON.stringify(externalSearchCatalog)}`
-			: 'External-source rules: No Google search-result array was provided, so do not add external links or unsupported sourced claims. Never fabricate or infer an external URL.',
-		'Use standard Markdown headings, paragraphs, lists, and links. Every source URL must use the complete Markdown link form [source name](https://example.com/source). Never write a bare bracketed URL such as [https://example.com/source], never put a URL in square brackets by itself, and never use placeholder links such as href="#".',
-	].join('\n\n');
-	if (debug) {
-		console.info('[blog-generator] Gemini prompt', basePrompt);
+	const draftMinimum = Math.ceil(minimumWords * 1.25);
+	const draftMaximum = Math.ceil(maximumWords * 1.25);
+	const draftResponse = await requestGeminiText(apiKey, [
+		`Write a blog post about this topic: ${entry.title}.`, 
+        `Target an education level of 8th grade or below.`,
+        `Write in natural, conversational prose that sounds clear when read aloud.`,
+        // `Begin directly with the topic and do not greet or address the audience.`,
+        `Markdown formatted level 2 section headers should be used appropriately to structure the content.`,
+		`Produce a minimum of ${draftMinimum} words and a maximum of ${draftMaximum} words. Return only the article.`,
+	].join('\n\n'), { maxOutputTokens: 32768 });
+	let article = draftResponse.text.trim();
+	const enrichmentResponse = await requestGeminiText(apiKey, [
+		'Edit this existing article; do not rewrite it from scratch, summarize it, or shorten it. Preserve its useful substance and approximately its current length.',
+		`Add a Call-To-Action (CTA) section at the end of the blog post under the exact Markdown heading ## ${normalizedObjectiveCriteria.requiredCallToActionHeading || 'Schedule an appointment today'}.  The CTA should be a short, conversational paragraph of 4 to 6 sentences explaining why someone with this article's topic or need should contact the business. After the paragraph, place this exact Markdown link on its own line: [Contact us](${normalizedObjectiveCriteria.requiredCallToActionLink || ''}). Do not invent claims, guarantees, pricing, or results.`,
+		`Add exactly ${minimumBlogLinks} relevant blog-post links using only exact title and URL pairs from the catalog. Add exactly ${minimumSiteLinks} relevant non-CTA site-page links using only exact title and URL pairs from the catalog. Do not invent or alter URLs.`,
+		`Blog-link catalog:\n${JSON.stringify(blogLinkCatalog.slice(0, 6))}`,
+		`Site-page catalog:\n${JSON.stringify(siteLinkCatalog)}`,
+		'Return only the revised article.',
+		`Article:\n\n${article}`,
+	].join('\n\n'), { maxOutputTokens: 32768 });
+	article = enrichmentResponse.text.trim();
+	const externalResponse = await requestGeminiText(apiKey, [
+		'Edit this existing article; do not rewrite it from scratch, summarize it, or shorten it. Preserve its useful substance, all internal links, and the CTA.',
+		`Add exactly ${minimumExternalLinks} relevant authoritative external links using only exact URLs from this pre-identified search-result catalog. Format each as a Markdown link with descriptive anchor text, using the exact catalog URL. Put each source link in the same paragraph as the factual claim it supports.`,
+		`Pre-identified external search-result catalog:\n${JSON.stringify(externalSearchCatalog)}`,
+		'Return only the revised article.',
+		`Article:\n\n${article}`,
+	].join('\n\n'), { maxOutputTokens: 32768 });
+	article = externalResponse.text.trim();
+	const repetitionExclusions = repetitionContext.map((post) => ({
+		title: post.title,
+		content: post.content,
+	}));
+	const repetitionResponse = await requestGeminiText(apiKey, [
+        'Revise this article for originality while preserving its substance, all URLs and anchor text, CTA, and approximately its current length. Do not summarize or shorten it. ',
+        'Make this article materially different from every prior post in language, structure, word choice, and rhythm. Vary the opening, section progression, section headings, paragraph shapes, transitions, examples, analogies, conclusion, CTA framing, and ending. Do not reuse recognizable patterns from the prior posts. Choose a distinctly different narrative approach and organization while preserving the article\'s topic, useful substance, required links, and CTA.',
+		`Prior complete posts for repetition avoidance:\n${JSON.stringify(repetitionExclusions)}`,
+		'Return only the revised article.',
+		`Article:\n\n${article}`,
+	].join('\n\n'), { maxOutputTokens: 32768 });
+	article = repetitionResponse.text.trim();
+	const measuredWords = article.split(/\s+/).filter(Boolean).length;
+	let lengthResponseUsage = {
+		promptTokenCount: 0,
+		candidatesTokenCount: 0,
+		totalTokenCount: 0,
+		thoughtsTokenCount: 0,
+		cachedContentTokenCount: 0,
+	};
+	if (measuredWords !== 0 && (measuredWords > maximumWords || measuredWords < minimumWords)) {
+		const difference = measuredWords > maximumWords ? measuredWords - maximumWords : minimumWords - measuredWords;
+		const lengthResponse = await requestGeminiText(apiKey, [
+			measuredWords > maximumWords
+				? `Reduce the blog post to a required minimum of ${minimumWords} words and maximum of ${maximumWords} words by removing ${difference} words from the post.`
+				: `Increase the blog post to a required minimum of ${minimumWords} words and maximum of ${maximumWords} words by adding ${difference} words to the post.`,
+			'Do not add, remove, or alter any URL or anchor text; preserve the exact CTA heading and link.',
+			measuredWords > maximumWords
+				? 'Tighten redundant examples, filler transitions, and repeated caveats first.'
+				: 'Expand existing explanations, examples, and transitions with the minimum necessary additions.',
+			'Keep the intro hook, every existing section, the CTA block, and all Markdown URLs intact. Return only the revised article.',
+			`Article:\n\n${article}`,
+		].join('\n\n'), { maxOutputTokens: 32768 });
+		article = lengthResponse.text.trim();
+		lengthResponseUsage = lengthResponse.usage;
 	}
-	const geminiResponse = await requestGeminiText(apiKey, basePrompt, {
-		maxOutputTokens: 32768,
-		responseMimeType: 'application/json',
-		responseSchema: articleResponseSchema,
-		systemInstruction: 'You are a professional WordPress blog editor. Return only the requested JSON object. Silently review and revise before returning it.',
-	});
+	const articleLinks = Array.from(article.matchAll(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g), (match) => ({ anchor: match[1], url: match[2] }));
+	const wordCount = article.split(/\s+/).filter(Boolean).length;
+	const blogLinksIncluded = articleLinks.filter((link) => blogLinkCatalog.some((catalogLink) => catalogLink.url === link.url)).length;
+	const siteLinksIncluded = articleLinks.filter((link) => siteLinkCatalog.some((siteLink) => siteLink.url === link.url)).length;
+	const externalLinksIncluded = articleLinks.filter((link) => externalSearchCatalog.some((searchResult) => searchResult.url === link.url)).length;
+	const requiredCallToActionLink = normalizedObjectiveCriteria.requiredCallToActionLink || '';
+	const requiredCallToActionHeading = normalizedObjectiveCriteria.requiredCallToActionHeading || '';
+	const assessment: ArticleAssessment = {
+		passed: wordCount >= minimumWords && wordCount <= maximumWords
+			&& blogLinksIncluded >= minimumBlogLinks
+			&& siteLinksIncluded >= minimumSiteLinks
+			&& externalLinksIncluded >= minimumExternalLinks
+			&& article.includes(requiredCallToActionHeading)
+			&& article.includes(requiredCallToActionLink),
+		metrics: {
+			wordCount,
+			blogLinksIncluded,
+			siteLinksIncluded,
+			externalLinksIncluded,
+			callToActionIncluded: article.includes(requiredCallToActionLink),
+			requiredCallToActionHeadingIncluded: article.includes(requiredCallToActionHeading),
+			requiredCallToActionLinkIncluded: article.includes(requiredCallToActionLink),
+		},
+		failures: [],
+	};
+	let imageMetadata: ImageMetadata = {
+		imageBrief: entry.imageBrief || entry.title,
+		imageSearchTerms: entry.imageSearchTerms?.length ? entry.imageSearchTerms : [entry.title],
+		imageAltText: entry.title,
+	};
+	let imageMetadataUsage = {
+		promptTokenCount: 0,
+		candidatesTokenCount: 0,
+		totalTokenCount: 0,
+		thoughtsTokenCount: 0,
+		cachedContentTokenCount: 0,
+	};
+	if (includeImageMetadata) {
+		try {
+			const imageResponse = await generateImageMetadata(apiKey, entry, article);
+			imageMetadata = {
+				imageBrief: imageResponse.imageBrief,
+				imageSearchTerms: imageResponse.imageSearchTerms,
+				imageAltText: imageResponse.imageAltText,
+			};
+			imageMetadataUsage = imageResponse.usage;
+		} catch (error) {
+			console.error('[blog-generator] Unable to generate image metadata; using calendar fallback', {
+				calendarId: entry.id,
+				error: error instanceof Error ? error.message : error,
+			});
+		}
+	}
 	return {
-		...parseGeneratedArticle(geminiResponse.text),
-		usage: geminiResponse.usage,
+		article,
+		assessment,
+		requestCount: 4 + (lengthResponseUsage.totalTokenCount > 0 ? 1 : 0) + (includeImageMetadata ? 1 : 0),
+		...imageMetadata,
+		usage: {
+			promptTokenCount: draftResponse.usage.promptTokenCount + enrichmentResponse.usage.promptTokenCount + externalResponse.usage.promptTokenCount + repetitionResponse.usage.promptTokenCount + lengthResponseUsage.promptTokenCount + imageMetadataUsage.promptTokenCount,
+			candidatesTokenCount: draftResponse.usage.candidatesTokenCount + enrichmentResponse.usage.candidatesTokenCount + externalResponse.usage.candidatesTokenCount + repetitionResponse.usage.candidatesTokenCount + lengthResponseUsage.candidatesTokenCount + imageMetadataUsage.candidatesTokenCount,
+			totalTokenCount: draftResponse.usage.totalTokenCount + enrichmentResponse.usage.totalTokenCount + externalResponse.usage.totalTokenCount + repetitionResponse.usage.totalTokenCount + lengthResponseUsage.totalTokenCount + imageMetadataUsage.totalTokenCount,
+			thoughtsTokenCount: draftResponse.usage.thoughtsTokenCount + enrichmentResponse.usage.thoughtsTokenCount + externalResponse.usage.thoughtsTokenCount + repetitionResponse.usage.thoughtsTokenCount + lengthResponseUsage.thoughtsTokenCount + imageMetadataUsage.thoughtsTokenCount,
+			cachedContentTokenCount: draftResponse.usage.cachedContentTokenCount + enrichmentResponse.usage.cachedContentTokenCount + externalResponse.usage.cachedContentTokenCount + repetitionResponse.usage.cachedContentTokenCount + lengthResponseUsage.cachedContentTokenCount + imageMetadataUsage.cachedContentTokenCount,
+		},
 	};
 }
 
@@ -464,9 +568,10 @@ export async function generateBlogPostsFromCalendar(
 	const requestedCount = Number.parseInt(String(formData.get('count') || '1'), 10);
 	const count = Number.isFinite(requestedCount) && requestedCount > 0 ? requestedCount : 1;
 	const operation = String(formData.get('operation') || 'generate');
-	const updateMode = String(formData.get('updateMode') || 'both');
+	const updateModes = new Set(formData.getAll('updateMode').map((mode) => String(mode)));
 	const selectedDraftIds = new Set(String(formData.get('draftIds') || '').split(',').map((id) => id.trim()).filter(Boolean));
 	const isUpdate = operation === 'update' && selectedDraftIds.size > 0;
+	if (isUpdate && updateModes.size === 0) throw new Error('At least one update mode must be selected');
 	const siteName = String(formData.get('siteName') || '').trim();
 	const config = getFullPixelatedConfig();
 	const geminiApiKey = config.integrations?.googleGemini?.api_key;
@@ -474,13 +579,15 @@ export async function generateBlogPostsFromCalendar(
 	const magnific = config.integrations?.magnific;
 	const cloudinary = config.integrations?.cloudinary;
 	const site = siteName ? await getSiteConfig(siteName) : null;
+	const publishTarget: BlogPublishTarget = site?.blog_publish_target === 'local' ? 'local' : 'wordpress';
 	const configuredBlogUrl = String(site?.blog_url || '').trim();
 	const blogUrl = configuredBlogUrl;
-	if (!geminiApiKey) throw new Error('Google Gemini API key not configured');
-	if (!wordpress?.apiToken) throw new Error('WordPress API token is not configured');
-	if (!calendarProvided && (!site || !blogUrl)) throw new Error('Site blog URL is not configured');
-	const wordpressSite = blogUrl ? new URL(blogUrl).hostname : wordpress.site;
-	if (!wordpressSite) throw new Error('WordPress site is not configured');
+	const requiresGemini = !isUpdate || updateModes.has('content') || updateModes.has('metadata');
+	if (requiresGemini && !geminiApiKey) throw new Error('Google Gemini API key not configured');
+	if (publishTarget === 'wordpress' && !wordpress?.apiToken) throw new Error('WordPress API token is not configured');
+	if (!calendarProvided && !site) throw new Error('Site is not configured');
+	const wordpressSite = blogUrl ? new URL(blogUrl).hostname : wordpress?.site;
+	if (publishTarget === 'wordpress' && !wordpressSite) throw new Error('WordPress site is not configured');
 	let calendar: BlogCalendarData | undefined;
 	if (calendarProvided) {
 		if (providedFormData !== undefined) {
@@ -493,9 +600,8 @@ export async function generateBlogPostsFromCalendar(
 			}
 		}
 	} else {
-		if (!site || !blogUrl) throw new Error('Site blog URL is not configured');
-		if (!site.localPath) throw new Error('Site local path is not configured');
-		const calendarPath = path.join(site.localPath, 'public', 'data', 'blogcalendar.json');
+		if (!site) throw new Error('Site is not configured');
+		const calendarPath = path.join(getBlogDataPath(site), 'blogcalendar.json');
 		try {
 			calendar = JSON.parse(await readFile(calendarPath, 'utf8')) as BlogCalendarData;
 		} catch (error) {
@@ -507,36 +613,60 @@ export async function generateBlogPostsFromCalendar(
 		...calendar,
 		blogCalendar: calendar.blogCalendar.map((entry) => ({ ...entry })),
 	};
+	const existingDraftContent = new Map<string, string>();
 	if (isUpdate) {
-		const existingDrafts = await getExistingWordPressDrafts(siteName);
-		let syntheticCalendarId = updatedCalendar.blogCalendar.reduce((highest, entry) => Math.max(highest, entry.id), 0) + 1;
-		for (const draft of existingDrafts) {
-			if (!selectedDraftIds.has(String(draft.id))) continue;
-			const matchingEntry = updatedCalendar.blogCalendar.find((entry) => String(entry.wordpressPostId) === String(draft.id))
-				|| updatedCalendar.blogCalendar.find((entry) => normalizeBlogTitle(entry.title) === normalizeBlogTitle(draft.title));
-			if (matchingEntry) {
-				matchingEntry.wordpressPostId = draft.id;
-				continue;
+		if (publishTarget === 'wordpress') {
+			const existingDrafts = await getExistingWordPressDrafts(siteName);
+			let syntheticCalendarId = updatedCalendar.blogCalendar.reduce((highest, entry) => Math.max(highest, entry.id), 0) + 1;
+			for (const draft of existingDrafts) {
+				if (!selectedDraftIds.has(String(draft.id))) continue;
+				if (draft.content) existingDraftContent.set(String(draft.id), draft.content);
+				const matchingEntry = updatedCalendar.blogCalendar.find((entry) => String(entry.postId) === String(draft.id))
+					|| updatedCalendar.blogCalendar.find((entry) => normalizeBlogTitle(entry.title) === normalizeBlogTitle(draft.title));
+				if (matchingEntry) {
+					matchingEntry.postId = draft.id;
+					continue;
+				}
+				updatedCalendar.blogCalendar.push({
+					id: syntheticCalendarId++,
+					targetPublishDate: '',
+					title: draft.title,
+					notes: [],
+					status: 'draft',
+					postId: draft.id,
+				});
 			}
-			updatedCalendar.blogCalendar.push({
-				id: syntheticCalendarId++,
-				targetPublishDate: '',
-				title: draft.title,
-				notes: [],
-				status: 'draft',
-				wordpressPostId: draft.id,
-			});
 		}
 	}
 	const entries = (isUpdate
-		? updatedCalendar.blogCalendar.filter((entry) => entry.wordpressPostId !== undefined && selectedDraftIds.has(String(entry.wordpressPostId)))
+		? updatedCalendar.blogCalendar.filter((entry) => entry.postId !== undefined && selectedDraftIds.has(String(entry.postId)))
 		: updatedCalendar.blogCalendar.filter((entry) => entry.status === '')
 	).slice(0, isUpdate ? selectedDraftIds.size : count);
-	const fetchedBlogLinkCatalog = site?.blogRss
-		? await getWordPressFeedLinks(site.blogRss, 100)
-		: [];
-	const blogLinkCatalog = fetchedBlogLinkCatalog.length > 5 ? fetchedBlogLinkCatalog : [];
-	const siteLinkCatalog = await getSiteLinks(site);
+	if (isUpdate && publishTarget === 'local' && updateModes.has('metadata')) {
+		for (const entry of entries) {
+			if (entry.postId === undefined) throw new Error(`Local blog post filename is missing for ${entry.title}`);
+			existingDraftContent.set(String(entry.postId), await readLocalBlogPost(site!, entry.postId));
+		}
+	}
+	const fetchedBlogLinkCatalog = publishTarget === 'local' && site?.blogRss
+		? await getRssFeedPosts(site.blogRss, 100)
+		: publishTarget === 'wordpress' && site?.blogRss
+			? await getWordPressFeedPosts(site.blogRss, 100)
+			: [];
+	const initialRepetitionContext = publishTarget === 'local' && site?.blogRss
+		? await getRssFeedPosts(site.blogRss, 3, { includeContent: true })
+		: publishTarget === 'wordpress' && site?.blogRss
+			? await getWordPressFeedPosts(site.blogRss, 3, { includeContent: true })
+			: [];
+	const blogLinkCatalog = fetchedBlogLinkCatalog.slice(0, 6);
+	const repetitionContext: WordPressBlogPostContext[] = initialRepetitionContext
+		.filter((post): post is WordPressBlogPostContext => 'content' in post && post.content.trim().length > 0)
+		.map((post) => ({ title: post.title, url: post.url, content: post.content }));
+	const siteLinkCatalog = publishTarget === 'local' && site?.url
+		? await getSiteMapLinks(site.url)
+		: publishTarget === 'wordpress'
+			? await getSiteLinks(site)
+			: [];
 	if (debug) {
 		console.info('[blog-generator] WordPress blog-link catalog', JSON.stringify({
 			feedUrl: site?.blogRss || null,
@@ -563,122 +693,134 @@ export async function generateBlogPostsFromCalendar(
 
 	for (const entry of entries) {
 		try {
-			const cleanTitle = entry.title
-				.replace(/[^\w\s-]/g, ' ')
-				.replace(/\s+/g, ' ')
-				.trim();
-			const noteSnippet = entry.notes.length > 0
-				? entry.notes[0]
+			const shouldUpdateContent = !isUpdate || updateModes.has('content');
+			const shouldUpdateMetadata = !isUpdate || updateModes.has('metadata');
+			const shouldUpdateImage = !isUpdate || updateModes.has('image');
+			let generatedArticle: GeneratedArticle | undefined;
+			let imageMetadata: ImageMetadata = {
+				imageBrief: entry.imageBrief || entry.title,
+				imageSearchTerms: entry.imageSearchTerms?.length ? entry.imageSearchTerms : [entry.title],
+				imageAltText: entry.imageAltText || entry.title,
+			};
+			if (shouldUpdateContent) {
+				if (!geminiApiKey) throw new Error('Google Gemini API key not configured');
+				const cleanTitle = entry.title
 					.replace(/[^\w\s-]/g, ' ')
 					.replace(/\s+/g, ' ')
-					.trim()
-				: '';
-			const shortNoteKeywords = noteSnippet
-				.split(/(?:[.;!?]|\b(?:and|or|with|for|in|at)\b)/i)[0]
-				.split(/\s+/)
-				.slice(0, 6)
-				.join(' ');
-			const combinedSearchCriteria = `${cleanTitle} ${shortNoteKeywords}`.trim();
-			const searchCriteria = combinedSearchCriteria ? [combinedSearchCriteria] : [];
-			const externalSearchCatalog = geminiApiKey
-				? await googleSearchWithGeminiGrounding({
-					apiKey: geminiApiKey,
-					criteria: searchCriteria,
-					count: 10,
-					debug,
-				})
-				: [];
-			if (debug) {
-				console.info('[blog-generator] Google external search results', JSON.stringify({
-					calendarId: entry.id,
-					title: entry.title,
-					criteria: searchCriteria,
-					count: externalSearchCatalog.length,
-					results: externalSearchCatalog,
-				}, null, 2));
-			}
-			const generatedArticle = await generateArticle(entry, updatedCalendar, geminiApiKey, blogLinkCatalog, siteLinkCatalog, externalSearchCatalog);
-			usage.requestCount += 1;
-			usage.promptTokenCount += generatedArticle.usage.promptTokenCount;
-			usage.candidatesTokenCount += generatedArticle.usage.candidatesTokenCount;
-			usage.totalTokenCount += generatedArticle.usage.totalTokenCount;
-			usage.thoughtsTokenCount += generatedArticle.usage.thoughtsTokenCount;
-			usage.cachedContentTokenCount += generatedArticle.usage.cachedContentTokenCount;
-			if (debug) {
-				console.info('[blog-generator] Gemini article accepted for draft', JSON.stringify({
-					calendarId: entry.id,
-					title: entry.title,
-					articleLength: generatedArticle.article.length,
-				}));
-				console.info('[blog-generator] Gemini article output', JSON.stringify({
-					calendarId: entry.id,
-					title: entry.title,
-					attempt: 1,
-					article: generatedArticle.article,
-					geminiReportedMetrics: generatedArticle.selfAssessment.metrics,
-				}));
+					.trim();
+				const noteSnippet = entry.notes.length > 0
+					? entry.notes[0]
+						.replace(/[^\w\s-]/g, ' ')
+						.replace(/\s+/g, ' ')
+						.trim()
+					: '';
+				const shortNoteKeywords = noteSnippet
+					.split(/(?:[.;!?]|\b(?:and|or|with|for|in|at)\b)/i)[0]
+					.split(/\s+/)
+					.slice(0, 6)
+					.join(' ');
+				const combinedSearchCriteria = `${cleanTitle} ${shortNoteKeywords}`.trim();
+				const searchCriteria = combinedSearchCriteria ? [combinedSearchCriteria] : [];
+				const externalSearchCatalog = geminiApiKey
+					? await googleSearchWithGeminiGrounding({
+						apiKey: geminiApiKey,
+						criteria: searchCriteria,
+						count: 10,
+						debug,
+					})
+					: [];
+				generatedArticle = await generateArticle(
+					entry,
+					updatedCalendar,
+					geminiApiKey,
+					blogLinkCatalog,
+					siteLinkCatalog,
+					externalSearchCatalog,
+					repetitionContext,
+					shouldUpdateMetadata,
+				);
+				imageMetadata = {
+					imageBrief: generatedArticle.imageBrief,
+					imageSearchTerms: generatedArticle.imageSearchTerms,
+					imageAltText: generatedArticle.imageAltText,
+				};
+				usage.requestCount += generatedArticle.usage.totalTokenCount > 0 ? generatedArticle.requestCount : 0;
+				usage.promptTokenCount += generatedArticle.usage.promptTokenCount;
+				usage.candidatesTokenCount += generatedArticle.usage.candidatesTokenCount;
+				usage.totalTokenCount += generatedArticle.usage.totalTokenCount;
+				usage.thoughtsTokenCount += generatedArticle.usage.thoughtsTokenCount;
+				usage.cachedContentTokenCount += generatedArticle.usage.cachedContentTokenCount;
+				if (debug) {
+					console.info('[blog-generator] Gemini article accepted for draft', {
+						calendarId: entry.id,
+						title: entry.title,
+						articleLength: generatedArticle.article.length,
+					});
+				}
+			} else if (shouldUpdateMetadata) {
+				if (!geminiApiKey) throw new Error('Google Gemini API key not configured');
+				const existingContent = existingDraftContent.get(String(entry.postId));
+				if (!existingContent) throw new Error('Unable to update metadata because the WordPress draft content was not available');
+				const imageResponse = await generateImageMetadata(geminiApiKey, entry, existingContent);
+				imageMetadata = {
+					imageBrief: imageResponse.imageBrief,
+					imageSearchTerms: imageResponse.imageSearchTerms,
+					imageAltText: imageResponse.imageAltText,
+				};
+				usage.requestCount += imageResponse.usage.totalTokenCount > 0 ? 1 : 0;
+				usage.promptTokenCount += imageResponse.usage.promptTokenCount;
+				usage.candidatesTokenCount += imageResponse.usage.candidatesTokenCount;
+				usage.totalTokenCount += imageResponse.usage.totalTokenCount;
+				usage.thoughtsTokenCount += imageResponse.usage.thoughtsTokenCount;
+				usage.cachedContentTokenCount += imageResponse.usage.cachedContentTokenCount;
 			}
 			let imageStatus: 'selected' | 'not-found' = 'not-found';
 			let magnificImage: MagnificStockImage | null = null;
 			let wordpressMediaId: string | number | undefined;
-			const shouldUpdateContent = !isUpdate || updateMode === 'content' || updateMode === 'both';
-			const shouldUpdateImage = !isUpdate || updateMode === 'image' || updateMode === 'both';
-			const imageSearchTerms = generatedArticle.imageSearchTerms.length > 0
-				? generatedArticle.imageSearchTerms
-				: [entry.title, generatedArticle.imageBrief].filter((term) => term.trim().length > 0);
+			const imageSearchTerms = imageMetadata.imageSearchTerms.length > 0
+				? imageMetadata.imageSearchTerms
+				: [entry.title, imageMetadata.imageBrief].filter((term) => term.trim().length > 0);
+			if (shouldUpdateImage && publishTarget === 'local' && !magnific?.apiKey) {
+				throw new Error('Magnific API key is required for local blog posts');
+			}
 			if (shouldUpdateImage && magnific?.apiKey && imageSearchTerms.length > 0) {
 				magnificImage = await findMagnificStockImage(magnific.apiKey, {
 					title: entry.title,
-					imageBrief: generatedArticle.imageBrief,
+					imageBrief: imageMetadata.imageBrief,
 					searchTerms: imageSearchTerms,
 				});
-				if (magnificImage) {
-					if (!cloudinary?.product_env) throw new Error('Cloudinary image transformation is not configured');
-					const preparedImage = await prepareMagnificStockImage(magnificImage, cloudinary);
-					const media = await uploadWordPressMedia({
-						site: wordpressSite,
-						apiToken: wordpress.apiToken,
-						baseURL: wordpress.baseURL,
-						filename: `blog-${entry.id}.webp`,
-						buffer: preparedImage.buffer,
-						mimeType: preparedImage.mimeType,
-						title: entry.title,
-						altText: generatedArticle.imageAltText || generatedArticle.imageBrief || `${entry.title} featured image`,
-						caption: magnificImage.title,
-						description: `Featured stock photograph for "${entry.title}".`,
-					});
-					wordpressMediaId = media.media?.[0]?.ID ?? media.media?.[0]?.id;
-					if (wordpressMediaId === undefined) throw new Error('WordPress media response did not include a media ID');
-					imageStatus = 'selected';
+				if (magnificImage) imageStatus = 'selected';
+			}
+			let postId = entry.postId;
+			if (publishTarget === 'local') {
+				if (shouldUpdateContent && generatedArticle) {
+					postId = await writeLocalBlogPost(site!, entry, generatedArticle.article);
 				}
-			}
-			const draftInput = {
-				site: wordpressSite,
-				apiToken: wordpress.apiToken,
-				baseURL: wordpress.baseURL,
-				title: entry.title,
-				...(entry.targetPublishDate ? { date: `${entry.targetPublishDate}T10:00:00` } : {}),
-				featuredImageId: wordpressMediaId,
-			};
-			let draft: WordPressDraftResponse;
-			if (entry.wordpressPostId !== undefined) {
-				draft = await updateWordPressDraft(entry.wordpressPostId, {
-					...draftInput,
-					...(shouldUpdateContent ? { content: generatedArticle.article } : {}),
-				});
 			} else {
-				draft = await createWordPressDraft({
-					...draftInput,
-					content: generatedArticle.article,
+				if (!wordpress?.apiToken || !wordpressSite) throw new Error('WordPress site is not configured');
+				const publication = await publishWordPressBlogPost({
+					entry,
+					article: generatedArticle?.article,
+					shouldUpdateContent,
+					shouldUpdateImage,
+					wordpressSite,
+					apiToken: wordpress.apiToken,
+					baseURL: wordpress.baseURL,
+					cloudinary,
+					magnificImage,
+					imageAltText: imageMetadata.imageAltText,
+					imageBrief: imageMetadata.imageBrief,
 				});
+				postId = publication.postId;
+				wordpressMediaId = publication.wordpressMediaId;
 			}
-			const wordpressPostId = draft.ID ?? draft.id ?? entry.wordpressPostId;
-			if (wordpressPostId === undefined) throw new Error('WordPress draft response did not include a post ID');
+			if (postId === undefined) throw new Error('Blog post ID is required for an update');
 			entry.status = 'draft';
-			entry.wordpressPostId = wordpressPostId;
+			entry.postId = postId;
 			entry.imageStatus = imageStatus;
-			entry.imageBrief = generatedArticle.imageBrief;
+			entry.imageBrief = imageMetadata.imageBrief;
 			entry.imageSearchTerms = imageSearchTerms;
+			entry.imageAltText = imageMetadata.imageAltText;
 			if (magnificImage) {
 				entry.magnificImage = {
 					id: magnificImage.id,
@@ -690,7 +832,11 @@ export async function generateBlogPostsFromCalendar(
 				};
 			}
 			entry.wordpressMediaId = wordpressMediaId ?? entry.wordpressMediaId;
-			results.push({ calendarId: entry.id, title: entry.title, status: 'draft', wordpressPostId, imageStatus });
+			if (generatedArticle) {
+				repetitionContext.push({ title: entry.title, url: '', content: generatedArticle.article });
+				if (repetitionContext.length > 3) repetitionContext.shift();
+			}
+			results.push({ calendarId: entry.id, title: entry.title, status: 'draft', postId, imageStatus, assessment: generatedArticle?.assessment });
 		} catch (error) {
 			results.push({
 				calendarId: entry.id,

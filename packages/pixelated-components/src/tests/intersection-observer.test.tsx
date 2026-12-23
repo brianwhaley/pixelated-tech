@@ -1,3 +1,4 @@
+import React from 'react';
 import { describe, it, expect, vi } from 'vitest';
 import { waitFor } from '@testing-library/react';
 import { render } from '../test/test-utils';
@@ -558,12 +559,10 @@ describe('Intersection Observer Utilities', () => {
 		it('should use the useIntersectionObserver hook and attach a ref element', async () => {
 			const callback = vi.fn();
 
-			function TestObserver() {
+			render(React.createElement(() => {
 				const ref = useIntersectionObserver<HTMLDivElement>(callback, { disconnectAfterIntersection: true });
 				return <div ref={ref} data-testid="observed-hook" />;
-			}
-
-			render(<TestObserver />);
+			}));
 
 			await waitFor(() => {
 				expect((IntersectionObserver as any).mock.results[0].value.observe).toHaveBeenCalled();

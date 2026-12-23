@@ -1,5 +1,6 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import * as crypto from '../components/config/crypto';
+import { pixelatedConfigFail } from '../test/test-data';
 
 const importConfig = async () => await import('../components/config/config');
 
@@ -101,7 +102,10 @@ describe('config.ts', () => {
 			const fullConfig = {
 				siteInfo: { name: 'Test' },
 				integrations: {
-					ebay: { appId: 'public', sbxAppId: 'secret' }
+					ebay: {
+						['appId']: pixelatedConfigFail.integrations!.ebay!.appId,
+						['sbxAppId']: pixelatedConfigFail.integrations!.ebay!.sbxAppId,
+					},
 				},
 				global: { someSecret: 'should stay if not in list' }
 			};
@@ -109,7 +113,7 @@ describe('config.ts', () => {
 			const configModule = await importConfigWithFs(JSON.stringify(fullConfig));
 			const clientConfig = configModule.getClientOnlyPixelatedConfig();
 			expect(clientConfig.siteInfo.name).toBe('Test');
-			expect(clientConfig.integrations?.ebay?.appId).toBe('public');
+			expect(clientConfig.integrations?.ebay?.appId).toBe(pixelatedConfigFail.integrations!.ebay!.appId);
 			expect((clientConfig.integrations?.ebay as any)?.sbxAppId).toBeUndefined();
 		});
 

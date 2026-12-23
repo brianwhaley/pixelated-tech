@@ -60,9 +60,9 @@ describe('Contentful Delivery API', () => {
 
 	describe('getContentfulEntries', () => {
 		const mockApiProps = {
-			base_url: 'https://api.contentful.com',
+			base_url: mockContentfulApiProps.base_url,
 			space_id: mockContentfulApiProps.space_id,
-			environment: 'master',
+			environment: mockContentfulApiProps.environment,
 			delivery_access_token: mockContentfulApiProps.delivery_access_token
 		};
 
@@ -124,9 +124,9 @@ describe('Contentful Delivery API', () => {
 
 	describe('getContentfulEntriesByType', () => {
 		const mockApiProps = {
-			base_url: 'https://api.contentful.com',
+			base_url: mockContentfulApiProps.base_url,
 			space_id: mockContentfulApiProps.space_id,
-			environment: 'master',
+			environment: mockContentfulApiProps.environment,
 			delivery_access_token: mockContentfulApiProps.delivery_access_token
 		};
 
@@ -169,9 +169,9 @@ describe('Contentful Delivery API', () => {
 
 	describe('getContentfulContentType', () => {
 		const mockApiProps = {
-			base_url: 'https://api.contentful.com',
+			base_url: mockContentfulApiProps.base_url,
 			space_id: mockContentfulApiProps.space_id,
-			environment: 'master',
+			environment: mockContentfulApiProps.environment,
 			delivery_access_token: mockContentfulApiProps.delivery_access_token
 		};
 
@@ -205,9 +205,9 @@ describe('Contentful Delivery API', () => {
 
 	describe('getContentfulEntryByEntryID', () => {
 		const mockApiProps = {
-			base_url: 'https://api.contentful.com',
+			base_url: mockContentfulApiProps.base_url,
 			space_id: mockContentfulApiProps.space_id,
-			environment: 'master',
+			environment: mockContentfulApiProps.environment,
 			delivery_access_token: mockContentfulApiProps.delivery_access_token
 		};
 
@@ -273,9 +273,9 @@ describe('Contentful Delivery API', () => {
 
 	describe('getContentfulVideoMetadata', () => {
 		const mockVideoApiProps = {
-			base_url: 'https://cdn.contentful.com',
+			base_url: mockContentfulApiProps.base_url,
 			space_id: mockContentfulApiProps.space_id,
-			environment: 'master',
+			environment: mockContentfulApiProps.environment,
 			delivery_access_token: mockContentfulApiProps.delivery_access_token
 		};
 
@@ -386,9 +386,9 @@ describe('Contentful Delivery API', () => {
 
 	describe('getContentfulFieldValues', () => {
 		const mockApiProps = {
-			base_url: 'https://api.contentful.com',
+			base_url: mockContentfulApiProps.base_url,
 			space_id: mockContentfulApiProps.space_id,
-			environment: 'master',
+			environment: mockContentfulApiProps.environment,
 			delivery_access_token: mockContentfulApiProps.delivery_access_token
 		};
 
@@ -417,9 +417,9 @@ describe('Contentful Delivery API', () => {
 
 	describe('getContentfulProductSchema', () => {
 		const mockApiProps = {
-			base_url: 'https://api.contentful.com',
+			base_url: mockContentfulApiProps.base_url,
 			space_id: mockContentfulApiProps.space_id,
-			environment: 'master',
+			environment: mockContentfulApiProps.environment,
 			delivery_access_token: mockContentfulApiProps.delivery_access_token
 		};
 
@@ -702,9 +702,9 @@ describe('Contentful Delivery API', () => {
 
 	describe('getContentfulAssets', () => {
 		const mockApiProps = {
-			base_url: 'https://api.contentful.com',
+			base_url: mockContentfulApiProps.base_url,
 			space_id: mockContentfulApiProps.space_id,
-			environment: 'master',
+			environment: mockContentfulApiProps.environment,
 			access_token: mockContentfulApiProps.delivery_access_token
 		};
 
@@ -805,9 +805,9 @@ describe('Contentful Delivery API', () => {
 
 	describe('getContentfulAssetURLs', () => {
 		const mockApiProps = {
-			base_url: 'https://api.contentful.com',
+			base_url: mockContentfulApiProps.base_url,
 			space_id: mockContentfulApiProps.space_id,
-			environment: 'master',
+			environment: mockContentfulApiProps.environment,
 			delivery_access_token: mockContentfulApiProps.delivery_access_token
 		};
 
@@ -901,9 +901,9 @@ describe('Contentful Delivery API', () => {
 
 	describe('getContentfulDiscountCodes', () => {
 		const mockApiProps = {
-			base_url: 'https://api.contentful.com',
+			base_url: mockContentfulApiProps.base_url,
 			space_id: mockContentfulApiProps.space_id,
-			environment: 'master',
+			environment: mockContentfulApiProps.environment,
 			delivery_access_token: mockContentfulApiProps.delivery_access_token
 		};
 
@@ -963,9 +963,9 @@ describe('Contentful Delivery API', () => {
 
 	describe('getContentfulReviewsSchema', () => {
 		const mockApiProps = {
-			base_url: 'https://api.contentful.com',
+			base_url: mockContentfulApiProps.base_url,
 			space_id: mockContentfulApiProps.space_id,
-			environment: 'master',
+			environment: mockContentfulApiProps.environment,
 			delivery_access_token: mockContentfulApiProps.delivery_access_token
 		};
 

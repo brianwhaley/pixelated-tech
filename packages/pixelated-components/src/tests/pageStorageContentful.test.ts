@@ -7,6 +7,7 @@ import {
 } from '../components/sitebuilder/page/lib/pageStorageContentful';
 import { getContentfulEntriesByType } from '../components/integrations/contentful.delivery';
 import { searchEntriesByField, createEntry, updateEntry, deleteEntry } from '../components/integrations/contentful.management';
+import { pixelatedConfig } from '../test/test-data';
 
 vi.mock('../components/integrations/contentful.delivery', () => ({
   getContentfulEntriesByType: vi.fn(),
@@ -24,13 +25,7 @@ describe('pageStorageContentful', () => {
     vi.clearAllMocks();
   });
 
-  const config: any = {
-    base_url: 'https://cdn.contentful.com',
-    space_id: 'space-id',
-    environment: 'master',
-    delivery_access_token: 'delivery-token',
-    management_access_token: 'management-token',
-  };
+  const config: any = pixelatedConfig.integrations?.contentful;
 
   it('lists pages and sorts results alphabetically', async () => {
     vi.mocked(getContentfulEntriesByType).mockResolvedValueOnce({

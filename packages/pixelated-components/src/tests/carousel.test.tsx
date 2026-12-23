@@ -7,13 +7,6 @@ import {
 		mockCarouselCards as carouselMockCards,
 } from '@/test/test-data';
 
-// Mock SmartImage component
-vi.mock('../components/elements/smartimage', () => ({
-	SmartImage: ({ src, alt, className, sizes }: any) => (
-		<img src={src} alt={alt} className={className} sizes={sizes} />
-	),
-}));
-
 // Mock DragHandler
 vi.mock('../components/structure/carousel.drag', () => ({
 	DragHandler: vi.fn(),

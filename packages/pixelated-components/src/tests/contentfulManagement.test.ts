@@ -285,9 +285,9 @@ describe('Contentful Management', () => {
 	describe('Configuration Management', () => {
 		it('should accept custom config for all operations', () => {
 			const customConfig = {
-				space_id: 'prod-space',
-				environment: 'master',
-				delivery_access_token: 'prod-token'
+				space_id: mockConfig?.space_id,
+				environment: mockConfig?.environment,
+				delivery_access_token: mockConfig?.delivery_access_token
 			};
 
 			expect(() => listEntries('Product', customConfig)).not.toThrow();
@@ -304,8 +304,8 @@ describe('Contentful Management', () => {
 		it('should validate config structure', () => {
 			const validConfigs = [
 				mockConfig,
-				{ space_id: 'test', delivery_access_token: 'token' },
-				{ space_id: 'test', delivery_access_token: 'token', environment: 'preview' }
+				{ space_id: mockConfig?.space_id, delivery_access_token: mockConfig?.delivery_access_token },
+				{ space_id: mockConfig?.space_id, delivery_access_token: mockConfig?.delivery_access_token, environment: mockConfig?.environment }
 			];
 
 			validConfigs.forEach(config => {
@@ -334,9 +334,9 @@ describe('Contentful Management', () => {
 
 		it('should handle authentication errors', () => {
 			const invalidConfig = {
-				space_id: 'test',
-				environment: 'test',
-				delivery_access_token: 'invalid-token'
+				space_id: mockConfig?.space_id,
+				environment: mockConfig?.environment,
+				delivery_access_token: mockConfig?.delivery_access_token
 			};
 
 			expect(() => listEntries('Product', invalidConfig)).not.toThrow();

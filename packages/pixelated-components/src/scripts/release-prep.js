@@ -69,14 +69,6 @@ async function findMonorepoRoot(startDir) {
 	throw new Error('Unable to determine monorepo root');
 }
 
-function getTrackedPlaintextConfigs(monorepoRoot) {
-	const result = runCommand('git', ['ls-files', '--', ':(glob)**/pixelated.config.json'], { cwd: monorepoRoot, stdio: 'pipe' });
-	if (result.status !== 0) {
-		throw new Error(result.stderr || 'Unable to inspect tracked configuration files');
-	}
-	return result.stdout ? result.stdout.split('\n').filter(Boolean) : [];
-}
-
 async function runSecretScanStep(monorepoRoot, mode = 'tracked') {
 	console.log(`\n--- Secret Scan (${mode} files) ---`);
 	const findings = await scanGitFiles(monorepoRoot, mode);
@@ -189,6 +181,8 @@ async function runRouteSmokeStep(workspaceDir) {
 		const failures = [];
 		for (const route of routes) {
 			try {
+				// Route smoke tests must inspect redirect status and Location headers directly.
+				// oxlint-disable-next-line pixelated/no-direct-fetch
 				const response = await fetch(`http://127.0.0.1:${port}${route}`, {
 					redirect: 'manual',
 					signal: AbortSignal.timeout(10000)
@@ -245,31 +239,6 @@ async function listWorkspaceDirs(monorepoRoot) {
 	return workspaceDirs;
 }
 
-function formatStatus(step) {
-	if (step.status === 'success') return '✅';
-	if (step.status === 'failed') return '❌';
-	return '⏭️';
-}
-
-function printWorkspaceHeader(workspaceName) {
-	console.log('\n=================================================');
-	console.log(`📦 ${workspaceName}`);
-	console.log('=================================================');
-}
-
-function printWorkspaceSummary(workspaceResult) {
-	for (const [stepName, stepResult] of Object.entries(workspaceResult.steps)) {
-		console.log(`${formatStatus(stepResult)} ${stepResult.label}${stepResult.status === 'skipped' ? ' (skipped)' : ''}`);
-		if (stepResult.status === 'failed' && stepResult.detail) {
-			console.log(`   ${stepResult.detail.split('\n').join('\n   ')}`);
-		}
-	}
-}
-
-function commandLabel(command, args) {
-	return `${command} ${args.map(String).join(' ')}`;
-}
-
 async function runInternalStep(workspaceDir, label, callback) {
 	console.log(`--- ${label} (${path.basename(workspaceDir)}) ---`);
 	const result = await callback();
@@ -281,7 +250,7 @@ async function runInternalStep(workspaceDir, label, callback) {
 
 function runExternalStep(workspaceDir, label, command, args) {
 	console.log(`--- ${label} (${path.basename(workspaceDir)}) ---`);
-	console.log(commandLabel(command, args));
+	console.log(`${command} ${args.map(String).join(' ')}`);
 	const result = runCommand(command, args, { cwd: workspaceDir });
 	if (isVerbose) {
 		if (result.stdout) console.log(result.stdout);
@@ -300,11 +269,6 @@ function runExternalStep(workspaceDir, label, command, args) {
 
 async function workspaceHasScript(pkgJson, name) {
 	return pkgJson.scripts && typeof pkgJson.scripts[name] === 'string';
-}
-
-async function workspaceHasVitest(pkgJson) {
-	const deps = { ...pkgJson.dependencies, ...pkgJson.devDependencies, ...pkgJson.optionalDependencies, ...pkgJson.peerDependencies };
-	return typeof deps?.vitest !== 'undefined';
 }
 
 async function runUpdateStep(workspaceDir, pkgJson) {
@@ -328,7 +292,8 @@ async function runTestStep(workspaceDir, pkgJson) {
 	if (await workspaceHasScript(pkgJson, 'test')) {
 		return runExternalStep(workspaceDir, 'Test', 'npm', ['run', 'test']);
 	}
-	if (await workspaceHasVitest(pkgJson)) {
+	const deps = { ...pkgJson.dependencies, ...pkgJson.devDependencies, ...pkgJson.optionalDependencies, ...pkgJson.peerDependencies };
+	if (typeof deps?.vitest !== 'undefined') {
 		return runExternalStep(workspaceDir, 'Test', 'npm', ['exec', '--', 'vitest', 'run', '--coverage', '--silent', '--passWithNoTests']);
 	}
 	return { status: 'skipped', label: 'Test' };
@@ -411,7 +376,16 @@ async function runWorkspacePipeline(workspaceDir, monorepoRoot) {
 async function run() {
 	const cwd = process.cwd();
 	const monorepoRoot = await findMonorepoRoot(cwd);
-	const trackedPlaintextConfigs = getTrackedPlaintextConfigs(monorepoRoot);
+	const trackedConfigsResult = runCommand('git', ['ls-files', '--', ':(glob)**/pixelated.config.json'], {
+		cwd: monorepoRoot,
+		stdio: 'pipe',
+	});
+	if (trackedConfigsResult.status !== 0) {
+		throw new Error(trackedConfigsResult.stderr || 'Unable to inspect tracked configuration files');
+	}
+	const trackedPlaintextConfigs = trackedConfigsResult.stdout
+		? trackedConfigsResult.stdout.split('\n').filter(Boolean)
+		: [];
 	if (trackedPlaintextConfigs.length > 0) {
 		console.error('❌ Error: Decrypted pixelated.config.json files are tracked by Git:');
 		trackedPlaintextConfigs.forEach((configPath) => console.error(`   ${configPath}`));
@@ -443,10 +417,18 @@ async function run() {
 	const workspaceResults = [];
 	for (const workspaceDir of workspaceDirs) {
 		const pkgJson = await readPackageJson(workspaceDir);
-		printWorkspaceHeader(pkgJson.name || path.basename(workspaceDir));
+		console.log('\n=================================================');
+		console.log(`📦 ${pkgJson.name || path.basename(workspaceDir)}`);
+		console.log('=================================================');
 		const result = await runWorkspacePipeline(workspaceDir, monorepoRoot);
 		workspaceResults.push(result);
-		printWorkspaceSummary(result);
+		for (const stepResult of Object.values(result.steps)) {
+			const statusIcon = stepResult.status === 'success' ? '✅' : stepResult.status === 'failed' ? '❌' : '⏭️';
+			console.log(`${statusIcon} ${stepResult.label}${stepResult.status === 'skipped' ? ' (skipped)' : ''}`);
+			if (stepResult.status === 'failed' && stepResult.detail) {
+				console.log(`   ${stepResult.detail.split('\n').join('\n   ')}`);
+			}
+		}
 	}
 	console.log('\n=================================================');
 	console.log('📊 Release-prep summary');

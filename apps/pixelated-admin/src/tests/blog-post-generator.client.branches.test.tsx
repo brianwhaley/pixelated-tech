@@ -18,10 +18,10 @@ vi.mock('@pixelated-tech/components', () => ({
 
 describe('Blog Post Generator client branches', () => {
 	it('runs create, draft loading, selection, update, and download workflows', async () => {
-		const calendar = [{ calendarId: 'calendar-1', title: 'Post', status: 'draft', wordpressPostId: 42 }];
+		const calendar = [{ calendarId: 'calendar-1', title: 'Post', status: 'draft', postId: 42 }];
 		mockAction.mockResolvedValue({
 			calendar,
-			results: [{ calendarId: 'calendar-1', title: 'Post', status: 'draft', wordpressPostId: 42 }],
+			results: [{ calendarId: 'calendar-1', title: 'Post', status: 'draft', postId: 42 }],
 			usage: { model: 'gemini', requestCount: 1, promptTokenCount: 2, candidatesTokenCount: 3, totalTokenCount: 5 },
 		});
 		mockDrafts.mockResolvedValue([{ id: 42, title: 'Existing Post', modified: '2026-01-01T00:00:00Z' }]);
@@ -32,7 +32,7 @@ describe('Blog Post Generator client branches', () => {
 
 		fireEvent.click(screen.getByRole('button', { name: 'View Existing Drafts' }));
 		await waitFor(() => expect(screen.getByText(/Existing Post/)).toBeTruthy());
-		fireEvent.click(screen.getByRole('checkbox'));
+		fireEvent.click(screen.getAllByRole('checkbox')[0]);
 		fireEvent.click(screen.getByLabelText('Update Content'));
 		fireEvent.click(screen.getByRole('button', { name: 'Update Drafts' }));
 		await waitFor(() => expect(mockAction).toHaveBeenCalled());

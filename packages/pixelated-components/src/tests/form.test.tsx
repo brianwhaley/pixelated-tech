@@ -30,13 +30,9 @@ const findBy = (pred: (f: any) => boolean) => {
   const found = fdFields.find(pred);
   return found ? JSON.parse(JSON.stringify({ fields: [found] })) : undefined;
 };
-const filterBy = (pred: (f: any) => boolean) => {
-  const found = fdFields.filter(pred);
-  return found.length ? JSON.parse(JSON.stringify({ fields: found })) : undefined;
-};
-
 const singleTextInputFormData = findBy((f: any) => f.props?.id === 'username' || f.props?.name === 'username');
-const multipleTextInputsFormData = filterBy((f: any) => ['name', 'email'].includes(f.props?.id) || ['name', 'email'].includes(f.props?.name));
+const multipleTextInputs = fdFields.filter((f: any) => ['name', 'email'].includes(f.props?.id) || ['name', 'email'].includes(f.props?.name));
+const multipleTextInputsFormData = multipleTextInputs.length ? JSON.parse(JSON.stringify({ fields: multipleTextInputs })) : undefined;
 const stringNumericMaxLengthFormData = findBy((f: any) => f.props?.name === 'test');
 const numericMaxLengthFormData = findBy((f: any) => f.props?.name === 'number');
 const minLengthStringFormData = findBy((f: any) => f.props?.minLength !== undefined);

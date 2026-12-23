@@ -1,5 +1,8 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import * as cloudinaryModule from '../components/integrations/cloudinary';
+import { pixelatedConfig } from '../test/test-data';
+
+const cloudinaryProductEnv = pixelatedConfig.integrations?.cloudinary?.product_env;
 
 describe('cloudinary utilities', () => {
 	beforeEach(() => {
@@ -246,10 +249,10 @@ describe('cloudinary utilities', () => {
 		it('should build remote fetch URL with valid props', () => {
 			const result = cloudinaryModule.getCloudinaryRemoteFetchURL({
 				url: 'https://example.com/image.jpg',
-				product_env: 'test-env'
+				product_env: cloudinaryProductEnv
 			});
 			expect(result).toContain('res.cloudinary.com');
-			expect(result).toContain('test-env');
+			expect(result).toContain(cloudinaryProductEnv);
 			expect(result).toContain('f_auto');
 			expect(result).toContain('c_limit');
 			expect(result).toContain('image/fetch');
@@ -259,7 +262,7 @@ describe('cloudinary utilities', () => {
 			const url = 'https://example.com/image.jpg';
 			const result = cloudinaryModule.getCloudinaryRemoteFetchURL({
 				url,
-				product_env: 'env'
+				product_env: cloudinaryProductEnv
 			});
 			expect(result).toContain(url);
 		});
@@ -268,7 +271,7 @@ describe('cloudinary utilities', () => {
 			const url = 'https://example.com/image with spaces.jpg';
 			const result = cloudinaryModule.getCloudinaryRemoteFetchURL({
 				url,
-				product_env: 'env'
+				product_env: cloudinaryProductEnv
 			});
 			expect(result).toContain('example.com');
 		});
@@ -322,7 +325,7 @@ describe('cloudinary utilities', () => {
 			} as any);
 
 			expect(() => {
-				cloudinaryModule.loadAllImagesFromCloudinary({ product_env: 'env' });
+				cloudinaryModule.loadAllImagesFromCloudinary({ product_env: cloudinaryProductEnv });
 			}).not.toThrow();
 		});
 
@@ -334,7 +337,7 @@ describe('cloudinary utilities', () => {
 			expect(() => {
 				cloudinaryModule.loadAllImagesFromCloudinary({
 					origin: 'https://example.com',
-					product_env: 'env'
+					product_env: cloudinaryProductEnv
 				});
 			}).not.toThrow();
 		});
@@ -346,7 +349,7 @@ describe('cloudinary utilities', () => {
 
 			expect(() => {
 				cloudinaryModule.loadAllImagesFromCloudinary({
-					product_env: 'test-env'
+					product_env: cloudinaryProductEnv
 				});
 			}).not.toThrow();
 		});
@@ -362,7 +365,7 @@ describe('cloudinary utilities', () => {
 				forEach: (fn: any) => fn(image)
 			} as any);
 
-			cloudinaryModule.loadAllImagesFromCloudinary({ product_env: 'test-env' });
+			cloudinaryModule.loadAllImagesFromCloudinary({ product_env: cloudinaryProductEnv });
 			expect(image.getAttribute('src')).toBe('https://example.com/image.jpg');
 		});
 
@@ -377,7 +380,7 @@ describe('cloudinary utilities', () => {
 				forEach: (fn: any) => fn(image)
 			} as any);
 
-			cloudinaryModule.loadAllImagesFromCloudinary({ product_env: 'test-env' });
+			cloudinaryModule.loadAllImagesFromCloudinary({ product_env: cloudinaryProductEnv });
 			expect(image.getAttribute('src')).toContain('res.cloudinary.com');
 		});
 	});

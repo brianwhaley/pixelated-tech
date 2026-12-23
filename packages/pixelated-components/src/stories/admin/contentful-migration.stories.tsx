@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import './contentful-migration.stories.css';
 
 /**
  * INTEGRATION REFERENCE: URL Building with buildUrl
@@ -173,15 +174,15 @@ function ContentfulMigrationDemo({ showSuccess = false, showError = false }) {
     children: React.ReactNode;
     isOpen: boolean;
   }) => (
-    <div className="border border-gray-200 rounded-lg mb-4">
+    <div className="migration-accordion">
       <button
         onClick={() => setActiveAccordion(activeAccordion === id ? '' : id)}
-        className="w-full px-6 py-4 text-left bg-gray-50 hover:bg-gray-100 border-b border-gray-200 rounded-t-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+        className="migration-accordion-toggle"
       >
-        <div className="flex items-center justify-between">
-          <h2 className="text-lg font-semibold text-gray-900">{title}</h2>
+        <div className="migration-accordion-heading">
+          <h2 className="migration-heading">{title}</h2>
           <svg
-            className={`w-5 h-5 transform transition-transform ${isOpen ? 'rotate-180' : ''}`}
+            className={`migration-chevron ${isOpen ? 'migration-chevron-open' : ''}`}
             fill="none"
             stroke="currentColor"
             viewBox="0 0 24 24"
@@ -191,7 +192,7 @@ function ContentfulMigrationDemo({ showSuccess = false, showError = false }) {
         </div>
       </button>
       {isOpen && (
-        <div className="p-6 bg-white">
+        <div className="migration-accordion-content">
           {children}
         </div>
       )}
@@ -199,28 +200,28 @@ function ContentfulMigrationDemo({ showSuccess = false, showError = false }) {
   );
 
   return (
-    <div className="container mx-auto py-8 px-4 max-w-4xl">
-      <div className="mb-8">
-        <h1 className="text-3xl font-bold text-gray-900 mb-2">Contentful Content Type Migration</h1>
-        <p className="text-gray-600">Copy content type structures from one Contentful space to another</p>
+    <div className="migration-container">
+      <div className="migration-header">
+        <h1 className="migration-title">Contentful Content Type Migration</h1>
+        <p className="migration-description">Copy content type structures from one Contentful space to another</p>
       </div>
 
       {(error || success) && (
-        <div className={`mb-6 p-4 rounded-md ${error ? 'bg-red-50 border border-red-200' : 'bg-green-50 border border-green-200'}`}>
-          <div className="flex">
-            <div className="flex-shrink-0">
+        <div className={`migration-notice ${error ? 'migration-notice-error' : 'migration-notice-success'}`}>
+          <div className="migration-notice-layout">
+            <div className="migration-notice-icon">
               {error ? (
-                <svg className="h-5 w-5 text-red-400" viewBox="0 0 20 20" fill="currentColor">
+                <svg className="migration-icon migration-icon-error" viewBox="0 0 20 20" fill="currentColor">
                   <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clipRule="evenodd" />
                 </svg>
               ) : (
-                <svg className="h-5 w-5 text-green-400" viewBox="0 0 20 20" fill="currentColor">
+                <svg className="migration-icon migration-icon-success" viewBox="0 0 20 20" fill="currentColor">
                   <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
                 </svg>
               )}
             </div>
-            <div className="ml-3">
-              <p className={`text-sm ${error ? 'text-red-800' : 'text-green-800'}`}>
+            <div className="migration-notice-message">
+              <p className={`migration-notice-text ${error ? 'migration-text-error' : 'migration-text-success'}`}>
                 {error || success}
               </p>
             </div>
@@ -233,20 +234,20 @@ function ContentfulMigrationDemo({ showSuccess = false, showError = false }) {
         title="Stage 1: Configure Spaces"
         isOpen={activeAccordion === 'stage1'}
       >
-        <div className="mb-4">
-          <h3 className="text-lg font-medium text-gray-900 mb-2">Space Credentials</h3>
-          <p className="text-gray-600">Enter the Content Management API tokens and Space IDs for both source and destination spaces.</p>
+        <div className="migration-introduction">
+          <h2 className="migration-subheading">Space Credentials</h2>
+          <p className="migration-copy">Enter the Content Management API tokens and Space IDs for both source and destination spaces.</p>
         </div>
-        <form onSubmit={handleStage1Submit} className="space-y-6">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className="space-y-4">
-              <h4 className="text-md font-medium text-gray-900">Source Space</h4>
+        <form onSubmit={handleStage1Submit} className="migration-form">
+          <div className="migration-credentials-grid">
+            <div className="migration-credentials-group">
+              <h3 className="migration-group-heading">Source Space</h3>
               <div>
-                <label htmlFor="source-space-id" className="block text-sm font-medium text-gray-700 mb-1">Space ID</label>
+                <label htmlFor="source-space-id" className="migration-label">Space ID</label>
                 <input
                   id="source-space-id"
                   type="text"
-                  className="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                  className="migration-input"
                   placeholder="Your source space ID"
                   value={sourceCredentials.spaceId}
                   onChange={(e: React.ChangeEvent<HTMLInputElement>) => setSourceCredentials(prev => ({ ...prev, spaceId: e.target.value }))}
@@ -254,11 +255,11 @@ function ContentfulMigrationDemo({ showSuccess = false, showError = false }) {
                 />
               </div>
               <div>
-                <label htmlFor="source-access-token" className="block text-sm font-medium text-gray-700 mb-1">Access Token (CMA)</label>
+                <label htmlFor="source-access-token" className="migration-label">Access Token (CMA)</label>
                 <input
                   id="source-access-token"
                   type="password"
-                  className="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                  className="migration-input"
                   placeholder="Your source CMA access token"
                   value={sourceCredentials.accessToken}
                   onChange={(e: React.ChangeEvent<HTMLInputElement>) => setSourceCredentials(prev => ({ ...prev, accessToken: e.target.value }))}
@@ -267,14 +268,14 @@ function ContentfulMigrationDemo({ showSuccess = false, showError = false }) {
               </div>
             </div>
 
-            <div className="space-y-4">
-              <h4 className="text-md font-medium text-gray-900">Destination Space</h4>
+            <div className="migration-credentials-group">
+              <h3 className="migration-group-heading">Destination Space</h3>
               <div>
-                <label htmlFor="dest-space-id" className="block text-sm font-medium text-gray-700 mb-1">Space ID</label>
+                <label htmlFor="dest-space-id" className="migration-label">Space ID</label>
                 <input
                   id="dest-space-id"
                   type="text"
-                  className="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                  className="migration-input"
                   placeholder="Your destination space ID"
                   value={destinationCredentials.spaceId}
                   onChange={(e: React.ChangeEvent<HTMLInputElement>) => setDestinationCredentials(prev => ({ ...prev, spaceId: e.target.value }))}
@@ -282,11 +283,11 @@ function ContentfulMigrationDemo({ showSuccess = false, showError = false }) {
                 />
               </div>
               <div>
-                <label htmlFor="dest-access-token" className="block text-sm font-medium text-gray-700 mb-1">Access Token (CMA)</label>
+                <label htmlFor="dest-access-token" className="migration-label">Access Token (CMA)</label>
                 <input
                   id="dest-access-token"
                   type="password"
-                  className="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                  className="migration-input"
                   placeholder="Your destination CMA access token"
                   value={destinationCredentials.accessToken}
                   onChange={(e: React.ChangeEvent<HTMLInputElement>) => setDestinationCredentials(prev => ({ ...prev, accessToken: e.target.value }))}
@@ -299,7 +300,7 @@ function ContentfulMigrationDemo({ showSuccess = false, showError = false }) {
           <button
             type="submit"
             disabled={loading}
-            className="w-full bg-blue-600 text-white py-2 px-4 rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center"
+            className="migration-button migration-button-primary migration-button-wide"
           >
             {loading ? 'Validating Credentials...' : 'Validate & Continue'}
           </button>
@@ -311,16 +312,16 @@ function ContentfulMigrationDemo({ showSuccess = false, showError = false }) {
         title="Stage 2: Select Content Type"
         isOpen={activeAccordion === 'stage2'}
       >
-        <div className="mb-4">
-          <h3 className="text-lg font-medium text-gray-900 mb-2">Select Content Type to Migrate</h3>
-          <p className="text-gray-600">Choose a content type from the source space to copy to the destination space.</p>
+        <div className="migration-introduction">
+          <h2 className="migration-subheading">Select Content Type to Migrate</h2>
+          <p className="migration-copy">Choose a content type from the source space to copy to the destination space.</p>
         </div>
-        <div className="space-y-4">
-          <div className="space-y-2">
-            <label className="block text-sm font-medium text-gray-700 mb-2">Select Content Type:</label>
-            <div className="max-h-60 overflow-y-auto border border-gray-300 rounded-md p-2 bg-white">
+        <div className="migration-stage-content">
+          <div className="migration-selection">
+            <label className="migration-label">Select Content Type:</label>
+            <div className="migration-content-type-list">
               {contentTypes.map((ct) => (
-                <div key={ct.sys.id} className="flex items-center space-x-2 p-2 hover:bg-gray-50 rounded">
+                <div key={ct.sys.id} className="migration-content-type">
                   <input
                     type="radio"
                     id={ct.sys.id}
@@ -328,11 +329,11 @@ function ContentfulMigrationDemo({ showSuccess = false, showError = false }) {
                     value={ct.sys.id}
                     checked={selectedContentType === ct.sys.id}
                     onChange={(e: React.ChangeEvent<HTMLInputElement>) => setSelectedContentType(e.target.value)}
-                    className="text-blue-600 focus:ring-blue-500"
+                    className="migration-radio"
                   />
-                  <label htmlFor={ct.sys.id} className="flex-1 cursor-pointer">
-                    <div className="font-medium text-gray-900">{ct.name}</div>
-                    <div className="text-sm text-gray-500">
+                  <label htmlFor={ct.sys.id} className="migration-content-type-label">
+                    <div className="migration-content-type-name">{ct.name}</div>
+                    <div className="migration-content-type-details">
                       ID: {ct.sys.id} • {ct.fields?.length || 0} fields
                       {ct.description && ` • ${ct.description}`}
                     </div>
@@ -342,11 +343,11 @@ function ContentfulMigrationDemo({ showSuccess = false, showError = false }) {
             </div>
           </div>
 
-          <div className="flex space-x-2">
+          <div className="migration-actions">
             <button
               type="button"
               onClick={() => setActiveAccordion('stage1')}
-              className="px-4 py-2 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500"
+              className="migration-button migration-button-secondary"
             >
               Back
             </button>
@@ -354,7 +355,7 @@ function ContentfulMigrationDemo({ showSuccess = false, showError = false }) {
               type="button"
               onClick={handleStage2Submit}
               disabled={!selectedContentType || loading}
-              className="px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:opacity-50 disabled:cursor-not-allowed"
+              className="migration-button migration-button-primary"
             >
               {loading ? 'Migrating...' : 'Migrate Content Type'}
             </button>
@@ -367,32 +368,32 @@ function ContentfulMigrationDemo({ showSuccess = false, showError = false }) {
         title="Stage 3: Migration Complete"
         isOpen={activeAccordion === 'stage3'}
       >
-        <div className="mb-4">
-          <h3 className="text-lg font-medium text-gray-900 mb-2">Migration Results</h3>
-          <p className="text-gray-600">The content type has been successfully migrated to the destination space.</p>
+        <div className="migration-introduction">
+          <h2 className="migration-subheading">Migration Results</h2>
+          <p className="migration-copy">The content type has been successfully migrated to the destination space.</p>
         </div>
-        <div className="space-y-4">
-          <div className="bg-green-50 border border-green-200 rounded-md p-4">
-            <div className="flex">
-              <svg className="h-5 w-5 text-green-400" viewBox="0 0 20 20" fill="currentColor">
+        <div className="migration-stage-content">
+          <div className="migration-result">
+            <div className="migration-notice-layout">
+              <svg className="migration-icon migration-icon-success" viewBox="0 0 20 20" fill="currentColor">
                 <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
               </svg>
-              <div className="ml-3">
-                <p className="text-sm text-green-800">
+              <div className="migration-notice-message">
+                <p className="migration-notice-text migration-text-success">
                   Migration completed successfully! You can now use this content type in your destination space.
                 </p>
               </div>
             </div>
           </div>
 
-          <div className="flex space-x-2">
+          <div className="migration-actions">
             <button
               type="button"
               onClick={() => {
                 setActiveAccordion('stage2');
                 setSelectedContentType('');
               }}
-              className="px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500"
+              className="migration-button migration-button-primary"
             >
               Migrate Another Type
             </button>
@@ -406,7 +407,7 @@ function ContentfulMigrationDemo({ showSuccess = false, showError = false }) {
                 setError('');
                 setSuccess('');
               }}
-              className="px-4 py-2 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500"
+              className="migration-button migration-button-secondary"
             >
               Start Over
             </button>

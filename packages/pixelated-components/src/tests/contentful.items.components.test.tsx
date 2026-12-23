@@ -12,12 +12,6 @@ vi.mock('../components/integrations/contentful.delivery', () => ({
 	getContentfulEntryByEntryID: vi.fn()
 }));
 
-vi.mock('../components/elements/smartimage', () => ({
-	SmartImage: ({ src, alt, title }: any) => (
-		<img src={src} alt={alt} title={title} data-testid="smart-image" />
-	)
-}));
-
 vi.mock('../components/structure/carousel', () => ({
 	Carousel: ({ cards }: any) => <div data-testid="carousel">{cards.length} items</div>
 }));
@@ -40,7 +34,7 @@ vi.mock('../components/shoppingcart/shoppingcart.components', () => ({
 			Add to Cart
 		</button>
 	),
-	ViewItemDetails: ({ item }: any) => <a href="#details">Details</a>
+	ViewItemDetails: ({ item }: any) => <a href="#details">View item details</a>
 }));
 
 describe('ContentfulItems Component', () => {
@@ -276,7 +270,7 @@ describe('ContentfulListItem Component', () => {
 	it('should render item image', () => {
 		render(<ContentfulListItem item={mockItem} />);
 		
-		const image = screen.getByTestId('smart-image');
+		const image = screen.getByAltText('Test Product');
 		expect(image).toBeInTheDocument();
 	});
 
@@ -296,7 +290,7 @@ describe('ContentfulListItem Component', () => {
 	it('should render item image without cloudinaryProductEnv prop', () => {
 		render(<ContentfulListItem item={mockItem} />);
 		
-		const image = screen.getByTestId('smart-image');
+		const image = screen.getByAltText('Test Product');
 		expect(image).toBeInTheDocument();
 	});
 

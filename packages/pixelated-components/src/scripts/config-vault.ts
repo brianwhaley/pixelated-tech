@@ -1,4 +1,5 @@
 #!/usr/bin/env npx tsx
+/* oxlint-disable pixelated/no-process-env -- CLI intentionally reads PIXELATED_CONFIG_KEY and npm's INIT_CWD. */
 import fs from 'fs';
 import path from 'path';
 import { encrypt, decrypt, isEncrypted } from '../components/config/crypto';

@@ -1,6 +1,6 @@
 {
   "name": "AMAVA-Janitorial",
-  "version": "0.8.40",
+  "version": "0.8.41",
   "private": true,
   "description": "Pixelated starter template for Next.js, Typescript, and common configs",
   "license": "MIT",
@@ -12,7 +12,8 @@
     "dev": "npm run clean && NODE_OPTIONS='--inspect' next dev --webpack -p 3014 --experimental-https",
     "build": "npm run clean && NODE_ENV=production next build --webpack",
     "start": "npm run clean && next build --webpack && next start",
-    "lint": "eslint --fix",
+    "lint": "eslint --fix && npm run lint:typescript",
+    "lint:typescript": "oxlint --quiet --no-error-on-unmatched-pattern --ignore-pattern \"**/*.js\" --ignore-pattern \"**/*.jsx\" --ignore-pattern \"**/*.mjs\" --ignore-pattern \"**/*.mjsx\" --ignore-pattern \"**/*.cjs\" --ignore-pattern \"**/*.cjsx\" --ignore-pattern \"**/*.json\" .",
     "test": "vitest run --silent",
     "test:coverage": "vitest run --coverage",
     "test:watch": "vitest",
@@ -46,14 +47,14 @@
     "eslint": "9.39.4",
     "eslint-config-next": "^16.5.3",
     "eslint-import-resolver-typescript": "^4.4.6",
-    "glob": "^15.0.9",
+    "glob": "^15.0.10",
     "html-entities": "^2.3.3",
-    "nodemailer": "^10.6.8",
+    "nodemailer": "^11.1.0",
     "react-dom": "^19.2.6",
-    "sass": "^2.2.0",
+    "sass": "^2.3.0",
     "typescript": "^7.1.2",
     "vitest": "^5.1.2"
   },
   "overrides": {},
-  "deployMarker": "2026-12-19T19:34:05.395Z"
+  "deployMarker": "2026-12-23T21:55:03.145Z"
 }

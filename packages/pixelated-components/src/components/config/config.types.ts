@@ -630,5 +630,37 @@ export interface PixelatedConfig {
 	routes?: Route[];
 	visualdesign?: VisualDesign;
 	integrations?: IntegrationsConfig;
+	test?: {
+		wordpress: {
+			componentSite: string;
+			blogSite: string;
+			configuredSite: string;
+			functionSites: {
+				blogExample: string;
+				apiBaseUrl: string;
+				testCom: string;
+				myBlog: string;
+				limitedCache: string;
+				separateCache: string;
+				example: string;
+				mySite: string;
+				mySite2024: string;
+			};
+		};
+		sitemap: {
+			contentfulBaseUrl: string;
+			testSpace: string;
+			providerSpace: string;
+			customSpace: string;
+			spaceId: string;
+			testToken: string;
+			providerToken: string;
+			customToken: string;
+			token: string;
+			environment: string;
+			wordpressSite: string;
+			wordpressApiBaseUrl: string;
+		};
+	};
 	deployMarker?: string;
 }

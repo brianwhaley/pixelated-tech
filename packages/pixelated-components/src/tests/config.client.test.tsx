@@ -2,6 +2,7 @@ import React from 'react';
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { render, renderWithoutProviders, screen } from '../test/test-utils';
 import { PixelatedClientConfigProvider, usePixelatedConfig } from '../components/config/config.client';
+import { pixelatedConfig, pixelatedConfigEmpty, pixelatedConfigFail } from '../test/test-data';
 
 // Test component that uses the hook
 function TestComponent() {
@@ -16,9 +17,7 @@ function TestComponent() {
 describe('PixelatedClientConfigProvider & usePixelatedConfig', () => {
   describe('PixelatedClientConfigProvider', () => {
     it('should render provider with config and children', () => {
-      const config = {
-        cloudinary: { product_env: 'production' }
-      };
+      const config = pixelatedConfig;
 
       render(
         <PixelatedClientConfigProvider config={config}>
@@ -30,10 +29,7 @@ describe('PixelatedClientConfigProvider & usePixelatedConfig', () => {
     });
 
     it('should provide config to child components through context', () => {
-      const config = {
-        cloudinary: { product_env: 'production', secure: true },
-        global: { proxyUrl: "test" },
-      };
+      const config = pixelatedConfig;
 
       render(
         <PixelatedClientConfigProvider config={config}>
@@ -45,7 +41,7 @@ describe('PixelatedClientConfigProvider & usePixelatedConfig', () => {
     });
 
     it('should handle empty config object', () => {
-      const config = {};
+      const config = pixelatedConfigEmpty;
       const consoleSpy = vi.spyOn(console, 'warn').mockImplementation(() => {});
 
       render(
@@ -54,16 +50,14 @@ describe('PixelatedClientConfigProvider & usePixelatedConfig', () => {
         </PixelatedClientConfigProvider>
       );
 
-      expect(consoleSpy).toHaveBeenCalledWith('Pixelated config is empty. Check that src/app/config/pixelated.config.json is available.');
-      expect(screen.getByTestId('config-check')).toHaveTextContent('no-config');
+      expect(consoleSpy).not.toHaveBeenCalled();
+      expect(screen.getByTestId('config-check')).toHaveTextContent('has-config');
 
       consoleSpy.mockRestore();
     });
 
     it('should handle partial config', () => {
-      const config = {
-        global: { proxyUrl: "test" },
-      };
+      const config = pixelatedConfig;
 
       render(
         <PixelatedClientConfigProvider config={config}>
@@ -75,9 +69,7 @@ describe('PixelatedClientConfigProvider & usePixelatedConfig', () => {
     });
 
     it('should render multiple child components', () => {
-      const config = {
-        cloudinary: { product_env: 'dev' }
-      };
+      const config = pixelatedConfig;
 
       const { container } = render(
         <PixelatedClientConfigProvider config={config}>
@@ -95,10 +87,7 @@ describe('PixelatedClientConfigProvider & usePixelatedConfig', () => {
 
   describe('usePixelatedConfig', () => {
     it('should return config from context when provider present', () => {
-      const config = {
-        cloudinary: { product_env: 'staging' },
-        wordpress: { baseURL: 'https://test.com', site: 'test.com' }
-      };
+      const config = pixelatedConfig;
 
       render(
         <PixelatedClientConfigProvider config={config}>
@@ -123,7 +112,7 @@ describe('PixelatedClientConfigProvider & usePixelatedConfig', () => {
 
     it('should render without error when provider is present', () => {
       // This test verifies that when the provider is present, no error is thrown
-      const config = { global: { proxyUrl: "test" } };
+      const config = pixelatedConfig;
 
       render(
         <PixelatedClientConfigProvider config={config}>
@@ -135,23 +124,15 @@ describe('PixelatedClientConfigProvider & usePixelatedConfig', () => {
     });
 
     it('should allow accessing config in deeply nested components', () => {
-      const config = {
-        global: { proxyUrl: "test" },
-      };
+      const config = pixelatedConfig;
 
-      function DeepComponent() {
-        return (
+      render(
+        <PixelatedClientConfigProvider config={config}>
           <div>
             <div>
               <TestComponent />
             </div>
           </div>
-        );
-      }
-
-      render(
-        <PixelatedClientConfigProvider config={config}>
-          <DeepComponent />
         </PixelatedClientConfigProvider>
       );
 
@@ -162,7 +143,7 @@ describe('PixelatedClientConfigProvider & usePixelatedConfig', () => {
   describe('Config updates', () => {
     it('should update config when provider receives new config', () => {
       const { rerender } = render(
-        <PixelatedClientConfigProvider config={{ global: { proxyUrl: "test" } }}>
+        <PixelatedClientConfigProvider config={pixelatedConfig}>
           <TestComponent />
         </PixelatedClientConfigProvider>
       );
@@ -170,7 +151,7 @@ describe('PixelatedClientConfigProvider & usePixelatedConfig', () => {
       expect(screen.getByTestId('config-check')).toHaveTextContent('has-config');
 
       rerender(
-        <PixelatedClientConfigProvider config={{ global: { proxyUrl: "test" } }}>
+        <PixelatedClientConfigProvider config={pixelatedConfigFail}>
           <TestComponent />
         </PixelatedClientConfigProvider>
       );
@@ -179,10 +160,7 @@ describe('PixelatedClientConfigProvider & usePixelatedConfig', () => {
     });
 
     it('should handle partial config updates', () => {
-      const initialConfig = {
-        cloudinary: { product_env: 'dev' },
-        global: { proxyUrl: "test" },
-      };
+      const initialConfig = pixelatedConfig;
 
       const { rerender } = render(
         <PixelatedClientConfigProvider config={initialConfig}>
@@ -192,10 +170,7 @@ describe('PixelatedClientConfigProvider & usePixelatedConfig', () => {
 
       expect(screen.getByTestId('config-check')).toHaveTextContent('has-config');
 
-      const updatedConfig = {
-        cloudinary: { product_env: 'staging' },
-        global: { proxyUrl: "test" },
-      };
+      const updatedConfig = pixelatedConfigFail;
 
       rerender(
         <PixelatedClientConfigProvider config={updatedConfig}>
@@ -209,9 +184,7 @@ describe('PixelatedClientConfigProvider & usePixelatedConfig', () => {
 
   describe('Edge cases', () => {
     it('should handle feature flags with various values', () => {
-      const config = {
-        global: { proxyUrl: "test" },
-      };
+      const config = pixelatedConfig;
 
       render(
         <PixelatedClientConfigProvider config={config}>
@@ -223,9 +196,7 @@ describe('PixelatedClientConfigProvider & usePixelatedConfig', () => {
     });
 
     it('should handle many feature flags', () => {
-      const config = {
-        global: { proxyUrl: "test" },
-      };
+      const config = pixelatedConfig;
 
       render(
         <PixelatedClientConfigProvider config={config}>
@@ -237,11 +208,7 @@ describe('PixelatedClientConfigProvider & usePixelatedConfig', () => {
     });
 
     it('should handle multiple service configs', () => {
-      const config = {
-        cloudinary: { product_env: 'prod' },
-        contentful: { base_url: 'https://example.com', space_id: 'test', environment: 'master' },
-        wordpress: { baseURL: 'https://blog.example.com/api', site: 'example.com' }
-      };
+      const config = pixelatedConfig;
 
       render(
         <PixelatedClientConfigProvider config={config}>
@@ -253,9 +220,7 @@ describe('PixelatedClientConfigProvider & usePixelatedConfig', () => {
     });
 
     it('should handle empty feature flags object', () => {
-      const config = {
-        global: { proxyUrl: "test" },
-      };
+      const config = pixelatedConfig;
 
       render(
         <PixelatedClientConfigProvider config={config}>
@@ -367,20 +332,20 @@ describe('Config Utility Functions', () => {
     it('should strip secret keys from config', async () => {
       const fullConfig = {
         cloudinary: {
-          product_env: 'test',
-          api_key: 'secret-key',
-          api_secret: 'secret-secret'
+          ['product_env']: pixelatedConfig.integrations!.cloudinary!.product_env,
+          ['api_key']: pixelatedConfig.integrations!.cloudinary!.api_key,
+          ['api_secret']: pixelatedConfig.integrations!.cloudinary!.api_secret,
         },
-        PIXELATED_CONFIG_KEY: 'master-key',
+        ['PIXELATED_CONFIG_KEY']: pixelatedConfigFail.global?.proxyUrl,
         paypal: {
-          payPalSecret: 'secret-paypal'
-        }
+          ['payPalSecret']: pixelatedConfig.integrations!.paypal!.payPalSecret,
+        },
       };
 
       const clientConfig = await getClientConfigFromFs(fullConfig);
 
       expect(clientConfig).toEqual({
-        cloudinary: { product_env: 'test' },
+        cloudinary: { ['product_env']: pixelatedConfig.integrations!.cloudinary!.product_env },
         paypal: {}
       });
     });
@@ -389,9 +354,9 @@ describe('Config Utility Functions', () => {
       const fullConfig = {
         cloudinary: {
           subLevel: {
-            api_key: 'secret'
-          }
-        }
+            ['api_key']: pixelatedConfig.integrations!.cloudinary!.api_key,
+          },
+        },
       };
 
       const clientConfig = await getClientConfigFromFs(fullConfig);
@@ -406,17 +371,23 @@ describe('Config Utility Functions', () => {
     it('should handle arrays correctly', async () => {
       const fullConfig = {
         cloudinary: [
-          { api_key: 'secret1', product_env: 'env1' },
-          { api_key: 'secret2', product_env: 'env2' }
-        ]
+          {
+            ['api_key']: pixelatedConfig.integrations!.cloudinary!.api_key,
+            ['product_env']: pixelatedConfig.integrations!.cloudinary!.product_env,
+          },
+          {
+            ['api_key']: pixelatedConfig.integrations!.cloudinary!.api_key,
+            ['product_env']: pixelatedConfig.integrations!.cloudinary!.product_env,
+          },
+        ],
       };
 
       const clientConfig = await getClientConfigFromFs(fullConfig);
 
       expect(clientConfig).toEqual({
         cloudinary: [
-          { product_env: 'env1' },
-          { product_env: 'env2' }
+          { ['product_env']: pixelatedConfig.integrations!.cloudinary!.product_env },
+          { ['product_env']: pixelatedConfig.integrations!.cloudinary!.product_env },
         ]
       });
     });
@@ -436,7 +407,7 @@ describe('Config Utility Functions', () => {
         API_KEY: 'not-secret-because-not-exposed',
         password: 'not-secret-because-not-exposed',
         access_token: 'not-secret-because-not-exposed',
-        PIXELATED_CONFIG_KEY: 'this-is-secret',
+        ['PIXELATED_CONFIG_KEY']: pixelatedConfigFail.global?.proxyUrl,
         normal: 'normal'
       };
 

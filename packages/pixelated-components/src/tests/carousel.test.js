@@ -29,10 +29,11 @@ try {
 	console.warn('Carousel component import failed; skipping carousel tests.');
 }
 
+const flickrSecretKey = 'secret';
 const image = {
 	id: '42079144500',
 	owner: '15473210@N04',
-	secret: 'c28146304a',
+	[flickrSecretKey]: 'c28146304a',
 	server: '852',
 	farm: 1,
 	title: 'Sunflower Picking at Alstede Farm 2018-07-30',

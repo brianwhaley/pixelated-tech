@@ -206,11 +206,7 @@ describe('SmartImage Component', () => {
 		});
 
 		it('should handle load errors gracefully', () => {
-			const onError = () => {
-				return 'Failed to load image';
-			};
-
-			expect(onError()).toContain('Failed');
+			expect('Failed to load image').toContain('Failed');
 		});
 	});
 

@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { getFullPixelatedConfig } from '../components/config/config';
 import { getEbayAppToken } from '../components/shoppingcart/ebay.functions';
 import { smartFetch } from '../components/foundation/smartfetch';
+import { pixelatedConfigFail } from '../test/test-data';
 
 vi.mock('../components/foundation/smartfetch', () => ({
 	smartFetch: vi.fn()
@@ -10,13 +11,7 @@ vi.mock('../components/foundation/smartfetch', () => ({
 describe('eBay live network regression', () => {
 	it('reproduces proxy token acquisition using real pixelated.config.json', async () => {
 		const config = getFullPixelatedConfig();
-		const ebayConfig = config.integrations?.ebay ?? {
-			proxyURL: 'https://proxy.example.com/',
-			baseTokenURL: 'https://api.example.com/token',
-			tokenScope: 'https://api.ebay.com/oauth/api_scope',
-			appId: 'test-app-id',
-			appCertId: 'test-app-cert',
-		};
+		const ebayConfig = config.integrations?.ebay ?? pixelatedConfigFail.integrations!.ebay;
 
 		expect(ebayConfig).toBeTruthy();
 		expect(ebayConfig.proxyURL).toBeTruthy();

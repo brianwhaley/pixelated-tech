@@ -1,17 +1,23 @@
 [
 	{
-		"title": "Sample Project 2",
-		"description": "An example completed project. Configure Contentful to replace this sample with your work.",
+		"title": "Marvelous Painting Recent Works",
+		"description": "A selection of painting, carpentry, remodeling, and outdoor improvement work.",
 		"tileCards": [
-			{ "index": 0, "cardIndex": 0, "cardLength": 2, "image": "/images/pix-bg-512.jpg", "imageAlt": "Sample project overview" },
-			{ "index": 1, "cardIndex": 1, "cardLength": 2, "image": "/images/pix-bg-512.jpg", "imageAlt": "Sample project detail" }
+			{ "index": 0, "cardIndex": 0, "cardLength": 6, "image": "/images/marquee.webp", "imageAlt": "Marvelous Painting project overview" },
+			{ "index": 1, "cardIndex": 1, "cardLength": 6, "image": "/images/work1.webp", "imageAlt": "Completed Marvelous Painting project" },
+			{ "index": 2, "cardIndex": 2, "cardLength": 6, "image": "/images/work2.webp", "imageAlt": "Exterior improvement project" },
+			{ "index": 3, "cardIndex": 3, "cardLength": 6, "image": "/images/work3.webp", "imageAlt": "Completed painting project" },
+			{ "index": 4, "cardIndex": 4, "cardLength": 6, "image": "/images/work4.webp", "imageAlt": "Completed home improvement project" },
+			{ "index": 5, "cardIndex": 5, "cardLength": 6, "image": "/images/work5.webp", "imageAlt": "Custom carpentry project" }
 		]
 	},
 	{
-		"title": "Sample Project 1",
-		"description": "A second example showing how each project groups its own description and images.",
+		"title": "Painting and Outdoor Improvements",
+		"description": "Examples of interior, exterior, deck, and finish work.",
 		"tileCards": [
-			{ "index": 2, "cardIndex": 0, "cardLength": 1, "image": "/images/pix-bg-512.jpg", "imageAlt": "Second sample project overview" }
+			{ "index": 6, "cardIndex": 0, "cardLength": 3, "image": "/images/work6.webp", "imageAlt": "Kitchen remodeling project" },
+			{ "index": 7, "cardIndex": 1, "cardLength": 3, "image": "/images/work7.webp", "imageAlt": "Completed painting project" },
+			{ "index": 8, "cardIndex": 2, "cardLength": 3, "image": "/images/work8.webp", "imageAlt": "Completed outdoor improvement project" }
 		]
 	}
 ]

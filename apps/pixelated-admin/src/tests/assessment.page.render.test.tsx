@@ -1,5 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import '@testing-library/jest-dom/vitest';
 
 const sampleAssessment = {
 	companyName: 'Example Corp',
@@ -43,12 +44,11 @@ const sampleAssessment = {
 let mockUseAdminFileDataResult: any = null;
 
 vi.mock('@pixelated-tech/components', async (importOriginal) => {
-	const actual = await importOriginal();
+	const actual = await importOriginal<typeof import('@pixelated-tech/components')>();
 	return {
 		__esModule: true,
 		...actual,
 		PageSection: ({ children }: any) => <div>{children}</div>,
-		SmartImage: ({ alt }: any) => <img alt={alt} />,
 		generateGoogleFontsUrl: (fonts: string[]) => `https://fonts.googleapis.com/css2?family=${fonts[0]}`,
 		contrastyColor: () => '#ffffff',
 	};

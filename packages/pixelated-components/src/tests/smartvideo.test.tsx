@@ -15,6 +15,7 @@ import {
 	buildCloudinaryUrl,
 	buildCloudinaryVideoPosterUrl,
 } from '@/components/integrations/cloudinary';
+import { pixelatedConfig } from '../test/test-data';
 const mockBuildCloudinaryUrl = vi.mocked(buildCloudinaryUrl);
 const mockBuildCloudinaryVideoPosterUrl = vi.mocked(buildCloudinaryVideoPosterUrl);
 
@@ -24,7 +25,7 @@ const cloudinaryConfig = {
 	},
 	integrations: {
 		cloudinary: {
-			product_env: 'test-env',
+			product_env: pixelatedConfig.integrations?.cloudinary?.product_env,
 			baseUrl: 'https://res.cloudinary.com/test/',
 			transforms: 'f_auto,c_limit,q_auto,dpr_auto',
 		},
@@ -71,7 +72,7 @@ describe('SmartVideo Component', () => {
 		expect(video).not.toBeNull();
 		expect(mockBuildCloudinaryVideoPosterUrl).toHaveBeenCalledWith(expect.objectContaining({
 			src: 'https://example.com/test-video.mp4',
-			productEnv: 'test-env',
+			productEnv: pixelatedConfig.integrations?.cloudinary?.product_env,
 			width: 1280,
 			seconds: 1,
 		}));

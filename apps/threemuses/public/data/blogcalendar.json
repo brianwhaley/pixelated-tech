@@ -1,2263 +1,2498 @@
 {
-	"blogCalendarConfig": {
-		"cadence": "weekly",
-		"defaultStatus": "",
-		"criteria": {
-			"subjectiveCriteria": [
-				"Use clear, plain, practical, straightforward language, technically authoritative, and accessible, empathetic and understanding.",
-				"Target an education level of high school graduate or below.",
-				"Include at least two relevant, authoritative external sources, such as official documentation, government agencies, universities, or recognized research organizations.",
-				"Include at least two factual statistics when appropriate. Every statistic must have a direct link to its original authoritative source.",
-				"Never invent statistics, citations, URLs, research findings, or source claims. If a reliable source cannot be verified, omit the statistic.",
-				"Place the source link in the same paragraph as the statistic or factual claim it supports.",
-				"Use real, working URLs. Do not use placeholder links.",
-				"Add links to other blog posts or other content on the web site.  Do not use fabricated or falsified links.  Use real links to real pages.",
-				"Content is becoming repetitive.  Ensure you vary your language, tropes, analogies, phrases, starts, finishes, etc. between posts.",
-				"The blog post must make sense when read aloud, or if used as a script for a podcast.",
-				"Do not use text or html based tables, charts, or other formatting.",
-				"Do not invent metrics, prices, statistics, laws, results, client details, or product features",
-				"Do not provide individualized legal, financial, medical, or cybersecurity advice",
-				"Optimize for search and answer engines",
-				"End the article with a Call to Action (CTA) to contact us.",
-				"Blog post titles must not contain quote marks or ampersands; use plain wording and the word and instead."
-			],
-			"objectiveCriteria": {
-				"require_minimum_words": 800,
-				"require_maximum_words": 1200,
-				"require_intro_paragraph": true,
-				"require_conclusion_paragraph": true,
-				"require_call_to_action": true,
-				"require_minimum_body_paragraphs": 3,
-				"require_minimum_paragraph_sentences": 6,
-				"require_minimum_blog_links": 3,
-				"require_minimum_site_links": 2,
-				"require_minimum_external_links": 2,
-				"required_call_to_action_link": "https://www.thethreemusesofbluffton.com/contact-us",
-				"required_call_to_action_heading": "Connect with our Creative Lowcountry Community!"
-			},
-			"unusedCriteria": {
-				"require_wordpress_blocks": false
-			}
-		}
-	},
-	"blogCalendar": [
-		{
-			"id": 1,
-			"targetPublishDate": "",
-			"title": "The Legend of the Three Muses: The story behind our Bluffton shop.",
-			"notes": [],
-			"status": "draft",
-			"wordpressPostId": 316,
-			"imageStatus": "selected",
-			"imageBrief": "A warm and inviting photograph of the exterior of a charming local shop, with a sign clearly visible that says \"The Three Muses of Bluffton.\" The shop should have a welcoming facade, perhaps with some greenery or artistic elements, reflecting a creative and community-focused atmosphere. The lighting should be soft, suggesting a pleasant Lowcountry day.",
-			"imageSearchTerms": [
-				"Bluffton local shop exterior",
-				"charming artisan store front",
-				"creative community hub",
-				"Lowcountry art shop",
-				"boutique with welcoming facade"
-			],
-			"magnificImage": {
-				"id": "magnific-resource-5",
-				"title": "a store front with a green awning that says open",
-				"detailUrl": "https://www.magnific.com/premium-photo/store-front-with-green-awning-that-says-open_395699278.htm",
-				"licenseUrl": "https://www.magnific.com/profile/license/pdf/395699278?lang=en",
-				"provider": "XIGE",
-				"orientation": "horizontal"
-			},
-			"wordpressMediaId": "315"
-		},
-		{
-			"id": 2,
-			"targetPublishDate": "",
-			"title": "Choosing your first pair of ballet shoes (Flat vs. Split sole).",
-			"notes": [
-				"Dancewear"
-			],
-			"status": "draft",
-			"wordpressPostId": 318,
-			"imageStatus": "not-found",
-			"imageBrief": "A close-up, eye-level shot of two pairs of ballet shoes, one with a flat sole and one with a split sole, laid side-by-side on a clean, light-colored wooden dance studio floor. The lighting should be soft and natural, highlighting the texture of the canvas or leather and the distinct sole designs. The background should be slightly blurred to keep focus on the shoes, suggesting a spacious studio environment.",
-			"imageSearchTerms": [
-				"ballet shoes flat sole split sole",
-				"beginner ballet shoes",
-				"dance studio footwear",
-				"ballet shoe comparison",
-				"ballet slippers"
-			],
-			"magnificImage": {
-				"id": "magnific-resource-21",
-				"title": "Ballet dancer's feet on studio floor. Teenage dancer puts on ballet pointe shoes copyspace.",
-				"detailUrl": "https://www.magnific.com/premium-photo/ballet-dancer-s-feet-studio-floor-teenage-dancer-puts-ballet-pointe-shoes-copyspace_7139934.htm",
-				"licenseUrl": "https://www.magnific.com/profile/license/pdf/7139934?lang=en",
-				"provider": "dingomar",
-				"orientation": "horizontal"
-			},
-			"wordpressMediaId": "317"
-		},
-		{
-			"id": 3,
-			"targetPublishDate": "",
-			"title": "Why Learning to Sew is the ultimate 2026 New Year's Resolution.",
-			"notes": [
-				"Sewing"
-			],
-			"status": "draft",
-			"wordpressPostId": 320,
-			"imageStatus": "selected",
-			"imageBrief": "A bright, inviting image of a person happily sewing on a modern sewing machine. The scene should convey a sense of calm and creativity, perhaps with colorful fabrics, threads, and a completed or in-progress project visible. The person could be smiling or focused, demonstrating enjoyment in the craft. The background should be a tidy, well-lit crafting space, suggesting a productive hobby.",
-			"imageSearchTerms": [
-				"sewing machine happy person",
-				"creative sewing hobby",
-				"woman sewing home studio",
-				"sustainable fashion DIY",
-				"mindful crafting sewing"
-			],
-			"magnificImage": {
-				"id": "magnific-resource-26",
-				"title": "Portrait happy woman tailor dressmaker posing at workplace with electric sewing machine textile repair Smiling female fashion designer enjoy art work fabric clothes creation process at home studio",
-				"detailUrl": "https://www.magnific.com/premium-photo/portrait-happy-woman-tailor-dressmaker-posing-workplace-with-electric-sewing-machine-textile-repair-smiling-female-fashion-designer-enjoy-art-work-fabric-clothes-creation-process-home-studio_272582059.htm",
-				"licenseUrl": "https://www.magnific.com/profile/license/pdf/272582059?lang=en",
-				"provider": "kostikova",
-				"orientation": "vertical"
-			},
-			"wordpressMediaId": "319"
-		},
-		{
-			"id": 4,
-			"targetPublishDate": "",
-			"title": "Refreshing your space: Handcrafted boutique decor for the New Year.",
-			"notes": [
-				"Boutique"
-			],
-			"status": "deferred",
-			"wordpressPostId": 322,
-			"imageStatus": "selected",
-			"imageBrief": "A warm, inviting living room scene with a mix of handcrafted and unique boutique decor elements. Focus on natural textures, soft lighting, and a few distinct artisanal pieces like a ceramic vase with dried flowers, a hand-woven throw blanket over a sofa, and perhaps a small wooden sculpture or a piece of framed abstract art. The overall feeling should be cozy, personalized, and refreshed.",
-			"imageSearchTerms": [
-				"Handcrafted home decor living room",
-				"Boutique interior design cozy",
-				"Artisan home accents New Year refresh"
-			],
-			"magnificImage": {
-				"id": "magnific-resource-3",
-				"title": "Professional Cozy Living Room Decor with Rustic and Modern Elements Featuring Orange Sofa Knit Throws Macrame Wall Hanging and Natural Wood Accents",
-				"detailUrl": "https://www.magnific.com/premium-photo/professional-cozy-living-room-decor-with-rustic-modern-elements-featuring-orange-sofa-knit-throws-macrame-wall-hanging-natural-wood-accents_430622898.htm",
-				"licenseUrl": "https://www.magnific.com/profile/license/pdf/430622898?lang=en",
-				"provider": "zahzie462",
-				"orientation": "horizontal"
-			},
-			"wordpressMediaId": "321"
-		},
-		{
-			"id": 5,
-			"targetPublishDate": "",
-			"title": "Meet the Team: The hands behind the alterations.",
-			"notes": [
-				"Studio"
-			],
-			"status": "draft",
-			"wordpressPostId": 324,
-			"imageStatus": "selected",
-			"imageBrief": "A warm, inviting, and professional photo of a sewing studio. It should feature a diverse team of tailors or seamstresses, possibly with one or two individuals actively working on a garment with a sewing machine or hand-stitching, showcasing skilled hands and focused expressions. The background should be a clean, organized studio environment with rolls of fabric, threads, and tailoring tools visible, suggesting craftsmanship and attention to detail. The overall mood should be one of expertise, passion, and collaborative effort.",
-			"imageSearchTerms": [
-				"sewing studio team",
-				"tailoring workshop",
-				"alterations specialists",
-				"seamstress at work",
-				"fashion alteration studio"
-			],
-			"magnificImage": {
-				"id": "magnific-resource-39",
-				"title": "Tailoring of clothes. Seamstresses at work in workshop sewing clothes on sewing machine, side view. Dressmakers sews clothes in atelier. Two women seamstress. Dressmaking in sewing business.",
-				"detailUrl": "https://www.magnific.com/premium-photo/tailoring-clothes-seamstresses-work-workshop-sewing-clothes-sewing-machine-side-view-dressmakers-sews-clothes-atelier-two-women-seamstress-dressmaking-sewing-business_21243488.htm",
-				"licenseUrl": "https://www.magnific.com/profile/license/pdf/21243488?lang=en",
-				"provider": "lenblr",
-				"orientation": "horizontal"
-			},
-			"wordpressMediaId": "323"
-		},
-		{
-			"id": 6,
-			"targetPublishDate": "",
-			"title": "The Anatomy of a Pointe Shoe: What every dancer should know.",
-			"notes": [
-				"Dancewear"
-			],
-			"status": "draft",
-			"wordpressPostId": 326,
-			"imageStatus": "selected",
-			"imageBrief": "A close-up, high-quality, professional stock photograph of a pair of well-worn pink satin pointe shoes with ribbons tied, resting on a polished wooden ballet studio floor. The image should highlight the texture of the satin, the worn platform, and the shape of the shoe, conveying both the beauty and the demanding nature of ballet.",
-			"imageSearchTerms": [
-				"pointe shoes worn",
-				"ballet shoes close up",
-				"dance studio pointe",
-				"worn ballet slippers"
-			],
-			"magnificImage": {
-				"id": "magnific-resource-26",
-				"title": "Close up of dancer's feet in pointe shoes on wooden floor in dance studio classroom",
-				"detailUrl": "https://www.magnific.com/premium-photo/close-up-dancer-s-feet-pointe-shoes-wooden-floor-dance-studio-classroom_427957686.htm",
-				"licenseUrl": "https://www.magnific.com/profile/license/pdf/427957686?lang=en",
-				"provider": "utaem2022",
-				"orientation": "square"
-			},
-			"wordpressMediaId": "325"
-		},
-		{
-			"id": 7,
-			"targetPublishDate": "",
-			"title": "5 Common Alterations that will make your wardrobe feel brand new.",
-			"notes": [
-				"Sewing"
-			],
-			"status": "draft",
-			"wordpressPostId": 354,
-			"imageStatus": "selected",
-			"imageBrief": "A neatly organized closet with a mix of classic and modern clothing items. A person's hands are shown, possibly holding up a garment that has been recently altered, or perhaps a measuring tape near a garment. The overall impression should be one of quality, care, and renewed style through thoughtful adjustments.",
-			"imageSearchTerms": [
-				"clothing alterations",
-				"tailoring wardrobe",
-				"fashion refresh",
-				"sustainable fashion",
-				"well-fitting clothes"
-			],
-			"magnificImage": {
-				"id": "magnific-resource-14",
-				"title": "I have exactly what you are looking for handsome sartor with tape measure male beauty and fashion bearded man tailoring clothes formal and office wardrobe tailor designing male jacket",
-				"detailUrl": "https://www.magnific.com/premium-photo/i-have-exactly-what-you-are-looking-handsome-sartor-with-tape-measure-male-beauty-fashion-bearded-man-tailoring-clothes-formal-office-wardrobe-tailor-designing-male-jacket_33777621.htm",
-				"licenseUrl": "https://www.magnific.com/profile/license/pdf/33777621?lang=en",
-				"provider": "romeo22",
-				"orientation": "panoramic"
-			},
-			"wordpressMediaId": "353"
-		},
-		{
-			"id": 8,
-			"targetPublishDate": "",
-			"title": "Valentine's Day Gift Guide: Custom treasures for someone special.",
-			"notes": [
-				"Boutique"
-			],
-			"status": "deferred"
-		},
-		{
-			"id": 9,
-			"targetPublishDate": "",
-			"title": "FAQ: Everything you need to know about our sewing class levels.",
-			"notes": [
-				"Studio"
-			],
-			"status": "draft",
-			"wordpressPostId": 356,
-			"imageStatus": "selected",
-			"imageBrief": "A warm, inviting image of a sewing studio or classroom. It should show a clean, well-lit space with a few sewing machines, spools of colorful thread, fabric scraps, and perhaps some half-finished projects. There should be a sense of creativity and learning, possibly with an instructor gently guiding a student, but not overtly staged. The focus should be on the tools and environment of sewing.",
-			"imageSearchTerms": [
-				"sewing class studio",
-				"sewing workshop",
-				"craft studio interior",
-				"creative learning space",
-				"sewing machine close up fabric"
-			],
-			"magnificImage": {
-				"id": "magnific-resource-3",
-				"title": "Fashion designer young man and creative student in a workshop to stitch clothes Factory worker tailor and apprentice learning sewing machine skills in a textile startup and manufacturing studio",
-				"detailUrl": "https://www.magnific.com/premium-photo/fashion-designer-young-man-creative-student-workshop-stitch-clothes-factory-worker-tailor-apprentice-learning-sewing-machine-skills-textile-startup-manufacturing-studio_30139063.htm",
-				"licenseUrl": "https://www.magnific.com/profile/license/pdf/30139063?lang=en",
-				"provider": "The Yuri Arcurs Collection",
-				"orientation": "horizontal"
-			},
-			"wordpressMediaId": "355"
-		},
-		{
-			"id": 10,
-			"targetPublishDate": "",
-			"title": "Spring Recital Prep: Keeping your tights snag-free.",
-			"notes": [
-				"Dancewear"
-			],
-			"status": "draft",
-			"wordpressPostId": 358,
-			"imageStatus": "selected",
-			"imageBrief": "A close-up, well-lit shot of a dancer's lower legs and feet, clad in perfectly smooth, light-colored dance tights, free of any snags or runs. The background is softly blurred, suggesting a dance studio or stage environment, with the focus sharply on the pristine condition of the hosiery.",
-			"imageSearchTerms": [
-				"snag-free dance tights",
-				"dancer legs smooth tights",
-				"pristine ballet tights",
-				"dance recital preparation",
-				"perfect dance hosiery"
-			],
-			"magnificImage": {
-				"id": "magnific-resource-31",
-				"title": "Ballet dance and form with women in class for theatre performance recital or rehearsal together Preparation skill and technique with ballerina group in studio for art creative or expression",
-				"detailUrl": "https://www.magnific.com/premium-photo/ballet-dance-form-with-women-class-theatre-performance-recital-rehearsal-together-preparation-skill-technique-with-ballerina-group-studio-art-creative-expression_377517583.htm",
-				"licenseUrl": "https://www.magnific.com/profile/license/pdf/377517583?lang=en",
-				"provider": "The Yuri Arcurs Collection",
-				"orientation": "horizontal"
-			},
-			"wordpressMediaId": "357"
-		},
-		{
-			"id": 11,
-			"targetPublishDate": "",
-			"title": "Sewing Machine Basics: What to bring to your first class.",
-			"notes": [
-				"Sewing"
-			],
-			"status": "draft",
-			"wordpressPostId": 360,
-			"imageStatus": "selected",
-			"imageBrief": "A clear, inviting image of a sewing machine on a clean workspace, surrounded by essential sewing notions like thread spools, fabric scissors, a tape measure, and a pincushion with colorful pins. The lighting should be bright and natural, creating a welcoming and organized atmosphere, suitable for a beginner's class.",
-			"imageSearchTerms": [
-				"sewing machine workspace",
-				"beginner sewing supplies",
-				"sewing class tools",
-				"organized sewing table",
-				"sewing notions flat lay"
-			],
-			"magnificImage": {
-				"id": "magnific-resource-32",
-				"title": "A sewing machine on a wooden table with fabric and thread organized in a basket",
-				"detailUrl": "https://www.magnific.com/premium-photo/sewing-machine-wooden-table-with-fabric-thread-organized-basket_411243037.htm",
-				"licenseUrl": "https://www.magnific.com/profile/license/pdf/411243037?lang=en",
-				"provider": "fabrikasimf",
-				"orientation": "horizontal"
-			},
-			"wordpressMediaId": "359"
-		},
-		{
-			"id": 12,
-			"targetPublishDate": "",
-			"title": "Local Spotlight: Why we love being a part of the Bluffton community.",
-			"notes": [
-				"Boutique"
-			],
-			"status": "deferred"
-		},
-		{
-			"id": 13,
-			"targetPublishDate": "",
-			"title": "March Madness: A look at our busiest alteration month.",
-			"notes": [
-				"Focus: Recitals, prom alterations, and Mother's Day.",
-				"Studio"
-			],
-			"status": "draft",
-			"wordpressPostId": 362,
-			"imageStatus": "selected",
-			"imageBrief": "A bustling, well-lit alterations studio or sewing workshop. The scene should show various garments in different stages of alteration, such as a prom dress on a mannequin, a dance costume hanging on a rack, and a smart casual dress laid out on a work table. A sewing machine might be visible in the background, or close-up hands working diligently on a garment. The overall impression should be one of organized activity, skilled craftsmanship, and a vibrant, productive environment.",
-			"imageSearchTerms": [
-				"alterations studio busy",
-				"tailor workshop garments",
-				"sewing studio spring season",
-				"seamstress working prom recital",
-				"garment alterations professional"
-			],
-			"magnificImage": {
-				"id": "magnific-resource-11",
-				"title": "A tailor in a sewing workshop at work. His Studio is Sunny. Colored fabrics, garments are visible.",
-				"detailUrl": "https://www.magnific.com/premium-photo/tailor-sewing-workshop-work-his-studio-is-sunny-colored-fabrics-garments-are-visible_21957867.htm",
-				"licenseUrl": "https://www.magnific.com/profile/license/pdf/21957867?lang=en",
-				"provider": "maryna_alex",
-				"orientation": "horizontal"
-			},
-			"wordpressMediaId": "361"
-		},
-		{
-			"id": 14,
-			"targetPublishDate": "",
-			"title": "The Stage Makeup Kit: Essentials for every young dancer.",
-			"notes": [
-				"Dancewear"
-			],
-			"status": "draft",
-			"wordpressPostId": 364,
-			"imageStatus": "selected",
-			"imageBrief": "A stock photograph showing a close-up of a young female dancer, perhaps pre-teen or early teen, smiling confidently with subtle, appropriate stage makeup applied. She should be looking slightly off-camera or directly at the camera. The background should be softly blurred, hinting at a stage or backstage environment, but not distracting. The focus should be on her face, showcasing the effect of the makeup without it being overly dramatic or adult.",
-			"imageSearchTerms": [
-				"young dancer stage makeup",
-				"preteen dance performance",
-				"ballet stage beauty",
-				"confident girl dancer makeup",
-				"backstage dancer portrait"
-			],
-			"magnificImage": {
-				"id": "magnific-resource-23",
-				"title": "Ballerina sitting on the floor in a studio or on a stage in a pose during dance Young ballet dancer with her hand up while dancing or posing during theatre performance of beauty grace and elegant",
-				"detailUrl": "https://www.magnific.com/premium-photo/ballerina-sitting-floor-studio-stage-pose-dance-young-ballet-dancer-with-her-hand-up-while-dancing-posing-theatre-performance-beauty-grace-elegant_33081192.htm",
-				"licenseUrl": "https://www.magnific.com/profile/license/pdf/33081192?lang=en",
-				"provider": "The Yuri Arcurs Collection",
-				"orientation": "vertical"
-			},
-			"wordpressMediaId": "363"
-		},
-		{
-			"id": 15,
-			"targetPublishDate": "",
-			"title": "Prom and Gala Season: When to book your alterations (The 4-week rule).",
-			"notes": [
-				"Sewing"
-			],
-			"status": "draft",
-			"wordpressPostId": 366,
-			"imageStatus": "selected",
-			"imageBrief": "A close-up shot of a seamstress's hands meticulously working on a formal gown (perhaps a prom dress or a gala dress) with a measuring tape, pins, and thread visible. The focus should be on the detailed work, not necessarily the face of the person. The dress should look elegant and sophisticated, not cheap or overly youthful.",
-			"imageSearchTerms": [
-				"seamstress formal gown alterations",
-				"tailor working on prom dress",
-				"dress fitting pins measuring tape",
-				"elegant dress alteration studio",
-				"hands sewing formal wear"
-			],
-			"magnificImage": {
-				"id": "magnific-resource-21",
-				"title": "Closeup of tailoring a tailored suit on a male model hands with measuring tape pins fastening jacket on male model Semifinished suit on mannequin inside building",
-				"detailUrl": "https://www.magnific.com/premium-photo/closeup-tailoring-tailored-suit-male-model-hands-with-measuring-tape-pins-fastening-jacket-male-model-semifinished-suit-mannequin-inside-building_126413808.htm",
-				"licenseUrl": "https://www.magnific.com/profile/license/pdf/126413808?lang=en",
-				"provider": "feepikcontributorthailand",
-				"orientation": "horizontal"
-			},
-			"wordpressMediaId": "365"
-		},
-		{
-			"id": 16,
-			"targetPublishDate": "",
-			"title": "Spring Arrivals: Floral prints and custom boutique accessories.",
-			"notes": [
-				"Boutique"
-			],
-			"status": "deferred"
-		},
-		{
-			"id": 17,
-			"targetPublishDate": "",
-			"title": "How to measure yourself correctly for custom orders.",
-			"notes": [
-				"Studio"
-			],
-			"status": "published"
-		},
-		{
-			"id": 18,
-			"targetPublishDate": "",
-			"title": "Pointe Shoe Ribbon Styles: How to sew them like a pro.",
-			"notes": [
-				"Dancewear"
-			],
-			"status": "published"
-		},
-		{
-			"id": 19,
-			"targetPublishDate": "",
-			"title": "Upcycling 101: Turning an old dress into a new favorite.",
-			"notes": [
-				"Sewing"
-			],
-			"status": "published"
-		},
-		{
-			"id": 20,
-			"targetPublishDate": "",
-			"title": "The Mother's Day Gift Guide: Hand-stitched elegance.",
-			"notes": [
-				"Boutique"
-			],
-			"status": "deferred"
-		},
-		{
-			"id": 21,
-			"targetPublishDate": "",
-			"title": "A Day in the Life: Behind the scenes at The Three Muses.",
-			"notes": [
-				"Studio"
-			],
-			"status": "draft",
-			"wordpressPostId": 368,
-			"imageStatus": "selected",
-			"imageBrief": "A warm, inviting photo of a bright, organized sewing studio. The image should show a workbench with sewing machines, colorful fabrics, threads, and various crafting tools. Sunlight should stream through a window, highlighting a creative, active atmosphere, possibly with a hint of unfinished projects or a mannequin in the background. The focus should be on the tools and materials of a creative studio.",
-			"imageSearchTerms": [
-				"sewing studio interior",
-				"craft workshop space",
-				"textile art studio",
-				"sewing machine workbench",
-				"creative space organized"
-			],
-			"magnificImage": {
-				"id": "magnific-resource-1",
-				"title": "Interior Of Fashion Design Studio With Sewing Machine And Mannequin",
-				"detailUrl": "https://www.magnific.com/premium-photo/interior-fashion-design-studio-with-sewing-machine-mannequin_377788543.htm",
-				"licenseUrl": "https://www.magnific.com/profile/license/pdf/377788543?lang=en",
-				"provider": "korrawinj",
-				"orientation": "horizontal"
-			},
-			"wordpressMediaId": "367"
-		},
-		{
-			"id": 22,
-			"targetPublishDate": "",
-			"title": "Transitioning to Pointe: Is your dancer ready?",
-			"notes": [
-				"Dancewear"
-			],
-			"status": "published"
-		},
-		{
-			"id": 23,
-			"targetPublishDate": "",
-			"title": "The Art of the Hem: Why professional tailoring beats DIY.",
-			"notes": [
-				"Sewing"
-			],
-			"status": "published"
-		},
-		{
-			"id": 24,
-			"targetPublishDate": "",
-			"title": "Graduation Gifts: Unique keepsakes for the Class of 2026.",
-			"notes": [
-				"Boutique"
-			],
-			"status": "deferred"
-		},
-		{
-			"id": 25,
-			"targetPublishDate": "",
-			"title": "Summer Class Schedule Release! (What's coming up).",
-			"notes": [
-				"Studio"
-			],
-			"status": "published"
-		},
-		{
-			"id": 26,
-			"targetPublishDate": "",
-			"title": "Summer Intensive Essentials: Packing your dance bag.",
-			"notes": [
-				"Focus: Summer sewing camps, new dance season registration, and teacher gifts.",
-				"Dancewear"
-			],
-			"status": "published"
-		},
-		{
-			"id": 27,
-			"targetPublishDate": "",
-			"title": "Summer Sewing Camp Highlights: What our students are making.",
-			"notes": [
-				"Sewing"
-			],
-			"status": "published"
-		},
-		{
-			"id": 28,
-			"targetPublishDate": "",
-			"title": "The Perfect Hostess Gift for those Bluffton summer parties.",
-			"notes": [
-				"Boutique"
-			],
-			"status": "published"
-		},
-		{
-			"id": 29,
-			"targetPublishDate": "",
-			"title": "Organizing your craft space: Tips from Sewing's corner.",
-			"notes": [
-				"Studio"
-			],
-			"status": "published"
-		},
-		{
-			"id": 30,
-			"targetPublishDate": "",
-			"title": "Back-to-Dance: The 2026 Dress Code Guide for local studios.",
-			"notes": [
-				"Dancewear"
-			],
-			"status": "published"
-		},
-		{
-			"id": 31,
-			"targetPublishDate": "",
-			"title": "Alterations for Kids: Saving money on school uniforms.",
-			"notes": [
-				"Sewing"
-			],
-			"status": "published"
-		},
-		{
-			"id": 32,
-			"targetPublishDate": "",
-			"title": "Personalized Teacher Treats for the first week of school.",
-			"notes": [
-				"Boutique"
-			],
-			"status": "published"
-		},
-		{
-			"id": 33,
-			"targetPublishDate": "",
-			"title": "How we choose our Boutique brands: Quality over quantity.",
-			"notes": [
-				"Studio"
-			],
-			"status": "published"
-		},
-		{
-			"id": 34,
-			"targetPublishDate": "",
-			"title": "Breaking in your new shoes: Tips for a pain-free start.",
-			"notes": [
-				"Dancewear"
-			],
-			"status": "published"
-		},
-		{
-			"id": 35,
-			"targetPublishDate": "",
-			"title": "Advanced Sewing: Introduction to working with delicate fabrics.",
-			"notes": [
-				"Sewing"
-			],
-			"status": "published"
-		},
-		{
-			"id": 36,
-			"targetPublishDate": "",
-			"title": "Labor Day Weekend: Transitioning your boutique finds to Fall.",
-			"notes": [
-				"Boutique"
-			],
-			"status": "published"
-		},
-		{
-			"id": 37,
-			"targetPublishDate": "",
-			"title": "FAQ: Can this be fixed? A guide to garment repair.",
-			"notes": [
-				"Studio"
-			],
-			"status": "published"
-		},
-		{
-			"id": 38,
-			"targetPublishDate": "",
-			"title": "Nutcracker Audition Season: Standing out in the crowd.",
-			"notes": [
-				"Dancewear"
-			],
-			"status": "published"
-		},
-		{
-			"id": 39,
-			"targetPublishDate": "",
-			"title": "Custom Halloween Costumes: Starting your project early.",
-			"notes": [
-				"Focus: Holiday performances, gift-giving, and festive decor.",
-				"Sewing"
-			],
-			"status": "published"
-		},
-		{
-			"id": 40,
-			"targetPublishDate": "",
-			"title": "Falling for Bluffton: Autumn boutique favorites.",
-			"notes": [
-				"Boutique"
-			],
-			"status": "deferred",
-			"wordpressPostId": 262,
-			"imageStatus": "not-found",
-			"imageBrief": "A charming autumn scene in Bluffton, perhaps showcasing a boutique storefront with fall decor, or a person strolling through Old Town Bluffton with shopping bags, dressed in stylish fall attire. Emphasize warm, inviting colors and a cozy, yet fashionable, atmosphere.",
-			"imageSearchTerms": [
-				"Bluffton autumn boutique",
-				"fall shopping lowcountry",
-				"charming small town fall fashion"
-			],
-			"magnificImage": {
-				"id": "magnific-resource-42",
-				"title": "Pumpkin decoration outdoors Stylish autumn decor of exterior building Pumpkins decor of street",
-				"detailUrl": "https://www.magnific.com/premium-photo/pumpkin-decoration-outdoors-stylish-autumn-decor-exterior-building-pumpkins-decor-street_36249727.htm",
-				"licenseUrl": "https://www.magnific.com/profile/license/pdf/36249727?lang=en",
-				"provider": "sonjachnyj",
-				"orientation": "horizontal"
-			},
-			"wordpressMediaId": "274"
-		},
-		{
-			"id": 41,
-			"targetPublishDate": "",
-			"title": "Community Spotlight: Local dance schools we support.",
-			"notes": [
-				"Studio"
-			],
-			"status": "draft",
-			"wordpressPostId": 263,
-			"imageStatus": "not-found",
-			"imageBrief": "A vibrant, dynamic photo capturing the joy and energy of a diverse group of children or young adults dancing in a studio or on a stage. The image should convey community, creativity, and the positive atmosphere of dance education. Focus on natural movement and happy expressions, perhaps with a soft focus background to highlight the dancers.",
-			"imageSearchTerms": [
-				"diverse kids dancing studio",
-				"community dance class joy",
-				"young dancers group happy",
-				"lowcountry dance school children",
-				"arts education studio"
-			],
-			"magnificImage": {
-				"id": "magnific-resource-6",
-				"title": "Team ballet dancers and class with teacher for performance routine or choreography in studio Young people community or group of performers with coach in ballerina academy for art dance or talent",
-				"detailUrl": "https://www.magnific.com/premium-photo/team-ballet-dancers-class-with-teacher-performance-routine-choreography-studio-young-people-community-group-performers-with-coach-ballerina-academy-art-dance-talent_358100986.htm",
-				"licenseUrl": "https://www.magnific.com/profile/license/pdf/358100986?lang=en",
-				"provider": "The Yuri Arcurs Collection",
-				"orientation": "horizontal"
-			},
-			"wordpressMediaId": "276"
-		},
-		{
-			"id": 42,
-			"targetPublishDate": "",
-			"title": "Cold weather dancewear: Layering without losing line.",
-			"notes": [
-				"Dancewear"
-			],
-			"status": "draft",
-			"wordpressPostId": 264,
-			"imageStatus": "not-found",
-			"imageBrief": "A dancer, possibly in a studio or warming up, wearing multiple layers of dancewear such as a leotard, leg warmers, and a fitted knit top. The image should convey warmth and readiness for movement, with clear lines despite the layering. The background should be a subtle, artistic studio setting. The dancer should be in a graceful, stretching, or warm-up pose.",
-			"imageSearchTerms": [
-				"dancer layering warm up",
-				"ballet dancer cold weather",
-				"contemporary dancer winter studio",
-				"dancewear layers movement",
-				"flexible dancer warm clothes"
-			],
-			"magnificImage": {
-				"id": "magnific-resource-20",
-				"title": "Group ballet and dancer for fitness in studio for bar stretching balance exercise and body flexibility Creative people and warm up with training talent or performance together in dancing class",
-				"detailUrl": "https://www.magnific.com/premium-photo/group-ballet-dancer-fitness-studio-bar-stretching-balance-exercise-body-flexibility-creative-people-warm-up-with-training-talent-performance-together-dancing-class_361147828.htm",
-				"licenseUrl": "https://www.magnific.com/profile/license/pdf/361147828?lang=en",
-				"provider": "The Yuri Arcurs Collection",
-				"orientation": "horizontal"
-			},
-			"wordpressMediaId": "278"
-		},
-		{
-			"id": 43,
-			"targetPublishDate": "",
-			"title": "Creating your own Holiday Table Runners (Free sewing pattern).",
-			"notes": [
-				"Sewing"
-			],
-			"status": "draft"
-		},
-		{
-			"id": 44,
-			"targetPublishDate": "",
-			"title": "Early Bird Holiday Shopping: The Three Muses Gift Box.",
-			"notes": [
-				"Boutique"
-			],
-			"status": "deferred",
-			"wordpressPostId": 265,
-			"imageStatus": "not-found",
-			"imageBrief": "A warm, inviting image of a tastefully arranged open gift box with artisanal products (e.g., small candle, handcrafted soap, a decorative item) on a rustic wooden table or background, perhaps with soft holiday-themed lighting or hints of greenery. It should evoke a sense of thoughtful gifting, quality, and calm, early holiday preparation.",
-			"imageSearchTerms": [
-				"boutique gift box",
-				"luxury curated gifts",
-				"early holiday shopping",
-				"artisanal products",
-				"thoughtful giving"
-			],
-			"magnificImage": {
-				"id": "magnific-resource-73",
-				"title": "Beautifully wrapped holiday gifts set among pine branches and cones create a cozy festive atmosphere",
-				"detailUrl": "https://www.magnific.com/premium-photo/beautifully-wrapped-holiday-gifts-set-pine-branches-cones-create-cozy-festive-atmosphere_273829137.htm",
-				"licenseUrl": "https://www.magnific.com/profile/license/pdf/273829137?lang=en",
-				"provider": "lk360606",
-				"orientation": "vertical"
-			},
-			"wordpressMediaId": "280"
-		},
-		{
-			"id": 45,
-			"targetPublishDate": "",
-			"title": "Small Business Saturday: Celebrating local craft.",
-			"notes": [
-				"Studio"
-			],
-			"status": "deferred",
-			"wordpressPostId": 266,
-			"imageStatus": "not-found",
-			"imageBrief": "A warm, inviting photograph of a local artist's studio, showcasing various handcrafted items like pottery, paintings, or textiles, with tools and materials visible in the background, suggesting ongoing creative work. The lighting should be soft and natural, emphasizing the authenticity and craft of the space. The artist may or may not be present, but the focus is on the studio environment and the finished/in-progress pieces.",
-			"imageSearchTerms": [
-				"artisan studio",
-				"local craft workshop",
-				"handmade goods creative space",
-				"pottery studio interior",
-				"artist at work",
-				"small business craft"
-			],
-			"magnificImage": {
-				"id": "magnific-resource-15",
-				"title": "Woman ceramic product and shelf in workshop creative studio and manufacturing startup Female small business owner pottery designer and artist working with sculpture creativity and craft process",
-				"detailUrl": "https://www.magnific.com/premium-photo/woman-ceramic-product-shelf-workshop-creative-studio-manufacturing-startup-female-small-business-owner-pottery-designer-artist-working-with-sculpture-creativity-craft-process_40694850.htm",
-				"licenseUrl": "https://www.magnific.com/profile/license/pdf/40694850?lang=en",
-				"provider": "The Yuri Arcurs Collection",
-				"orientation": "horizontal"
-			},
-			"wordpressMediaId": "282"
-		},
-		{
-			"id": 46,
-			"targetPublishDate": "",
-			"title": "The Nutcracker Gift Guide: Charms, ornaments, and more.",
-			"notes": [
-				"Dancewear"
-			],
-			"status": "deferred",
-			"wordpressPostId": 267,
-			"imageStatus": "not-found",
-			"imageBrief": "A festive and elegant flat lay image capturing the spirit of The Nutcracker and gift-giving. It should feature elements like a small wooden Nutcracker figurine, delicate ballet slippers, a sparkling snowflake ornament, and a charm bracelet with a tiny ballet slipper charm, all arranged artfully on a soft, light-colored fabric with subtle holiday lighting in the background. The focus is on gifts and the ballet's magic.",
-			"imageSearchTerms": [
-				"Nutcracker ballet gifts",
-				"ballet themed holiday",
-				"Nutcracker charm ornament",
-				"dance Christmas gifts",
-				"festive ballet decor"
-			],
-			"magnificImage": {
-				"id": "magnific-resource-51",
-				"title": "Pink pointe shoes inside pine cone wreath on white wood Flat lay holiday composition for greeting",
-				"detailUrl": "https://www.magnific.com/premium-photo/pink-pointe-shoes-inside-pine-cone-wreath-white-wood-flat-lay-holiday-composition-greeting_428128007.htm",
-				"licenseUrl": "https://www.magnific.com/profile/license/pdf/428128007?lang=en",
-				"provider": "user11849519",
-				"orientation": "horizontal"
-			},
-			"wordpressMediaId": "284"
-		},
-		{
-			"id": 47,
-			"targetPublishDate": "",
-			"title": "Last-minute alterations: Getting your holiday attire ready.",
-			"notes": [
-				"Sewing"
-			],
-			"status": "draft",
-			"wordpressPostId": 268,
-			"imageStatus": "not-found",
-			"imageBrief": "A close-up, warm-toned photograph of hands performing a last-minute sewing alteration on a piece of elegant holiday clothing, perhaps a sequined dress or a velvet jacket. The hands are holding a needle and thread, with pins visible in the fabric. The background is softly blurred with festive lights or decor, suggesting a holiday setting. The focus should be on the detailed work of the hands and fabric, conveying a sense of practical skill and calm under pressure.",
-			"imageSearchTerms": [
-				"last minute sewing",
-				"holiday outfit alteration",
-				"hand sewing close up",
-				"festive clothing repair",
-				"sewing for holidays"
-			],
-			"magnificImage": {
-				"id": "magnific-resource-37",
-				"title": "Seamstresses sew fabric by hand sweep away details of future outfit Work process crafting workplace needle with thread",
-				"detailUrl": "https://www.magnific.com/premium-photo/seamstresses-sew-fabric-by-hand-sweep-away-details-future-outfit-work-process-crafting-workplace-needle-with-thread_222442145.htm",
-				"licenseUrl": "https://www.magnific.com/profile/license/pdf/222442145?lang=en",
-				"provider": "vailery",
-				"orientation": "horizontal"
-			},
-			"wordpressMediaId": "286"
-		},
-		{
-			"id": 48,
-			"targetPublishDate": "",
-			"title": "Stocking Stuffer Saturday: Tiny treasures from the boutique.",
-			"notes": [
-				"Boutique"
-			],
-			"status": "deferred",
-			"wordpressPostId": 269,
-			"imageStatus": "not-found",
-			"imageBrief": "A beautifully arranged flat lay or close-up shot of several small, unique, and aesthetically pleasing boutique items that would make ideal stocking stuffers. Items should include a mix of categories like a small artisanal candle, a unique piece of jewelry, gourmet chocolate, a decorative keychain, a specialized beauty product, or a miniature notebook and pen, all with attractive packaging. The background should be subtly festive, perhaps with soft holiday lighting or natural textures, emphasizing quality and charm.",
-			"imageSearchTerms": [
-				"boutique stocking stuffers",
-				"unique small gifts holiday",
-				"artisanal mini presents",
-				"luxury stocking fillers",
-				"holiday gift flat lay"
-			],
-			"magnificImage": {
-				"id": "magnific-resource-45",
-				"title": "Satisfied with purchase Shopping concept Woman hold shopping bag and gift box Fashion boutique Shopping discount special offer Shopping always good idea Girl buy gift for holiday Birthday girl",
-				"detailUrl": "https://www.magnific.com/premium-photo/satisfied-with-purchase-shopping-concept-woman-hold-shopping-bag-gift-box-fashion-boutique-shopping-discount-special-offer-shopping-always-good-idea-girl-buy-gift-holiday-birthday-girl_25904338.htm",
-				"licenseUrl": "https://www.magnific.com/profile/license/pdf/25904338?lang=en",
-				"provider": "romeo22",
-				"orientation": "vertical"
-			},
-			"wordpressMediaId": "288"
-		},
-		{
-			"id": 49,
-			"targetPublishDate": "",
-			"title": "Reflecting on a year of Grace, Craft, and Celebration.",
-			"notes": [
-				"Studio"
-			],
-			"status": "draft",
-			"wordpressPostId": 270,
-			"imageStatus": "not-found",
-			"imageBrief": "A warm, inviting art studio scene. Focus on natural light, various art supplies such as paints, brushes, clay, and yarn, and perhaps a few unfinished or finished art pieces. It should convey creativity, community, and a sense of calm. No people in the image.",
-			"imageSearchTerms": [
-				"art studio interior",
-				"creative workspace",
-				"craft workshop supplies",
-				"artist studio light",
-				"empty art studio"
-			],
-			"magnificImage": {
-				"id": "magnific-resource-22",
-				"title": "Creative friends group and art studio for canvas bonding and happy for paint class learning People smile and acrylic artwork for talent artistic project and workshop for hobby or passion",
-				"detailUrl": "https://www.magnific.com/premium-photo/creative-friends-group-art-studio-canvas-bonding-happy-paint-class-learning-people-smile-acrylic-artwork-talent-artistic-project-workshop-hobby-passion_316490439.htm",
-				"licenseUrl": "https://www.magnific.com/profile/license/pdf/316490439?lang=en",
-				"provider": "The Yuri Arcurs Collection",
-				"orientation": "horizontal"
-			},
-			"wordpressMediaId": "290"
-		},
-		{
-			"id": 50,
-			"targetPublishDate": "",
-			"title": "New Year, New Shoes: Scheduling your January fitting.",
-			"notes": [
-				"Dancewear"
-			],
-			"status": "draft",
-			"wordpressPostId": 271,
-			"imageStatus": "not-found",
-			"imageBrief": "A vibrant and clean image showing a pair of new, well-fitted ballet pointe shoes or jazz shoes resting on a polished studio floor, perhaps with a blurred background of a dancer stretching or a dance studio setting. The focus should be on the shoes, highlighting their quality and readiness for use.",
-			"imageSearchTerms": [
-				"dance shoes fitting",
-				"new ballet pointe shoes",
-				"dance studio footwear",
-				"jazz shoes studio",
-				"professional dance shoes"
-			],
-			"magnificImage": {
-				"id": "magnific-resource-25",
-				"title": "Ballerina puts on pointe shoes on leg in dance class classical ballet dancer woman in dance studio",
-				"detailUrl": "https://www.magnific.com/premium-photo/ballerina-puts-pointe-shoes-leg-dance-class-classical-ballet-dancer-woman-dance-studio_137905778.htm",
-				"licenseUrl": "https://www.magnific.com/profile/license/pdf/137905778?lang=en",
-				"provider": "zavalishina",
-				"orientation": "horizontal"
-			},
-			"wordpressMediaId": "292"
-		},
-		{
-			"id": 51,
-			"targetPublishDate": "",
-			"title": "Hostess gifts for New Year's Eve.",
-			"notes": [
-				"Boutique"
-			],
-			"status": "deferred",
-			"wordpressPostId": 272,
-			"imageStatus": "not-found",
-			"imageBrief": "A festive, elegant scene suitable for New Year's Eve, featuring a beautifully wrapped, boutique-style hostess gift (e.g., a candle, a small gourmet item, or a decorative piece) on a polished table surface. The background subtly hints at a celebration with blurred lights or a decorated setting, but the main focus is on the thoughtfully presented gift, conveying quality and care.",
-			"imageSearchTerms": [
-				"New Year's Eve hostess gift",
-				"boutique gift elegant",
-				"thoughtful festive present",
-				"luxury small business gift"
-			],
-			"magnificImage": {
-				"id": "magnific-resource-5",
-				"title": "Excited and surprised young women opening New Year gifts together",
-				"detailUrl": "https://www.magnific.com/premium-photo/excited-surprised-young-women-opening-new-year-gifts-together_22318671.htm",
-				"licenseUrl": "https://www.magnific.com/profile/license/pdf/22318671?lang=en",
-				"provider": "yakobchuk",
-				"orientation": "horizontal"
-			},
-			"wordpressMediaId": "294"
-		},
-		{
-			"id": 52,
-			"targetPublishDate": "",
-			"title": "Setting your 2027 Sewing Goals.",
-			"notes": [
-				"Sewing"
-			],
-			"status": "draft",
-			"wordpressPostId": 273,
-			"imageStatus": "not-found",
-			"imageBrief": "A bright, inviting image of a well-organized and inspiring sewing space. It should feature a sewing machine, colorful fabrics, threads, and tools neatly arranged on a clean work surface. The overall impression should be one of creativity, focus, and potential.",
-			"imageSearchTerms": [
-				"sewing goals",
-				"organized sewing room",
-				"crafting inspiration",
-				"sewing machine workspace",
-				"creative hobby"
-			],
-			"magnificImage": {
-				"id": "magnific-resource-46",
-				"title": "Hands woman and embroidery with sewing at house for creative decoration design of handmade ornament as tradition Person designer and fabric frame canvas for cross art pattern process as hobby",
-				"detailUrl": "https://www.magnific.com/premium-photo/hands-woman-embroidery-with-sewing-house-creative-decoration-design-handmade-ornament-as-tradition-person-designer-fabric-frame-canvas-cross-art-pattern-process-as-hobby_255335631.htm",
-				"licenseUrl": "https://www.magnific.com/profile/license/pdf/255335631?lang=en",
-				"provider": "The Yuri Arcurs Collection",
-				"orientation": "horizontal"
-			},
-			"wordpressMediaId": "296"
-		},
-		{
-			"id": 53,
-			"targetPublishDate": "10/13/2026",
-			"title": "Cozy Fall Crochet: Beginner projects to start this weekend",
-			"notes": [
-				"Crochet",
-				"Seasonal: Fall kickoff"
-			],
-			"status": "draft",
-			"wordpressPostId": 370,
-			"imageStatus": "selected",
-			"imageBrief": "A warm and inviting flat lay scene featuring a pair of hands holding a crochet hook and working on a small, cozy project like a mug cozy or a small piece of a scarf. The background should include elements that evoke autumn, such as a pumpkin spice latte in a mug, a few scattered autumn leaves, a soft throw blanket, and a skein of warm-colored yarn (e.g., rust, cream, or deep green). The lighting should be soft and natural, creating a comfortable and relaxing atmosphere, perfect for a cozy fall weekend craft.",
-			"imageSearchTerms": [
-				"cozy fall crochet",
-				"beginner crochet project",
-				"autumn crafting flat lay",
-				"hands crocheting yarn",
-				"fall craft hobby"
-			],
-			"magnificImage": {
-				"id": "magnific-resource-27",
-				"title": "Autumn herbarium flat lay with human hands sticking leaves writing name on craft paper cards",
-				"detailUrl": "https://www.magnific.com/premium-photo/autumn-herbarium-flat-lay-with-human-hands-sticking-leaves-writing-name-craft-paper-cards_32436141.htm",
-				"licenseUrl": "https://www.magnific.com/profile/license/pdf/32436141?lang=en",
-				"provider": "yrabota",
-				"orientation": "horizontal"
-			},
-			"wordpressMediaId": "369"
-		},
-		{
-			"id": 54,
-			"targetPublishDate": "10/20/2026",
-			"title": "Embroidery Basics: Essential stitches for custom hand-stitched autumn decor",
-			"notes": [
-				"Embroidery",
-				"Seasonal: Late October home decor"
-			],
-			"status": "draft",
-			"wordpressPostId": 372,
-			"imageStatus": "selected",
-			"imageBrief": "A top-down shot of hands holding an embroidery hoop with a partially stitched autumn-themed design (e.g., a pumpkin or fall leaf) on natural fabric. Skeins of colorful embroidery floss in fall colors (orange, red, gold, brown) are neatly arranged around the hoop, along with a needle and small scissors. The background is a rustic wooden surface, softly blurred.",
-			"imageSearchTerms": [
-				"hand embroidery autumn",
-				"fall decor stitching",
-				"embroidery supplies fall colors",
-				"beginner embroidery autumn project",
-				"diy autumn craft"
-			],
-			"magnificImage": {
-				"id": "magnific-resource-41",
-				"title": "Autumn craft from dried leaves diy fall crafts for adults fall nature collage female hands drawing",
-				"detailUrl": "https://www.magnific.com/premium-photo/autumn-craft-from-dried-leaves-diy-fall-crafts-adults-fall-nature-collage-female-hands-drawing_32238343.htm",
-				"licenseUrl": "https://www.magnific.com/profile/license/pdf/32238343?lang=en",
-				"provider": "irrmago",
-				"orientation": "horizontal"
-			},
-			"wordpressMediaId": "371"
-		},
-		{
-			"id": 55,
-			"targetPublishDate": "",
-			"title": "Choosing the Right Needlepoint Canvas Mesh and Fiber for Beginners",
-			"notes": [
-				"Needlepoint",
-				"Evergreen skill builder"
-			],
-			"status": "draft",
-			"wordpressPostId": 374,
-			"imageStatus": "selected",
-			"imageBrief": "A well-lit, close-up shot of a person's hands delicately working on a needlepoint project. The hands are holding a tapestry needle threaded with colorful yarn, stitching into a piece of canvas. The canvas shows a partially completed, vibrant design. The background is softly blurred to keep the focus on the crafting hands and materials.",
-			"imageSearchTerms": [
-				"needlepoint beginner hands",
-				"needlepoint canvas fiber",
-				"crafting hands close up",
-				"needlepoint project in progress",
-				"colorful yarn needlepoint"
-			],
-			"magnificImage": {
-				"id": "magnific-resource-30",
-				"title": "Hands Crafting Crochet Pattern with Colorful Yarn Close Up",
-				"detailUrl": "https://www.magnific.com/premium-photo/hands-crafting-crochet-pattern-with-colorful-yarn-close-up_392382643.htm",
-				"licenseUrl": "https://www.magnific.com/profile/license/pdf/392382643?lang=en",
-				"provider": "nick7634",
-				"orientation": "horizontal"
-			},
-			"wordpressMediaId": "373"
-		},
-		{
-			"id": 56,
-			"targetPublishDate": "11/03/2026",
-			"title": "Handmade Thanksgiving Table Linens: Sewing custom cloth napkins and mats",
-			"notes": [
-				"Sewing",
-				"Quilting",
-				"Target: 2 weeks before Thanksgiving"
-			],
-			"status": "draft",
-			"wordpressPostId": 376,
-			"imageStatus": "selected",
-			"imageBrief": "A beautifully styled Thanksgiving table setting featuring handmade cloth napkins and quilted placemats in warm autumn colors. The table should have a festive, inviting feel with a mix of traditional and modern elements. Focus on the texture and detail of the linens, perhaps with a soft focus on a pumpkin or a decorative centerpiece in the background. The lighting should be warm and inviting.",
-			"imageSearchTerms": [
-				"Thanksgiving table setting handmade",
-				"cloth napkins placemats autumn",
-				"quilted table linens holiday"
-			],
-			"magnificImage": {
-				"id": "magnific-resource-5",
-				"title": "Autumn, fall thanksgiving table decoration, handmade centrepiece",
-				"detailUrl": "https://www.magnific.com/premium-photo/autumn-fall-thanksgiving-table-decoration-handmade-centrepiece_11378956.htm",
-				"licenseUrl": "https://www.magnific.com/profile/license/pdf/11378956?lang=en",
-				"provider": "netrun78",
-				"orientation": "vertical"
-			},
-			"wordpressMediaId": "375"
-		},
-		{
-			"id": 57,
-			"targetPublishDate": "11/10/2026",
-			"title": "Cozy Winter Knitting: Quick Chunky Yarn Scarf and Beanie Projects",
-			"notes": [
-				"Knitting",
-				"Seasonal: Winter prep"
-			],
-			"status": "draft",
-			"wordpressPostId": 378,
-			"imageStatus": "selected",
-			"imageBrief": "A warm, inviting close-up of a person's hands gently holding a half-finished chunky knit scarf, with a ball of cozy, thick yarn and large knitting needles visible in the background on a rustic wooden surface. The setting suggests a comfortable home environment, perhaps by a window with soft natural light, conveying a sense of warmth, creativity, and relaxation during winter.",
-			"imageSearchTerms": [
-				"chunky knit scarf",
-				"knitting hands winter",
-				"cozy yarn project",
-				"bulky yarn needles",
-				"handmade winter accessories"
-			],
-			"magnificImage": {
-				"id": "magnific-resource-17",
-				"title": "Close up view of fmale hands doing knit work with red wool Handmade and hand craft clothes production in indoor hobby leisure activity Woman working with knitting needles Diy winter activity indoor",
-				"detailUrl": "https://www.magnific.com/premium-photo/close-up-view-fmale-hands-doing-knit-work-with-red-wool-handmade-hand-craft-clothes-production-indoor-hobby-leisure-activity-woman-working-with-knitting-needles-diy-winter-activity-indoor_30540464.htm",
-				"licenseUrl": "https://www.magnific.com/profile/license/pdf/30540464?lang=en",
-				"provider": "simonapilolla",
-				"orientation": "horizontal"
-			},
-			"wordpressMediaId": "377"
-		},
-		{
-			"id": 58,
-			"targetPublishDate": "",
-			"title": "Understanding Stretch Textiles: Sourcing specialty fabrics for dancewear",
-			"notes": [
-				"Specialty Fabrics",
-				"Dancewear",
-				"Technical fabric guide"
-			],
-			"status": "draft",
-			"wordpressPostId": 380,
-			"imageStatus": "selected",
-			"imageBrief": "A close-up shot of various colorful stretch fabrics, possibly folded or draped, showing their texture and elasticity. The fabrics could include different blends like nylon/spandex, polyester/spandex, and cotton/spandex, perhaps with some mesh or velvet textures visible. The focus should be on the quality and variety of the textiles, suggesting craftsmanship and attention to detail.",
-			"imageSearchTerms": [
-				"stretch fabric rolls",
-				"technical textiles dancewear",
-				"colorful spandex fabric",
-				"fabric swatches activewear",
-				"textile sourcing studio"
-			],
-			"magnificImage": {
-				"id": "magnific-resource-44",
-				"title": "Close up of neutral fabric swatches hanging in fashion studio Natural textile texture Sustainable clothing design ethical sourcing and conscious material selection Sustainable fashion materials",
-				"detailUrl": "https://www.magnific.com/premium-photo/close-up-neutral-fabric-swatches-hanging-fashion-studio-natural-textile-texture-sustainable-clothing-design-ethical-sourcing-conscious-material-selection-sustainable-fashion-materials_428940549.htm",
-				"licenseUrl": "https://www.magnific.com/profile/license/pdf/428940549?lang=en",
-				"provider": "fahroni",
-				"orientation": "horizontal"
-			},
-			"wordpressMediaId": "379"
-		},
-		{
-			"id": 59,
-			"targetPublishDate": "11/24/2026",
-			"title": "Handcrafted Holiday Ornaments: Quick embroidery and needlepoint gift ideas",
-			"notes": [
-				"Embroidery",
-				"Needlepoint",
-				"Target: 1 month before Christmas"
-			],
-			"status": "draft",
-			"wordpressPostId": 382,
-			"imageStatus": "selected",
-			"imageBrief": "A warm, inviting image of a crafting scene. Focus on hands working on a small embroidery or needlepoint ornament, surrounded by colorful threads, needles, and perhaps a cup of warm tea, evoking a cozy holiday crafting atmosphere. The background should be slightly blurred to keep the focus on the crafting.",
-			"imageSearchTerms": [
-				"holiday embroidery ornament",
-				"needlepoint Christmas craft",
-				"handmade gift crafting",
-				"cozy winter needlework",
-				"DIY Christmas decorations"
-			],
-			"magnificImage": {
-				"id": "magnific-resource-35",
-				"title": "Cozy composition with a cup of coffee threads and a knitted element",
-				"detailUrl": "https://www.magnific.com/free-photo/cozy-composition-with-cup-coffee-threads-knitted-element_88033372.htm",
-				"licenseUrl": "https://www.magnific.com/profile/license/pdf/88033372?lang=en",
-				"provider": "pvproductions",
-				"orientation": "horizontal"
-			},
-			"wordpressMediaId": "381"
-		},
-		{
-			"id": 60,
-			"targetPublishDate": "12/01/2026",
-			"title": "Warm Layering for Dancers: Knitted and crocheted leg warmers and wraps",
-			"notes": [
-				"Knitting",
-				"Crochet",
-				"Dancewear",
-				"Seasonal: Winter studio comfort"
-			],
-			"status": "draft",
-			"wordpressPostId": 384,
-			"imageStatus": "selected",
-			"imageBrief": "A warm, inviting image of a dancer's studio corner during winter. Focus on a pair of beautifully knitted or crocheted leg warmers draped over a ballet barre or neatly folded on a bench next to ballet shoes. The background should be softly lit, suggesting a cozy, comfortable atmosphere, perhaps with a window showing a hint of a frosty outdoor scene. The emphasis is on comfort, warmth, and the handmade aesthetic.",
-			"imageSearchTerms": [
-				"dancer knitted leg warmers",
-				"winter dance studio comfort",
-				"crocheted ballet accessories",
-				"warm dancewear handmade",
-				"cozy dance studio scene"
-			],
-			"magnificImage": {
-				"id": "magnific-resource-1",
-				"title": "Young woman ballerina stretching and training at barre in dance studio ballet and dancer concept",
-				"detailUrl": "https://www.magnific.com/premium-photo/young-woman-ballerina-stretching-training-barre-dance-studio-ballet-dancer-concept_51932214.htm",
-				"licenseUrl": "https://www.magnific.com/profile/license/pdf/51932214?lang=en",
-				"provider": "satura86",
-				"orientation": "vertical"
-			},
-			"wordpressMediaId": "383"
-		},
-		{
-			"id": 61,
-			"targetPublishDate": "12/08/2026",
-			"title": "Heirloom Christmas Stockings: Stitching needlepoint and quilted treasures",
-			"notes": [
-				"Needlepoint",
-				"Quilting",
-				"Target: Holiday gift prep"
-			],
-			"status": "draft",
-			"wordpressPostId": 386,
-			"imageStatus": "selected",
-			"imageBrief": "A warm, inviting scene showcasing two handcrafted Christmas stockings hanging by a fireplace. One stocking is clearly needlepointed with a classic festive design (e.g., Santa or a reindeer), and the other is a quilted patchwork design, both appearing lovingly made and ready for the holidays. The fireplace should have a gentle glow, and perhaps a few subtle holiday decorations are visible in the background, emphasizing tradition and comfort.",
-			"imageSearchTerms": [
-				"heirloom Christmas stockings",
-				"needlepoint stocking fireplace",
-				"quilted Christmas stocking handmade",
-				"festive handmade holiday decor",
-				"cozy Christmas hearth craft"
-			],
-			"magnificImage": {
-				"id": "magnific-resource-13",
-				"title": "Four velvet stockings hang on a marble fireplace with nutcrackers above The scene offers a cozy",
-				"detailUrl": "https://www.magnific.com/premium-photo/four-velvet-stockings-hang-marble-fireplace-with-nutcrackers-scene-offers-cozy_428128025.htm",
-				"licenseUrl": "https://www.magnific.com/profile/license/pdf/428128025?lang=en",
-				"provider": "user11849519",
-				"orientation": "vertical"
-			},
-			"wordpressMediaId": "385"
-		},
-		{
-			"id": 62,
-			"targetPublishDate": "",
-			"title": "Quilting 101: Master the block method for cozy lap blankets",
-			"notes": [
-				"Quilting",
-				"Evergreen beginner technique"
-			],
-			"status": "draft",
-			"wordpressPostId": 388,
-			"imageStatus": "selected",
-			"imageBrief": "A warm and inviting close-up shot of a partially completed quilted lap blanket, showing several fabric blocks sewn together, with a rotary cutter, an acrylic ruler, and a stack of colorful fabric squares visible in the background, suggesting a work in progress. The lighting should be soft and natural, emphasizing the texture of the fabric and the cozy feel of the quilt.",
-			"imageSearchTerms": [
-				"quilting in progress",
-				"quilting supplies",
-				"fabric blocks",
-				"handmade quilt",
-				"sewing hobby"
-			],
-			"magnificImage": {
-				"id": "magnific-resource-32",
-				"title": "Colorful handmade patchwork quilt with floral and geometric patterns in a star design created in a bright vibrant style",
-				"detailUrl": "https://www.magnific.com/premium-photo/colorful-handmade-patchwork-quilt-with-floral-geometric-patterns-star-design-created-bright-vibrant-style_427503191.htm",
-				"licenseUrl": "https://www.magnific.com/profile/license/pdf/427503191?lang=en",
-				"provider": "catocala7",
-				"orientation": "vertical"
-			},
-			"wordpressMediaId": "387"
-		},
-		{
-			"id": 63,
-			"targetPublishDate": "",
-			"title": "Caring for Specialty Fabrics: How to wash and store silk, velvet, and lace",
-			"notes": [
-				"Specialty Fabrics",
-				"Studio care tips"
-			],
-			"status": "draft",
-			"wordpressPostId": 390,
-			"imageStatus": "selected",
-			"imageBrief": "A close-up, well-lit shot of various delicate fabrics (silk, velvet, lace) draped artfully together, perhaps on a clean, light-colored surface or mannequin. The fabrics should show their distinct textures clearly. The overall mood should be elegant and gentle, suggesting care and luxury.",
-			"imageSearchTerms": [
-				"delicate fabrics",
-				"silk velvet lace textiles",
-				"fabric care",
-				"luxury textiles",
-				"sewing materials"
-			],
-			"magnificImage": {
-				"id": "magnific-resource-31",
-				"title": "Elegant Black and Gold Fabric with Intricate Lace Design Perfect for Fashion Textiles Backgrounds or Creative Projects Displaying Luxury and Style",
-				"detailUrl": "https://www.magnific.com/premium-photo/elegant-black-gold-fabric-with-intricate-lace-design-perfect-fashion-textiles-backgrounds-creative-projects-displaying-luxury-style_416995939.htm",
-				"licenseUrl": "https://www.magnific.com/profile/license/pdf/416995939?lang=en",
-				"provider": "EverydayStudioArt",
-				"orientation": "horizontal"
-			},
-			"wordpressMediaId": "389"
-		},
-		{
-			"id": 64,
-			"targetPublishDate": "12/29/2026",
-			"title": "Organizing Your Sewing and Craft Studio for a Creative New Year",
-			"notes": [
-				"Studio",
-				"Seasonal: Year-end workspace reset"
-			],
-			"status": "draft",
-			"wordpressPostId": 392,
-			"imageStatus": "selected",
-			"imageBrief": "A brightly lit, organized sewing and craft studio. The image should feature various craft supplies neatly arranged in clear containers, on shelves, and pegboards. A sewing machine should be visible on a clean workspace, surrounded by well-organized tools and fabric rolls. The overall impression should be one of calm, order, and creative potential.",
-			"imageSearchTerms": [
-				"organized craft studio",
-				"sewing room organization",
-				"tidy creative space",
-				"craft supplies storage",
-				"sewing machine workspace"
-			],
-			"magnificImage": {
-				"id": "magnific-resource-33",
-				"title": "Yarn storage organization textile hobby supplies contemporary cupboard shelves with decor pictures and lamp Craft sewing knitting art work accessories cabinet wool needlecraft accuracy arrangement",
-				"detailUrl": "https://www.magnific.com/premium-photo/yarn-storage-organization-textile-hobby-supplies-contemporary-cupboard-shelves-with-decor-pictures-lamp-craft-sewing-knitting-art-work-accessories-cabinet-wool-needlecraft-accuracy-arrangement_272875557.htm",
-				"licenseUrl": "https://www.magnific.com/profile/license/pdf/272875557?lang=en",
-				"provider": "kostikova",
-				"orientation": "vertical"
-			},
-			"wordpressMediaId": "391"
-		},
-		{
-			"id": 65,
-			"targetPublishDate": "",
-			"title": "Tap Shoes and Character Shoes: Fitting and maintaining performance footwear",
-			"notes": [
-				"Dancewear",
-				"Footwear maintenance"
-			],
-			"status": ""
-		},
-		{
-			"id": 66,
-			"targetPublishDate": "",
-			"title": "Introduction to Counted Cross Stitch and Needlepoint Techniques",
-			"notes": [
-				"Needlepoint",
-				"Evergreen craft spotlight"
-			],
-			"status": ""
-		},
-		{
-			"id": 67,
-			"targetPublishDate": "",
-			"title": "Mastering the Crochet Granny Square: Unlimited project potential",
-			"notes": [
-				"Crochet",
-				"Skill-building series"
-			],
-			"status": ""
-		},
-		{
-			"id": 68,
-			"targetPublishDate": "01/26/2027",
-			"title": "Hand-Stitched Valentine Gifts: Embroidered motifs and felt hearts",
-			"notes": [
-				"Embroidery",
-				"Target: 2 weeks before Valentine's Day"
-			],
-			"status": ""
-		},
-		{
-			"id": 69,
-			"targetPublishDate": "",
-			"title": "Choosing the Right Thread and Needle Pairings for Specialty Fabrics",
-			"notes": [
-				"Specialty Fabrics",
-				"Sewing",
-				"Technical reference"
-			],
-			"status": ""
-		},
-		{
-			"id": 70,
-			"targetPublishDate": "",
-			"title": "The Art of Garment Fitting: Adjusting patterns for a custom silhouette",
-			"notes": [
-				"Sewing",
-				"Studio"
-			],
-			"status": ""
-		},
-		{
-			"id": 71,
-			"targetPublishDate": "",
-			"title": "Knitting vs Crochet: Finding the perfect fiber art craft for you",
-			"notes": [
-				"Knitting",
-				"Crochet",
-				"Evergreen comparison guide"
-			],
-			"status": ""
-		},
-		{
-			"id": 72,
-			"targetPublishDate": "02/23/2027",
-			"title": "Preparing Dance Costumes for Spring Recital and Competition Season",
-			"notes": [
-				"Dancewear",
-				"Studio",
-				"Seasonal: Early spring preparation"
-			],
-			"status": ""
-		},
-		{
-			"id": 73,
-			"targetPublishDate": "",
-			"title": "Understanding Batting and Backing: Essential quilting layering tips",
-			"notes": [
-				"Quilting",
-				"Fabric knowledge"
-			],
-			"status": ""
-		},
-		{
-			"id": 74,
-			"targetPublishDate": "",
-			"title": "Ribbon and Trim embellishments for Custom Dance Leotards",
-			"notes": [
-				"Dancewear",
-				"Specialty Fabrics",
-				"Customization"
-			],
-			"status": ""
-		},
-		{
-			"id": 75,
-			"targetPublishDate": "03/16/2027",
-			"title": "Bright Floral Embroidery: Stitching spring blooms on cotton linens",
-			"notes": [
-				"Embroidery",
-				"Seasonal: Spring kickoff"
-			],
-			"status": ""
-		},
-		{
-			"id": 76,
-			"targetPublishDate": "",
-			"title": "Lightweight Knits and Openwork Crochet for Spring Wardrobes",
-			"notes": [
-				"Knitting",
-				"Crochet",
-				"Seasonal attire"
-			],
-			"status": ""
-		},
-		{
-			"id": 77,
-			"targetPublishDate": "",
-			"title": "Needlepoint Finishing Techniques: How to turn canvas work into pillows",
-			"notes": [
-				"Needlepoint",
-				"Studio techniques"
-			],
-			"status": ""
-		},
-		{
-			"id": 78,
-			"targetPublishDate": "04/06/2027",
-			"title": "Sewing Custom Easter Baskets and Fabric Spring Decor",
-			"notes": [
-				"Sewing",
-				"Target: 2 weeks before Easter"
-			],
-			"status": ""
-		},
-		{
-			"id": 79,
-			"targetPublishDate": "",
-			"title": "Working with Tulle and Netting: Tutu maintenance and creation tips",
-			"notes": [
-				"Dancewear",
-				"Specialty Fabrics",
-				"Garment care"
-			],
-			"status": ""
-		},
-		{
-			"id": 80,
-			"targetPublishDate": "04/20/2027",
-			"title": "Memory Quilts: Preserving special moments and milestone t-shirts",
-			"notes": [
-				"Quilting",
-				"Studio sentiment projects"
-			],
-			"status": ""
-		},
-		{
-			"id": 81,
-			"targetPublishDate": "04/27/2027",
-			"title": "Handmade Mother's Day Gifts: Embroidered pouches and knitted accessories",
-			"notes": [
-				"Embroidery",
-				"Knitting",
-				"Target: 2 weeks before Mother's Day"
-			],
-			"status": ""
-		},
-		{
-			"id": 82,
-			"targetPublishDate": "",
-			"title": "Breathable Fabrics for Warm Weather Dance Wear and Practice Gear",
-			"notes": [
-				"Dancewear",
-				"Specialty Fabrics"
-			],
-			"status": ""
-		},
-		{
-			"id": 83,
-			"targetPublishDate": "",
-			"title": "Summer Cotton Crochet: Lightweight market totes and sun hats",
-			"notes": [
-				"Crochet",
-				"Seasonal: Warm weather gear"
-			],
-			"status": ""
-		},
-		{
-			"id": 84,
-			"targetPublishDate": "05/18/2027",
-			"title": "Recital Survival Kit: Dancewear spares and emergency quick fixes",
-			"notes": [
-				"Dancewear",
-				"Studio",
-				"Seasonal: Late May recital push"
-			],
-			"status": ""
-		},
-		{
-			"id": 85,
-			"targetPublishDate": "",
-			"title": "Precision Rotary Cutting and Pressing Techniques for Quilters",
-			"notes": [
-				"Quilting",
-				"Studio skills"
-			],
-			"status": ""
-		},
-		{
-			"id": 86,
-			"targetPublishDate": "",
-			"title": "Handling Metallic Fibers and Beads in Fine Embroidery Work",
-			"notes": [
-				"Embroidery",
-				"Specialty Fabrics"
-			],
-			"status": ""
-		},
-		{
-			"id": 87,
-			"targetPublishDate": "06/08/2027",
-			"title": "Summer Crafting on the Go: Portable needlepoint and embroidery projects",
-			"notes": [
-				"Needlepoint",
-				"Embroidery",
-				"Seasonal: Summer travel craft"
-			],
-			"status": ""
-		},
-		{
-			"id": 88,
-			"targetPublishDate": "",
-			"title": "Selecting High-Grade Mesh and Lycra for Competitive Dance Outfits",
-			"notes": [
-				"Specialty Fabrics",
-				"Dancewear"
-			],
-			"status": ""
-		},
-		{
-			"id": 89,
-			"targetPublishDate": "",
-			"title": "Beginner Sewing Projects for Kids: Fun summer camp skills",
-			"notes": [
-				"Sewing",
-				"Studio kids education"
-			],
-			"status": ""
-		},
-		{
-			"id": 90,
-			"targetPublishDate": "07/06/2027",
-			"title": "Cozy Up for Christmas in July: Starting long-term quilting projects early",
-			"notes": [
-				"Quilting",
-				"Seasonal: Summer holiday prep"
-			],
-			"status": ""
-		},
-		{
-			"id": 91,
-			"targetPublishDate": "",
-			"title": "Proper Footwear Fitting for Hip Hop, Jazz, and Contemporary Dance",
-			"notes": [
-				"Dancewear",
-				"Footwear guide"
-			],
-			"status": ""
-		},
-		{
-			"id": 92,
-			"targetPublishDate": "",
-			"title": "Fixing Dropped Stitches and Common Mistakes in Knitting",
-			"notes": [
-				"Knitting",
-				"Troubleshooting guide"
-			],
-			"status": ""
-		},
-		{
-			"id": 93,
-			"targetPublishDate": "",
-			"title": "Sourcing and Sewing Natural Linen and Silk Fabrics",
-			"notes": [
-				"Specialty Fabrics",
-				"Sewing"
-			],
-			"status": ""
-		},
-		{
-			"id": 94,
-			"targetPublishDate": "08/03/2027",
-			"title": "Back-to-Studio Dance Checklist: Leotards, tights, shoes, and bags",
-			"notes": [
-				"Dancewear",
-				"Target: 2-3 weeks before school/dance season starts"
-			],
-			"status": ""
-		},
-		{
-			"id": 95,
-			"targetPublishDate": "08/10/2027",
-			"title": "Customizing School Backpacks and Pencil Pouches with Hand Embroidery",
-			"notes": [
-				"Embroidery",
-				"Sewing",
-				"Seasonal: Back to school"
-			],
-			"status": ""
-		},
-		{
-			"id": 96,
-			"targetPublishDate": "",
-			"title": "Stitching Geometric Patterns: Modern needlepoint design trends",
-			"notes": [
-				"Needlepoint",
-				"Design inspiration"
-			],
-			"status": ""
-		},
-		{
-			"id": 97,
-			"targetPublishDate": "",
-			"title": "The Secrets to Perfectly Finished Seams: French seams and serging",
-			"notes": [
-				"Sewing",
-				"Studio techniques"
-			],
-			"status": ""
-		},
-		{
-			"id": 98,
-			"targetPublishDate": "09/07/2027",
-			"title": "Preparing Custom Dance Warm-Ups for Cool Autumn Mornings",
-			"notes": [
-				"Dancewear",
-				"Knitting",
-				"Seasonal: Fall transition"
-			],
-			"status": ""
-		},
-		{
-			"id": 99,
-			"targetPublishDate": "",
-			"title": "Mastering Blocking Techniques for Knitted and Crocheted Garments",
-			"notes": [
-				"Knitting",
-				"Crochet",
-				"Garment care"
-			],
-			"status": ""
-		},
-		{
-			"id": 100,
-			"targetPublishDate": "09/21/2027",
-			"title": "Fall Quilt Along: Choosing warm autumn color palettes and patterns",
-			"notes": [
-				"Quilting",
-				"Seasonal: Early fall decor"
-			],
-			"status": ""
-		},
-		{
-			"id": 101,
-			"targetPublishDate": "",
-			"title": "Working with Velvet and Satin: Cutting and pressing delicate specialty textiles",
-			"notes": [
-				"Specialty Fabrics",
-				"Sewing"
-			],
-			"status": ""
-		},
-		{
-			"id": 102,
-			"targetPublishDate": "10/05/2027",
-			"title": "DIY Fabric Trick-or-Treat Bags and Custom Halloween Accessories",
-			"notes": [
-				"Sewing",
-				"Embroidery",
-				"Target: 3 weeks before Halloween"
-			],
-			"status": ""
-		},
-		{
-			"id": 103,
-			"targetPublishDate": "",
-			"title": "Nurturing Mindful Wellness Through Hand Embroidery and Needlework",
-			"notes": [
-				"Embroidery",
-				"Needlepoint",
-				"Wellness and crafting"
-			],
-			"status": ""
-		},
-		{
-			"id": 104,
-			"targetPublishDate": "",
-			"title": "Caring for Dance Shoes: Cleaning canvas, leather, and satin footwear",
-			"notes": [
-				"Dancewear",
-				"Footwear maintenance"
-			],
-			"status": ""
-		},
-		{
-			"id": 105,
-			"targetPublishDate": "11/02/2027",
-			"title": "Handmade Quilted Table Runners for Autumn and Thanksgiving Hosting",
-			"notes": [
-				"Quilting",
-				"Sewing",
-				"Target: 3 weeks before Thanksgiving"
-			],
-			"status": ""
-		},
-		{
-			"id": 106,
-			"targetPublishDate": "11/16/2027",
-			"title": "Knitting Thick Wool Blankets: Cozy additions for winter homes",
-			"notes": [
-				"Knitting",
-				"Seasonal: Cold weather home"
-			],
-			"status": ""
-		},
-		{
-			"id": 107,
-			"targetPublishDate": "",
-			"title": "Selecting High-Stretch Threads for Performance Wear",
-			"notes": [
-				"Specialty Fabrics",
-				"Sewing",
-				"Dancewear"
-			],
-			"status": ""
-		},
-		{
-			"id": 108,
-			"targetPublishDate": "12/07/2027",
-			"title": "Stitching Custom Christmas Tree Skirts with Applique and Quilting",
-			"notes": [
-				"Quilting",
-				"Sewing",
-				"Target: Holiday home decor"
-			],
-			"status": ""
-		},
-		{
-			"id": 109,
-			"targetPublishDate": "",
-			"title": "Needlepoint Belt and Key Fob Canvas Finishing",
-			"notes": [
-				"Needlepoint",
-				"Crafting techniques"
-			],
-			"status": ""
-		},
-		{
-			"id": 110,
-			"targetPublishDate": "12/28/2027",
-			"title": "New Year Workspace Organization: Sorting yarn, thread, and fabric stashes",
-			"notes": [
-				"Studio",
-				"Seasonal: New Year reset"
-			],
-			"status": ""
-		},
-		{
-			"id": 111,
-			"targetPublishDate": "",
-			"title": "Choosing Proper Support Undergarments for Dance Costumes",
-			"notes": [
-				"Dancewear",
-				"Fitting and support"
-			],
-			"status": ""
-		},
-		{
-			"id": 112,
-			"targetPublishDate": "",
-			"title": "Crochet Lace Trim: Adding delicate borders to sewn garments",
-			"notes": [
-				"Crochet",
-				"Sewing"
-			],
-			"status": ""
-		},
-		{
-			"id": 113,
-			"targetPublishDate": "",
-			"title": "Understanding Fabric Grainlines and Bias Cuts for Fluid Drape",
-			"notes": [
-				"Specialty Fabrics",
-				"Sewing"
-			],
-			"status": ""
-		},
-		{
-			"id": 114,
-			"targetPublishDate": "02/01/2028",
-			"title": "Sweetheart Stitches: Embroidered linen napkins for Valentine hosting",
-			"notes": [
-				"Embroidery",
-				"Target: 2 weeks before Valentine's Day"
-			],
-			"status": ""
-		},
-		{
-			"id": 115,
-			"targetPublishDate": "",
-			"title": "How to Properly Store and Organize Dancewear Between Performance Seasons",
-			"notes": [
-				"Dancewear",
-				"Studio storage tips"
-			],
-			"status": ""
-		},
-		{
-			"id": 116,
-			"targetPublishDate": "",
-			"title": "Cable Knitting Secrets: Creating textured sweaters and throws",
-			"notes": [
-				"Knitting",
-				"Intermediate skill building"
-			],
-			"status": ""
-		},
-		{
-			"id": 117,
-			"targetPublishDate": "",
-			"title": "Quilting with Repurposed Denim and Durable Fabrics",
-			"notes": [
-				"Quilting",
-				"Upcycling"
-			],
-			"status": ""
-		},
-		{
-			"id": 118,
-			"targetPublishDate": "03/14/2028",
-			"title": "Spring Recital Countdown: Last-minute costume alterations and fitting checks",
-			"notes": [
-				"Dancewear",
-				"Studio",
-				"Seasonal: Spring recital prep"
-			],
-			"status": ""
-		},
-		{
-			"id": 119,
-			"targetPublishDate": "",
-			"title": "Stitching Natural Botanicals: Thread painting embroidery techniques",
-			"notes": [
-				"Embroidery",
-				"Artistic techniques"
-			],
-			"status": ""
-		},
-		{
-			"id": 120,
-			"targetPublishDate": "",
-			"title": "Working with Sheer Organza and Chiffon for Stage Skirts",
-			"notes": [
-				"Specialty Fabrics",
-				"Dancewear"
-			],
-			"status": ""
-		},
-		{
-			"id": 121,
-			"targetPublishDate": "04/04/2028",
-			"title": "Spring Pastel Crochet: Light shawls and springtime throws",
-			"notes": [
-				"Crochet",
-				"Seasonal: Spring home"
-			],
-			"status": ""
-		},
-		{
-			"id": 122,
-			"targetPublishDate": "",
-			"title": "Needlepoint Stitch Directory: Exploring decorative canvas stitches",
-			"notes": [
-				"Needlepoint",
-				"Reference guide"
-			],
-			"status": ""
-		},
-		{
-			"id": 123,
-			"targetPublishDate": "04/25/2028",
-			"title": "Handcrafted Gifts for Grads and Teachers: Custom stitched keepsakes",
-			"notes": [
-				"Embroidery",
-				"Sewing",
-				"Target: 2-3 weeks before graduation season"
-			],
-			"status": ""
-		},
-		{
-			"id": 124,
-			"targetPublishDate": "",
-			"title": "Essential Sewing Machine Foot Attachments for Specialty Hemming",
-			"notes": [
-				"Sewing",
-				"Studio tools"
-			],
-			"status": ""
-		},
-		{
-			"id": 125,
-			"targetPublishDate": "",
-			"title": "Choosing Tights for Every Dance Style: Matte, convertible, and stirrup options",
-			"notes": [
-				"Dancewear",
-				"Product fitting guide"
-			],
-			"status": ""
-		},
-		{
-			"id": 126,
-			"targetPublishDate": "05/30/2028",
-			"title": "Summer Sewing Camp Essentials: Creative skills for young makers",
-			"notes": [
-				"Sewing",
-				"Studio",
-				"Seasonal: Early summer camp push"
-			],
-			"status": ""
-		},
-		{
-			"id": 127,
-			"targetPublishDate": "",
-			"title": "Knitting with Plant Fibers: Cotton, linen, and bamboo yarns for summer",
-			"notes": [
-				"Knitting",
-				"Fiber guide"
-			],
-			"status": ""
-		},
-		{
-			"id": 128,
-			"targetPublishDate": "",
-			"title": "Designing Custom Quilt Borders and Binding Finishings",
-			"notes": [
-				"Quilting",
-				"Finishing techniques"
-			],
-			"status": ""
-		},
-		{
-			"id": 129,
-			"targetPublishDate": "",
-			"title": "Caring for Performance Rhinestones and Beaded Garments",
-			"notes": [
-				"Specialty Fabrics",
-				"Dancewear",
-				"Maintenance"
-			],
-			"status": ""
-		},
-		{
-			"id": 130,
-			"targetPublishDate": "07/11/2028",
-			"title": "Beat the Summer Heat: Relaxing indoor needlepoint and embroidery projects",
-			"notes": [
-				"Needlepoint",
-				"Embroidery",
-				"Seasonal: Mid-summer relaxation"
-			],
-			"status": ""
-		},
-		{
-			"id": 131,
-			"targetPublishDate": "",
-			"title": "How to Measure Dancers for Tailored Performance Costumes",
-			"notes": [
-				"Dancewear",
-				"Studio",
-				"Measurement guide"
-			],
-			"status": ""
-		},
-		{
-			"id": 132,
-			"targetPublishDate": "",
-			"title": "Crochet Amigurumi Basics: Crafting soft plush toys and gifts",
-			"notes": [
-				"Crochet",
-				"Skill building"
-			],
-			"status": ""
-		},
-		{
-			"id": 133,
-			"targetPublishDate": "08/15/2028",
-			"title": "Back to School Alterations: Tailoring pants, skirts, and uniforms",
-			"notes": [
-				"Sewing",
-				"Studio",
-				"Target: 2 weeks before school starts"
-			],
-			"status": ""
-		},
-		{
-			"id": 134,
-			"targetPublishDate": "",
-			"title": "Selecting the Right Scissors and Shears for Delicate Textiles",
-			"notes": [
-				"Specialty Fabrics",
-				"Studio tool guide"
-			],
-			"status": ""
-		},
-		{
-			"id": 135,
-			"targetPublishDate": "",
-			"title": "Precision Piecing: Achieving sharp points in quilt blocks",
-			"notes": [
-				"Quilting",
-				"Skill building"
-			],
-			"status": ""
-		},
-		{
-			"id": 136,
-			"targetPublishDate": "09/12/2028",
-			"title": "Nutcracker Role Auditions: Dressing for confidence and movement",
-			"notes": [
-				"Dancewear",
-				"Seasonal: Early autumn auditions"
-			],
-			"status": ""
-		},
-		{
-			"id": 137,
-			"targetPublishDate": "",
-			"title": "Embroidered Monograms: Adding personal touches to handmade linens",
-			"notes": [
-				"Embroidery",
-				"Customization"
-			],
-			"status": ""
-		},
-		{
-			"id": 138,
-			"targetPublishDate": "",
-			"title": "Knitting Cozy Socks: Cuff-down vs toe-up techniques",
-			"notes": [
-				"Knitting",
-				"Skill building"
-			],
-			"status": ""
-		},
-		{
-			"id": 139,
-			"targetPublishDate": "10/10/2028",
-			"title": "Fall Sewing Workshop Showcase: Student garments and creative projects",
-			"notes": [
-				"Studio",
-				"Sewing",
-				"Seasonal community showcase"
-			],
-			"status": ""
-		},
-		{
-			"id": 140,
-			"targetPublishDate": "",
-			"title": "Handling Stretchy Spandex Seams Without Puckering",
-			"notes": [
-				"Specialty Fabrics",
-				"Dancewear",
-				"Sewing technical"
-			],
-			"status": ""
-		},
-		{
-			"id": 141,
-			"targetPublishDate": "",
-			"title": "Needlepoint Thread Choices: Wool, silk, and cotton floss comparisons",
-			"notes": [
-				"Needlepoint",
-				"Material guide"
-			],
-			"status": ""
-		},
-		{
-			"id": 142,
-			"targetPublishDate": "11/07/2028",
-			"title": "Handmade Holiday Tablecloths and Quilted Runners for Gathering",
-			"notes": [
-				"Quilting",
-				"Sewing",
-				"Target: 2 weeks before Thanksgiving"
-			],
-			"status": ""
-		},
-		{
-			"id": 143,
-			"targetPublishDate": "",
-			"title": "Crocheting Soft Winter Cowls and Infinity Scarves",
-			"notes": [
-				"Crochet",
-				"Winter accessories"
-			],
-			"status": ""
-		},
-		{
-			"id": 144,
-			"targetPublishDate": "",
-			"title": "Building a Long-Lasting Dancewear Capsule Wardrobe for Studio Rehearsals",
-			"notes": [
-				"Dancewear",
-				"Wardrobe tips"
-			],
-			"status": ""
-		},
-		{
-			"id": 145,
-			"targetPublishDate": "12/05/2028",
-			"title": "Handmade Holiday Gifts: Fast embroidery and needlepoint ideas",
-			"notes": [
-				"Embroidery",
-				"Needlepoint",
-				"Target: 3 weeks before Christmas"
-			],
-			"status": ""
-		},
-		{
-			"id": 146,
-			"targetPublishDate": "",
-			"title": "Caring for Antique Quilts and Hand-Stitched Heirloom Textiles",
-			"notes": [
-				"Quilting",
-				"Textile care"
-			],
-			"status": ""
-		},
-		{
-			"id": 147,
-			"targetPublishDate": "12/26/2028",
-			"title": "Reflecting on a Creative Year in the Studio and Setting Craft Goals",
-			"notes": [
-				"Studio",
-				"Seasonal: Year-end reflection"
-			],
-			"status": ""
-		},
-		{
-			"id": 148,
-			"targetPublishDate": "",
-			"title": "Working with Faux Fur and Fleece in Winter Garments",
-			"notes": [
-				"Specialty Fabrics",
-				"Sewing"
-			],
-			"status": ""
-		},
-		{
-			"id": 149,
-			"targetPublishDate": "",
-			"title": "Anatomy of a Dance Bag: Organizing gear for rehearsal efficiency",
-			"notes": [
-				"Dancewear",
-				"Studio tips"
-			],
-			"status": ""
-		},
-		{
-			"id": 150,
-			"targetPublishDate": "",
-			"title": "Mastering French Knots and Satin Stitch in Advanced Hand Embroidery",
-			"notes": [
-				"Embroidery",
-				"Skill building"
-			],
-			"status": ""
-		},
-		{
-			"id": 151,
-			"targetPublishDate": "",
-			"title": "Knitting Cozy Slippers and House Socks for Cold Evenings",
-			"notes": [
-				"Knitting",
-				"Winter projects"
-			],
-			"status": ""
-		},
-		{
-			"id": 152,
-			"targetPublishDate": "",
-			"title": "Selecting the Right Stabilizer for Machine and Hand Embroidery",
-			"notes": [
-				"Embroidery",
-				"Specialty Fabrics"
-			],
-			"status": ""
-		}
-	]
+  "blogCalendarConfig": {
+    "cadence": "weekly",
+    "defaultStatus": "",
+    "criteria": {
+      "objectiveCriteria": {
+        "require_minimum_words": 800,
+        "require_maximum_words": 1000,
+        "require_minimum_blog_links": 3,
+        "require_minimum_site_links": 2,
+        "require_minimum_external_links": 2,
+        "required_call_to_action_link": "https://www.thethreemusesofbluffton.com/contact-us",
+        "required_call_to_action_heading": "Connect with our Creative Lowcountry Community!"
+      }
+    }
+  },
+  "blogCalendar": [
+    {
+      "id": 1,
+      "targetPublishDate": "",
+      "title": "The Legend of the Three Muses: The story behind our Bluffton shop.",
+      "notes": [],
+      "status": "draft",
+      "postId": 316,
+      "imageStatus": "selected",
+      "imageBrief": "A warm and inviting photograph of the exterior of a charming local shop, with a sign clearly visible that says \"The Three Muses of Bluffton.\" The shop should have a welcoming facade, perhaps with some greenery or artistic elements, reflecting a creative and community-focused atmosphere. The lighting should be soft, suggesting a pleasant Lowcountry day.",
+      "imageSearchTerms": [
+        "Bluffton local shop exterior",
+        "charming artisan store front",
+        "creative community hub",
+        "Lowcountry art shop",
+        "boutique with welcoming facade"
+      ],
+      "magnificImage": {
+        "id": "magnific-resource-5",
+        "title": "a store front with a green awning that says open",
+        "detailUrl": "https://www.magnific.com/premium-photo/store-front-with-green-awning-that-says-open_395699278.htm",
+        "licenseUrl": "https://www.magnific.com/profile/license/pdf/395699278?lang=en",
+        "provider": "XIGE",
+        "orientation": "horizontal"
+      },
+      "wordpressMediaId": "315"
+    },
+    {
+      "id": 2,
+      "targetPublishDate": "",
+      "title": "Choosing your first pair of ballet shoes (Flat vs. Split sole).",
+      "notes": [
+        "Dancewear"
+      ],
+      "status": "draft",
+      "postId": 318,
+      "imageStatus": "not-found",
+      "imageBrief": "A close-up, eye-level shot of two pairs of ballet shoes, one with a flat sole and one with a split sole, laid side-by-side on a clean, light-colored wooden dance studio floor. The lighting should be soft and natural, highlighting the texture of the canvas or leather and the distinct sole designs. The background should be slightly blurred to keep focus on the shoes, suggesting a spacious studio environment.",
+      "imageSearchTerms": [
+        "ballet shoes flat sole split sole",
+        "beginner ballet shoes",
+        "dance studio footwear",
+        "ballet shoe comparison",
+        "ballet slippers"
+      ],
+      "magnificImage": {
+        "id": "magnific-resource-21",
+        "title": "Ballet dancer's feet on studio floor. Teenage dancer puts on ballet pointe shoes copyspace.",
+        "detailUrl": "https://www.magnific.com/premium-photo/ballet-dancer-s-feet-studio-floor-teenage-dancer-puts-ballet-pointe-shoes-copyspace_7139934.htm",
+        "licenseUrl": "https://www.magnific.com/profile/license/pdf/7139934?lang=en",
+        "provider": "dingomar",
+        "orientation": "horizontal"
+      },
+      "wordpressMediaId": "317"
+    },
+    {
+      "id": 3,
+      "targetPublishDate": "",
+      "title": "Why Learning to Sew is the ultimate 2026 New Year's Resolution.",
+      "notes": [
+        "Sewing"
+      ],
+      "status": "draft",
+      "postId": 320,
+      "imageStatus": "selected",
+      "imageBrief": "A bright, inviting image of a person happily sewing on a modern sewing machine. The scene should convey a sense of calm and creativity, perhaps with colorful fabrics, threads, and a completed or in-progress project visible. The person could be smiling or focused, demonstrating enjoyment in the craft. The background should be a tidy, well-lit crafting space, suggesting a productive hobby.",
+      "imageSearchTerms": [
+        "sewing machine happy person",
+        "creative sewing hobby",
+        "woman sewing home studio",
+        "sustainable fashion DIY",
+        "mindful crafting sewing"
+      ],
+      "magnificImage": {
+        "id": "magnific-resource-26",
+        "title": "Portrait happy woman tailor dressmaker posing at workplace with electric sewing machine textile repair Smiling female fashion designer enjoy art work fabric clothes creation process at home studio",
+        "detailUrl": "https://www.magnific.com/premium-photo/portrait-happy-woman-tailor-dressmaker-posing-workplace-with-electric-sewing-machine-textile-repair-smiling-female-fashion-designer-enjoy-art-work-fabric-clothes-creation-process-home-studio_272582059.htm",
+        "licenseUrl": "https://www.magnific.com/profile/license/pdf/272582059?lang=en",
+        "provider": "kostikova",
+        "orientation": "vertical"
+      },
+      "wordpressMediaId": "319"
+    },
+    {
+      "id": 4,
+      "targetPublishDate": "",
+      "title": "Refreshing your space: Handcrafted boutique decor for the New Year.",
+      "notes": [
+        "Boutique"
+      ],
+      "status": "deferred",
+      "postId": 322,
+      "imageStatus": "selected",
+      "imageBrief": "A warm, inviting living room scene with a mix of handcrafted and unique boutique decor elements. Focus on natural textures, soft lighting, and a few distinct artisanal pieces like a ceramic vase with dried flowers, a hand-woven throw blanket over a sofa, and perhaps a small wooden sculpture or a piece of framed abstract art. The overall feeling should be cozy, personalized, and refreshed.",
+      "imageSearchTerms": [
+        "Handcrafted home decor living room",
+        "Boutique interior design cozy",
+        "Artisan home accents New Year refresh"
+      ],
+      "magnificImage": {
+        "id": "magnific-resource-3",
+        "title": "Professional Cozy Living Room Decor with Rustic and Modern Elements Featuring Orange Sofa Knit Throws Macrame Wall Hanging and Natural Wood Accents",
+        "detailUrl": "https://www.magnific.com/premium-photo/professional-cozy-living-room-decor-with-rustic-modern-elements-featuring-orange-sofa-knit-throws-macrame-wall-hanging-natural-wood-accents_430622898.htm",
+        "licenseUrl": "https://www.magnific.com/profile/license/pdf/430622898?lang=en",
+        "provider": "zahzie462",
+        "orientation": "horizontal"
+      },
+      "wordpressMediaId": "321"
+    },
+    {
+      "id": 5,
+      "targetPublishDate": "",
+      "title": "Meet the Team: The hands behind the alterations.",
+      "notes": [
+        "Studio"
+      ],
+      "status": "draft",
+      "postId": 324,
+      "imageStatus": "selected",
+      "imageBrief": "A warm, inviting, and professional photo of a sewing studio. It should feature a diverse team of tailors or seamstresses, possibly with one or two individuals actively working on a garment with a sewing machine or hand-stitching, showcasing skilled hands and focused expressions. The background should be a clean, organized studio environment with rolls of fabric, threads, and tailoring tools visible, suggesting craftsmanship and attention to detail. The overall mood should be one of expertise, passion, and collaborative effort.",
+      "imageSearchTerms": [
+        "sewing studio team",
+        "tailoring workshop",
+        "alterations specialists",
+        "seamstress at work",
+        "fashion alteration studio"
+      ],
+      "magnificImage": {
+        "id": "magnific-resource-39",
+        "title": "Tailoring of clothes. Seamstresses at work in workshop sewing clothes on sewing machine, side view. Dressmakers sews clothes in atelier. Two women seamstress. Dressmaking in sewing business.",
+        "detailUrl": "https://www.magnific.com/premium-photo/tailoring-clothes-seamstresses-work-workshop-sewing-clothes-sewing-machine-side-view-dressmakers-sews-clothes-atelier-two-women-seamstress-dressmaking-sewing-business_21243488.htm",
+        "licenseUrl": "https://www.magnific.com/profile/license/pdf/21243488?lang=en",
+        "provider": "lenblr",
+        "orientation": "horizontal"
+      },
+      "wordpressMediaId": "323"
+    },
+    {
+      "id": 6,
+      "targetPublishDate": "",
+      "title": "The Anatomy of a Pointe Shoe: What every dancer should know.",
+      "notes": [
+        "Dancewear"
+      ],
+      "status": "draft",
+      "postId": 326,
+      "imageStatus": "selected",
+      "imageBrief": "A close-up, high-quality, professional stock photograph of a pair of well-worn pink satin pointe shoes with ribbons tied, resting on a polished wooden ballet studio floor. The image should highlight the texture of the satin, the worn platform, and the shape of the shoe, conveying both the beauty and the demanding nature of ballet.",
+      "imageSearchTerms": [
+        "pointe shoes worn",
+        "ballet shoes close up",
+        "dance studio pointe",
+        "worn ballet slippers"
+      ],
+      "magnificImage": {
+        "id": "magnific-resource-26",
+        "title": "Close up of dancer's feet in pointe shoes on wooden floor in dance studio classroom",
+        "detailUrl": "https://www.magnific.com/premium-photo/close-up-dancer-s-feet-pointe-shoes-wooden-floor-dance-studio-classroom_427957686.htm",
+        "licenseUrl": "https://www.magnific.com/profile/license/pdf/427957686?lang=en",
+        "provider": "utaem2022",
+        "orientation": "square"
+      },
+      "wordpressMediaId": "325"
+    },
+    {
+      "id": 7,
+      "targetPublishDate": "",
+      "title": "5 Common Alterations that will make your wardrobe feel brand new.",
+      "notes": [
+        "Sewing"
+      ],
+      "status": "draft",
+      "postId": 354,
+      "imageStatus": "selected",
+      "imageBrief": "A neatly organized closet with a mix of classic and modern clothing items. A person's hands are shown, possibly holding up a garment that has been recently altered, or perhaps a measuring tape near a garment. The overall impression should be one of quality, care, and renewed style through thoughtful adjustments.",
+      "imageSearchTerms": [
+        "clothing alterations",
+        "tailoring wardrobe",
+        "fashion refresh",
+        "sustainable fashion",
+        "well-fitting clothes"
+      ],
+      "magnificImage": {
+        "id": "magnific-resource-14",
+        "title": "I have exactly what you are looking for handsome sartor with tape measure male beauty and fashion bearded man tailoring clothes formal and office wardrobe tailor designing male jacket",
+        "detailUrl": "https://www.magnific.com/premium-photo/i-have-exactly-what-you-are-looking-handsome-sartor-with-tape-measure-male-beauty-fashion-bearded-man-tailoring-clothes-formal-office-wardrobe-tailor-designing-male-jacket_33777621.htm",
+        "licenseUrl": "https://www.magnific.com/profile/license/pdf/33777621?lang=en",
+        "provider": "romeo22",
+        "orientation": "panoramic"
+      },
+      "wordpressMediaId": "353"
+    },
+    {
+      "id": 8,
+      "targetPublishDate": "",
+      "title": "Valentine's Day Gift Guide: Custom treasures for someone special.",
+      "notes": [
+        "Boutique"
+      ],
+      "status": "deferred"
+    },
+    {
+      "id": 9,
+      "targetPublishDate": "",
+      "title": "FAQ: Everything you need to know about our sewing class levels.",
+      "notes": [
+        "Studio"
+      ],
+      "status": "draft",
+      "postId": 356,
+      "imageStatus": "selected",
+      "imageBrief": "A warm, inviting image of a sewing studio or classroom. It should show a clean, well-lit space with a few sewing machines, spools of colorful thread, fabric scraps, and perhaps some half-finished projects. There should be a sense of creativity and learning, possibly with an instructor gently guiding a student, but not overtly staged. The focus should be on the tools and environment of sewing.",
+      "imageSearchTerms": [
+        "sewing class studio",
+        "sewing workshop",
+        "craft studio interior",
+        "creative learning space",
+        "sewing machine close up fabric"
+      ],
+      "magnificImage": {
+        "id": "magnific-resource-3",
+        "title": "Fashion designer young man and creative student in a workshop to stitch clothes Factory worker tailor and apprentice learning sewing machine skills in a textile startup and manufacturing studio",
+        "detailUrl": "https://www.magnific.com/premium-photo/fashion-designer-young-man-creative-student-workshop-stitch-clothes-factory-worker-tailor-apprentice-learning-sewing-machine-skills-textile-startup-manufacturing-studio_30139063.htm",
+        "licenseUrl": "https://www.magnific.com/profile/license/pdf/30139063?lang=en",
+        "provider": "The Yuri Arcurs Collection",
+        "orientation": "horizontal"
+      },
+      "wordpressMediaId": "355"
+    },
+    {
+      "id": 10,
+      "targetPublishDate": "",
+      "title": "Spring Recital Prep: Keeping your tights snag-free.",
+      "notes": [
+        "Dancewear"
+      ],
+      "status": "draft",
+      "postId": 358,
+      "imageStatus": "selected",
+      "imageBrief": "A close-up, well-lit shot of a dancer's lower legs and feet, clad in perfectly smooth, light-colored dance tights, free of any snags or runs. The background is softly blurred, suggesting a dance studio or stage environment, with the focus sharply on the pristine condition of the hosiery.",
+      "imageSearchTerms": [
+        "snag-free dance tights",
+        "dancer legs smooth tights",
+        "pristine ballet tights",
+        "dance recital preparation",
+        "perfect dance hosiery"
+      ],
+      "magnificImage": {
+        "id": "magnific-resource-31",
+        "title": "Ballet dance and form with women in class for theatre performance recital or rehearsal together Preparation skill and technique with ballerina group in studio for art creative or expression",
+        "detailUrl": "https://www.magnific.com/premium-photo/ballet-dance-form-with-women-class-theatre-performance-recital-rehearsal-together-preparation-skill-technique-with-ballerina-group-studio-art-creative-expression_377517583.htm",
+        "licenseUrl": "https://www.magnific.com/profile/license/pdf/377517583?lang=en",
+        "provider": "The Yuri Arcurs Collection",
+        "orientation": "horizontal"
+      },
+      "wordpressMediaId": "357"
+    },
+    {
+      "id": 11,
+      "targetPublishDate": "",
+      "title": "Sewing Machine Basics: What to bring to your first class.",
+      "notes": [
+        "Sewing"
+      ],
+      "status": "draft",
+      "postId": 360,
+      "imageStatus": "selected",
+      "imageBrief": "A clear, inviting image of a sewing machine on a clean workspace, surrounded by essential sewing notions like thread spools, fabric scissors, a tape measure, and a pincushion with colorful pins. The lighting should be bright and natural, creating a welcoming and organized atmosphere, suitable for a beginner's class.",
+      "imageSearchTerms": [
+        "sewing machine workspace",
+        "beginner sewing supplies",
+        "sewing class tools",
+        "organized sewing table",
+        "sewing notions flat lay"
+      ],
+      "magnificImage": {
+        "id": "magnific-resource-32",
+        "title": "A sewing machine on a wooden table with fabric and thread organized in a basket",
+        "detailUrl": "https://www.magnific.com/premium-photo/sewing-machine-wooden-table-with-fabric-thread-organized-basket_411243037.htm",
+        "licenseUrl": "https://www.magnific.com/profile/license/pdf/411243037?lang=en",
+        "provider": "fabrikasimf",
+        "orientation": "horizontal"
+      },
+      "wordpressMediaId": "359"
+    },
+    {
+      "id": 12,
+      "targetPublishDate": "",
+      "title": "Local Spotlight: Why we love being a part of the Bluffton community.",
+      "notes": [
+        "Boutique"
+      ],
+      "status": "deferred"
+    },
+    {
+      "id": 13,
+      "targetPublishDate": "",
+      "title": "March Madness: A look at our busiest alteration month.",
+      "notes": [
+        "Focus: Recitals, prom alterations, and Mother's Day.",
+        "Studio"
+      ],
+      "status": "draft",
+      "postId": 362,
+      "imageStatus": "selected",
+      "imageBrief": "A bustling, well-lit alterations studio or sewing workshop. The scene should show various garments in different stages of alteration, such as a prom dress on a mannequin, a dance costume hanging on a rack, and a smart casual dress laid out on a work table. A sewing machine might be visible in the background, or close-up hands working diligently on a garment. The overall impression should be one of organized activity, skilled craftsmanship, and a vibrant, productive environment.",
+      "imageSearchTerms": [
+        "alterations studio busy",
+        "tailor workshop garments",
+        "sewing studio spring season",
+        "seamstress working prom recital",
+        "garment alterations professional"
+      ],
+      "magnificImage": {
+        "id": "magnific-resource-11",
+        "title": "A tailor in a sewing workshop at work. His Studio is Sunny. Colored fabrics, garments are visible.",
+        "detailUrl": "https://www.magnific.com/premium-photo/tailor-sewing-workshop-work-his-studio-is-sunny-colored-fabrics-garments-are-visible_21957867.htm",
+        "licenseUrl": "https://www.magnific.com/profile/license/pdf/21957867?lang=en",
+        "provider": "maryna_alex",
+        "orientation": "horizontal"
+      },
+      "wordpressMediaId": "361"
+    },
+    {
+      "id": 14,
+      "targetPublishDate": "",
+      "title": "The Stage Makeup Kit: Essentials for every young dancer.",
+      "notes": [
+        "Dancewear"
+      ],
+      "status": "draft",
+      "postId": 364,
+      "imageStatus": "selected",
+      "imageBrief": "A stock photograph showing a close-up of a young female dancer, perhaps pre-teen or early teen, smiling confidently with subtle, appropriate stage makeup applied. She should be looking slightly off-camera or directly at the camera. The background should be softly blurred, hinting at a stage or backstage environment, but not distracting. The focus should be on her face, showcasing the effect of the makeup without it being overly dramatic or adult.",
+      "imageSearchTerms": [
+        "young dancer stage makeup",
+        "preteen dance performance",
+        "ballet stage beauty",
+        "confident girl dancer makeup",
+        "backstage dancer portrait"
+      ],
+      "magnificImage": {
+        "id": "magnific-resource-23",
+        "title": "Ballerina sitting on the floor in a studio or on a stage in a pose during dance Young ballet dancer with her hand up while dancing or posing during theatre performance of beauty grace and elegant",
+        "detailUrl": "https://www.magnific.com/premium-photo/ballerina-sitting-floor-studio-stage-pose-dance-young-ballet-dancer-with-her-hand-up-while-dancing-posing-theatre-performance-beauty-grace-elegant_33081192.htm",
+        "licenseUrl": "https://www.magnific.com/profile/license/pdf/33081192?lang=en",
+        "provider": "The Yuri Arcurs Collection",
+        "orientation": "vertical"
+      },
+      "wordpressMediaId": "363"
+    },
+    {
+      "id": 15,
+      "targetPublishDate": "",
+      "title": "Prom and Gala Season: When to book your alterations (The 4-week rule).",
+      "notes": [
+        "Sewing"
+      ],
+      "status": "draft",
+      "postId": 366,
+      "imageStatus": "selected",
+      "imageBrief": "A close-up shot of a seamstress's hands meticulously working on a formal gown (perhaps a prom dress or a gala dress) with a measuring tape, pins, and thread visible. The focus should be on the detailed work, not necessarily the face of the person. The dress should look elegant and sophisticated, not cheap or overly youthful.",
+      "imageSearchTerms": [
+        "seamstress formal gown alterations",
+        "tailor working on prom dress",
+        "dress fitting pins measuring tape",
+        "elegant dress alteration studio",
+        "hands sewing formal wear"
+      ],
+      "magnificImage": {
+        "id": "magnific-resource-21",
+        "title": "Closeup of tailoring a tailored suit on a male model hands with measuring tape pins fastening jacket on male model Semifinished suit on mannequin inside building",
+        "detailUrl": "https://www.magnific.com/premium-photo/closeup-tailoring-tailored-suit-male-model-hands-with-measuring-tape-pins-fastening-jacket-male-model-semifinished-suit-mannequin-inside-building_126413808.htm",
+        "licenseUrl": "https://www.magnific.com/profile/license/pdf/126413808?lang=en",
+        "provider": "feepikcontributorthailand",
+        "orientation": "horizontal"
+      },
+      "wordpressMediaId": "365"
+    },
+    {
+      "id": 16,
+      "targetPublishDate": "",
+      "title": "Spring Arrivals: Floral prints and custom boutique accessories.",
+      "notes": [
+        "Boutique"
+      ],
+      "status": "deferred"
+    },
+    {
+      "id": 17,
+      "targetPublishDate": "",
+      "title": "How to measure yourself correctly for custom orders.",
+      "notes": [
+        "Studio"
+      ],
+      "status": "published"
+    },
+    {
+      "id": 18,
+      "targetPublishDate": "",
+      "title": "Pointe Shoe Ribbon Styles: How to sew them like a pro.",
+      "notes": [
+        "Dancewear"
+      ],
+      "status": "published"
+    },
+    {
+      "id": 19,
+      "targetPublishDate": "",
+      "title": "Upcycling 101: Turning an old dress into a new favorite.",
+      "notes": [
+        "Sewing"
+      ],
+      "status": "published"
+    },
+    {
+      "id": 20,
+      "targetPublishDate": "",
+      "title": "The Mother's Day Gift Guide: Hand-stitched elegance.",
+      "notes": [
+        "Boutique"
+      ],
+      "status": "deferred"
+    },
+    {
+      "id": 21,
+      "targetPublishDate": "",
+      "title": "A Day in the Life: Behind the scenes at The Three Muses.",
+      "notes": [
+        "Studio"
+      ],
+      "status": "draft",
+      "postId": 368,
+      "imageStatus": "selected",
+      "imageBrief": "A warm, inviting photo of a bright, organized sewing studio. The image should show a workbench with sewing machines, colorful fabrics, threads, and various crafting tools. Sunlight should stream through a window, highlighting a creative, active atmosphere, possibly with a hint of unfinished projects or a mannequin in the background. The focus should be on the tools and materials of a creative studio.",
+      "imageSearchTerms": [
+        "sewing studio interior",
+        "craft workshop space",
+        "textile art studio",
+        "sewing machine workbench",
+        "creative space organized"
+      ],
+      "magnificImage": {
+        "id": "magnific-resource-1",
+        "title": "Interior Of Fashion Design Studio With Sewing Machine And Mannequin",
+        "detailUrl": "https://www.magnific.com/premium-photo/interior-fashion-design-studio-with-sewing-machine-mannequin_377788543.htm",
+        "licenseUrl": "https://www.magnific.com/profile/license/pdf/377788543?lang=en",
+        "provider": "korrawinj",
+        "orientation": "horizontal"
+      },
+      "wordpressMediaId": "367"
+    },
+    {
+      "id": 22,
+      "targetPublishDate": "",
+      "title": "Transitioning to Pointe: Is your dancer ready?",
+      "notes": [
+        "Dancewear"
+      ],
+      "status": "published"
+    },
+    {
+      "id": 23,
+      "targetPublishDate": "",
+      "title": "The Art of the Hem: Why professional tailoring beats DIY.",
+      "notes": [
+        "Sewing"
+      ],
+      "status": "published"
+    },
+    {
+      "id": 24,
+      "targetPublishDate": "",
+      "title": "Graduation Gifts: Unique keepsakes for the Class of 2026.",
+      "notes": [
+        "Boutique"
+      ],
+      "status": "deferred"
+    },
+    {
+      "id": 25,
+      "targetPublishDate": "",
+      "title": "Summer Class Schedule Release! (What's coming up).",
+      "notes": [
+        "Studio"
+      ],
+      "status": "published"
+    },
+    {
+      "id": 26,
+      "targetPublishDate": "",
+      "title": "Summer Intensive Essentials: Packing your dance bag.",
+      "notes": [
+        "Focus: Summer sewing camps, new dance season registration, and teacher gifts.",
+        "Dancewear"
+      ],
+      "status": "published"
+    },
+    {
+      "id": 27,
+      "targetPublishDate": "",
+      "title": "Summer Sewing Camp Highlights: What our students are making.",
+      "notes": [
+        "Sewing"
+      ],
+      "status": "published"
+    },
+    {
+      "id": 28,
+      "targetPublishDate": "",
+      "title": "The Perfect Hostess Gift for those Bluffton summer parties.",
+      "notes": [
+        "Boutique"
+      ],
+      "status": "published"
+    },
+    {
+      "id": 29,
+      "targetPublishDate": "",
+      "title": "Organizing your craft space: Tips from Sewing's corner.",
+      "notes": [
+        "Studio"
+      ],
+      "status": "published"
+    },
+    {
+      "id": 30,
+      "targetPublishDate": "",
+      "title": "Back-to-Dance: The 2026 Dress Code Guide for local studios.",
+      "notes": [
+        "Dancewear"
+      ],
+      "status": "published"
+    },
+    {
+      "id": 31,
+      "targetPublishDate": "",
+      "title": "Alterations for Kids: Saving money on school uniforms.",
+      "notes": [
+        "Sewing"
+      ],
+      "status": "published"
+    },
+    {
+      "id": 32,
+      "targetPublishDate": "",
+      "title": "Personalized Teacher Treats for the first week of school.",
+      "notes": [
+        "Boutique"
+      ],
+      "status": "published"
+    },
+    {
+      "id": 33,
+      "targetPublishDate": "",
+      "title": "How we choose our Boutique brands: Quality over quantity.",
+      "notes": [
+        "Studio"
+      ],
+      "status": "published"
+    },
+    {
+      "id": 34,
+      "targetPublishDate": "",
+      "title": "Breaking in your new shoes: Tips for a pain-free start.",
+      "notes": [
+        "Dancewear"
+      ],
+      "status": "published"
+    },
+    {
+      "id": 35,
+      "targetPublishDate": "",
+      "title": "Advanced Sewing: Introduction to working with delicate fabrics.",
+      "notes": [
+        "Sewing"
+      ],
+      "status": "published"
+    },
+    {
+      "id": 36,
+      "targetPublishDate": "",
+      "title": "Labor Day Weekend: Transitioning your boutique finds to Fall.",
+      "notes": [
+        "Boutique"
+      ],
+      "status": "published"
+    },
+    {
+      "id": 37,
+      "targetPublishDate": "",
+      "title": "FAQ: Can this be fixed? A guide to garment repair.",
+      "notes": [
+        "Studio"
+      ],
+      "status": "published"
+    },
+    {
+      "id": 38,
+      "targetPublishDate": "",
+      "title": "Nutcracker Audition Season: Standing out in the crowd.",
+      "notes": [
+        "Dancewear"
+      ],
+      "status": "published"
+    },
+    {
+      "id": 39,
+      "targetPublishDate": "",
+      "title": "Custom Halloween Costumes: Starting your project early.",
+      "notes": [
+        "Focus: Holiday performances, gift-giving, and festive decor.",
+        "Sewing"
+      ],
+      "status": "published"
+    },
+    {
+      "id": 40,
+      "targetPublishDate": "",
+      "title": "Falling for Bluffton: Autumn boutique favorites.",
+      "notes": [
+        "Boutique"
+      ],
+      "status": "deferred",
+      "postId": 262,
+      "imageStatus": "not-found",
+      "imageBrief": "A charming autumn scene in Bluffton, perhaps showcasing a boutique storefront with fall decor, or a person strolling through Old Town Bluffton with shopping bags, dressed in stylish fall attire. Emphasize warm, inviting colors and a cozy, yet fashionable, atmosphere.",
+      "imageSearchTerms": [
+        "Bluffton autumn boutique",
+        "fall shopping lowcountry",
+        "charming small town fall fashion"
+      ],
+      "magnificImage": {
+        "id": "magnific-resource-42",
+        "title": "Pumpkin decoration outdoors Stylish autumn decor of exterior building Pumpkins decor of street",
+        "detailUrl": "https://www.magnific.com/premium-photo/pumpkin-decoration-outdoors-stylish-autumn-decor-exterior-building-pumpkins-decor-street_36249727.htm",
+        "licenseUrl": "https://www.magnific.com/profile/license/pdf/36249727?lang=en",
+        "provider": "sonjachnyj",
+        "orientation": "horizontal"
+      },
+      "wordpressMediaId": "274"
+    },
+    {
+      "id": 41,
+      "targetPublishDate": "",
+      "title": "Community Spotlight: Local dance schools we support.",
+      "notes": [
+        "Studio"
+      ],
+      "status": "draft",
+      "postId": 263,
+      "imageStatus": "not-found",
+      "imageBrief": "A vibrant, dynamic photo capturing the joy and energy of a diverse group of children or young adults dancing in a studio or on a stage. The image should convey community, creativity, and the positive atmosphere of dance education. Focus on natural movement and happy expressions, perhaps with a soft focus background to highlight the dancers.",
+      "imageSearchTerms": [
+        "diverse kids dancing studio",
+        "community dance class joy",
+        "young dancers group happy",
+        "lowcountry dance school children",
+        "arts education studio"
+      ],
+      "magnificImage": {
+        "id": "magnific-resource-6",
+        "title": "Team ballet dancers and class with teacher for performance routine or choreography in studio Young people community or group of performers with coach in ballerina academy for art dance or talent",
+        "detailUrl": "https://www.magnific.com/premium-photo/team-ballet-dancers-class-with-teacher-performance-routine-choreography-studio-young-people-community-group-performers-with-coach-ballerina-academy-art-dance-talent_358100986.htm",
+        "licenseUrl": "https://www.magnific.com/profile/license/pdf/358100986?lang=en",
+        "provider": "The Yuri Arcurs Collection",
+        "orientation": "horizontal"
+      },
+      "wordpressMediaId": "276"
+    },
+    {
+      "id": 42,
+      "targetPublishDate": "",
+      "title": "Cold weather dancewear: Layering without losing line.",
+      "notes": [
+        "Dancewear"
+      ],
+      "status": "draft",
+      "postId": 264,
+      "imageStatus": "not-found",
+      "imageBrief": "A dancer, possibly in a studio or warming up, wearing multiple layers of dancewear such as a leotard, leg warmers, and a fitted knit top. The image should convey warmth and readiness for movement, with clear lines despite the layering. The background should be a subtle, artistic studio setting. The dancer should be in a graceful, stretching, or warm-up pose.",
+      "imageSearchTerms": [
+        "dancer layering warm up",
+        "ballet dancer cold weather",
+        "contemporary dancer winter studio",
+        "dancewear layers movement",
+        "flexible dancer warm clothes"
+      ],
+      "magnificImage": {
+        "id": "magnific-resource-20",
+        "title": "Group ballet and dancer for fitness in studio for bar stretching balance exercise and body flexibility Creative people and warm up with training talent or performance together in dancing class",
+        "detailUrl": "https://www.magnific.com/premium-photo/group-ballet-dancer-fitness-studio-bar-stretching-balance-exercise-body-flexibility-creative-people-warm-up-with-training-talent-performance-together-dancing-class_361147828.htm",
+        "licenseUrl": "https://www.magnific.com/profile/license/pdf/361147828?lang=en",
+        "provider": "The Yuri Arcurs Collection",
+        "orientation": "horizontal"
+      },
+      "wordpressMediaId": "278"
+    },
+    {
+      "id": 43,
+      "targetPublishDate": "",
+      "title": "Creating your own Holiday Table Runners (Free sewing pattern).",
+      "notes": [
+        "Sewing"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": 44,
+      "targetPublishDate": "",
+      "title": "Early Bird Holiday Shopping: The Three Muses Gift Box.",
+      "notes": [
+        "Boutique"
+      ],
+      "status": "deferred",
+      "postId": 265,
+      "imageStatus": "not-found",
+      "imageBrief": "A warm, inviting image of a tastefully arranged open gift box with artisanal products (e.g., small candle, handcrafted soap, a decorative item) on a rustic wooden table or background, perhaps with soft holiday-themed lighting or hints of greenery. It should evoke a sense of thoughtful gifting, quality, and calm, early holiday preparation.",
+      "imageSearchTerms": [
+        "boutique gift box",
+        "luxury curated gifts",
+        "early holiday shopping",
+        "artisanal products",
+        "thoughtful giving"
+      ],
+      "magnificImage": {
+        "id": "magnific-resource-73",
+        "title": "Beautifully wrapped holiday gifts set among pine branches and cones create a cozy festive atmosphere",
+        "detailUrl": "https://www.magnific.com/premium-photo/beautifully-wrapped-holiday-gifts-set-pine-branches-cones-create-cozy-festive-atmosphere_273829137.htm",
+        "licenseUrl": "https://www.magnific.com/profile/license/pdf/273829137?lang=en",
+        "provider": "lk360606",
+        "orientation": "vertical"
+      },
+      "wordpressMediaId": "280"
+    },
+    {
+      "id": 45,
+      "targetPublishDate": "",
+      "title": "Small Business Saturday: Celebrating local craft.",
+      "notes": [
+        "Studio"
+      ],
+      "status": "deferred",
+      "postId": 266,
+      "imageStatus": "not-found",
+      "imageBrief": "A warm, inviting photograph of a local artist's studio, showcasing various handcrafted items like pottery, paintings, or textiles, with tools and materials visible in the background, suggesting ongoing creative work. The lighting should be soft and natural, emphasizing the authenticity and craft of the space. The artist may or may not be present, but the focus is on the studio environment and the finished/in-progress pieces.",
+      "imageSearchTerms": [
+        "artisan studio",
+        "local craft workshop",
+        "handmade goods creative space",
+        "pottery studio interior",
+        "artist at work",
+        "small business craft"
+      ],
+      "magnificImage": {
+        "id": "magnific-resource-15",
+        "title": "Woman ceramic product and shelf in workshop creative studio and manufacturing startup Female small business owner pottery designer and artist working with sculpture creativity and craft process",
+        "detailUrl": "https://www.magnific.com/premium-photo/woman-ceramic-product-shelf-workshop-creative-studio-manufacturing-startup-female-small-business-owner-pottery-designer-artist-working-with-sculpture-creativity-craft-process_40694850.htm",
+        "licenseUrl": "https://www.magnific.com/profile/license/pdf/40694850?lang=en",
+        "provider": "The Yuri Arcurs Collection",
+        "orientation": "horizontal"
+      },
+      "wordpressMediaId": "282"
+    },
+    {
+      "id": 46,
+      "targetPublishDate": "",
+      "title": "The Nutcracker Gift Guide: Charms, ornaments, and more.",
+      "notes": [
+        "Dancewear"
+      ],
+      "status": "deferred",
+      "postId": 267,
+      "imageStatus": "not-found",
+      "imageBrief": "A festive and elegant flat lay image capturing the spirit of The Nutcracker and gift-giving. It should feature elements like a small wooden Nutcracker figurine, delicate ballet slippers, a sparkling snowflake ornament, and a charm bracelet with a tiny ballet slipper charm, all arranged artfully on a soft, light-colored fabric with subtle holiday lighting in the background. The focus is on gifts and the ballet's magic.",
+      "imageSearchTerms": [
+        "Nutcracker ballet gifts",
+        "ballet themed holiday",
+        "Nutcracker charm ornament",
+        "dance Christmas gifts",
+        "festive ballet decor"
+      ],
+      "magnificImage": {
+        "id": "magnific-resource-51",
+        "title": "Pink pointe shoes inside pine cone wreath on white wood Flat lay holiday composition for greeting",
+        "detailUrl": "https://www.magnific.com/premium-photo/pink-pointe-shoes-inside-pine-cone-wreath-white-wood-flat-lay-holiday-composition-greeting_428128007.htm",
+        "licenseUrl": "https://www.magnific.com/profile/license/pdf/428128007?lang=en",
+        "provider": "user11849519",
+        "orientation": "horizontal"
+      },
+      "wordpressMediaId": "284"
+    },
+    {
+      "id": 47,
+      "targetPublishDate": "",
+      "title": "Last-minute alterations: Getting your holiday attire ready.",
+      "notes": [
+        "Sewing"
+      ],
+      "status": "draft",
+      "postId": 268,
+      "imageStatus": "not-found",
+      "imageBrief": "A close-up, warm-toned photograph of hands performing a last-minute sewing alteration on a piece of elegant holiday clothing, perhaps a sequined dress or a velvet jacket. The hands are holding a needle and thread, with pins visible in the fabric. The background is softly blurred with festive lights or decor, suggesting a holiday setting. The focus should be on the detailed work of the hands and fabric, conveying a sense of practical skill and calm under pressure.",
+      "imageSearchTerms": [
+        "last minute sewing",
+        "holiday outfit alteration",
+        "hand sewing close up",
+        "festive clothing repair",
+        "sewing for holidays"
+      ],
+      "magnificImage": {
+        "id": "magnific-resource-37",
+        "title": "Seamstresses sew fabric by hand sweep away details of future outfit Work process crafting workplace needle with thread",
+        "detailUrl": "https://www.magnific.com/premium-photo/seamstresses-sew-fabric-by-hand-sweep-away-details-future-outfit-work-process-crafting-workplace-needle-with-thread_222442145.htm",
+        "licenseUrl": "https://www.magnific.com/profile/license/pdf/222442145?lang=en",
+        "provider": "vailery",
+        "orientation": "horizontal"
+      },
+      "wordpressMediaId": "286"
+    },
+    {
+      "id": 48,
+      "targetPublishDate": "",
+      "title": "Stocking Stuffer Saturday: Tiny treasures from the boutique.",
+      "notes": [
+        "Boutique"
+      ],
+      "status": "deferred",
+      "postId": 269,
+      "imageStatus": "not-found",
+      "imageBrief": "A beautifully arranged flat lay or close-up shot of several small, unique, and aesthetically pleasing boutique items that would make ideal stocking stuffers. Items should include a mix of categories like a small artisanal candle, a unique piece of jewelry, gourmet chocolate, a decorative keychain, a specialized beauty product, or a miniature notebook and pen, all with attractive packaging. The background should be subtly festive, perhaps with soft holiday lighting or natural textures, emphasizing quality and charm.",
+      "imageSearchTerms": [
+        "boutique stocking stuffers",
+        "unique small gifts holiday",
+        "artisanal mini presents",
+        "luxury stocking fillers",
+        "holiday gift flat lay"
+      ],
+      "magnificImage": {
+        "id": "magnific-resource-45",
+        "title": "Satisfied with purchase Shopping concept Woman hold shopping bag and gift box Fashion boutique Shopping discount special offer Shopping always good idea Girl buy gift for holiday Birthday girl",
+        "detailUrl": "https://www.magnific.com/premium-photo/satisfied-with-purchase-shopping-concept-woman-hold-shopping-bag-gift-box-fashion-boutique-shopping-discount-special-offer-shopping-always-good-idea-girl-buy-gift-holiday-birthday-girl_25904338.htm",
+        "licenseUrl": "https://www.magnific.com/profile/license/pdf/25904338?lang=en",
+        "provider": "romeo22",
+        "orientation": "vertical"
+      },
+      "wordpressMediaId": "288"
+    },
+    {
+      "id": 49,
+      "targetPublishDate": "",
+      "title": "Reflecting on a year of Grace, Craft, and Celebration.",
+      "notes": [
+        "Studio"
+      ],
+      "status": "draft",
+      "postId": 270,
+      "imageStatus": "not-found",
+      "imageBrief": "A warm, inviting art studio scene. Focus on natural light, various art supplies such as paints, brushes, clay, and yarn, and perhaps a few unfinished or finished art pieces. It should convey creativity, community, and a sense of calm. No people in the image.",
+      "imageSearchTerms": [
+        "art studio interior",
+        "creative workspace",
+        "craft workshop supplies",
+        "artist studio light",
+        "empty art studio"
+      ],
+      "magnificImage": {
+        "id": "magnific-resource-22",
+        "title": "Creative friends group and art studio for canvas bonding and happy for paint class learning People smile and acrylic artwork for talent artistic project and workshop for hobby or passion",
+        "detailUrl": "https://www.magnific.com/premium-photo/creative-friends-group-art-studio-canvas-bonding-happy-paint-class-learning-people-smile-acrylic-artwork-talent-artistic-project-workshop-hobby-passion_316490439.htm",
+        "licenseUrl": "https://www.magnific.com/profile/license/pdf/316490439?lang=en",
+        "provider": "The Yuri Arcurs Collection",
+        "orientation": "horizontal"
+      },
+      "wordpressMediaId": "290"
+    },
+    {
+      "id": 50,
+      "targetPublishDate": "",
+      "title": "New Year, New Shoes: Scheduling your January fitting.",
+      "notes": [
+        "Dancewear"
+      ],
+      "status": "draft",
+      "postId": 271,
+      "imageStatus": "not-found",
+      "imageBrief": "A vibrant and clean image showing a pair of new, well-fitted ballet pointe shoes or jazz shoes resting on a polished studio floor, perhaps with a blurred background of a dancer stretching or a dance studio setting. The focus should be on the shoes, highlighting their quality and readiness for use.",
+      "imageSearchTerms": [
+        "dance shoes fitting",
+        "new ballet pointe shoes",
+        "dance studio footwear",
+        "jazz shoes studio",
+        "professional dance shoes"
+      ],
+      "magnificImage": {
+        "id": "magnific-resource-25",
+        "title": "Ballerina puts on pointe shoes on leg in dance class classical ballet dancer woman in dance studio",
+        "detailUrl": "https://www.magnific.com/premium-photo/ballerina-puts-pointe-shoes-leg-dance-class-classical-ballet-dancer-woman-dance-studio_137905778.htm",
+        "licenseUrl": "https://www.magnific.com/profile/license/pdf/137905778?lang=en",
+        "provider": "zavalishina",
+        "orientation": "horizontal"
+      },
+      "wordpressMediaId": "292"
+    },
+    {
+      "id": 51,
+      "targetPublishDate": "",
+      "title": "Hostess gifts for New Year's Eve.",
+      "notes": [
+        "Boutique"
+      ],
+      "status": "deferred",
+      "postId": 272,
+      "imageStatus": "not-found",
+      "imageBrief": "A festive, elegant scene suitable for New Year's Eve, featuring a beautifully wrapped, boutique-style hostess gift (e.g., a candle, a small gourmet item, or a decorative piece) on a polished table surface. The background subtly hints at a celebration with blurred lights or a decorated setting, but the main focus is on the thoughtfully presented gift, conveying quality and care.",
+      "imageSearchTerms": [
+        "New Year's Eve hostess gift",
+        "boutique gift elegant",
+        "thoughtful festive present",
+        "luxury small business gift"
+      ],
+      "magnificImage": {
+        "id": "magnific-resource-5",
+        "title": "Excited and surprised young women opening New Year gifts together",
+        "detailUrl": "https://www.magnific.com/premium-photo/excited-surprised-young-women-opening-new-year-gifts-together_22318671.htm",
+        "licenseUrl": "https://www.magnific.com/profile/license/pdf/22318671?lang=en",
+        "provider": "yakobchuk",
+        "orientation": "horizontal"
+      },
+      "wordpressMediaId": "294"
+    },
+    {
+      "id": 52,
+      "targetPublishDate": "",
+      "title": "Setting your 2027 Sewing Goals.",
+      "notes": [
+        "Sewing"
+      ],
+      "status": "draft",
+      "postId": 273,
+      "imageStatus": "not-found",
+      "imageBrief": "A bright, inviting image of a well-organized and inspiring sewing space. It should feature a sewing machine, colorful fabrics, threads, and tools neatly arranged on a clean work surface. The overall impression should be one of creativity, focus, and potential.",
+      "imageSearchTerms": [
+        "sewing goals",
+        "organized sewing room",
+        "crafting inspiration",
+        "sewing machine workspace",
+        "creative hobby"
+      ],
+      "magnificImage": {
+        "id": "magnific-resource-46",
+        "title": "Hands woman and embroidery with sewing at house for creative decoration design of handmade ornament as tradition Person designer and fabric frame canvas for cross art pattern process as hobby",
+        "detailUrl": "https://www.magnific.com/premium-photo/hands-woman-embroidery-with-sewing-house-creative-decoration-design-handmade-ornament-as-tradition-person-designer-fabric-frame-canvas-cross-art-pattern-process-as-hobby_255335631.htm",
+        "licenseUrl": "https://www.magnific.com/profile/license/pdf/255335631?lang=en",
+        "provider": "The Yuri Arcurs Collection",
+        "orientation": "horizontal"
+      },
+      "wordpressMediaId": "296"
+    },
+    {
+      "id": 53,
+      "targetPublishDate": "10/13/2026",
+      "title": "Cozy Fall Crochet: Beginner projects to start this weekend",
+      "notes": [
+        "Crochet",
+        "Seasonal: Fall kickoff"
+      ],
+      "status": "draft",
+      "postId": 370,
+      "imageStatus": "selected",
+      "imageBrief": "A warm and inviting flat lay scene featuring a pair of hands holding a crochet hook and working on a small, cozy project like a mug cozy or a small piece of a scarf. The background should include elements that evoke autumn, such as a pumpkin spice latte in a mug, a few scattered autumn leaves, a soft throw blanket, and a skein of warm-colored yarn (e.g., rust, cream, or deep green). The lighting should be soft and natural, creating a comfortable and relaxing atmosphere, perfect for a cozy fall weekend craft.",
+      "imageSearchTerms": [
+        "cozy fall crochet",
+        "beginner crochet project",
+        "autumn crafting flat lay",
+        "hands crocheting yarn",
+        "fall craft hobby"
+      ],
+      "magnificImage": {
+        "id": "magnific-resource-27",
+        "title": "Autumn herbarium flat lay with human hands sticking leaves writing name on craft paper cards",
+        "detailUrl": "https://www.magnific.com/premium-photo/autumn-herbarium-flat-lay-with-human-hands-sticking-leaves-writing-name-craft-paper-cards_32436141.htm",
+        "licenseUrl": "https://www.magnific.com/profile/license/pdf/32436141?lang=en",
+        "provider": "yrabota",
+        "orientation": "horizontal"
+      },
+      "wordpressMediaId": "369"
+    },
+    {
+      "id": 54,
+      "targetPublishDate": "10/20/2026",
+      "title": "Embroidery Basics: Essential stitches for custom hand-stitched autumn decor",
+      "notes": [
+        "Embroidery",
+        "Seasonal: Late October home decor"
+      ],
+      "status": "draft",
+      "postId": 372,
+      "imageStatus": "selected",
+      "imageBrief": "A top-down shot of hands holding an embroidery hoop with a partially stitched autumn-themed design (e.g., a pumpkin or fall leaf) on natural fabric. Skeins of colorful embroidery floss in fall colors (orange, red, gold, brown) are neatly arranged around the hoop, along with a needle and small scissors. The background is a rustic wooden surface, softly blurred.",
+      "imageSearchTerms": [
+        "hand embroidery autumn",
+        "fall decor stitching",
+        "embroidery supplies fall colors",
+        "beginner embroidery autumn project",
+        "diy autumn craft"
+      ],
+      "magnificImage": {
+        "id": "magnific-resource-41",
+        "title": "Autumn craft from dried leaves diy fall crafts for adults fall nature collage female hands drawing",
+        "detailUrl": "https://www.magnific.com/premium-photo/autumn-craft-from-dried-leaves-diy-fall-crafts-adults-fall-nature-collage-female-hands-drawing_32238343.htm",
+        "licenseUrl": "https://www.magnific.com/profile/license/pdf/32238343?lang=en",
+        "provider": "irrmago",
+        "orientation": "horizontal"
+      },
+      "wordpressMediaId": "371"
+    },
+    {
+      "id": 55,
+      "targetPublishDate": "",
+      "title": "Choosing the Right Needlepoint Canvas Mesh and Fiber for Beginners",
+      "notes": [
+        "Needlepoint",
+        "Evergreen skill builder"
+      ],
+      "status": "draft",
+      "postId": 374,
+      "imageStatus": "selected",
+      "imageBrief": "A well-lit, close-up shot of a person's hands delicately working on a needlepoint project. The hands are holding a tapestry needle threaded with colorful yarn, stitching into a piece of canvas. The canvas shows a partially completed, vibrant design. The background is softly blurred to keep the focus on the crafting hands and materials.",
+      "imageSearchTerms": [
+        "needlepoint beginner hands",
+        "needlepoint canvas fiber",
+        "crafting hands close up",
+        "needlepoint project in progress",
+        "colorful yarn needlepoint"
+      ],
+      "magnificImage": {
+        "id": "magnific-resource-30",
+        "title": "Hands Crafting Crochet Pattern with Colorful Yarn Close Up",
+        "detailUrl": "https://www.magnific.com/premium-photo/hands-crafting-crochet-pattern-with-colorful-yarn-close-up_392382643.htm",
+        "licenseUrl": "https://www.magnific.com/profile/license/pdf/392382643?lang=en",
+        "provider": "nick7634",
+        "orientation": "horizontal"
+      },
+      "wordpressMediaId": "373"
+    },
+    {
+      "id": 56,
+      "targetPublishDate": "11/03/2026",
+      "title": "Handmade Thanksgiving Table Linens: Sewing custom cloth napkins and mats",
+      "notes": [
+        "Sewing",
+        "Quilting",
+        "Target: 2 weeks before Thanksgiving"
+      ],
+      "status": "draft",
+      "postId": 376,
+      "imageStatus": "selected",
+      "imageBrief": "A beautifully styled Thanksgiving table setting featuring handmade cloth napkins and quilted placemats in warm autumn colors. The table should have a festive, inviting feel with a mix of traditional and modern elements. Focus on the texture and detail of the linens, perhaps with a soft focus on a pumpkin or a decorative centerpiece in the background. The lighting should be warm and inviting.",
+      "imageSearchTerms": [
+        "Thanksgiving table setting handmade",
+        "cloth napkins placemats autumn",
+        "quilted table linens holiday"
+      ],
+      "magnificImage": {
+        "id": "magnific-resource-5",
+        "title": "Autumn, fall thanksgiving table decoration, handmade centrepiece",
+        "detailUrl": "https://www.magnific.com/premium-photo/autumn-fall-thanksgiving-table-decoration-handmade-centrepiece_11378956.htm",
+        "licenseUrl": "https://www.magnific.com/profile/license/pdf/11378956?lang=en",
+        "provider": "netrun78",
+        "orientation": "vertical"
+      },
+      "wordpressMediaId": "375"
+    },
+    {
+      "id": 57,
+      "targetPublishDate": "11/10/2026",
+      "title": "Cozy Winter Knitting: Quick Chunky Yarn Scarf and Beanie Projects",
+      "notes": [
+        "Knitting",
+        "Seasonal: Winter prep"
+      ],
+      "status": "draft",
+      "postId": 378,
+      "imageStatus": "selected",
+      "imageBrief": "A warm, inviting close-up of a person's hands gently holding a half-finished chunky knit scarf, with a ball of cozy, thick yarn and large knitting needles visible in the background on a rustic wooden surface. The setting suggests a comfortable home environment, perhaps by a window with soft natural light, conveying a sense of warmth, creativity, and relaxation during winter.",
+      "imageSearchTerms": [
+        "chunky knit scarf",
+        "knitting hands winter",
+        "cozy yarn project",
+        "bulky yarn needles",
+        "handmade winter accessories"
+      ],
+      "magnificImage": {
+        "id": "magnific-resource-17",
+        "title": "Close up view of fmale hands doing knit work with red wool Handmade and hand craft clothes production in indoor hobby leisure activity Woman working with knitting needles Diy winter activity indoor",
+        "detailUrl": "https://www.magnific.com/premium-photo/close-up-view-fmale-hands-doing-knit-work-with-red-wool-handmade-hand-craft-clothes-production-indoor-hobby-leisure-activity-woman-working-with-knitting-needles-diy-winter-activity-indoor_30540464.htm",
+        "licenseUrl": "https://www.magnific.com/profile/license/pdf/30540464?lang=en",
+        "provider": "simonapilolla",
+        "orientation": "horizontal"
+      },
+      "wordpressMediaId": "377"
+    },
+    {
+      "id": 58,
+      "targetPublishDate": "",
+      "title": "Understanding Stretch Textiles: Sourcing specialty fabrics for dancewear",
+      "notes": [
+        "Specialty Fabrics",
+        "Dancewear",
+        "Technical fabric guide"
+      ],
+      "status": "draft",
+      "postId": 380,
+      "imageStatus": "selected",
+      "imageBrief": "A close-up shot of various colorful stretch fabrics, possibly folded or draped, showing their texture and elasticity. The fabrics could include different blends like nylon/spandex, polyester/spandex, and cotton/spandex, perhaps with some mesh or velvet textures visible. The focus should be on the quality and variety of the textiles, suggesting craftsmanship and attention to detail.",
+      "imageSearchTerms": [
+        "stretch fabric rolls",
+        "technical textiles dancewear",
+        "colorful spandex fabric",
+        "fabric swatches activewear",
+        "textile sourcing studio"
+      ],
+      "magnificImage": {
+        "id": "magnific-resource-44",
+        "title": "Close up of neutral fabric swatches hanging in fashion studio Natural textile texture Sustainable clothing design ethical sourcing and conscious material selection Sustainable fashion materials",
+        "detailUrl": "https://www.magnific.com/premium-photo/close-up-neutral-fabric-swatches-hanging-fashion-studio-natural-textile-texture-sustainable-clothing-design-ethical-sourcing-conscious-material-selection-sustainable-fashion-materials_428940549.htm",
+        "licenseUrl": "https://www.magnific.com/profile/license/pdf/428940549?lang=en",
+        "provider": "fahroni",
+        "orientation": "horizontal"
+      },
+      "wordpressMediaId": "379"
+    },
+    {
+      "id": 59,
+      "targetPublishDate": "11/24/2026",
+      "title": "Handcrafted Holiday Ornaments: Quick embroidery and needlepoint gift ideas",
+      "notes": [
+        "Embroidery",
+        "Needlepoint",
+        "Target: 1 month before Christmas"
+      ],
+      "status": "draft",
+      "postId": 382,
+      "imageStatus": "selected",
+      "imageBrief": "A warm, inviting image of a crafting scene. Focus on hands working on a small embroidery or needlepoint ornament, surrounded by colorful threads, needles, and perhaps a cup of warm tea, evoking a cozy holiday crafting atmosphere. The background should be slightly blurred to keep the focus on the crafting.",
+      "imageSearchTerms": [
+        "holiday embroidery ornament",
+        "needlepoint Christmas craft",
+        "handmade gift crafting",
+        "cozy winter needlework",
+        "DIY Christmas decorations"
+      ],
+      "magnificImage": {
+        "id": "magnific-resource-35",
+        "title": "Cozy composition with a cup of coffee threads and a knitted element",
+        "detailUrl": "https://www.magnific.com/free-photo/cozy-composition-with-cup-coffee-threads-knitted-element_88033372.htm",
+        "licenseUrl": "https://www.magnific.com/profile/license/pdf/88033372?lang=en",
+        "provider": "pvproductions",
+        "orientation": "horizontal"
+      },
+      "wordpressMediaId": "381"
+    },
+    {
+      "id": 60,
+      "targetPublishDate": "12/01/2026",
+      "title": "Warm Layering for Dancers: Knitted and crocheted leg warmers and wraps",
+      "notes": [
+        "Knitting",
+        "Crochet",
+        "Dancewear",
+        "Seasonal: Winter studio comfort"
+      ],
+      "status": "draft",
+      "postId": 384,
+      "imageStatus": "selected",
+      "imageBrief": "A warm, inviting image of a dancer's studio corner during winter. Focus on a pair of beautifully knitted or crocheted leg warmers draped over a ballet barre or neatly folded on a bench next to ballet shoes. The background should be softly lit, suggesting a cozy, comfortable atmosphere, perhaps with a window showing a hint of a frosty outdoor scene. The emphasis is on comfort, warmth, and the handmade aesthetic.",
+      "imageSearchTerms": [
+        "dancer knitted leg warmers",
+        "winter dance studio comfort",
+        "crocheted ballet accessories",
+        "warm dancewear handmade",
+        "cozy dance studio scene"
+      ],
+      "magnificImage": {
+        "id": "magnific-resource-1",
+        "title": "Young woman ballerina stretching and training at barre in dance studio ballet and dancer concept",
+        "detailUrl": "https://www.magnific.com/premium-photo/young-woman-ballerina-stretching-training-barre-dance-studio-ballet-dancer-concept_51932214.htm",
+        "licenseUrl": "https://www.magnific.com/profile/license/pdf/51932214?lang=en",
+        "provider": "satura86",
+        "orientation": "vertical"
+      },
+      "wordpressMediaId": "383"
+    },
+    {
+      "id": 61,
+      "targetPublishDate": "12/08/2026",
+      "title": "Heirloom Christmas Stockings: Stitching needlepoint and quilted treasures",
+      "notes": [
+        "Needlepoint",
+        "Quilting",
+        "Target: Holiday gift prep"
+      ],
+      "status": "draft",
+      "postId": 386,
+      "imageStatus": "selected",
+      "imageBrief": "A warm, inviting scene showcasing two handcrafted Christmas stockings hanging by a fireplace. One stocking is clearly needlepointed with a classic festive design (e.g., Santa or a reindeer), and the other is a quilted patchwork design, both appearing lovingly made and ready for the holidays. The fireplace should have a gentle glow, and perhaps a few subtle holiday decorations are visible in the background, emphasizing tradition and comfort.",
+      "imageSearchTerms": [
+        "heirloom Christmas stockings",
+        "needlepoint stocking fireplace",
+        "quilted Christmas stocking handmade",
+        "festive handmade holiday decor",
+        "cozy Christmas hearth craft"
+      ],
+      "magnificImage": {
+        "id": "magnific-resource-13",
+        "title": "Four velvet stockings hang on a marble fireplace with nutcrackers above The scene offers a cozy",
+        "detailUrl": "https://www.magnific.com/premium-photo/four-velvet-stockings-hang-marble-fireplace-with-nutcrackers-scene-offers-cozy_428128025.htm",
+        "licenseUrl": "https://www.magnific.com/profile/license/pdf/428128025?lang=en",
+        "provider": "user11849519",
+        "orientation": "vertical"
+      },
+      "wordpressMediaId": "385"
+    },
+    {
+      "id": 62,
+      "targetPublishDate": "",
+      "title": "Quilting 101: Master the block method for cozy lap blankets",
+      "notes": [
+        "Quilting",
+        "Evergreen beginner technique"
+      ],
+      "status": "draft",
+      "postId": 388,
+      "imageStatus": "selected",
+      "imageBrief": "A warm and inviting close-up shot of a partially completed quilted lap blanket, showing several fabric blocks sewn together, with a rotary cutter, an acrylic ruler, and a stack of colorful fabric squares visible in the background, suggesting a work in progress. The lighting should be soft and natural, emphasizing the texture of the fabric and the cozy feel of the quilt.",
+      "imageSearchTerms": [
+        "quilting in progress",
+        "quilting supplies",
+        "fabric blocks",
+        "handmade quilt",
+        "sewing hobby"
+      ],
+      "magnificImage": {
+        "id": "magnific-resource-32",
+        "title": "Colorful handmade patchwork quilt with floral and geometric patterns in a star design created in a bright vibrant style",
+        "detailUrl": "https://www.magnific.com/premium-photo/colorful-handmade-patchwork-quilt-with-floral-geometric-patterns-star-design-created-bright-vibrant-style_427503191.htm",
+        "licenseUrl": "https://www.magnific.com/profile/license/pdf/427503191?lang=en",
+        "provider": "catocala7",
+        "orientation": "vertical"
+      },
+      "wordpressMediaId": "387"
+    },
+    {
+      "id": 63,
+      "targetPublishDate": "",
+      "title": "Caring for Specialty Fabrics: How to wash and store silk, velvet, and lace",
+      "notes": [
+        "Specialty Fabrics",
+        "Studio care tips"
+      ],
+      "status": "draft",
+      "postId": 390,
+      "imageStatus": "selected",
+      "imageBrief": "A close-up, well-lit shot of various delicate fabrics (silk, velvet, lace) draped artfully together, perhaps on a clean, light-colored surface or mannequin. The fabrics should show their distinct textures clearly. The overall mood should be elegant and gentle, suggesting care and luxury.",
+      "imageSearchTerms": [
+        "delicate fabrics",
+        "silk velvet lace textiles",
+        "fabric care",
+        "luxury textiles",
+        "sewing materials"
+      ],
+      "magnificImage": {
+        "id": "magnific-resource-31",
+        "title": "Elegant Black and Gold Fabric with Intricate Lace Design Perfect for Fashion Textiles Backgrounds or Creative Projects Displaying Luxury and Style",
+        "detailUrl": "https://www.magnific.com/premium-photo/elegant-black-gold-fabric-with-intricate-lace-design-perfect-fashion-textiles-backgrounds-creative-projects-displaying-luxury-style_416995939.htm",
+        "licenseUrl": "https://www.magnific.com/profile/license/pdf/416995939?lang=en",
+        "provider": "EverydayStudioArt",
+        "orientation": "horizontal"
+      },
+      "wordpressMediaId": "389"
+    },
+    {
+      "id": 64,
+      "targetPublishDate": "12/29/2026",
+      "title": "Organizing Your Sewing and Craft Studio for a Creative New Year",
+      "notes": [
+        "Studio",
+        "Seasonal: Year-end workspace reset"
+      ],
+      "status": "draft",
+      "postId": 392,
+      "imageStatus": "selected",
+      "imageBrief": "A brightly lit, organized sewing and craft studio. The image should feature various craft supplies neatly arranged in clear containers, on shelves, and pegboards. A sewing machine should be visible on a clean workspace, surrounded by well-organized tools and fabric rolls. The overall impression should be one of calm, order, and creative potential.",
+      "imageSearchTerms": [
+        "organized craft studio",
+        "sewing room organization",
+        "tidy creative space",
+        "craft supplies storage",
+        "sewing machine workspace"
+      ],
+      "magnificImage": {
+        "id": "magnific-resource-33",
+        "title": "Yarn storage organization textile hobby supplies contemporary cupboard shelves with decor pictures and lamp Craft sewing knitting art work accessories cabinet wool needlecraft accuracy arrangement",
+        "detailUrl": "https://www.magnific.com/premium-photo/yarn-storage-organization-textile-hobby-supplies-contemporary-cupboard-shelves-with-decor-pictures-lamp-craft-sewing-knitting-art-work-accessories-cabinet-wool-needlecraft-accuracy-arrangement_272875557.htm",
+        "licenseUrl": "https://www.magnific.com/profile/license/pdf/272875557?lang=en",
+        "provider": "kostikova",
+        "orientation": "vertical"
+      },
+      "wordpressMediaId": "391"
+    },
+    {
+      "id": 65,
+      "targetPublishDate": "",
+      "title": "Tap Shoes and Character Shoes: Fitting and maintaining performance footwear",
+      "notes": [
+        "Dancewear",
+        "Footwear maintenance"
+      ],
+      "status": "draft",
+      "postId": 539,
+      "imageStatus": "selected",
+      "imageBrief": "A brightly lit dance studio hardwood floor featuring a pair of black leather tap shoes and a pair of character heels resting side by side, with a miniature screwdriver and spare tap screws nearby.",
+      "imageSearchTerms": [
+        "tap shoes and character shoes",
+        "dance shoes on studio floor",
+        "dance footwear maintenance"
+      ],
+      "magnificImage": {
+        "id": "magnific-resource-12",
+        "title": "Dance footwear and ballet with slippers on floor for performance art costume and practice in studio Creative academy and pointe shoes on ground for lesson rehearsal and theater production",
+        "detailUrl": "https://www.magnific.com/premium-photo/dance-footwear-ballet-with-slippers-floor-performance-art-costume-practice-studio-creative-academy-pointe-shoes-ground-lesson-rehearsal-theater-production_375285045.htm",
+        "licenseUrl": "https://www.magnific.com/profile/license/pdf/375285045?lang=en",
+        "provider": "The Yuri Arcurs Collection",
+        "orientation": "horizontal"
+      },
+      "wordpressMediaId": "559",
+      "imageAltText": "Black leather tap shoes and character heels placed side by side on a wooden dance studio floor next to a small maintenance toolkit."
+    },
+    {
+      "id": 66,
+      "targetPublishDate": "",
+      "title": "Introduction to Counted Cross Stitch and Needlepoint Techniques",
+      "notes": [
+        "Needlepoint",
+        "Evergreen craft spotlight"
+      ],
+      "status": "draft",
+      "postId": 541,
+      "imageStatus": "selected",
+      "imageBrief": "A close-up, top-down photograph of embroidery supplies neatly arranged on a wooden table, including a piece of gridded Aida cloth in a wooden embroidery hoop, colorful skeins of embroidery floss, a printed cross-stitch chart, and a blunt-tipped needle resting on the fabric.",
+      "imageSearchTerms": [
+        "cross stitch supplies",
+        "embroidery floss and hoop",
+        "needlework flat lay"
+      ],
+      "magnificImage": {
+        "id": "magnific-resource-17",
+        "title": "Close up of anvas embroidery floss scissors needle thimble and cross stitch hoop top view",
+        "detailUrl": "https://www.magnific.com/premium-photo/close-up-anvas-embroidery-floss-scissors-needle-thimble-cross-stitch-hoop-top-view_414177976.htm",
+        "licenseUrl": "https://www.magnific.com/profile/license/pdf/414177976?lang=en",
+        "provider": "aleruana",
+        "orientation": "horizontal"
+      },
+      "wordpressMediaId": "561",
+      "imageAltText": "A wooden embroidery hoop holding gridded cloth surrounded by colorful skeins of embroidery floss and a stitching chart on a wooden table."
+    },
+    {
+      "id": 67,
+      "targetPublishDate": "",
+      "title": "Mastering the Crochet Granny Square: Unlimited project potential",
+      "notes": [
+        "Crochet",
+        "Skill-building series"
+      ],
+      "status": "draft",
+      "postId": 542,
+      "imageStatus": "selected",
+      "imageBrief": "A brightly lit overhead stock photograph showing a colorful crochet granny square in progress on a wooden table. A crochet hook rests on the partially finished square, surrounded by several small balls of vibrant yarn and a pair of scissors.",
+      "imageSearchTerms": [
+        "crochet granny square",
+        "yarn crafts flat lay",
+        "crochet hook and yarn"
+      ],
+      "imageAltText": "A colorful crochet granny square in progress with a crochet hook and balls of yarn on a wooden table.",
+      "magnificImage": {
+        "id": "magnific-resource-1",
+        "title": "Colorful Crochet Granny Square with Yarn Balls and Scissors on Wooden Table",
+        "detailUrl": "https://www.magnific.com/premium-photo/colorful-crochet-granny-square-with-yarn-balls-scissors-wooden-table_435759788.htm",
+        "licenseUrl": "https://www.magnific.com/profile/license/pdf/435759788?lang=en",
+        "provider": "mangeshborse11",
+        "orientation": "horizontal"
+      },
+      "wordpressMediaId": "563"
+    },
+    {
+      "id": 68,
+      "targetPublishDate": "01/26/2027",
+      "title": "Hand-Stitched Valentine Gifts: Embroidered motifs and felt hearts",
+      "notes": [
+        "Embroidery",
+        "Target: 2 weeks before Valentine's Day"
+      ],
+      "status": "draft",
+      "postId": 544,
+      "imageStatus": "selected",
+      "imageBrief": "A close-up, top-down shot of a handmade felt heart being embroidered on a wooden crafting table, surrounded by spools of colorful embroidery floss, fabric scissors, and a needle threading through the felt.",
+      "imageSearchTerms": [
+        "hand embroidery",
+        "felt heart craft",
+        "sewing toolkit"
+      ],
+      "magnificImage": {
+        "id": "magnific-resource-4",
+        "title": "Close-up of female hand sewing embroidery on white fabric",
+        "detailUrl": "https://www.magnific.com/free-photo/close-up-female-hand-sewing-embroidery-white-fabric_4930001.htm",
+        "licenseUrl": "https://www.magnific.com/profile/license/pdf/4930001?lang=en",
+        "provider": "magnific",
+        "orientation": "horizontal"
+      },
+      "wordpressMediaId": "565",
+      "imageAltText": "Hands stitching a colorful embroidered design onto a handmade felt heart using a needle and bright embroidery floss on a wooden crafting table."
+    },
+    {
+      "id": 69,
+      "targetPublishDate": "",
+      "title": "Choosing the Right Thread and Needle Pairings for Specialty Fabrics",
+      "notes": [
+        "Specialty Fabrics",
+        "Sewing",
+        "Technical reference"
+      ],
+      "status": "draft",
+      "postId": 545,
+      "imageStatus": "selected",
+      "imageBrief": "A close-up, brightly lit photograph of a sewing machine presser foot with a fine needle passing through a piece of delicate silk fabric, with various spools of colorful thread arranged neatly in the background.",
+      "imageSearchTerms": [
+        "sewing machine needle and thread",
+        "sewing specialty fabrics",
+        "sewing spools and needle"
+      ],
+      "imageAltText": "A close-up of a sewing machine needle stitching through fine silk fabric with spools of thread nearby.",
+      "magnificImage": {
+        "id": "magnific-resource-9",
+        "title": "Spools of multicolored thread and scissors on the table next to the electric sewing machine Accessories for tailoring",
+        "detailUrl": "https://www.magnific.com/premium-photo/spools-multicolored-thread-scissors-table-electric-sewing-machine-accessories-tailoring_23589589.htm",
+        "licenseUrl": "https://www.magnific.com/profile/license/pdf/23589589?lang=en",
+        "provider": "user21638329",
+        "orientation": "horizontal"
+      },
+      "wordpressMediaId": "567"
+    },
+    {
+      "id": 70,
+      "targetPublishDate": "",
+      "title": "The Art of Garment Fitting: Adjusting patterns for a custom silhouette",
+      "notes": [
+        "Sewing",
+        "Studio"
+      ],
+      "status": "draft",
+      "postId": 546,
+      "imageStatus": "selected",
+      "imageBrief": "A close-up, realistic stock photograph of a person using a measuring tape to adjust a paper sewing pattern on a wooden table, surrounded by fabric scraps, scissors, and spools of thread.",
+      "imageSearchTerms": [
+        "sewing pattern adjustment",
+        "tailoring clothes measuring",
+        "sewing room workspace"
+      ],
+      "imageAltText": "A person measuring and adjusting a paper sewing pattern on a wooden studio table with sewing tools.",
+      "magnificImage": {
+        "id": "magnific-resource-18",
+        "title": "Clothes designer measures a dress on mannequin, manufacture on sewing factory. Garment measuring, seamstress, dressmaking or tailoring",
+        "detailUrl": "https://www.magnific.com/premium-photo/clothes-designer-measures-dress-mannequin-manufacture-sewing-factory-garment-measuring-seamstress-dressmaking-tailoring_9714862.htm",
+        "licenseUrl": "https://www.magnific.com/profile/license/pdf/9714862?lang=en",
+        "provider": "nomadsoul1",
+        "orientation": "horizontal"
+      },
+      "wordpressMediaId": "569"
+    },
+    {
+      "id": 71,
+      "targetPublishDate": "",
+      "title": "Knitting vs Crochet: Finding the perfect fiber art craft for you",
+      "notes": [
+        "Knitting",
+        "Crochet",
+        "Evergreen comparison guide"
+      ],
+      "status": "draft",
+      "postId": 548,
+      "imageStatus": "selected",
+      "imageBrief": "A close-up, top-down photograph of a cozy craft table featuring both knitting needles with active stitches on a wooden needle and a crochet hook resting next to colorful skeins of yarn.",
+      "imageSearchTerms": [
+        "knitting vs crochet",
+        "yarn and needles",
+        "fiber arts"
+      ],
+      "magnificImage": {
+        "id": "magnific-resource-1",
+        "title": "A top view of some yarn rolls with couple of knitting needles inserted on the table",
+        "detailUrl": "https://www.magnific.com/premium-photo/top-view-some-yarn-rolls-with-couple-knitting-needles-inserted-table_22613112.htm",
+        "licenseUrl": "https://www.magnific.com/profile/license/pdf/22613112?lang=en",
+        "provider": "mike.shots",
+        "orientation": "vertical"
+      },
+      "wordpressMediaId": "571",
+      "imageAltText": "Knitting needles and a crochet hook resting on colorful skeins of yarn on a wooden table."
+    },
+    {
+      "id": 72,
+      "targetPublishDate": "02/23/2027",
+      "title": "Preparing Dance Costumes for Spring Recital and Competition Season",
+      "notes": [
+        "Dancewear",
+        "Studio",
+        "Seasonal: Early spring preparation"
+      ],
+      "status": "draft",
+      "postId": 549,
+      "imageStatus": "selected",
+      "imageBrief": "A close-up, brightly lit photograph of a young dancer's hands organizing a sequined dance costume and accessories inside a clear garment bag, with dance shoes neatly placed nearby on a dressing table.",
+      "imageSearchTerms": [
+        "dance costume preparation",
+        "backstage dance dressing room",
+        "organizing dance recital clothes"
+      ],
+      "imageAltText": "A dancer organizing a sequined performance costume and accessories in a garment bag inside a dressing room.",
+      "magnificImage": {
+        "id": "magnific-resource-19",
+        "title": "Women Preparing for Traditional Indonesian Performance in Backstage Dressing Room",
+        "detailUrl": "https://www.magnific.com/premium-photo/women-preparing-traditional-indonesian-performance-backstage-dressing-room_428720438.htm",
+        "licenseUrl": "https://www.magnific.com/profile/license/pdf/428720438?lang=en",
+        "provider": "user34805472",
+        "orientation": "horizontal"
+      },
+      "wordpressMediaId": "573"
+    },
+    {
+      "id": 73,
+      "targetPublishDate": "",
+      "title": "Understanding Batting and Backing: Essential quilting layering tips",
+      "notes": [
+        "Quilting",
+        "Fabric knowledge"
+      ],
+      "status": "draft",
+      "postId": 550,
+      "imageStatus": "not-found",
+      "imageBrief": "A brightly lit craft room where a person is carefully smoothing out the layers of a quilt sandwich on a clean wooden floor, with colorful fabric pieces, a roll of batting, and safety pins visible nearby.",
+      "imageSearchTerms": [
+        "quilt sandwich preparation",
+        "making a quilt basting",
+        "quilting batting and fabric layers"
+      ],
+      "imageAltText": "A crafter smoothing out the top, batting, and backing layers of a quilt on a wooden floor during the basting process."
+    },
+    {
+      "id": 74,
+      "targetPublishDate": "",
+      "title": "Ribbon and Trim embellishments for Custom Dance Leotards",
+      "notes": [
+        "Dancewear",
+        "Specialty Fabrics",
+        "Customization"
+      ],
+      "status": "draft",
+      "postId": 551,
+      "imageStatus": "selected",
+      "imageBrief": "A close-up, high-angle stock photograph of a sewing workspace featuring a stretch fabric dance leotard surrounded by spools of colorful ribbons, metallic trims, and sewing tools like a measuring tape and pins.",
+      "imageSearchTerms": [
+        "sewing dance leotard",
+        "ribbon and trim crafts",
+        "costume design workspace"
+      ],
+      "imageAltText": "A sewing table featuring a dance leotard adorned with decorative ribbons, trims, and sewing tools.",
+      "magnificImage": {
+        "id": "magnific-resource-2",
+        "title": "Fashion design close up",
+        "detailUrl": "https://www.magnific.com/premium-photo/fashion-design-close-up_39532381.htm",
+        "licenseUrl": "https://www.magnific.com/profile/license/pdf/39532381?lang=en",
+        "provider": "pixel-shot.com",
+        "orientation": "horizontal"
+      },
+      "wordpressMediaId": "576"
+    },
+    {
+      "id": 75,
+      "targetPublishDate": "03/16/2027",
+      "title": "Bright Floral Embroidery: Stitching spring blooms on cotton linens",
+      "notes": [
+        "Embroidery",
+        "Seasonal: Spring kickoff"
+      ],
+      "status": "draft",
+      "postId": 553,
+      "imageStatus": "selected",
+      "imageBrief": "A top-down stock photograph of an embroidery hoop holding a cotton-linen fabric with a partially finished, colorful floral design. Surrounding the hoop are wooden spools of vibrant embroidery floss in shades of yellow, magenta, and green, along with a pair of small precision scissors and fine embroidery needles on a bright, rustic wooden table.",
+      "imageSearchTerms": [
+        "floral embroidery flat lay",
+        "embroidery hoop and floss",
+        "hand embroidery craft"
+      ],
+      "magnificImage": {
+        "id": "magnific-resource-17",
+        "title": "Accessories for embroidery. Hoop, floss threads, needles and canvas on a wooden.",
+        "detailUrl": "https://www.magnific.com/premium-photo/accessories-embroidery-hoop-floss-threads-needles-canvas-wooden_11501194.htm",
+        "licenseUrl": "https://www.magnific.com/profile/license/pdf/11501194?lang=en",
+        "provider": "yuliak91",
+        "orientation": "vertical"
+      },
+      "wordpressMediaId": "578",
+      "imageAltText": "An embroidery hoop with a colorful floral design on linen, surrounded by spools of bright embroidery floss and small scissors on a wooden table."
+    },
+    {
+      "id": 76,
+      "targetPublishDate": "",
+      "title": "Lightweight Knits and Openwork Crochet for Spring Wardrobes",
+      "notes": [
+        "Knitting",
+        "Crochet",
+        "Seasonal attire"
+      ],
+      "status": "draft",
+      "postId": 554,
+      "imageStatus": "selected",
+      "imageBrief": "A close-up, high-detail photograph of a person wearing an openwork cream-colored crochet sweater outdoors in soft, natural spring sunlight, casting subtle geometric shadows on fabric and skin.",
+      "imageSearchTerms": [
+        "openwork crochet sweater",
+        "lightweight knit fashion",
+        "spring wardrobe texture"
+      ],
+      "imageAltText": "Close-up of a person wearing a lightweight cream openwork crochet sweater in natural spring sunlight.",
+      "magnificImage": {
+        "id": "magnific-resource-3",
+        "title": "Young woman wearing sweater  and posing the park",
+        "detailUrl": "https://www.magnific.com/premium-photo/young-woman-wearing-sweater-posing-park_2796411.htm",
+        "licenseUrl": "https://www.magnific.com/profile/license/pdf/2796411?lang=en",
+        "provider": "boggy",
+        "orientation": "horizontal"
+      },
+      "wordpressMediaId": "580"
+    },
+    {
+      "id": 77,
+      "targetPublishDate": "",
+      "title": "Needlepoint Finishing Techniques: How to turn canvas work into pillows",
+      "notes": [
+        "Needlepoint",
+        "Studio techniques"
+      ],
+      "status": "draft",
+      "postId": 555,
+      "imageStatus": "selected",
+      "imageBrief": "A brightly lit craft studio tabletop displaying a finished needlepoint canvas, spools of colorful thread, sharp fabric scissors, a sewing machine, and a partially assembled decorative throw pillow.",
+      "imageSearchTerms": [
+        "needlepoint finishing",
+        "pillow sewing craft",
+        "embroidery canvas supplies"
+      ],
+      "imageAltText": "A finished needlepoint canvas alongside sewing tools, fabric backing, and crafting supplies on a bright studio table.",
+      "magnificImage": {
+        "id": "magnific-resource-11",
+        "title": "Sewing supplies. Recycle reuse zero waste concept. New life to old things, handmade heart gift. Valentine's Day diy craft, mini pillow hearts shape red and white colors with handmade",
+        "detailUrl": "https://www.magnific.com/premium-photo/sewing-supplies-recycle-reuse-zero-waste-concept-new-life-old-things-handmade-heart-gift-valentine-s-day-diy-craft-mini-pillow-hearts-shape-red-white-colors-with-handmade_22923029.htm",
+        "licenseUrl": "https://www.magnific.com/profile/license/pdf/22923029?lang=en",
+        "provider": "rborzin",
+        "orientation": "horizontal"
+      },
+      "wordpressMediaId": "582"
+    },
+    {
+      "id": 78,
+      "targetPublishDate": "04/06/2027",
+      "title": "Sewing Custom Easter Baskets and Fabric Spring Decor",
+      "notes": [
+        "Sewing",
+        "Target: 2 weeks before Easter"
+      ],
+      "status": "draft",
+      "postId": 557,
+      "imageStatus": "selected",
+      "imageBrief": "A bright, well-lit sewing studio workspace featuring a sewing machine, colorful pastel cotton fabrics with spring patterns, spools of thread, a cutting mat, and a partially assembled fabric Easter basket.",
+      "imageSearchTerms": [
+        "sewing spring crafts",
+        "fabric easter basket",
+        "sewing studio workspace"
+      ],
+      "magnificImage": {
+        "id": "magnific-resource-17",
+        "title": "Stylish Easter eggs easter bread cake ham beets sausage butter green branches in wicker basket on rustic fabric with spring flowers Happy Easter holiday traditional feast",
+        "detailUrl": "https://www.magnific.com/premium-photo/stylish-easter-eggs-easter-bread-cake-ham-beets-sausage-butter-green-branches-wicker-basket-rustic-fabric-with-spring-flowers-happy-easter-holiday-traditional-feast_34817263.htm",
+        "licenseUrl": "https://www.magnific.com/profile/license/pdf/34817263?lang=en",
+        "provider": "sonjachnyj",
+        "orientation": "horizontal"
+      },
+      "wordpressMediaId": "584",
+      "imageAltText": "A brightly lit sewing studio with a sewing machine, colorful spring-patterned cotton fabrics, spools of thread, and handmade Easter sewing projects on a wooden table."
+    },
+    {
+      "id": 79,
+      "targetPublishDate": "",
+      "title": "Working with Tulle and Netting: Tutu maintenance and creation tips",
+      "notes": [
+        "Dancewear",
+        "Specialty Fabrics",
+        "Garment care"
+      ],
+      "status": "draft",
+      "postId": 558,
+      "imageStatus": "selected",
+      "imageBrief": "A close-up, brightly lit photograph of a craft table featuring colorful rolls of tulle and netting, a pair of sharp fabric shears, and a partially assembled tutu with a thick elastic waistband.",
+      "imageSearchTerms": [
+        "tulle fabric rolls",
+        "making a tutu",
+        "craft shears and netting"
+      ],
+      "imageAltText": "Colorful rolls of tulle, sharp fabric shears, and crafting supplies arranged on a wooden table during the creation of a performance tutu.",
+      "magnificImage": {
+        "id": "magnific-resource-2",
+        "title": "White fabric silk rolls in textile shop",
+        "detailUrl": "https://www.magnific.com/premium-photo/white-fabric-silk-rolls-textile-shop_29731008.htm",
+        "licenseUrl": "https://www.magnific.com/profile/license/pdf/29731008?lang=en",
+        "provider": "julianlogle",
+        "orientation": "horizontal"
+      },
+      "wordpressMediaId": "586"
+    },
+    {
+      "id": 80,
+      "targetPublishDate": "04/20/2027",
+      "title": "Memory Quilts: Preserving special moments and milestone t-shirts",
+      "notes": [
+        "Quilting",
+        "Studio sentiment projects"
+      ],
+      "status": ""
+    },
+    {
+      "id": 81,
+      "targetPublishDate": "04/27/2027",
+      "title": "Handmade Mother's Day Gifts: Embroidered pouches and knitted accessories",
+      "notes": [
+        "Embroidery",
+        "Knitting",
+        "Target: 2 weeks before Mother's Day"
+      ],
+      "status": ""
+    },
+    {
+      "id": 82,
+      "targetPublishDate": "",
+      "title": "Breathable Fabrics for Warm Weather Dance Wear and Practice Gear",
+      "notes": [
+        "Dancewear",
+        "Specialty Fabrics"
+      ],
+      "status": ""
+    },
+    {
+      "id": 83,
+      "targetPublishDate": "",
+      "title": "Summer Cotton Crochet: Lightweight market totes and sun hats",
+      "notes": [
+        "Crochet",
+        "Seasonal: Warm weather gear"
+      ],
+      "status": ""
+    },
+    {
+      "id": 84,
+      "targetPublishDate": "05/18/2027",
+      "title": "Recital Survival Kit: Dancewear spares and emergency quick fixes",
+      "notes": [
+        "Dancewear",
+        "Studio",
+        "Seasonal: Late May recital push"
+      ],
+      "status": ""
+    },
+    {
+      "id": 85,
+      "targetPublishDate": "",
+      "title": "Precision Rotary Cutting and Pressing Techniques for Quilters",
+      "notes": [
+        "Quilting",
+        "Studio skills"
+      ],
+      "status": ""
+    },
+    {
+      "id": 86,
+      "targetPublishDate": "",
+      "title": "Handling Metallic Fibers and Beads in Fine Embroidery Work",
+      "notes": [
+        "Embroidery",
+        "Specialty Fabrics"
+      ],
+      "status": ""
+    },
+    {
+      "id": 87,
+      "targetPublishDate": "06/08/2027",
+      "title": "Summer Crafting on the Go: Portable needlepoint and embroidery projects",
+      "notes": [
+        "Needlepoint",
+        "Embroidery",
+        "Seasonal: Summer travel craft"
+      ],
+      "status": ""
+    },
+    {
+      "id": 88,
+      "targetPublishDate": "",
+      "title": "Selecting High-Grade Mesh and Lycra for Competitive Dance Outfits",
+      "notes": [
+        "Specialty Fabrics",
+        "Dancewear"
+      ],
+      "status": ""
+    },
+    {
+      "id": 89,
+      "targetPublishDate": "",
+      "title": "Beginner Sewing Projects for Kids: Fun summer camp skills",
+      "notes": [
+        "Sewing",
+        "Studio kids education"
+      ],
+      "status": ""
+    },
+    {
+      "id": 90,
+      "targetPublishDate": "07/06/2027",
+      "title": "Cozy Up for Christmas in July: Starting long-term quilting projects early",
+      "notes": [
+        "Quilting",
+        "Seasonal: Summer holiday prep"
+      ],
+      "status": ""
+    },
+    {
+      "id": 91,
+      "targetPublishDate": "",
+      "title": "Proper Footwear Fitting for Hip Hop, Jazz, and Contemporary Dance",
+      "notes": [
+        "Dancewear",
+        "Footwear guide"
+      ],
+      "status": ""
+    },
+    {
+      "id": 92,
+      "targetPublishDate": "",
+      "title": "Fixing Dropped Stitches and Common Mistakes in Knitting",
+      "notes": [
+        "Knitting",
+        "Troubleshooting guide"
+      ],
+      "status": ""
+    },
+    {
+      "id": 93,
+      "targetPublishDate": "",
+      "title": "Sourcing and Sewing Natural Linen and Silk Fabrics",
+      "notes": [
+        "Specialty Fabrics",
+        "Sewing"
+      ],
+      "status": ""
+    },
+    {
+      "id": 94,
+      "targetPublishDate": "08/03/2027",
+      "title": "Back-to-Studio Dance Checklist: Leotards, tights, shoes, and bags",
+      "notes": [
+        "Dancewear",
+        "Target: 2-3 weeks before school/dance season starts"
+      ],
+      "status": ""
+    },
+    {
+      "id": 95,
+      "targetPublishDate": "08/10/2027",
+      "title": "Customizing School Backpacks and Pencil Pouches with Hand Embroidery",
+      "notes": [
+        "Embroidery",
+        "Sewing",
+        "Seasonal: Back to school"
+      ],
+      "status": ""
+    },
+    {
+      "id": 96,
+      "targetPublishDate": "",
+      "title": "Stitching Geometric Patterns: Modern needlepoint design trends",
+      "notes": [
+        "Needlepoint",
+        "Design inspiration"
+      ],
+      "status": ""
+    },
+    {
+      "id": 97,
+      "targetPublishDate": "",
+      "title": "The Secrets to Perfectly Finished Seams: French seams and serging",
+      "notes": [
+        "Sewing",
+        "Studio techniques"
+      ],
+      "status": ""
+    },
+    {
+      "id": 98,
+      "targetPublishDate": "09/07/2027",
+      "title": "Preparing Custom Dance Warm-Ups for Cool Autumn Mornings",
+      "notes": [
+        "Dancewear",
+        "Knitting",
+        "Seasonal: Fall transition"
+      ],
+      "status": ""
+    },
+    {
+      "id": 99,
+      "targetPublishDate": "",
+      "title": "Mastering Blocking Techniques for Knitted and Crocheted Garments",
+      "notes": [
+        "Knitting",
+        "Crochet",
+        "Garment care"
+      ],
+      "status": ""
+    },
+    {
+      "id": 100,
+      "targetPublishDate": "09/21/2027",
+      "title": "Fall Quilt Along: Choosing warm autumn color palettes and patterns",
+      "notes": [
+        "Quilting",
+        "Seasonal: Early fall decor"
+      ],
+      "status": ""
+    },
+    {
+      "id": 101,
+      "targetPublishDate": "",
+      "title": "Working with Velvet and Satin: Cutting and pressing delicate specialty textiles",
+      "notes": [
+        "Specialty Fabrics",
+        "Sewing"
+      ],
+      "status": ""
+    },
+    {
+      "id": 102,
+      "targetPublishDate": "10/05/2027",
+      "title": "DIY Fabric Trick-or-Treat Bags and Custom Halloween Accessories",
+      "notes": [
+        "Sewing",
+        "Embroidery",
+        "Target: 3 weeks before Halloween"
+      ],
+      "status": ""
+    },
+    {
+      "id": 103,
+      "targetPublishDate": "",
+      "title": "Nurturing Mindful Wellness Through Hand Embroidery and Needlework",
+      "notes": [
+        "Embroidery",
+        "Needlepoint",
+        "Wellness and crafting"
+      ],
+      "status": ""
+    },
+    {
+      "id": 104,
+      "targetPublishDate": "",
+      "title": "Caring for Dance Shoes: Cleaning canvas, leather, and satin footwear",
+      "notes": [
+        "Dancewear",
+        "Footwear maintenance"
+      ],
+      "status": ""
+    },
+    {
+      "id": 105,
+      "targetPublishDate": "11/02/2027",
+      "title": "Handmade Quilted Table Runners for Autumn and Thanksgiving Hosting",
+      "notes": [
+        "Quilting",
+        "Sewing",
+        "Target: 3 weeks before Thanksgiving"
+      ],
+      "status": ""
+    },
+    {
+      "id": 106,
+      "targetPublishDate": "11/16/2027",
+      "title": "Knitting Thick Wool Blankets: Cozy additions for winter homes",
+      "notes": [
+        "Knitting",
+        "Seasonal: Cold weather home"
+      ],
+      "status": ""
+    },
+    {
+      "id": 107,
+      "targetPublishDate": "",
+      "title": "Selecting High-Stretch Threads for Performance Wear",
+      "notes": [
+        "Specialty Fabrics",
+        "Sewing",
+        "Dancewear"
+      ],
+      "status": ""
+    },
+    {
+      "id": 108,
+      "targetPublishDate": "12/07/2027",
+      "title": "Stitching Custom Christmas Tree Skirts with Applique and Quilting",
+      "notes": [
+        "Quilting",
+        "Sewing",
+        "Target: Holiday home decor"
+      ],
+      "status": ""
+    },
+    {
+      "id": 109,
+      "targetPublishDate": "",
+      "title": "Needlepoint Belt and Key Fob Canvas Finishing",
+      "notes": [
+        "Needlepoint",
+        "Crafting techniques"
+      ],
+      "status": ""
+    },
+    {
+      "id": 110,
+      "targetPublishDate": "12/28/2027",
+      "title": "New Year Workspace Organization: Sorting yarn, thread, and fabric stashes",
+      "notes": [
+        "Studio",
+        "Seasonal: New Year reset"
+      ],
+      "status": ""
+    },
+    {
+      "id": 111,
+      "targetPublishDate": "",
+      "title": "Choosing Proper Support Undergarments for Dance Costumes",
+      "notes": [
+        "Dancewear",
+        "Fitting and support"
+      ],
+      "status": ""
+    },
+    {
+      "id": 112,
+      "targetPublishDate": "",
+      "title": "Crochet Lace Trim: Adding delicate borders to sewn garments",
+      "notes": [
+        "Crochet",
+        "Sewing"
+      ],
+      "status": ""
+    },
+    {
+      "id": 113,
+      "targetPublishDate": "",
+      "title": "Understanding Fabric Grainlines and Bias Cuts for Fluid Drape",
+      "notes": [
+        "Specialty Fabrics",
+        "Sewing"
+      ],
+      "status": ""
+    },
+    {
+      "id": 114,
+      "targetPublishDate": "02/01/2028",
+      "title": "Sweetheart Stitches: Embroidered linen napkins for Valentine hosting",
+      "notes": [
+        "Embroidery",
+        "Target: 2 weeks before Valentine's Day"
+      ],
+      "status": ""
+    },
+    {
+      "id": 115,
+      "targetPublishDate": "",
+      "title": "How to Properly Store and Organize Dancewear Between Performance Seasons",
+      "notes": [
+        "Dancewear",
+        "Studio storage tips"
+      ],
+      "status": ""
+    },
+    {
+      "id": 116,
+      "targetPublishDate": "",
+      "title": "Cable Knitting Secrets: Creating textured sweaters and throws",
+      "notes": [
+        "Knitting",
+        "Intermediate skill building"
+      ],
+      "status": ""
+    },
+    {
+      "id": 117,
+      "targetPublishDate": "",
+      "title": "Quilting with Repurposed Denim and Durable Fabrics",
+      "notes": [
+        "Quilting",
+        "Upcycling"
+      ],
+      "status": ""
+    },
+    {
+      "id": 118,
+      "targetPublishDate": "03/14/2028",
+      "title": "Spring Recital Countdown: Last-minute costume alterations and fitting checks",
+      "notes": [
+        "Dancewear",
+        "Studio",
+        "Seasonal: Spring recital prep"
+      ],
+      "status": ""
+    },
+    {
+      "id": 119,
+      "targetPublishDate": "",
+      "title": "Stitching Natural Botanicals: Thread painting embroidery techniques",
+      "notes": [
+        "Embroidery",
+        "Artistic techniques"
+      ],
+      "status": ""
+    },
+    {
+      "id": 120,
+      "targetPublishDate": "",
+      "title": "Working with Sheer Organza and Chiffon for Stage Skirts",
+      "notes": [
+        "Specialty Fabrics",
+        "Dancewear"
+      ],
+      "status": ""
+    },
+    {
+      "id": 121,
+      "targetPublishDate": "04/04/2028",
+      "title": "Spring Pastel Crochet: Light shawls and springtime throws",
+      "notes": [
+        "Crochet",
+        "Seasonal: Spring home"
+      ],
+      "status": ""
+    },
+    {
+      "id": 122,
+      "targetPublishDate": "",
+      "title": "Needlepoint Stitch Directory: Exploring decorative canvas stitches",
+      "notes": [
+        "Needlepoint",
+        "Reference guide"
+      ],
+      "status": ""
+    },
+    {
+      "id": 123,
+      "targetPublishDate": "04/25/2028",
+      "title": "Handcrafted Gifts for Grads and Teachers: Custom stitched keepsakes",
+      "notes": [
+        "Embroidery",
+        "Sewing",
+        "Target: 2-3 weeks before graduation season"
+      ],
+      "status": ""
+    },
+    {
+      "id": 124,
+      "targetPublishDate": "",
+      "title": "Essential Sewing Machine Foot Attachments for Specialty Hemming",
+      "notes": [
+        "Sewing",
+        "Studio tools"
+      ],
+      "status": ""
+    },
+    {
+      "id": 125,
+      "targetPublishDate": "",
+      "title": "Choosing Tights for Every Dance Style: Matte, convertible, and stirrup options",
+      "notes": [
+        "Dancewear",
+        "Product fitting guide"
+      ],
+      "status": ""
+    },
+    {
+      "id": 126,
+      "targetPublishDate": "05/30/2028",
+      "title": "Summer Sewing Camp Essentials: Creative skills for young makers",
+      "notes": [
+        "Sewing",
+        "Studio",
+        "Seasonal: Early summer camp push"
+      ],
+      "status": ""
+    },
+    {
+      "id": 127,
+      "targetPublishDate": "",
+      "title": "Knitting with Plant Fibers: Cotton, linen, and bamboo yarns for summer",
+      "notes": [
+        "Knitting",
+        "Fiber guide"
+      ],
+      "status": ""
+    },
+    {
+      "id": 128,
+      "targetPublishDate": "",
+      "title": "Designing Custom Quilt Borders and Binding Finishings",
+      "notes": [
+        "Quilting",
+        "Finishing techniques"
+      ],
+      "status": ""
+    },
+    {
+      "id": 129,
+      "targetPublishDate": "",
+      "title": "Caring for Performance Rhinestones and Beaded Garments",
+      "notes": [
+        "Specialty Fabrics",
+        "Dancewear",
+        "Maintenance"
+      ],
+      "status": ""
+    },
+    {
+      "id": 130,
+      "targetPublishDate": "07/11/2028",
+      "title": "Beat the Summer Heat: Relaxing indoor needlepoint and embroidery projects",
+      "notes": [
+        "Needlepoint",
+        "Embroidery",
+        "Seasonal: Mid-summer relaxation"
+      ],
+      "status": ""
+    },
+    {
+      "id": 131,
+      "targetPublishDate": "",
+      "title": "How to Measure Dancers for Tailored Performance Costumes",
+      "notes": [
+        "Dancewear",
+        "Studio",
+        "Measurement guide"
+      ],
+      "status": ""
+    },
+    {
+      "id": 132,
+      "targetPublishDate": "",
+      "title": "Crochet Amigurumi Basics: Crafting soft plush toys and gifts",
+      "notes": [
+        "Crochet",
+        "Skill building"
+      ],
+      "status": ""
+    },
+    {
+      "id": 133,
+      "targetPublishDate": "08/15/2028",
+      "title": "Back to School Alterations: Tailoring pants, skirts, and uniforms",
+      "notes": [
+        "Sewing",
+        "Studio",
+        "Target: 2 weeks before school starts"
+      ],
+      "status": ""
+    },
+    {
+      "id": 134,
+      "targetPublishDate": "",
+      "title": "Selecting the Right Scissors and Shears for Delicate Textiles",
+      "notes": [
+        "Specialty Fabrics",
+        "Studio tool guide"
+      ],
+      "status": ""
+    },
+    {
+      "id": 135,
+      "targetPublishDate": "",
+      "title": "Precision Piecing: Achieving sharp points in quilt blocks",
+      "notes": [
+        "Quilting",
+        "Skill building"
+      ],
+      "status": ""
+    },
+    {
+      "id": 136,
+      "targetPublishDate": "09/12/2028",
+      "title": "Nutcracker Role Auditions: Dressing for confidence and movement",
+      "notes": [
+        "Dancewear",
+        "Seasonal: Early autumn auditions"
+      ],
+      "status": ""
+    },
+    {
+      "id": 137,
+      "targetPublishDate": "",
+      "title": "Embroidered Monograms: Adding personal touches to handmade linens",
+      "notes": [
+        "Embroidery",
+        "Customization"
+      ],
+      "status": ""
+    },
+    {
+      "id": 138,
+      "targetPublishDate": "",
+      "title": "Knitting Cozy Socks: Cuff-down vs toe-up techniques",
+      "notes": [
+        "Knitting",
+        "Skill building"
+      ],
+      "status": ""
+    },
+    {
+      "id": 139,
+      "targetPublishDate": "10/10/2028",
+      "title": "Fall Sewing Workshop Showcase: Student garments and creative projects",
+      "notes": [
+        "Studio",
+        "Sewing",
+        "Seasonal community showcase"
+      ],
+      "status": ""
+    },
+    {
+      "id": 140,
+      "targetPublishDate": "",
+      "title": "Handling Stretchy Spandex Seams Without Puckering",
+      "notes": [
+        "Specialty Fabrics",
+        "Dancewear",
+        "Sewing technical"
+      ],
+      "status": ""
+    },
+    {
+      "id": 141,
+      "targetPublishDate": "",
+      "title": "Needlepoint Thread Choices: Wool, silk, and cotton floss comparisons",
+      "notes": [
+        "Needlepoint",
+        "Material guide"
+      ],
+      "status": ""
+    },
+    {
+      "id": 142,
+      "targetPublishDate": "11/07/2028",
+      "title": "Handmade Holiday Tablecloths and Quilted Runners for Gathering",
+      "notes": [
+        "Quilting",
+        "Sewing",
+        "Target: 2 weeks before Thanksgiving"
+      ],
+      "status": ""
+    },
+    {
+      "id": 143,
+      "targetPublishDate": "",
+      "title": "Crocheting Soft Winter Cowls and Infinity Scarves",
+      "notes": [
+        "Crochet",
+        "Winter accessories"
+      ],
+      "status": ""
+    },
+    {
+      "id": 144,
+      "targetPublishDate": "",
+      "title": "Building a Long-Lasting Dancewear Capsule Wardrobe for Studio Rehearsals",
+      "notes": [
+        "Dancewear",
+        "Wardrobe tips"
+      ],
+      "status": ""
+    },
+    {
+      "id": 145,
+      "targetPublishDate": "12/05/2028",
+      "title": "Handmade Holiday Gifts: Fast embroidery and needlepoint ideas",
+      "notes": [
+        "Embroidery",
+        "Needlepoint",
+        "Target: 3 weeks before Christmas"
+      ],
+      "status": ""
+    },
+    {
+      "id": 146,
+      "targetPublishDate": "",
+      "title": "Caring for Antique Quilts and Hand-Stitched Heirloom Textiles",
+      "notes": [
+        "Quilting",
+        "Textile care"
+      ],
+      "status": ""
+    },
+    {
+      "id": 147,
+      "targetPublishDate": "12/26/2028",
+      "title": "Reflecting on a Creative Year in the Studio and Setting Craft Goals",
+      "notes": [
+        "Studio",
+        "Seasonal: Year-end reflection"
+      ],
+      "status": ""
+    },
+    {
+      "id": 148,
+      "targetPublishDate": "",
+      "title": "Working with Faux Fur and Fleece in Winter Garments",
+      "notes": [
+        "Specialty Fabrics",
+        "Sewing"
+      ],
+      "status": ""
+    },
+    {
+      "id": 149,
+      "targetPublishDate": "",
+      "title": "Anatomy of a Dance Bag: Organizing gear for rehearsal efficiency",
+      "notes": [
+        "Dancewear",
+        "Studio tips"
+      ],
+      "status": ""
+    },
+    {
+      "id": 150,
+      "targetPublishDate": "",
+      "title": "Mastering French Knots and Satin Stitch in Advanced Hand Embroidery",
+      "notes": [
+        "Embroidery",
+        "Skill building"
+      ],
+      "status": ""
+    },
+    {
+      "id": 151,
+      "targetPublishDate": "",
+      "title": "Knitting Cozy Slippers and House Socks for Cold Evenings",
+      "notes": [
+        "Knitting",
+        "Winter projects"
+      ],
+      "status": ""
+    },
+    {
+      "id": 152,
+      "targetPublishDate": "",
+      "title": "Selecting the Right Stabilizer for Machine and Hand Embroidery",
+      "notes": [
+        "Embroidery",
+        "Specialty Fabrics"
+      ],
+      "status": ""
+    }
+  ]
 }

@@ -4,15 +4,6 @@ import { screen } from '@testing-library/react';
 import { render } from '../test/test-utils';
 import { PageBg, PageTitleHeader, PageSectionHeader, PageSection } from '@/components/structure/page-blocks';
 
-// Mock SmartImage to avoid loading real images or complex element logic
-vi.mock('@/components/elements/smartimage', () => ({
-	SmartImage: (props: any) => {
-		// Destructure to separate DOM-safe props from internal ones
-		const { aboveFold, ...rest } = props;
-		return <img {...rest} data-testid="smart-image" data-abovefold={aboveFold ? 'true' : 'false'} />;
-	},
-}));
-
 describe('PageBg (unit)', () => {
 	it('renders correctly with the page-bg class', () => {
 		const { container } = render(<PageBg image="/images/test-background.png" />);
@@ -24,15 +15,15 @@ describe('PageBg (unit)', () => {
 		const testImage = '/images/3d-style-flowing-white-golden-wavy-background.png';
 		render(<PageBg image={testImage} />);
 		
-		const img = screen.getByTestId('smart-image');
+		const img = document.querySelector('.page-bg-image') as HTMLImageElement;
 		expect(img).toBeInTheDocument();
-		expect(img).toHaveAttribute('src', testImage);
+		expect(img.getAttribute('src')).toContain(testImage);
 	});
 
 	it('renders with correct default dimensions for the background image', () => {
 		render(<PageBg image="/bg.png" />);
 		
-		const img = screen.getByTestId('smart-image');
+		const img = document.querySelector('.page-bg-image') as HTMLImageElement;
 		expect(img).toHaveAttribute('width', '1920');
 		expect(img).toHaveAttribute('height', '1080');
 		expect(img).toHaveAttribute('sizes', '100vw');
@@ -41,9 +32,8 @@ describe('PageBg (unit)', () => {
 	it('marks the background image as above fold', () => {
 		render(<PageBg image="/bg.png" />);
 		
-		const img = screen.getByTestId('smart-image');
-		// aboveFold is passed as a prop, and in our mock it should be rendered as data-abovefold
-		expect(img.getAttribute('data-abovefold')).toBe('true');
+		const img = document.querySelector('.page-bg-image') as HTMLImageElement;
+		expect(img).toHaveAttribute('loading', 'eager');
 	});
 
 	it('renders within a div having the correct CSS class for styling', () => {
@@ -105,31 +95,31 @@ describe('PageSection (unit)', () => {
 	});
 
 	it('applies background color style when provided', () => {
-		const { container } = render(<PageSection background="red" />);
+		const { container } = render(<PageSection id="background-section" background="red" />);
 		const section = container.querySelector('section');
 		expect(section?.style.background).toBe('red');
 	});
 
 	it('renders with flex layout class when layoutType is flex', () => {
-		const { container } = render(<PageSection layoutType="flex" />);
+		const { container } = render(<PageSection id="flex-section" layoutType="flex" />);
 		const section = container.querySelector('section');
 		expect(section?.className).toContain('page-section-flex');
 	});
 
 	it('prioritizes only explicitly above-the-fold background images', () => {
 		const { rerender } = render(
-			<PageSection backgroundImage="/lazy-background.jpg">
+			<PageSection id="lazy-background-section" backgroundImage="/lazy-background.jpg">
 				<div>Content</div>
 			</PageSection>
 		);
-		expect(screen.getByTestId('smart-image')).toHaveAttribute('data-abovefold', 'false');
+		expect(document.querySelector('img.section-background-image')).toHaveAttribute('loading', 'lazy');
 
 		rerender(
-			<PageSection backgroundImage="/hero-background.jpg" backgroundImageAboveFold>
+			<PageSection id="hero-background-section" backgroundImage="/hero-background.jpg" backgroundImageAboveFold>
 				<div>Content</div>
 			</PageSection>
 		);
-		expect(screen.getByTestId('smart-image')).toHaveAttribute('data-abovefold', 'true');
+		expect(document.querySelector('img.section-background-image')).toHaveAttribute('loading', 'eager');
 	});
 });
 

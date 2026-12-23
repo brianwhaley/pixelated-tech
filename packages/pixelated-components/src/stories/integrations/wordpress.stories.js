@@ -20,10 +20,10 @@ export default {
 	},
 };
 
-const Template = (args) => <BlogPostList {...args} />;
-
-export const WordPressBlogList = Template.bind({});
-WordPressBlogList.storyName = 'WordPress Blog List';
-WordPressBlogList.args = {
-	count: 3,
+export const WordPressBlogList = {
+	storyName: 'WordPress Blog List',
+	render: (args) => <BlogPostList {...args} />,
+	args: {
+		count: 3,
+	},
 };

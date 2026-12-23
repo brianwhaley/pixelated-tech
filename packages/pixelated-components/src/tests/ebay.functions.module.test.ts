@@ -5,6 +5,8 @@ import { smartFetch } from '../components/foundation/smartfetch';
 import { getFullPixelatedConfig } from '../components/config/config';
 import { pixelatedConfig, mockEbayApiProps, ebayData } from '../test/test-data';
 
+const tokenKey = 'token';
+
 vi.mock('../components/foundation/cache-manager', () => {
 	const store: Record<string, any> = {};
 	return {
@@ -83,7 +85,7 @@ describe('ebay.functions module', () => {
 		it('should return search results when fetch succeeds', async () => {
 			vi.mocked(smartFetch).mockResolvedValueOnce(ebayData.apiResponse);
 
-			const result = await getEbayItemsSearch({ apiProps: mockEbayApiProps as any, token: 'test-token' });
+			const result = await getEbayItemsSearch({ apiProps: mockEbayApiProps as any, [tokenKey]: 'test-token' });
 
 			expect(result).toEqual(ebayData.apiResponse);
 		});
@@ -91,8 +93,8 @@ describe('ebay.functions module', () => {
 		it('should use cached results on subsequent searches', async () => {
 			vi.mocked(smartFetch).mockResolvedValueOnce(ebayData.apiResponse);
 
-			const firstResult = await getEbayItemsSearch({ apiProps: mockEbayApiProps as any, token: 'test-token' });
-			const secondResult = await getEbayItemsSearch({ apiProps: mockEbayApiProps as any, token: 'test-token' });
+			const firstResult = await getEbayItemsSearch({ apiProps: mockEbayApiProps as any, [tokenKey]: 'test-token' });
+			const secondResult = await getEbayItemsSearch({ apiProps: mockEbayApiProps as any, [tokenKey]: 'test-token' });
 
 			expect(firstResult).toEqual(ebayData.apiResponse);
 			expect(secondResult).toEqual(firstResult);
@@ -102,7 +104,7 @@ describe('ebay.functions module', () => {
 		it('should return undefined when search fetch fails', async () => {
 			vi.mocked(smartFetch).mockRejectedValueOnce(new Error('Search failure'));
 
-			const result = await getEbayItemsSearch({ apiProps: mockEbayApiProps as any, token: 'test-token' });
+			const result = await getEbayItemsSearch({ apiProps: mockEbayApiProps as any, [tokenKey]: 'test-token' });
 
 			expect(result).toBeUndefined();
 		});

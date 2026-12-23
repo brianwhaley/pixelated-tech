@@ -1,6 +1,6 @@
 {
   "name": "PixelVivid",
-  "version": "3.7.62",
+  "version": "3.7.63",
   "private": true,
   "author": {
     "name": "Pixelated Technologies",
@@ -10,7 +10,8 @@
     "dev": "npm run clean && NODE_OPTIONS='--inspect' next dev --webpack -p 3005 --experimental-https",
     "build": "npm run clean && NODE_ENV=production next build --webpack",
     "start": "npm run clean && next build --webpack && next start",
-    "lint": "eslint --fix",
+    "lint": "eslint --fix && npm run lint:typescript",
+    "lint:typescript": "oxlint --quiet --no-error-on-unmatched-pattern --ignore-pattern \"**/*.js\" --ignore-pattern \"**/*.jsx\" --ignore-pattern \"**/*.mjs\" --ignore-pattern \"**/*.mjsx\" --ignore-pattern \"**/*.cjs\" --ignore-pattern \"**/*.cjsx\" --ignore-pattern \"**/*.json\" .",
     "clean": "rm -rf .next && rm -rf out",
     "test": "vitest run --silent",
     "test:coverage": "vitest run --coverage",
@@ -45,23 +46,20 @@
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
     "@types/testing-library__react": "^10.0.1",
-    "@typescript-eslint/eslint-plugin": "^8.58.0",
-    "@typescript-eslint/parser": "^8.58.0",
     "@vitest/coverage-v8": "^5.1.2",
     "@vitest/ui": "^5.1.2",
     "css-loader": "^7.1.4",
     "eslint": "9.39.4",
     "eslint-config-next": "^16.2.9",
-    "glob": "^15.0.9",
+    "glob": "^15.0.10",
     "html-entities": "^2.3.3",
     "react-dom": "^19.2.6",
-    "sass": "^2.2.0",
+    "sass": "^2.3.0",
     "sass-loader": "^17.0.0",
     "style-loader": "^4.0.0",
     "typescript": "^7.1.2",
-    "typescript-eslint": "^8.58.0",
     "vitest": "^5.1.2"
   },
   "overrides": {},
-  "deployMarker": "2026-12-19T19:34:05.707Z"
+  "deployMarker": "2026-12-23T21:55:03.438Z"
 }

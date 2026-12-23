@@ -72,7 +72,7 @@ const config = {
                 use: {
                     loader: "ts-loader",
                     options: {
-                        compiler: "@typescript/native",
+                        compiler: "typescript",
                         transpileOnly: true,
                         compilerOptions: {
                             noEmit: false,

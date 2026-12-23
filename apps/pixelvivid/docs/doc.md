@@ -66,7 +66,7 @@ git push pixelvivid dev:main
 ## ===== AWS Amplify build note (Lightning CSS) =====
 - Amplify Linux builders may not have the native Lightning CSS binary available. To avoid build failures like:
 	- `Cannot find module '../lightningcss.linux-x64-gnu.node'`
-- The build script sets `CSS_TRANSFORMER_WASM=1` to force the WASM fallback for Tailwind's PostCSS pipeline.
+- The build script sets `CSS_TRANSFORMER_WASM=1` to force the WASM fallback for the PostCSS pipeline.
 - If configuring via Amplify Console, you can also add an environment variable:
 	- Key: `CSS_TRANSFORMER_WASM`
 	- Value: `1`

@@ -212,7 +212,7 @@ describe('Semantic Components', () => {
           eyebrow="Eyebrow"
           headline="Headline"
           description="Description"
-          ctaLabel="Learn More"
+          ctaLabel="View page details"
           ctaHref="https://example.com"
         >
           <div>Child Content</div>
@@ -222,8 +222,8 @@ describe('Semantic Components', () => {
       expect(screen.getByText('Eyebrow')).toBeInTheDocument();
       expect(screen.getByText('Headline')).toBeInTheDocument();
       expect(screen.getByText('Description')).toBeInTheDocument();
-      expect(screen.getByText('Learn More')).toHaveAttribute('target', '_blank');
-      expect(screen.getByText('Learn More')).toHaveAttribute('rel', 'noopener noreferrer');
+      expect(screen.getByText('View page details')).toHaveAttribute('target', '_blank');
+      expect(screen.getByText('View page details')).toHaveAttribute('rel', 'noopener noreferrer');
       expect(screen.getByText('Child Content')).toBeInTheDocument();
       expect(document.querySelector('.page-header-spacer')).toBeInTheDocument();
       expect(document.querySelector('.page-header')).toHaveClass('fixed-header');
@@ -232,12 +232,12 @@ describe('Semantic Components', () => {
 
   describe('PageSection', () => {
     it('should render section element', () => {
-      const { container } = render(<PageSection><div>Content</div></PageSection>);
+      const { container } = render(<PageSection id="rendered-section"><div>Content</div></PageSection>);
       expect(container.querySelector('section')).toBeInTheDocument();
     });
 
     it('should render children content', () => {
-      render(<PageSection><div data-testid="child">Test Content</div></PageSection>);
+      render(<PageSection id="children-section"><div data-testid="child">Test Content</div></PageSection>);
       expect(screen.getByTestId('child')).toBeInTheDocument();
     });
 
@@ -248,32 +248,32 @@ describe('Semantic Components', () => {
     });
 
     it('should apply custom className when provided', () => {
-      const { container } = render(<PageSection className="custom-class"><div>Content</div></PageSection>);
+      const { container } = render(<PageSection id="custom-class-section" className="custom-class"><div>Content</div></PageSection>);
       const section = container.querySelector('section');
       expect(section).toHaveClass('custom-class');
     });
 
     it('should handle grid layout type', () => {
-      const { container } = render(<PageSection layoutType="grid"><div>Content</div></PageSection>);
+      const { container } = render(<PageSection id="grid-section" layoutType="grid"><div>Content</div></PageSection>);
       const section = container.querySelector('section');
       expect(section).toBeInTheDocument();
     });
 
     it('should handle flex layout type', () => {
-      const { container } = render(<PageSection layoutType="flex"><div>Content</div></PageSection>);
+      const { container } = render(<PageSection id="flex-section" layoutType="flex"><div>Content</div></PageSection>);
       const section = container.querySelector('section');
       expect(section).toBeInTheDocument();
     });
 
     it('should handle none layout type', () => {
-      const { container } = render(<PageSection layoutType="none"><div>Content</div></PageSection>);
+      const { container } = render(<PageSection id="none-section" layoutType="none"><div>Content</div></PageSection>);
       const section = container.querySelector('section');
       expect(section).toBeInTheDocument();
     });
 
     it('should render multiple children', () => {
       render(
-        <PageSection>
+        <PageSection id="multiple-children-section">
           <div data-testid="child-1">Child 1</div>
           <div data-testid="child-2">Child 2</div>
           <div data-testid="child-3">Child 3</div>
@@ -297,7 +297,7 @@ describe('Semantic Components', () => {
     });
 
     it('should handle empty section', () => {
-      const { container } = render(<PageSection></PageSection>);
+      const { container } = render(<PageSection id="empty-section"></PageSection>);
       expect(container.querySelector('section')).toBeInTheDocument();
     });
 
@@ -314,7 +314,7 @@ describe('Semantic Components', () => {
 
     it('should handle complex children with multiple elements', () => {
       render(
-        <PageSection>
+        <PageSection id="complex-children-section">
           <header>Header</header>
           <main>Main Content</main>
           <footer>Footer</footer>
@@ -327,7 +327,7 @@ describe('Semantic Components', () => {
 
     it('should handle whitespace in children', () => {
       const { container } = render(
-        <PageSection>
+        <PageSection id="whitespace-section">
           <div>  Content with spaces  </div>
         </PageSection>
       );
@@ -406,7 +406,7 @@ describe('Semantic Components', () => {
 
     it('should render PageTitleHeader with link inside PageSection', () => {
       render(
-        <PageSection className="hero-section">
+        <PageSection id="linked-title-section" className="hero-section">
           <PageTitleHeader title="Clickable Title" url="/page" />
           <div>Additional content</div>
         </PageSection>
@@ -419,7 +419,7 @@ describe('Semantic Components', () => {
 
     it('should render multiple PageTitleHeaders in PageSection', () => {
       render(
-        <PageSection>
+        <PageSection id="multiple-title-section">
           <PageTitleHeader title="First Title" />
           <PageTitleHeader title="Second Title" />
         </PageSection>
@@ -469,13 +469,13 @@ describe('Semantic Components', () => {
 
     it('should handle className with special characters', () => {
       const { container } = render(
-        <PageSection className="class-1 class_2 class3" id="test">
+        <PageSection className="class-1 class-2 class3" id="test">
           <div>Content</div>
         </PageSection>
       );
       const section = container.querySelector('section');
       expect(section).toHaveClass('class-1');
-      expect(section).toHaveClass('class_2');
+      expect(section).toHaveClass('class-2');
       expect(section).toHaveClass('class3');
     });
 
@@ -786,7 +786,7 @@ describe('Semantic Components', () => {
 describe('PageSection Component', () => {
   describe('Grid Layout', () => {
     it('should render grid layout with default props', () => {
-      const { container } = render(<PageSection layoutType="grid">Content</PageSection>);
+      const { container } = render(<PageSection id="grid-default-section" layoutType="grid">Content</PageSection>);
       const section = container.querySelector('.page-section');
       const content = container.querySelector('.page-section-content');
       
@@ -796,25 +796,25 @@ describe('PageSection Component', () => {
     });
 
     it('should apply custom grid columns', () => {
-      const { container } = render(<PageSection layoutType="grid" columns={6}>Content</PageSection>);
+      const { container } = render(<PageSection id="grid-columns-section" layoutType="grid" columns={6}>Content</PageSection>);
       const content = container.querySelector('.page-section-content');
       expect(content).toHaveClass('row-6col');
     });
 
     it('should apply grid auto flow', () => {
-      const { container } = render(<PageSection layoutType="grid" autoFlow="column">Content</PageSection>);
+      const { container } = render(<PageSection id="grid-auto-flow-section" layoutType="grid" autoFlow="column">Content</PageSection>);
       const content = container.querySelector('.page-section-content');
       expect(content).toHaveStyle({ gridAutoFlow: 'column' });
     });
 
     it('should apply justify items', () => {
-      const { container } = render(<PageSection layoutType="grid" justifyItems="center">Content</PageSection>);
+      const { container } = render(<PageSection id="grid-justify-section" layoutType="grid" justifyItems="center">Content</PageSection>);
       const content = container.querySelector('.page-section-content');
       expect(content).toHaveStyle({ justifyItems: 'center' });
     });
 
     it('should apply align items', () => {
-      const { container } = render(<PageSection layoutType="grid" alignItems="center">Content</PageSection>);
+      const { container } = render(<PageSection id="grid-align-section" layoutType="grid" alignItems="center">Content</PageSection>);
       const content = container.querySelector('.page-section-content');
       expect(content).toHaveStyle({ alignItems: 'center' });
     });
@@ -822,7 +822,7 @@ describe('PageSection Component', () => {
 
   describe('Flex Layout', () => {
     it('should render flex layout', () => {
-      const { container } = render(<PageSection layoutType="flex">Content</PageSection>);
+      const { container } = render(<PageSection id="flex-default-section" layoutType="flex">Content</PageSection>);
       const section = container.querySelector('.page-section');
       const content = container.querySelector('.page-section-content');
       
@@ -831,19 +831,19 @@ describe('PageSection Component', () => {
     });
 
     it('should apply flex direction', () => {
-      const { container } = render(<PageSection layoutType="flex" direction="column">Content</PageSection>);
+      const { container } = render(<PageSection id="flex-direction-section" layoutType="flex" direction="column">Content</PageSection>);
       const content = container.querySelector('.page-section-content');
       expect(content).toHaveStyle({ flexDirection: 'column' });
     });
 
     it('should apply flex wrap', () => {
-      const { container } = render(<PageSection layoutType="flex" wrap="nowrap">Content</PageSection>);
+      const { container } = render(<PageSection id="flex-wrap-section" layoutType="flex" wrap="nowrap">Content</PageSection>);
       const content = container.querySelector('.page-section-content');
       expect(content).toHaveStyle({ flexWrap: 'nowrap' });
     });
 
     it('should apply justify content', () => {
-      const { container } = render(<PageSection layoutType="flex" justifyContent="center">Content</PageSection>);
+      const { container } = render(<PageSection id="flex-justify-section" layoutType="flex" justifyContent="center">Content</PageSection>);
       const content = container.querySelector('.page-section-content');
       expect(content).toHaveStyle({ justifyContent: 'center' });
     });
@@ -851,7 +851,7 @@ describe('PageSection Component', () => {
 
   describe('None Layout', () => {
     it('should render none layout', () => {
-      const { container } = render(<PageSection layoutType="none">Content</PageSection>);
+      const { container } = render(<PageSection id="none-layout-section" layoutType="none">Content</PageSection>);
       const section = container.querySelector('.page-section');
       expect(section).toHaveClass('page-section-none');
     });
@@ -859,25 +859,25 @@ describe('PageSection Component', () => {
 
   describe('Styling Props', () => {
     it('should apply background color', () => {
-      const { container } = render(<PageSection background="red">Content</PageSection>);
+      const { container } = render(<PageSection id="background-color-section" background="red">Content</PageSection>);
       const section = container.querySelector('.page-section');
       expect(section).toHaveStyle({ background: 'red' });
     });
 
     it('should apply max width', () => {
-      const { container } = render(<PageSection maxWidth="800px">Content</PageSection>);
+      const { container } = render(<PageSection id="max-width-section" maxWidth="800px">Content</PageSection>);
       const content = container.querySelector('.page-section-content');
       expect(content).toHaveStyle({ maxWidth: '800px' });
     });
 
     it('should apply padding', () => {
-      const { container } = render(<PageSection padding="20px">Content</PageSection>);
+      const { container } = render(<PageSection id="padding-section" padding="20px">Content</PageSection>);
       const content = container.querySelector('.page-section-content');
       expect(content).toHaveStyle({ padding: '20px' });
     });
 
     it('should apply gap', () => {
-      const { container } = render(<PageSection gap="10px">Content</PageSection>);
+      const { container } = render(<PageSection id="gap-section" gap="10px">Content</PageSection>);
       const content = container.querySelector('.page-section-content');
       expect(content).toHaveStyle({ gap: '10px' });
     });
@@ -885,12 +885,12 @@ describe('PageSection Component', () => {
 
   describe('Background Image', () => {
     it('should render background image when provided', () => {
-      render(<PageSection backgroundImage="test.jpg">Content</PageSection>);
+      render(<PageSection id="background-image-section" backgroundImage="test.jpg">Content</PageSection>);
       expect(screen.getByTestId('smart-image')).toBeInTheDocument();
     });
 
     it('should not render background image when not provided', () => {
-      const { container } = render(<PageSection>Content</PageSection>);
+      const { container } = render(<PageSection id="plain-section">Content</PageSection>);
       const images = container.querySelectorAll('img');
       expect(images.length).toBe(0);
     });
@@ -904,7 +904,7 @@ describe('PageSection Component', () => {
     });
 
     it('should apply className to section', () => {
-      const { container } = render(<PageSection className="custom-class">Content</PageSection>);
+      const { container } = render(<PageSection id="custom-class-section" className="custom-class">Content</PageSection>);
       const section = container.querySelector('.page-section');
       expect(section).toHaveClass('page-section', 'custom-class');
     });
@@ -912,11 +912,9 @@ describe('PageSection Component', () => {
     it('should render fallback when a child throws', () => {
       const originalConsoleError = console.error;
       console.error = () => undefined;
-      const ProblemChild = () => { throw new Error('PageSection crash'); };
-
       const { container } = render(
-        <PageSection>
-          <ProblemChild />
+        <PageSection id="error-boundary-section">
+          {React.createElement(() => { throw new Error('PageSection crash'); })}
         </PageSection>
       );
 

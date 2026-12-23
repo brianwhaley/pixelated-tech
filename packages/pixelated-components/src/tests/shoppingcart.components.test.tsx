@@ -72,10 +72,6 @@ vi.mock('../components/elements/modal', () => ({
 	handleModalOpen: vi.fn(),
 }));
 
-vi.mock('../components/elements/smartimage', () => ({
-	SmartImage: ({ alt, src }: any) => <img alt={alt} src={src} />,
-}));
-
 vi.mock('../components/structure/page-blocks', () => ({
 	PageSectionHeader: ({ title }: any) => <h2>{title}</h2>,
 }));

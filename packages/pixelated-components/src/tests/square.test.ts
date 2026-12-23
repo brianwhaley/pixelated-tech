@@ -369,10 +369,10 @@ describe('Square payment helper', () => {
 
 	it('selects sandbox credentials when square.environment is sandbox', () => {
 		mockGetFullPixelatedConfig.mockReturnValue(createMockConfig({ integrations: { square: {
-			environment: 'sandbox',
+			environment: pixelatedConfig.integrations?.paypal?.environment,
 			sandboxSquareApplicationId: 'sandbox-app',
 			sandboxSquareLocationId: 'sandbox-loc',
-			sandboxSquareAccessToken: 'sandbox-token',
+			sandboxSquareAccessToken: pixelatedConfig.integrations?.square?.sandboxSquareAccessToken,
 			sandboxSquarePaymentsUrl: 'https://custom.sandbox.squareup.com/v2/payments',
 			squareApplicationId: 'prod-app',
 			squareLocationId: 'prod-loc',
@@ -384,7 +384,7 @@ describe('Square payment helper', () => {
 		expect(credentials).toMatchObject({
 			applicationId: 'sandbox-app',
 			locationId: 'sandbox-loc',
-			accessToken: 'sandbox-token',
+			accessToken: pixelatedConfig.integrations?.square?.sandboxSquareAccessToken,
 			paymentsUrl: 'https://custom.sandbox.squareup.com/v2/payments',
 		});
 	});

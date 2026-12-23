@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { pixelatedConfig } from '../test/test-data';
 
 const sendMock = vi.hoisted(() => vi.fn());
 const commands = vi.hoisted(() => ({
@@ -14,7 +15,7 @@ vi.mock('@aws-sdk/client-route-53', () => ({
 }));
 
 vi.mock('../components/config/config', () => ({
-	getFullPixelatedConfig: () => ({ integrations: { aws: { region: 'us-east-1', access_key_id: 'key', secret_access_key: 'secret', session_token: 'token' } } }),
+	getFullPixelatedConfig: () => ({ integrations: { aws: pixelatedConfig.integrations?.aws } }),
 }));
 
 import { getHostedZoneIdForDomain, getRoute53RecordValues, upsertRoute53Records } from '../components/integrations/aws.route53.integration';
@@ -31,7 +32,11 @@ describe('aws route53 integration', () => {
 
 		await expect(getHostedZoneIdForDomain('example.com')).resolves.toBe('Z123');
 		expect(commands.ListHostedZonesByNameCommand).toHaveBeenCalledWith({ DNSName: 'example.com' });
-		expect(clientConfig.credentials).toMatchObject({ accessKeyId: 'key', secretAccessKey: 'secret', sessionToken: 'token' });
+		expect(clientConfig.credentials).toMatchObject({
+			accessKeyId: pixelatedConfig.integrations?.aws?.access_key_id,
+			secretAccessKey: pixelatedConfig.integrations?.aws?.secret_access_key,
+			sessionToken: pixelatedConfig.integrations?.aws?.session_token,
+		});
 	});
 
 	it('throws when no hosted zone matches', async () => {

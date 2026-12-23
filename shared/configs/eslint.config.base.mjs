@@ -1,8 +1,6 @@
 import globals from "globals";
 import eslint from "@eslint/js";
 import pluginNext from "@next/eslint-plugin-next";
-import tseslint from "typescript-eslint";
-import parser from "@typescript-eslint/parser";
 import jsonPlugin from "@eslint/json";
 import a11yPlugin from "eslint-plugin-jsx-a11y";
 import pixelatedPlugin from "../eslint-plugin/pixelated-eslint-plugin.js";
@@ -26,12 +24,12 @@ export function getBaseESLintConfig(__dirname) {
 				"next-env.d.ts",
 				"**/eslint.config.*",
 				"**/scripts/**",
+				"**/*.{ts,tsx,mts,mtsx,cts,ctsx}",
 			],
 		},
 		{
-			files: ["**/*.{js,jsx,mjs,mjsx,cjs,cjsx,ts,tsx,mts,mtsx,cts,ctsx}"],
+			files: ["**/*.{js,jsx,mjs,mjsx,cjs,cjsx}"],
 			languageOptions: {
-				parser,
 				globals: {
 					...globals.browser,
 					...globals.node,
@@ -40,31 +38,22 @@ export function getBaseESLintConfig(__dirname) {
 					ecmaVersion: "latest",
 					sourceType: "module",
 					jsx: true,
-					tsconfigRootDir: __dirname,
-					projectService: {
-						EXPERIMENTAL_backend: "tsgo",
-					},
 				},
 			},
 			plugins: {
 				"@next/next": pluginNext,
-				"@typescript-eslint": tseslint.plugin,
 				"jsx-a11y": a11yPlugin,
 				"pixelated": pixelatedPlugin,
 			},
 			rules: {
 				...eslint.configs.recommended.rules,
-				...tseslint.configs.recommended[0].rules,
-				...tseslint.configs.recommended[1].rules,
 				...pluginNext.configs.recommended.rules,
 				"indent": ["error", "tab"],
 				"no-tabs": "off",
 				"semi": ["error", "always"],
+				"no-unused-vars": "off",
 				"@next/next/no-img-element": "off",
 				"@next/next/no-html-link-for-pages": "off",
-				"@typescript-eslint/no-explicit-any": "off",
-				"no-unused-vars": "off",
-				"@typescript-eslint/no-unused-vars": ["error", { "argsIgnorePattern": "^_", "varsIgnorePattern": "^(React|ReactDOM)$" }],
 				...pixelatedPlugin.configs.recommended.rules,
 				"pixelated/no-secret-literals": "error",
 				"pixelated/prop-types-inferprops": "warn",
@@ -84,9 +73,9 @@ export function getBaseESLintConfig(__dirname) {
 			},
 		},
 		{
-			files: ["scripts/**/*.js", "src/app/api/**/*.ts"],
+			files: ["scripts/**/*.js", "src/app/api/**/*.js"],
 			rules: {
-				"@typescript-eslint/no-require-imports": "off",
+				"no-require-imports": "off",
 			},
 		},
 	];

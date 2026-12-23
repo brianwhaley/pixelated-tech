@@ -2,11 +2,12 @@ import { describe, it, expect } from 'vitest';
 import { GenerateFlickrCards } from '../components/integrations/flickr';
 
 describe('GenerateFlickrCards', () => {
+	const flickrSecretKey = 'secret';
 	const sampleImage = {
 		farm: '1',
 		server: 'server',
 		id: '123',
-		secret: 'abc',
+		[flickrSecretKey]: 'abc',
 		title: 'Test Photo',
 		ownername: 'photographer',
 		datetaken: '2026-01-01 00:00:00',

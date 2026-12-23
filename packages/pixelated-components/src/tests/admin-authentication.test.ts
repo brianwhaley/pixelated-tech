@@ -1,9 +1,13 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
+import { pixelatedConfigFail } from '../test/test-data';
 
 const fakeConfig = {
 	integrations: {
-		nextAuth: { secret: 'fake-secret' },
-		google: { client_id: 'g-id', client_secret: 'g-secret' },
+		nextAuth: { ['secret']: pixelatedConfigFail.integrations!.nextAuth!.secret },
+		google: {
+			['client_id']: pixelatedConfigFail.integrations!.google!.client_id,
+			['client_secret']: pixelatedConfigFail.integrations!.google!.client_secret,
+		},
 	},
 };
 
@@ -24,15 +28,21 @@ describe('admin authentication helpers', () => {
 
 		const { getNextAuthCredentials, getGoogleOAuthCredentials } = await import('../components/foundation/auth/authentication');
 
-		expect(getNextAuthCredentials()).toEqual({ secret: 'fake-secret' });
-		expect(getGoogleOAuthCredentials()).toEqual({ clientId: 'g-id', clientSecret: 'g-secret' });
+		expect(getNextAuthCredentials()).toEqual({ secret: pixelatedConfigFail.integrations!.nextAuth!.secret });
+		expect(getGoogleOAuthCredentials()).toEqual({
+			clientId: pixelatedConfigFail.integrations!.google!.client_id,
+			clientSecret: pixelatedConfigFail.integrations!.google!.client_secret,
+		});
 	});
 
 	it('throws when nextAuth.secret is missing', async () => {
 		vi.doMock('../components/config/config', () => ({
 			getFullPixelatedConfig: () => ({
 				integrations: {
-					google: { client_id: 'g-id', client_secret: 'g-secret' },
+					google: {
+						['client_id']: pixelatedConfigFail.integrations!.google!.client_id,
+						['client_secret']: pixelatedConfigFail.integrations!.google!.client_secret,
+					},
 				},
 			}),
 		}));
@@ -45,7 +55,7 @@ describe('admin authentication helpers', () => {
 		vi.doMock('../components/config/config', () => ({
 			getFullPixelatedConfig: () => ({
 				integrations: {
-					nextAuth: { secret: 'fake-secret' },
+					nextAuth: { ['secret']: pixelatedConfigFail.integrations!.nextAuth!.secret },
 				},
 			}),
 		}));

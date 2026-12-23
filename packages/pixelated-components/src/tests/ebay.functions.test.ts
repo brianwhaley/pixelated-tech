@@ -6,6 +6,12 @@ import { buildUrl } from '../components/foundation/urlbuilder';
 import { smartFetch } from '../components/foundation/smartfetch';
 import { pixelatedConfig, mockEbayItem, mockEbayApiProps } from '../test/test-data';
 
+const overrideBaseSearchURL = 'https://override.example.com';
+const overrideAppId = 'override-id';
+const ebayToken = 'token';
+const ebayToken123 = 'token-123';
+const ebayTokenAbc = 'token-abc';
+
 // Mock dependencies
 vi.mock('../components/integrations/cloudinary', () => ({
 	getCloudinaryRemoteFetchURL: vi.fn((opts) => `https://cloudinary.com/${opts.url}`)
@@ -206,11 +212,11 @@ describe('ebay.functions - Real Tests', () => {
 		it('should merge provided apiProps with config values from getFullPixelatedConfig', () => {
 			(vi.mocked(configModule.getFullPixelatedConfig) as any).mockReturnValueOnce(pixelatedConfig);
 
-			const merged = getMergedEbayConfig({ baseSearchURL: 'https://override.example.com', appId: 'override-id' });
+			const merged = getMergedEbayConfig({ baseSearchURL: overrideBaseSearchURL, appId: overrideAppId });
 
 			expect(merged.proxyURL).toBe(pixelatedConfig.integrations?.ebay?.proxyURL ?? '');
-			expect(merged.baseSearchURL).toBe('https://override.example.com');
-			expect(merged.appId).toBe('override-id');
+			expect(merged.baseSearchURL).toBe(overrideBaseSearchURL);
+			expect(merged.appId).toBe(overrideAppId);
 		});
 	});
 
@@ -232,19 +238,19 @@ describe('ebay.functions - Real Tests', () => {
 
 		it('getEbayBrowseSearch should handle fetch errors', async () => {
 			(vi.mocked(smartFetch) as any).mockRejectedValueOnce(new Error('Search failed'));
-			const results = await getEbayBrowseSearch({ apiProps: mockEbayApiProps as any, token: 'token' });
+			const results = await getEbayBrowseSearch({ apiProps: mockEbayApiProps as any, token: ebayToken });
 			expect(results).toBeUndefined();
 		});
 
 		it('getEbayBrowseItem should handle fetch errors', async () => {
 			(vi.mocked(smartFetch) as any).mockRejectedValueOnce(new Error('Item fetch failed'));
-			const results = await getEbayBrowseItem({ apiProps: mockEbayApiProps as any, token: 'token' });
+			const results = await getEbayBrowseItem({ apiProps: mockEbayApiProps as any, token: ebayToken });
 			expect(results).toBeUndefined();
 		});
 
 		it('getEbayBrowseItem should return item data when fetch succeeds', async () => {
 			(vi.mocked(smartFetch) as any).mockResolvedValueOnce({ item: 'data' });
-			const results = await getEbayBrowseItem({ apiProps: mockEbayApiProps as any, token: 'token' });
+			const results = await getEbayBrowseItem({ apiProps: mockEbayApiProps as any, token: ebayToken });
 			expect(results).toEqual({ item: 'data' });
 		});
 	});
@@ -257,7 +263,7 @@ describe('ebay.functions - Real Tests', () => {
 				.mockResolvedValueOnce(firstResponse)
 				.mockResolvedValueOnce(secondResponse);
 
-			const result = await getEbayRateLimits({ apiProps: mockEbayApiProps as any, token: 'token' });
+			const result = await getEbayRateLimits({ apiProps: mockEbayApiProps as any, token: ebayToken });
 
 			expect(result).toEqual({ rate_limit: { rate_limit: true }, user_rate_limit: { user_rate_limit: true } });
 		});
@@ -290,10 +296,10 @@ describe('ebay.functions - Real Tests', () => {
 			const mockFetch = vi.mocked(smartFetch);
 			mockFetch.mockResolvedValueOnce({ results: [{ id: '1' }] });
 
-			const firstResult = await getEbayBrowseSearch({ apiProps: mockEbayApiProps as any, token: 'token-123' });
+			const firstResult = await getEbayBrowseSearch({ apiProps: mockEbayApiProps as any, token: ebayToken123 });
 			expect(mockFetch).toHaveBeenCalledTimes(1);
 
-			const secondResult = await getEbayBrowseSearch({ apiProps: mockEbayApiProps as any, token: 'token-123' });
+			const secondResult = await getEbayBrowseSearch({ apiProps: mockEbayApiProps as any, token: ebayToken123 });
 			expect(mockFetch).toHaveBeenCalledTimes(1);
 			expect(secondResult).toEqual(firstResult);
 		});
@@ -383,7 +389,7 @@ describe('ebay.functions - Real Tests', () => {
 			const mockFetch = vi.mocked(smartFetch);
 			mockFetch.mockResolvedValueOnce({ results: [{ id: '1' }] });
 
-			const result = await getEbayItemsSearch({ apiProps: mockEbayApiProps as any, token: 'token' });
+			const result = await getEbayItemsSearch({ apiProps: mockEbayApiProps as any, token: ebayToken });
 
 			expect(result).toEqual({ results: [{ id: '1' }] });
 		});
@@ -393,7 +399,7 @@ describe('ebay.functions - Real Tests', () => {
 			mockFetch.mockRejectedValueOnce(new Error('Network failure'));
 			const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {});
 
-			const result = await getEbayItemsSearch({ apiProps: mockEbayApiProps as any, token: 'token-abc' });
+			const result = await getEbayItemsSearch({ apiProps: mockEbayApiProps as any, token: ebayTokenAbc });
 
 			expect(result).toBeUndefined();
 			consoleError.mockRestore();

@@ -15,10 +15,8 @@ export default {
 	}
 };
 
-const Template = (args: any) => <CountUp {...args} />;
-
 export const Play = {
-	render: Template,
+	render: (args: any) => <CountUp {...args} />,
 	args: {
 		id: 'countup-story',
 		start: 0,

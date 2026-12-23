@@ -6,6 +6,8 @@ export * from './billing/billing.server';
 export * from './billing/billing.types';
 
 export * from './blog/blog-generator.server';
+export * from './blog/blog-generator-local.server';
+export * from './blog/blog-generator-wordpress.server';
 
 export * from './deploy/deployment.integration';
 

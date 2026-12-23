@@ -21,21 +21,6 @@ describe('pixelated-eslint-plugin', () => {
 		try { if (fs.existsSync(fixturesDir)) fs.rmdirSync(fixturesDir, { recursive: true }); } catch (e) {}
 	});
 
-	// Helpers for creating temporary project fixtures used by lockfile/override tests
-	async function makeTempProject(files = {}) {
-		const os = await import('os');
-		const fs = await import('fs');
-		const path = await import('path');
-		const tmpdir = path.join(process.cwd(), 'src', '__tmp_projects__', `proj_${Date.now()}_${Math.random().toString(36).slice(2,8)}`);
-		fs.mkdirSync(tmpdir, { recursive: true });
-		for (const [name, content] of Object.entries(files)) {
-			const full = path.join(tmpdir, name);
-			fs.mkdirSync(path.dirname(full), { recursive: true });
-			fs.writeFileSync(full, content);
-		}
-		return { tmpdir, cleanup: () => { try { fs.rmSync(tmpdir, { recursive: true, force: true }); } catch (e) {} } };
-	}
-
 	function verifyWithFilename(linter, code, config, filename) {
 		const defaultFiles = ['**/*.{js,jsx,mjs,mjsx,cjs,cjsx,ts,tsx,mts,mtsx,cts,ctsx}'];
 		return linter.verify(code, { files: config.files ?? defaultFiles, ...config }, { filename });

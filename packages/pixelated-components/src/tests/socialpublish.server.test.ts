@@ -17,14 +17,18 @@ vi.mock('../components/integrations/puppeteer.server', () => ({
 vi.mock('../components/integrations/wordpress.server', () => ({ getWordPressPost }));
 
 import { publishSocialPost } from '../components/admin/socialpublish/socialpublish.server';
+import { pixelatedConfig } from '../test/test-data';
+
+const executablePath = '/browser/chrome';
+const socialSite = 'example';
 
 const config = {
 	integrations: {
-		wordpress: { site: 'blog.example.com', baseURL: 'https://public-api.example.com' },
+		wordpress: pixelatedConfig.integrations?.wordpress,
 		socialPublish: {
 		nextdoor: { sites: { example: { username: 'nextdoor-user', password: 'nextdoor-password', businessPageUrl: 'https://nextdoor.com/page/example' } } },
 		},
-		puppeteer: { executable_path: '/browser/chrome' },
+		puppeteer: { executable_path: executablePath },
 		smtp: { smtpUser: 'smtp@example.com' },
 	},
 };
@@ -36,36 +40,32 @@ const post = {
 	URL: 'https://blog.example.com/published-title',
 };
 
-function setSuccessfulDependencies() {
-	getFullPixelatedConfig.mockReturnValue(config);
-	getWordPressPost.mockResolvedValue(post);
-	launchPuppeteerBrowser.mockResolvedValue({ id: 'browser' });
-	openPuppeteerPage.mockResolvedValue({ id: 'page' });
-	closePuppeteerBrowser.mockResolvedValue(undefined);
-	publishToNextdoor.mockResolvedValue(undefined);
-}
-
 describe('publishSocialPost', () => {
 	beforeEach(() => {
 		vi.clearAllMocks();
-		setSuccessfulDependencies();
+		getFullPixelatedConfig.mockReturnValue(config);
+		getWordPressPost.mockResolvedValue(post);
+		launchPuppeteerBrowser.mockResolvedValue({ id: 'browser' });
+		openPuppeteerPage.mockResolvedValue({ id: 'page' });
+		closePuppeteerBrowser.mockResolvedValue(undefined);
+		publishToNextdoor.mockResolvedValue(undefined);
 	});
 
 	it('publishes the WordPress post to the configured Nextdoor site', async () => {
-		await expect(publishSocialPost({ site: 'example', postId: '42' })).resolves.toEqual({
-			site: 'example',
+		await expect(publishSocialPost({ site: socialSite, postId: '42' })).resolves.toEqual({
+			site: socialSite,
 			postId: '42',
 			url: post.URL,
 			destinations: ['nextdoor'],
 		});
 
 		expect(getWordPressPost).toHaveBeenCalledWith({
-			site: 'blog.example.com',
+			site: pixelatedConfig.integrations?.wordpress?.site,
 			postId: '42',
 			postUrl: undefined,
-			baseURL: 'https://public-api.example.com',
+			baseURL: pixelatedConfig.integrations?.wordpress?.baseURL,
 		});
-		expect(launchPuppeteerBrowser).toHaveBeenCalledWith({ headless: true, executablePath: '/browser/chrome', timeout: 120000 });
+		expect(launchPuppeteerBrowser).toHaveBeenCalledWith({ headless: true, executablePath, timeout: 120000 });
 		expect(publishToNextdoor).toHaveBeenCalledWith({
 			page: { id: 'page' },
 			username: 'nextdoor-user',
@@ -79,7 +79,7 @@ describe('publishSocialPost', () => {
 	});
 
 	it('uses the requested destinations and post URL', async () => {
-		await publishSocialPost({ site: 'example', postUrl: post.URL, destinations: ['nextdoor'] });
+		await publishSocialPost({ site: socialSite, postUrl: post.URL, destinations: ['nextdoor'] });
 
 		expect(getWordPressPost).toHaveBeenCalledWith(expect.objectContaining({ postId: undefined, postUrl: post.URL }));
 	});
@@ -96,7 +96,7 @@ describe('publishSocialPost', () => {
 		const page = { id: 'page', setCookie: vi.fn() };
 		openPuppeteerPage.mockResolvedValue(page);
 
-		await expect(publishSocialPost({ site: 'example', postId: '42', nextdoorSession: { cookies } })).resolves.toBeDefined();
+		await expect(publishSocialPost({ site: socialSite, postId: '42', nextdoorSession: { cookies } })).resolves.toBeDefined();
 		expect(page.setCookie).toHaveBeenCalledWith(...cookies);
 		expect(publishToNextdoor).toHaveBeenCalledWith(expect.objectContaining({ authenticated: true }));
 	});
@@ -113,25 +113,25 @@ describe('publishSocialPost', () => {
 		const page = { id: 'page', setCookie: vi.fn() };
 		openPuppeteerPage.mockResolvedValue(page);
 
-		await expect(publishSocialPost({ site: 'example', postId: '42', nextdoorSession: { cookies: [cookie] } })).resolves.toBeDefined();
+		await expect(publishSocialPost({ site: socialSite, postId: '42', nextdoorSession: { cookies: [cookie] } })).resolves.toBeDefined();
 		expect(page.setCookie).toHaveBeenCalledWith({ ...cookie, domain: '.nextdoor.com' });
 	});
 
 	it('rejects missing WordPress configuration before fetching the post', async () => {
 		getFullPixelatedConfig.mockReturnValue({ integrations: {} });
 
-		await expect(publishSocialPost({ site: 'example', postId: '42' })).rejects.toThrow('WordPress site is not configured.');
+		await expect(publishSocialPost({ site: socialSite, postId: '42' })).rejects.toThrow('WordPress site is not configured.');
 		expect(getWordPressPost).not.toHaveBeenCalled();
 	});
 
 	it('rejects when WordPress returns no post', async () => {
 		getWordPressPost.mockResolvedValue(null);
 
-		await expect(publishSocialPost({ site: 'example', postId: '42' })).rejects.toThrow('WordPress post could not be found.');
+		await expect(publishSocialPost({ site: socialSite, postId: '42' })).rejects.toThrow('WordPress post could not be found.');
 	});
 
 	it('rejects unsupported destinations', async () => {
-		await expect(publishSocialPost({ site: 'example', postId: '42', destinations: ['facebook' as never] })).rejects.toThrow(
+		await expect(publishSocialPost({ site: socialSite, postId: '42', destinations: ['facebook' as never] })).rejects.toThrow(
 			'Unsupported social destination: facebook'
 		);
 
@@ -147,7 +147,7 @@ describe('publishSocialPost', () => {
 			},
 		});
 
-		await expect(publishSocialPost({ site: 'example', postId: '42' })).rejects.toThrow(
+		await expect(publishSocialPost({ site: socialSite, postId: '42' })).rejects.toThrow(
 			'Nextdoor credentials are not configured for site: example'
 		);
 	});
@@ -156,7 +156,7 @@ describe('publishSocialPost', () => {
 		const error = new Error('Nextdoor rejected the post');
 		publishToNextdoor.mockRejectedValue(error);
 
-		await expect(publishSocialPost({ site: 'example', postId: '42' })).rejects.toBe(error);
+		await expect(publishSocialPost({ site: socialSite, postId: '42' })).rejects.toBe(error);
 		expect(closePuppeteerBrowser).toHaveBeenCalledWith({ id: 'browser' });
 	});
 });

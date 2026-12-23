@@ -6,9 +6,9 @@ export default {
 	component: ContentfulAlerts,
 };
 
-const Template = (args: any) => <ContentfulAlerts {...args} />;
-
-export const ContentfulAlertsStory: any = Template.bind({});
+export const ContentfulAlertsStory: any = {
+	render: (args: any) => <ContentfulAlerts {...args} />,
+};
 ContentfulAlertsStory.args = {
 	alertContentType: 'alert',
 };

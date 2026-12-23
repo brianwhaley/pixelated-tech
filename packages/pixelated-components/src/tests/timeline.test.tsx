@@ -324,7 +324,7 @@ describe('Timeline Component', () => {
       const customConfig = {
         integrations: {
           cloudinary: {
-            product_env: 'custom-env',
+            product_env: pixelatedConfig.integrations?.cloudinary?.product_env,
             baseUrl: 'https://custom.cloudinary.com',
             transforms: 'custom-transforms',
           },
@@ -341,7 +341,7 @@ describe('Timeline Component', () => {
       const minimalConfig = {
         integrations: {
           cloudinary: {
-            product_env: 'test',
+            product_env: pixelatedConfig.integrations?.cloudinary?.product_env,
             baseUrl: 'test',
             transforms: 'test',
           },

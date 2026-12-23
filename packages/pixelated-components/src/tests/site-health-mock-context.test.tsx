@@ -1,3 +1,4 @@
+import React from 'react';
 import { describe, it, expect } from 'vitest';
 import { screen } from '@testing-library/react';
 import { render } from '../test/test-utils';
@@ -73,12 +74,10 @@ describe('SiteHealthMockProvider', () => {
 
 describe('useSiteHealthMockData Hook', () => {
 	it('should return null when used outside provider', () => {
-		const TestComponentStandalone = () => {
+		render(React.createElement(() => {
 			const data = useSiteHealthMockData();
 			return <div>{data === null ? 'null' : 'has data'}</div>;
-		};
-		
-		render(<TestComponentStandalone />);
+		}));
 		const output = screen.getByText('null');
 		expect(output).toBeDefined();
 	});

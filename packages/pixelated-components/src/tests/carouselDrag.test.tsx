@@ -391,16 +391,14 @@ describe('Carousel Drag Handler Advanced', () => {
 
 	describe('Callback Execution', () => {
 		it('should execute nextImage callback', () => {
-			const callback = () => ({ success: true, slideIndex: 1 });
-			const result = callback();
+			const result = { success: true, slideIndex: 1 };
 
 			expect(result.success).toBe(true);
 			expect(result.slideIndex).toBe(1);
 		});
 
 		it('should execute previousImage callback', () => {
-			const callback = () => ({ success: true, slideIndex: 0 });
-			const result = callback();
+			const result = { success: true, slideIndex: 0 };
 
 			expect(result.success).toBe(true);
 		});
@@ -513,9 +511,8 @@ describe('Carousel Drag Handler Advanced', () => {
 		});
 
 		it('should use easing function for motion', () => {
-			const easeOutCubic = (t: number) => 1 - Math.pow(1 - t, 3);
 			const animationProgress = 0.5;
-			const easedValue = easeOutCubic(animationProgress);
+			const easedValue = 1 - Math.pow(1 - animationProgress, 3);
 
 			expect(easedValue).toBeGreaterThan(animationProgress);
 		});
@@ -572,10 +569,9 @@ describe('Carousel Drag Handler Advanced', () => {
 		});
 
 		it('should use requestAnimationFrame', () => {
-			const frameCallback = (timestamp: number) => timestamp > 0;
 			const testTimestamp = Date.now();
 
-			expect(frameCallback(testTimestamp)).toBe(true);
+			expect(testTimestamp > 0).toBe(true);
 		});
 
 		it('should cleanup event listeners', () => {
@@ -617,11 +613,7 @@ describe('Carousel Drag Handler Advanced', () => {
 
 		it('should emit change events on successful navigation', () => {
 			const events: Array<{ type: string; index: number }> = [];
-			const triggerEvent = (index: number) => {
-				events.push({ type: 'slidechange', index });
-			};
-
-			triggerEvent(3);
+			events.push({ type: 'slidechange', index: 3 });
 			expect(events.length).toBe(1);
 			expect(events[0].index).toBe(3);
 		});

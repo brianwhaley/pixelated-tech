@@ -162,7 +162,13 @@ describe('Pixelated Template site coverage', () => {
 			Component: Home,
 			assertion: async () => {
 				expect(screen.getByTestId('page-title-header')).not.toBeNull();
-				expect(screen.getByText(/Marvelous Painting/)).not.toBeNull();
+				expect(screen.getByTestId('page-title-header')).toHaveTextContent(/Marvelous Painting/);
+				expect(screen.getByText('Exterior Painting')).not.toBeNull();
+				expect(screen.getByText('What we do as painters in New Jersey')).not.toBeNull();
+				expect(screen.getByText('Painting Process')).not.toBeNull();
+				expect(screen.getByText('23 Years of Service')).not.toBeNull();
+				expect(screen.getByText(/Marvelous Painting just completed a painting project/)).not.toBeNull();
+				expect(screen.getByText(/First time, second time, third time/)).not.toBeNull();
 			},
 		},
 		{
@@ -207,6 +213,17 @@ describe('Pixelated Template site coverage', () => {
 			},
 		},
 	]);
+
+	it('keeps the source service model separate from the homepage service subset', () => {
+		expect(pixelatedConfig.siteInfo.services).toHaveLength(5);
+		expect(pixelatedConfig.siteInfo.services.map((service: any) => service.name)).toEqual([
+			'Interior Painting',
+			'Exterior Painting',
+			'Crown Molding and Wainscoting',
+			'Deck Staining and Restoration',
+			'Custom Carpentry',
+		]);
+	});
 
 	it('renders Header fallback when config is unavailable', () => {
 		setPixelatedConfigOverride(null);

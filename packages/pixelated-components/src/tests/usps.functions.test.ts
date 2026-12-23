@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, afterEach } from 'vitest';
 import { getUspsRates } from '../components/shoppingcart/usps.functions';
 import { smartFetch } from '../components/foundation/smartfetch';
-import { pixelatedConfig, mockUspsConfig } from '../test/test-data';
+import { pixelatedConfig, pixelatedConfigFail, mockUspsConfig } from '../test/test-data';
 
 vi.mock('../components/foundation/smartfetch', () => ({
 	smartFetch: vi.fn(),
@@ -167,7 +167,7 @@ describe('getUspsRates', () => {
 			});
 
 		const rates = await getUspsRates({
-			config: { consumerKey: 'TESTUSER', consumerSecret: 'TESTSECRET', environment: 'sandbox', sandboxBaseURL: 'https://apis-tem.usps.com' },
+			config: pixelatedConfigFail.integrations?.usps,
 			fromZip: '30301',
 			fromCountry: 'US',
 			toZip: '90210',

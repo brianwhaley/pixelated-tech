@@ -41,7 +41,7 @@ export default function BlogPostGeneratorClient({ action, getExistingDraftsActio
 	const [showResult, setShowResult] = useState(false);
 	const [drafts, setDrafts] = useState<ExistingWordPressDraft[]>([]);
 	const [selectedDraftIds, setSelectedDraftIds] = useState<string[]>([]);
-	const [updateMode, setUpdateMode] = useState<'content' | 'image' | 'both'>('both');
+	const [updateModes, setUpdateModes] = useState<Array<'content' | 'metadata' | 'image'>>([]);
 	const [updateSiteName, setUpdateSiteName] = useState(sites[0]?.name || '');
 	const [draftsError, setDraftsError] = useState('');
 	const [isDraftsPending, startDraftsTransition] = useTransition();
@@ -100,13 +100,16 @@ export default function BlogPostGeneratorClient({ action, getExistingDraftsActio
 		setSelectedDraftIds([]);
 		setDraftsError('');
 	};
+	const toggleUpdateMode = (mode: 'content' | 'metadata' | 'image') => {
+		setUpdateModes((current) => current.includes(mode) ? current.filter((item) => item !== mode) : [...current, mode]);
+	};
 	const handleUpdateDrafts = () => {
 		if (selectedDraftIds.length === 0) return;
 		const request = new FormData();
 		request.set('siteName', updateSiteName);
 		request.set('operation', 'update');
 		request.set('draftIds', selectedDraftIds.join(','));
-		request.set('updateMode', updateMode);
+		updateModes.forEach((mode) => request.append('updateMode', mode));
 		request.set('count', String(selectedDraftIds.length));
 		submittedSiteNameRef.current = updateSiteName;
 		if (latestCalendar?.siteName === updateSiteName) request.set('calendarJson', JSON.stringify(latestCalendar.calendar));
@@ -146,11 +149,11 @@ export default function BlogPostGeneratorClient({ action, getExistingDraftsActio
 			<br />
 			<fieldset>
 				<legend>Update mode</legend>
-				<label><input type="radio" name="updateMode" value="content" checked={updateMode === 'content'} onChange={() => setUpdateMode('content')} /> Update Content</label>
-				<label><input type="radio" name="updateMode" value="image" checked={updateMode === 'image'} onChange={() => setUpdateMode('image')} /> Update Image</label>
-				<label><input type="radio" name="updateMode" value="both" checked={updateMode === 'both'} onChange={() => setUpdateMode('both')} /> Update Both</label>
+				<label><input type="checkbox" name="updateMode" value="content" checked={updateModes.includes('content')} onChange={() => toggleUpdateMode('content')} /> Update Content</label>
+				<label><input type="checkbox" name="updateMode" value="metadata" checked={updateModes.includes('metadata')} onChange={() => toggleUpdateMode('metadata')} /> Update Metadata</label>
+				<label><input type="checkbox" name="updateMode" value="image" checked={updateModes.includes('image')} onChange={() => toggleUpdateMode('image')} /> Update Image</label>
 			</fieldset>
-			<button type="button" className="button" onClick={handleUpdateDrafts} disabled={selectedDraftIds.length === 0 || isPending}>Update Drafts</button>
+			<button type="button" className="button" onClick={handleUpdateDrafts} disabled={selectedDraftIds.length === 0 || updateModes.length === 0 || isPending}>Update Drafts</button>
 		</>}
 		{!isDraftsPending && drafts.length === 0 && !draftsError && <p>No existing drafts found for this site.</p>}
 	</section>;
@@ -172,7 +175,22 @@ export default function BlogPostGeneratorClient({ action, getExistingDraftsActio
 							<ul>
 								{result.results.map((item) => (
 									<li key={item.calendarId}>
-										{item.title}: {item.status === 'draft' ? `Draft ${item.wordpressPostId} created` : item.error}
+										{item.title}: {item.status === 'draft' ? <>
+											<span>Draft {item.postId} created</span>
+											{item.assessment && <details>
+												<summary>Article assessment</summary>
+												<ul>
+													<li><strong>Assessment passed:</strong> {item.assessment.passed ? 'Yes' : 'No'}</li>
+													<li><strong>Word count:</strong> {String(item.assessment.metrics?.wordCount ?? 'Not measured')}</li>
+													<li><strong>Blog links:</strong> {String(item.assessment.metrics?.blogLinksIncluded ?? 'Not measured')}</li>
+													<li><strong>Site links:</strong> {String(item.assessment.metrics?.siteLinksIncluded ?? 'Not measured')}</li>
+													<li><strong>External links:</strong> {String(item.assessment.metrics?.externalLinksIncluded ?? 'Not measured')}</li>
+													<li><strong>CTA link included:</strong> {item.assessment.metrics?.callToActionIncluded ? 'Yes' : 'No'}</li>
+													<li><strong>CTA heading included:</strong> {item.assessment.metrics?.requiredCallToActionHeadingIncluded ? 'Yes' : 'No'}</li>
+													<li><strong>CTA URL included:</strong> {item.assessment.metrics?.requiredCallToActionLinkIncluded ? 'Yes' : 'No'}</li>
+												</ul>
+											</details>}
+										</> : item.error}
 									</li>
 								))}
 							</ul>

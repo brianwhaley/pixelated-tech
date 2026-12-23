@@ -4,13 +4,6 @@ import { GravatarCard } from '../components/integrations/gravatar.components';
 import { gravatarProfile } from '../test/fixtures';
 import { renderWithProviders } from '../test/test-utils';
 
-// Mock the SmartImage component
-vi.mock('../components/elements/smartimage', () => ({
-	SmartImage: ({ src, alt, width, height, className }: any) => (
-		<img src={src} alt={alt} width={width} height={height} className={className} data-testid="gravatar-avatar-img" />
-	)
-}));
-
 describe('GravatarCard Component Tests', () => {
 	beforeEach(() => {
 		vi.clearAllMocks();

@@ -242,14 +242,12 @@ describe('validatePasswordMatch', () => {
 		});
 
 		it('should provide validation context to children', () => {
-			function TestChild() {
-				const context = useFormValidation();
-				return <div>{context ? 'context-provided' : 'no-context'}</div>;
-			}
-
 			const { getByText } = render(
 				<FormValidationProvider>
-					<TestChild />
+					{React.createElement(() => {
+						const context = useFormValidation();
+						return <div>{context ? 'context-provided' : 'no-context'}</div>;
+					})}
 				</FormValidationProvider>
 			);
 
@@ -270,15 +268,13 @@ describe('validatePasswordMatch', () => {
 
 		it('should manage field validity and errors via validateField', () => {
 			let capturedValues: any = {};
-			function TestChild() {
-				const ctx = useFormValidation();
-				capturedValues = ctx;
-				return null;
-			}
-
 			render(
 				<FormValidationProvider>
-					<TestChild />
+					{React.createElement(() => {
+						const ctx = useFormValidation();
+						capturedValues = ctx;
+						return null;
+					})}
 				</FormValidationProvider>
 			);
 
@@ -299,15 +295,13 @@ describe('validatePasswordMatch', () => {
 
 		it('should validate all fields and reset validation', () => {
 			let capturedValues: any = {};
-			function TestChild() {
-				const ctx = useFormValidation();
-				capturedValues = ctx;
-				return null;
-			}
-
 			render(
 				<FormValidationProvider>
-					<TestChild />
+					{React.createElement(() => {
+						const ctx = useFormValidation();
+						capturedValues = ctx;
+						return null;
+					})}
 				</FormValidationProvider>
 			);
 

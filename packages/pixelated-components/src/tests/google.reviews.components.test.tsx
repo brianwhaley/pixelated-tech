@@ -3,12 +3,7 @@ import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { GoogleReviewsCard, GoogleReviewsCarousel } from '../components/integrations/google.reviews.components';
 import * as googleReviewsFunctions from '../components/integrations/google.reviews.functions';
 import { renderWithProviders, screen, waitFor } from '../test/test-utils';
-import { pixelatedConfig, mockPlaceReviews as canonicalMockPlaceReviews } from '../test/test-data';
-
-// Mock SmartImage
-vi.mock('../components/elements/smartimage', () => ({
-	SmartImage: ({ src, alt }: any) => <img src={src} alt={alt} data-testid="mock-smartimage" />
-}));
+import { pixelatedConfig, pixelatedConfigFail, mockPlaceReviews as canonicalMockPlaceReviews } from '../test/test-data';
 
 // Mock Carousel
 vi.mock('../components/structure/carousel', () => ({
@@ -24,7 +19,7 @@ describe('Google Reviews Components', () => {
 	googlePlacesTestConfig.integrations.googlePlaces = {
 		...(googlePlacesTestConfig.integrations?.googlePlaces || {}),
 		placeId: 'place-123',
-		apiKey: 'test-api-key',
+		apiKey: pixelatedConfigFail.integrations!.googleMaps!.apiKey,
 	};
 
 	beforeEach(() => {

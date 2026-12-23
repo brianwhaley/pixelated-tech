@@ -9,20 +9,15 @@ import { validateExportsFixture as fixture } from '@/test/test-data';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-function writeFixture(dir) {
-  writeFileSync(path.join(dir, 'package.json'), JSON.stringify(fixture.packageJson));
-  for (const [rel, content] of Object.entries(fixture.files)) {
-    const full = path.join(dir, rel);
-    const dirn = path.dirname(full);
-    mkdirSync(dirn, { recursive: true });
-    writeFileSync(full, content);
-  }
-}
-
 test('validate-exports script runs against fixture and exits cleanly', async () => {
   const tmp = mkdtempSync(path.join(os.tmpdir(), 'validate-exports-'));
   try {
-    writeFixture(tmp);
+    writeFileSync(path.join(tmp, 'package.json'), JSON.stringify(fixture.packageJson));
+    for (const [rel, content] of Object.entries(fixture.files)) {
+      const full = path.join(tmp, rel);
+      mkdirSync(path.dirname(full), { recursive: true });
+      writeFileSync(full, content);
+    }
     // Run the validate-exports module in-process under the fixture cwd so imports and fs resolve correctly
     const oldCwd = process.cwd();
     const scriptPath = path.resolve(__dirname, '..', 'scripts', 'validate-exports.js');

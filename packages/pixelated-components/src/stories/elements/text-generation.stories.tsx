@@ -176,7 +176,7 @@ const LipsumFunctionTemplate: React.FC<LipsumType> = (props) => {
 	const [error, setError] = React.useState<string | null>(null);
 
 	useEffect(() => {
-		const fetch = async () => {
+		const loadLipsum = async () => {
 			setLoading(true);
 			setError(null);
 			try {
@@ -189,7 +189,7 @@ const LipsumFunctionTemplate: React.FC<LipsumType> = (props) => {
 				setLoading(false);
 			}
 		};
-		fetch();
+		loadLipsum();
 	}, [props.LipsumTypeId, props.Amount, props.StartWithLoremIpsum]);
 
 	return (

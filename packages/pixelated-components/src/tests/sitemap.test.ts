@@ -1,5 +1,6 @@
 import { describe, it, expect, vi } from 'vitest';
 import * as sitemap from '@/components/foundation/sitemap';
+import { pixelatedConfig, pixelatedConfigFail } from '../test/test-data';
 
 describe('getRuntimeEnvFromHeaders', () => {
 	it('returns "local" when x-env is local', () => {
@@ -21,12 +22,13 @@ describe('buildSitemapConfig', () => {
 	it('enables configured integration sitemap sources', () => {
 		const result = sitemap.buildSitemapConfig({
 			integrations: {
-				wordpress: { site: 'example.wordpress.com' },
+				wordpress: pixelatedConfigFail.integrations?.wordpress,
 				contentful: {
-					space_id: 'space',
-					delivery_access_token: 'token',
-					base_url: 'https://cdn.example',
-					environment: 'master',
+					...pixelatedConfig.integrations?.contentful,
+					space_id: pixelatedConfigFail.test?.sitemap.spaceId,
+					delivery_access_token: pixelatedConfigFail.test?.sitemap.token,
+					base_url: pixelatedConfigFail.test?.sitemap.contentfulBaseUrl,
+					environment: pixelatedConfigFail.test?.sitemap.environment,
 					sitemap: { imageFields: ['hero'] },
 					sitemapImageFields: ['image'],
 					sitemapContentType: 'page',
@@ -34,8 +36,8 @@ describe('buildSitemapConfig', () => {
 					sitemapRoutePrefix: '/content',
 					sitemapRouteTemplate: '/content/{slug}',
 				},
-				ebay: { appId: 'app' },
-				square: { squareItemCategoryId: 'category' },
+				ebay: pixelatedConfig.integrations?.ebay,
+				square: pixelatedConfig.integrations?.square,
 			},
 		});
 

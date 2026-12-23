@@ -22,14 +22,10 @@ console.log('🔍 Validating exports...\n');
 const SERVER_DIRECTIVE_PATTERN = /^\s*["']use server["'];?\s*$/m;
 const CLIENT_DIRECTIVE_PATTERN = /^\s*["']use client["'];?\s*$/m;
 
-function stripComments(content) {
-	return content
+export function classifyComponent(content) {
+	const source = content
 		.replace(/\/\*[\s\S]*?\*\//g, '')
 		.replace(/\/\/.*$/gm, '');
-}
-
-export function classifyComponent(content) {
-	const source = stripComments(content);
 	const hasServerDirective = SERVER_DIRECTIVE_PATTERN.test(source);
 	const hasClientDirective = CLIENT_DIRECTIVE_PATTERN.test(source);
 	const hasServerRuntime = SERVER_ONLY_PATTERNS.some(pattern => pattern.test(source));

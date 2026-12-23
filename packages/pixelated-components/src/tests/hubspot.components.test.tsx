@@ -5,6 +5,8 @@ import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { HubSpotForm, HubspotTrackingCode, initializeHubSpotScript, getHubspotFormSubmissions } from '../components/integrations/hubspot.components';
 import { pixelatedConfig } from '../test/test-data';
 
+const proxyURL = pixelatedConfig.integrations?.ebay?.proxyURL;
+
 describe('HubSpot Components', () => {
 	beforeEach(() => {
 		document.head.innerHTML = '';
@@ -163,7 +165,7 @@ describe('HubSpot Components', () => {
 			const globalConfig = pixelatedConfig.integrations?.global;
 			const hbsConfig = pixelatedConfig.integrations?.hubspot;
 			const result = await getHubspotFormSubmissions({
-				proxyURL: globalConfig?.proxyUrl || 'https://proxy.example.com/',
+				proxyURL: globalConfig?.proxyUrl || proxyURL,
 				formGUID: hbsConfig?.formId || 'form-guid-123',
 				apiToken: hbsConfig?.accessToken || 'test-token'
 			} as any);
@@ -183,7 +185,7 @@ describe('HubSpot Components', () => {
 			const globalConfig = pixelatedConfig.integrations?.global;
 			const hbsConfig = pixelatedConfig.integrations?.hubspot;
 			await getHubspotFormSubmissions({
-				proxyURL: globalConfig?.proxyUrl || 'https://proxy.example.com/',
+				proxyURL: globalConfig?.proxyUrl || proxyURL,
 				formGUID: hbsConfig?.formId || 'form-guid-123',
 				apiToken: mockToken
 			} as any);
@@ -207,13 +209,13 @@ describe('HubSpot Components', () => {
 			);
 			
 			await getHubspotFormSubmissions({
-				proxyURL: 'https://proxy.example.com/',
+				proxyURL,
 				formGUID: 'my-form-guid',
 				apiToken: 'token'
 			});
 			
 			expect(global.fetch).toHaveBeenCalledWith(
-				'https://proxy.example.com/https://api.hubapi.com/form-integrations/v1/submissions/forms/my-form-guid',
+				`${proxyURL}https://api.hubapi.com/form-integrations/v1/submissions/forms/my-form-guid`,
 				expect.any(Object)
 			);
 		});
@@ -228,7 +230,7 @@ describe('HubSpot Components', () => {
 			);
 			
 			const result = await getHubspotFormSubmissions({
-				proxyURL: 'https://proxy.example.com/',
+				proxyURL,
 				formGUID: 'form-guid-123',
 				apiToken: 'invalid-token'
 			});
@@ -242,7 +244,7 @@ describe('HubSpot Components', () => {
 			);
 			
 			const result = await getHubspotFormSubmissions({
-				proxyURL: 'https://proxy.example.com/',
+				proxyURL,
 				formGUID: 'form-guid-123',
 				apiToken: 'token'
 			});
@@ -259,7 +261,7 @@ describe('HubSpot Components', () => {
 			);
 			
 			await getHubspotFormSubmissions({
-				proxyURL: 'https://proxy.example.com/',
+				proxyURL,
 				formGUID: 'form-guid-123',
 				apiToken: 'token'
 			});

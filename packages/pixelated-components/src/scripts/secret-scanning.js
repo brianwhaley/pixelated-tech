@@ -70,21 +70,6 @@ export const SECRET_RULES = [
 	},
 ];
 
-function isPlaceholderValue(value, text, offset) {
-	const context = text.slice(Math.max(0, offset - 120), offset + value.length + 120);
-	const normalized = `${value} ${context}`.toLowerCase();
-	return PLACEHOLDER_WORDS.some((word) => normalized.includes(word));
-}
-
-function getLineNumber(text, offset) {
-	return text.slice(0, offset).split('\n').length;
-}
-
-function redactValue(value) {
-	if (value.length <= 8) return '[redacted]';
-	return `${value.slice(0, 4)}...[redacted]`;
-}
-
 export function findSecretMatches(text) {
 	const findings = [];
 	for (const rule of SECRET_RULES) {
@@ -92,12 +77,14 @@ export function findSecretMatches(text) {
 		let match;
 		while ((match = rule.pattern.exec(text)) !== null) {
 			const value = match[0];
-			if (!isPlaceholderValue(value, text, match.index)) {
+			const context = text.slice(Math.max(0, match.index - 120), match.index + value.length + 120);
+			const normalized = `${value} ${context}`.toLowerCase();
+			if (!PLACEHOLDER_WORDS.some((word) => normalized.includes(word))) {
 				findings.push({
 					rule: rule.id,
 					value,
-					redactedValue: redactValue(value),
-					line: getLineNumber(text, match.index),
+					redactedValue: value.length <= 8 ? '[redacted]' : `${value.slice(0, 4)}...[redacted]`,
+					line: text.slice(0, match.index).split('\n').length,
 				});
 			}
 			if (match[0].length === 0) rule.pattern.lastIndex += 1;
@@ -106,11 +93,10 @@ export function findSecretMatches(text) {
 	return findings.sort((left, right) => left.line - right.line || left.rule.localeCompare(right.rule));
 }
 
-function isProbablyBinary(buffer) {
-	return buffer.includes(0);
-}
-
-function runGit(root, args) {
+export function getGitFilePaths(root, mode = 'tracked') {
+	const args = mode === 'staged'
+		? ['diff', '--cached', '--name-only', '-z', '--diff-filter=ACMR']
+		: ['ls-files', '-z'];
 	const result = spawnSync('git', args, {
 		cwd: root,
 		encoding: 'buffer',
@@ -119,18 +105,7 @@ function runGit(root, args) {
 		const error = result.stderr?.toString('utf8').trim() || 'Git command failed';
 		throw new Error(error);
 	}
-	return result.stdout;
-}
-
-function splitNullSeparated(buffer) {
-	return buffer.toString('utf8').split('\0').filter(Boolean);
-}
-
-export function getGitFilePaths(root, mode = 'tracked') {
-	const args = mode === 'staged'
-		? ['diff', '--cached', '--name-only', '-z', '--diff-filter=ACMR']
-		: ['ls-files', '-z'];
-	return splitNullSeparated(runGit(root, args));
+	return result.stdout.toString('utf8').split('\0').filter(Boolean);
 }
 
 export async function scanGitFiles(root, mode = 'tracked') {
@@ -144,7 +119,7 @@ export async function scanGitFiles(root, mode = 'tracked') {
 		} catch {
 			continue;
 		}
-		if (isProbablyBinary(buffer)) continue;
+		if (buffer.includes(0)) continue;
 		const text = buffer.toString('utf8');
 		for (const finding of findSecretMatches(text)) {
 			findings.push({ ...finding, file: relativePath });

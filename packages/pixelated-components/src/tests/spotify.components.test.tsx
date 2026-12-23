@@ -10,17 +10,20 @@ vi.mock('../components/structure/page-blocks', () => ({
 	PageGridItem: ({ children }: any) => <div data-testid="grid-item">{children}</div>
 }));
 
-vi.mock('../components/integrations/wordpress.components', () => ({
-	BlogPostSummary: ({ title, excerpt, date, URL, featured_image, ID }: any) => (
+vi.mock('../components/integrations/wordpress.components', async () => {
+	const { SmartImage } = await vi.importActual('../components/elements/smartimage');
+	return {
+		BlogPostSummary: ({ title, excerpt, date, URL, featured_image, ID }: any) => (
 		<div data-testid={`episode-${ID}`} className="blog-post-summary">
 			<h3>{title}</h3>
 			<p>{excerpt}</p>
 			<time>{date}</time>
-			<a href={URL}>Read More</a>
-			{featured_image && <img src={featured_image} alt={title} />}
+			<a href={URL}>Read episode summary</a>
+			{featured_image && <SmartImage src={featured_image} alt={title} />}
 		</div>
-	)
-}));
+		),
+	};
+});
 
 describe('PodcastEpisodeList Component', () => {
 	const mockEpisode: SpotifyPodcastEpisodeType = {
@@ -86,7 +89,7 @@ describe('PodcastEpisodeList Component', () => {
 		
 		const image = screen.getByAltText('Episode 1: Introduction') as HTMLImageElement;
 		expect(image).toBeInTheDocument();
-		expect(image.src).toBe('https://example.com/podcast.jpg');
+		expect(image.src).toContain('https://example.com/podcast.jpg');
 	});
 
 	it('should render episode link', () => {

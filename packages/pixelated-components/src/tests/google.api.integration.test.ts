@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, beforeEach, afterEach, Mock } from 'vitest';
 import { mockConfig } from '../test/test-utils';
-import { mockGoogleAuth, mockGoogleApiResponses, mockGoogleDateRanges as googleDateRanges } from '../test/test-data';
+import { mockGoogleAuth, mockGoogleApiResponses, mockGoogleDateRanges as googleDateRanges, pixelatedConfigFail } from '../test/test-data';
 
 const mockGoogleDateRanges = googleDateRanges ? {
   currentStart: new Date(googleDateRanges.currentStart),
@@ -167,7 +167,7 @@ describe('Google API Integration', () => {
       const config: GoogleAuthConfig = {
         clientId: 'test-client-id',
         clientSecret: 'test-client-secret',
-        refreshToken: 'test-refresh-token',
+        refreshToken: pixelatedConfigFail.integrations?.google?.refresh_token,
       };
 
       const result = await createGoogleAuthClient(config, scopes);
@@ -176,7 +176,7 @@ describe('Google API Integration', () => {
       expect(result.auth).toBe(mockOAuth2);
       expect(google.auth.OAuth2).toHaveBeenCalledWith('test-client-id', 'test-client-secret');
       expect(mockOAuth2.setCredentials).toHaveBeenCalledWith({
-        refresh_token: 'test-refresh-token',
+        refresh_token: pixelatedConfigFail.integrations?.google?.refresh_token,
       });
     });
 

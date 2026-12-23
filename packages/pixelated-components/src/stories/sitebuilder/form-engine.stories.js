@@ -12,20 +12,17 @@ import '@/css/pixelated.global.css';
  * 
  * FormEngine handles the default submission lifecycle internally.
  */
-function FormEngineWithJSONPropertiesStory() {
-	return (
+export const FormEngineWithJSONProperties = {
+	render: () => (
 		<FormEngine 
 			formData={data}
 		/>
-	);
-}
+	),
+};
 
 export default {
 	title: 'SiteBuilder/Form',
 	component: FormEngine,
 };
 
-export const FormEngineWithJSONProperties = {
-	render: FormEngineWithJSONPropertiesStory,
-};
 

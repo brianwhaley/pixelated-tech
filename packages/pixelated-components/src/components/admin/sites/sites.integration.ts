@@ -30,6 +30,8 @@ export interface SiteConfig {
   blog_url?: string;
   /** Optional blog RSS feed URL */
   blogRss?: string;
+  /** Optional blog publication target; defaults to WordPress */
+  blog_publish_target?: 'wordpress' | 'local';
   /** Optional Google Analytics 4 Property ID */
   ga4PropertyId?: string;
   /** Optional Google Search Console site URL */

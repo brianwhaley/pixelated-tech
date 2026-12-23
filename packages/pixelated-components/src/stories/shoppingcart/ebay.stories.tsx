@@ -1,5 +1,8 @@
 import React from 'react';
 import { EbayRateLimitsVisualizer } from '@/components/shoppingcart/ebay.components';
+import { pixelatedConfig } from '../../test/test-data';
+
+const githubToken = pixelatedConfig.integrations?.github?.token;
 
 export default {
 	title: 'ShoppingCart/eBay Rate Limits Visualizer',
@@ -8,7 +11,7 @@ export default {
 		token: { control: 'text' },
 	},
 	args: {
-		token: 'MOCK_TOKEN',
+		token: githubToken,
 	},
 };
 

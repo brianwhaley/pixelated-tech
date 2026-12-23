@@ -1,0 +1,264 @@
+.migration-container {
+	max-width: 56rem;
+	margin: 0 auto;
+	padding: 2rem 1rem;
+	color: #1f2937;
+}
+
+.migration-header {
+	margin-bottom: 2rem;
+}
+
+.migration-title {
+	margin: 0 0 0.5rem;
+	font-size: 1.875rem;
+	font-weight: 700;
+}
+
+.migration-description,
+.migration-copy {
+	color: #4b5563;
+}
+
+.migration-introduction {
+	margin-bottom: 1rem;
+}
+
+.migration-subheading,
+.migration-group-heading {
+	margin: 0 0 0.5rem;
+	font-weight: 600;
+}
+
+.migration-form,
+.migration-stage-content {
+	display: flex;
+	flex-direction: column;
+	gap: 1.5rem;
+}
+
+.migration-credentials-grid {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: 1.5rem;
+}
+
+.migration-credentials-group {
+	display: flex;
+	flex-direction: column;
+	gap: 1rem;
+}
+
+.migration-label {
+	display: block;
+	margin-bottom: 0.25rem;
+	font-size: 0.875rem;
+	font-weight: 500;
+	color: #374151;
+}
+
+.migration-input {
+	width: 100%;
+	padding: 0.5rem 0.75rem;
+	border: 1px solid #d1d5db;
+	border-radius: 0.375rem;
+	box-shadow: 0 1px 2px rgb(0 0 0 / 5%);
+}
+
+.migration-input:focus,
+.migration-radio:focus,
+.migration-button:focus,
+.migration-accordion-toggle:focus {
+	outline: 2px solid #3b82f6;
+	outline-offset: 2px;
+}
+
+.migration-button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	padding: 0.5rem 1rem;
+	border: 1px solid transparent;
+	border-radius: 0.375rem;
+	font-size: 0.875rem;
+	font-weight: 500;
+	cursor: pointer;
+}
+
+.migration-button:disabled {
+	cursor: not-allowed;
+	opacity: 0.5;
+}
+
+.migration-button-wide {
+	width: 100%;
+}
+
+.migration-button-primary {
+	background: #2563eb;
+	color: #fff;
+}
+
+.migration-button-primary:hover:not(:disabled) {
+	background: #1d4ed8;
+}
+
+.migration-button-secondary {
+	border-color: #d1d5db;
+	background: #fff;
+	color: #374151;
+}
+
+.migration-button-secondary:hover {
+	background: #f9fafb;
+}
+
+.migration-actions {
+	display: flex;
+	gap: 0.5rem;
+}
+
+.migration-accordion {
+	margin-bottom: 1rem;
+	border: 1px solid #e5e7eb;
+	border-radius: 0.5rem;
+	overflow: hidden;
+}
+
+.migration-accordion-toggle {
+	width: 100%;
+	padding: 1rem 1.5rem;
+	border: 0;
+	border-bottom: 1px solid #e5e7eb;
+	background: #f9fafb;
+	color: #1f2937;
+	text-align: left;
+	cursor: pointer;
+}
+
+.migration-accordion-toggle:hover {
+	background: #f3f4f6;
+}
+
+.migration-accordion-heading {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+}
+
+.migration-heading {
+	margin: 0;
+	font-size: 1.125rem;
+	font-weight: 600;
+}
+
+.migration-chevron {
+	width: 1.25rem;
+	height: 1.25rem;
+	transition: transform 0.2s ease;
+}
+
+.migration-chevron-open {
+	transform: rotate(180deg);
+}
+
+.migration-accordion-content {
+	padding: 1.5rem;
+	background: #fff;
+}
+
+.migration-notice,
+.migration-result {
+	margin-bottom: 1.5rem;
+	padding: 1rem;
+	border: 1px solid;
+	border-radius: 0.375rem;
+}
+
+.migration-notice-error {
+	border-color: #fecaca;
+	background: #fef2f2;
+}
+
+.migration-notice-success,
+.migration-result {
+	border-color: #bbf7d0;
+	background: #f0fdf4;
+}
+
+.migration-notice-layout {
+	display: flex;
+	align-items: flex-start;
+}
+
+.migration-icon {
+	width: 1.25rem;
+	height: 1.25rem;
+	flex: 0 0 auto;
+}
+
+.migration-icon-error {
+	color: #f87171;
+}
+
+.migration-icon-success {
+	color: #4ade80;
+}
+
+.migration-notice-message {
+	margin-left: 0.75rem;
+}
+
+.migration-notice-text {
+	margin: 0;
+	font-size: 0.875rem;
+}
+
+.migration-text-error {
+	color: #991b1b;
+}
+
+.migration-text-success {
+	color: #166534;
+}
+
+.migration-content-type-list {
+	max-height: 15rem;
+	overflow-y: auto;
+	padding: 0.5rem;
+	border: 1px solid #d1d5db;
+	border-radius: 0.375rem;
+	background: #fff;
+}
+
+.migration-content-type {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	padding: 0.5rem;
+	border-radius: 0.375rem;
+}
+
+.migration-content-type:hover {
+	background: #f9fafb;
+}
+
+.migration-content-type-label {
+	flex: 1;
+	cursor: pointer;
+}
+
+.migration-content-type-name {
+	font-weight: 500;
+}
+
+.migration-content-type-details {
+	font-size: 0.875rem;
+	color: #6b7280;
+}
+
+@media (min-width: 48rem) {
+	.migration-credentials-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}

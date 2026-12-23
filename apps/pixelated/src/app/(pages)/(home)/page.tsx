@@ -124,7 +124,7 @@ export default function Home() {
 
 			<PageSection columns={1} maxWidth="1024px" id="home-section">
 				<PageSectionHeader title="Pixelated Technologies in the News" />
-
+                
 				<Callout
 					variant="boxed grid"
 					boxShape="square"

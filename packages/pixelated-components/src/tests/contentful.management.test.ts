@@ -5,6 +5,9 @@ vi.mock('../components/foundation/smartfetch', () => ({
 import { smartFetch } from '../components/foundation/smartfetch';
 import * as contentfulManagement from '../components/integrations/contentful.management';
 import { buildUrl } from '../components/foundation/urlbuilder';
+import { pixelatedConfig } from '../test/test-data';
+
+const contentfulConfig = pixelatedConfig.integrations!.contentful!;
 
 describe('Contentful Management Module', () => {
 	beforeEach(() => {
@@ -174,9 +177,9 @@ describe('Contentful Management Module', () => {
 	describe('Configuration validation', () => {
 		it('should validate ContentfulConfig structure', () => {
 			const config = {
-				space_id: 'test-space',
-				management_access_token: 'token',
-				environment: 'master'
+				['space_id']: contentfulConfig.space_id,
+				['management_access_token']: contentfulConfig.management_access_token,
+				['environment']: contentfulConfig.environment,
 			};
 			expect(config.space_id).toBeDefined();
 			expect(config.management_access_token).toBeDefined();
@@ -184,8 +187,8 @@ describe('Contentful Management Module', () => {
 
 		it('should use environment default to master', () => {
 			const config = {
-				space_id: 'test-space',
-				management_access_token: 'token',
+				['space_id']: contentfulConfig.space_id,
+				['management_access_token']: contentfulConfig.management_access_token,
 				environment: undefined
 			};
 			const environment = config.environment || 'master';
@@ -195,9 +198,9 @@ describe('Contentful Management Module', () => {
 
 	describe('Contentful Management API functions', () => {
 		const config = {
-			space_id: 'test-space',
-			management_access_token: 'token',
-			environment: 'master'
+			['space_id']: contentfulConfig.space_id,
+			['management_access_token']: contentfulConfig.management_access_token,
+			['environment']: contentfulConfig.environment,
 		};
 
 		it('should list entries successfully', async () => {
@@ -265,7 +268,7 @@ describe('Contentful Management Module', () => {
 		it('should validate Contentful credentials successfully', async () => {
 			vi.mocked(smartFetch).mockResolvedValueOnce({});
 
-			const result = await contentfulManagement.validateContentfulCredentials({ spaceId: 'test-space', accessToken: 'token' });
+			const result = await contentfulManagement.validateContentfulCredentials({ spaceId: contentfulConfig.space_id, accessToken: contentfulConfig.management_access_token });
 
 			expect(result.valid).toBe(true);
 		});
@@ -273,7 +276,7 @@ describe('Contentful Management Module', () => {
 		it('should return invalid for invalid Contentful credentials', async () => {
 			vi.mocked(smartFetch).mockRejectedValueOnce(new Error('Unauthorized'));
 
-			const result = await contentfulManagement.validateContentfulCredentials({ spaceId: 'test-space', accessToken: 'token' });
+			const result = await contentfulManagement.validateContentfulCredentials({ spaceId: contentfulConfig.space_id, accessToken: contentfulConfig.management_access_token });
 
 			expect(result.valid).toBe(false);
 			expect(result.error).toContain('Unauthorized');
@@ -285,7 +288,7 @@ describe('Contentful Management Module', () => {
 				.mockRejectedValueOnce(new Error('Not found'))
 				.mockResolvedValueOnce({ items: [{ sys: { id: 'ct1', type: 'ContentType' }, name: 'Article', fields: [] }] });
 
-			const result = await contentfulManagement.getContentTypes({ spaceId: 'test-space', accessToken: 'token' });
+			const result = await contentfulManagement.getContentTypes({ spaceId: contentfulConfig.space_id, accessToken: contentfulConfig.management_access_token });
 
 			expect(result).toHaveLength(1);
 			expect(result[0].name).toBe('Article');
@@ -297,8 +300,8 @@ describe('Contentful Management Module', () => {
 				.mockResolvedValueOnce({});
 
 			const result = await contentfulManagement.migrateContentType(
-				{ spaceId: 'source-space', accessToken: 'token' },
-				{ spaceId: 'dest-space', accessToken: 'token' },
+				{ spaceId: contentfulConfig.space_id, accessToken: contentfulConfig.management_access_token },
+				{ spaceId: contentfulConfig.space_id, accessToken: contentfulConfig.management_access_token },
 				'article'
 			);
 

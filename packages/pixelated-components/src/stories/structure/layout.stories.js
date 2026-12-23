@@ -77,7 +77,7 @@ export const LayoutGrid = {
 		maxWidth: '1200px',
 	},
 	render: (args) => (
-		<PageSection {...args}>
+		<PageSection id="layout-grid" {...args}>
 			<DemoItem>Column 1</DemoItem>
 			<DemoItem>Column 2</DemoItem>
 			<DemoItem>Column 3</DemoItem>
@@ -97,7 +97,7 @@ export const LayoutGridWithSpans = {
 		maxWidth: '1200px',
 	},
 	render: (args) => (
-		<PageSection {...args}>
+		<PageSection id="layout-grid-spans" {...args}>
 			<PageGridItem columnSpan={2}>
 				<DemoItem>Spans 2 Columns</DemoItem>
 			</PageGridItem>
@@ -127,7 +127,7 @@ export const LayoutFlex = {
 		maxWidth: '1200px',
 	},
 	render: (args) => (
-		<PageSection {...args}>
+		<PageSection id="layout-flex" {...args}>
 			<DemoItem style={{ flex: '0 0 30%' }}>Left 30%</DemoItem>
 			<DemoItem style={{ flex: '0 0 30%' }}>Center 30%</DemoItem>
 			<DemoItem style={{ flex: '0 0 30%' }}>Right 30%</DemoItem>
@@ -144,7 +144,7 @@ export const LayoutFlexWithItems = {
 		maxWidth: '1200px',
 	},
 	render: (args) => (
-		<PageSection {...args}>
+		<PageSection id="layout-flex-items" {...args}>
 			<PageFlexItem flex="1">
 				<DemoItem>Flex: 1 (grows)</DemoItem>
 			</PageFlexItem>
@@ -168,7 +168,7 @@ export const LayoutResponsiveGrid = {
 		responsive: { desktop: 3, tablet: 2, mobile: 1 },
 	},
 	render: (args) => (
-		<PageSection {...args}>
+		<PageSection id="layout-responsive-grid" {...args}>
 			{[1, 2, 3, 4, 5, 6].map(num => (
 				<div key={num} style={{
 					background: 'white',
@@ -201,7 +201,7 @@ export const LayoutCenteredContent = {
 		padding: '4rem 0',
 	},
 	render: (args) => (
-		<PageSection {...args}>
+		<PageSection id="layout-centered-content" {...args}>
 			<div style={{
 				background: 'white',
 				padding: '3rem',
@@ -237,7 +237,7 @@ export const LayoutTwoColumn = {
 		maxWidth: '1200px',
 	},
 	render: (args) => (
-		<PageSection {...args}>
+		<PageSection id="layout-two-column" {...args}>
 			<PageFlexItem flex="0 0 60%">
 				<DemoItem style={{ minHeight: '300px' }}>
 					<div>
@@ -267,7 +267,7 @@ export const LayoutNested = {
 		maxWidth: '1200px',
 	},
 	render: (args) => (
-		<PageSection {...args}>
+		<PageSection id="layout-nested" {...args}>
 			<div style={{
 				background: 'white',
 				padding: '1.5rem',
@@ -275,7 +275,7 @@ export const LayoutNested = {
 				boxShadow: '0 4px 6px rgba(0,0,0,0.1)',
 			}}>
 				<h3>Feature Section</h3>
-				<PageSection layoutType="flex" direction="column" gap="1rem">
+				<PageSection id="layout-nested-features" layoutType="flex" direction="column" gap="1rem">
 					<DemoItem>Feature 1</DemoItem>
 					<DemoItem>Feature 2</DemoItem>
 					<DemoItem>Feature 3</DemoItem>
@@ -288,7 +288,7 @@ export const LayoutNested = {
 				boxShadow: '0 4px 6px rgba(0,0,0,0.1)',
 			}}>
 				<h3>Stats Grid</h3>
-				<PageSection layoutType="grid" columns={2} gap="1rem">
+				<PageSection id="layout-nested-stats" layoutType="grid" columns={2} gap="1rem">
 					<DemoItem>Stat 1</DemoItem>
 					<DemoItem>Stat 2</DemoItem>
 					<DemoItem>Stat 3</DemoItem>
@@ -317,7 +317,7 @@ export const LayoutMasonryGrid = {
 		responsive: { desktop: 4, tablet: 2, mobile: 1 },
 	},
 	render: (args) => (
-		<PageSection {...args}>
+		<PageSection id="layout-masonry-grid" {...args}>
 			<PageGridItem columnSpan={2} rowSpan={2}>
 				<DemoItem style={{ minHeight: '250px', background: '#e3f2fd' }}>
 					<div>

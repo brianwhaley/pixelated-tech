@@ -8,11 +8,20 @@
 	"routes": [],
 	"integrations": {
 		"global": { "proxyUrl": "https://invalid-proxy.example.com" },
+		"nextAuth": { "secret": "INVALID_NEXTAUTH_SECRET" },
+		"google": {
+			"client_id": "INVALID_GOOGLE_CLIENT_ID",
+			"client_secret": "INVALID_GOOGLE_CLIENT_SECRET",
+			"refresh_token": "INVALID_GOOGLE_REFRESH_TOKEN"
+		},
+		"googleGemini": { "api_key": "INVALID_GEMINI_KEY" },
+		"magnific": { "apiKey": "INVALID_MAGNIFIC_KEY" },
 		"calendly": { "url": "" },
 		"square": {
 			"squareApplicationId": "INVALID_APP_ID",
 			"squareLocationId": "INVALID_LOCATION_ID",
-			"squareAccessToken": "INVALID_ACCESS_TOKEN"
+			"squareAccessToken": "INVALID_ACCESS_TOKEN",
+			"environment": "sandbox"
 		},
 		"paypal": {
 			"payPalApiKey": "INVALID_KEY",
@@ -36,11 +45,51 @@
 			"userId": "INVALID_USER"
 		},
 		"wordpress": {
-			"site": ""
+			"site": "blog.example.com",
+			"apiToken": "INVALID_WORDPRESS_TOKEN",
+			"baseURL": "https://invalid-wordpress.example/"
 		},
 		"contentful": {
 			"space_id": "INVALID_SPACE",
 			"delivery_access_token": "INVALID_TOKEN"
+		},
+		"usps": {
+			"consumerKey": "INVALID_USPS_KEY",
+			"consumerSecret": "INVALID_USPS_SECRET",
+			"environment": "sandbox",
+			"sandboxBaseURL": "https://apis-tem.usps.com"
+		}
+	},
+	"test": {
+		"wordpress": {
+			"componentSite": "example.com",
+			"blogSite": "blog.pixelated.tech",
+			"configuredSite": "configured.example.com",
+			"functionSites": {
+				"blogExample": "blog.example.com",
+				"apiBaseUrl": "https://public-api.wordpress.com/rest/v1/sites/",
+				"testCom": "test.com",
+				"myBlog": "myblog.com",
+				"limitedCache": "limited-cache.example.com",
+				"separateCache": "separate-cache.example.com",
+				"example": "example.com",
+				"mySite": "my-site.wordpress.com",
+				"mySite2024": "my-site-2024.wordpress.com"
+			}
+		},
+		"sitemap": {
+			"contentfulBaseUrl": "https://cdn.contentful.com",
+			"testSpace": "test-space",
+			"providerSpace": "provider-space",
+			"customSpace": "custom-space",
+			"spaceId": "space-id",
+			"testToken": "test-token",
+			"providerToken": "provider-token",
+			"customToken": "custom-token",
+			"token": "token",
+			"environment": "master",
+			"wordpressSite": "example.wordpress.com",
+			"wordpressApiBaseUrl": "https://public-api.wordpress.com/rest/v1/sites/"
 		}
 	}
 }

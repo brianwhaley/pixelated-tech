@@ -41,15 +41,15 @@ export const SplitScroll_Basic = {
 				subtitle="How we work"
 			>
 				<div style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
-					<section>
+					<section id="splitscroll-discovery">
 						<h3 style={{ marginTop: 0 }}>Discovery</h3>
 						<p>We start by understanding your needs and goals.</p>
 					</section>
-					<section>
+					<section id="splitscroll-design">
 						<h3>Design</h3>
 						<p>Creating beautiful, functional experiences.</p>
 					</section>
-					<section>
+					<section id="splitscroll-development">
 						<h3>Development</h3>
 						<p>Building with modern technologies and best practices.</p>
 					</section>

@@ -3,7 +3,7 @@ import { decode } from 'html-entities';
 import { CacheManager } from '../foundation/cache-manager';
 import { getDomain } from '../foundation/utilities';
 import { smartFetch } from '../foundation/smartfetch';
-import type { BlogPostType, WordPressBlogLink } from './wordpress.functions';
+import type { BlogPostType, WordPressBlogLink, WordPressBlogPostContext } from './wordpress.functions';
 
 const feedCacheTTL = 1000 * 60 * 60 * 24 * 7;
 const feedCache = new CacheManager({ mode: 'local', ttl: feedCacheTTL, domain: getDomain(), namespace: 'wp-feed' });
@@ -17,24 +17,24 @@ export function verifyWordPressWebhookSignature(payload: string, signature: stri
 }
 
 /**
- * Fetch the most recent published post links from a WordPress RSS or Atom feed.
- * Results are cached for one week so a generation run and later requests reuse
- * the same small, exact URL catalog.
+ * Fetch the most recent published post bodies for bounded editorial context.
+ * Set includeContent to true when complete article bodies are needed.
  */
-export async function getWordPressFeedLinks(feedUrl: string, count = 100): Promise<WordPressBlogLink[]> {
+export async function getWordPressFeedPosts(feedUrl: string, count = 100, options: { includeContent?: boolean } = {}): Promise<Array<WordPressBlogLink | WordPressBlogPostContext>> {
+	const includeContent = options.includeContent === true;
 	const normalizedFeedUrl = feedUrl.trim();
 	if (!normalizedFeedUrl || count <= 0) return [];
 	let apiUrl: URL;
 	try {
 		apiUrl = new URL('/wp-json/wp/v2/posts', new URL(normalizedFeedUrl).origin);
 		apiUrl.searchParams.set('per_page', String(Math.min(count, 100)));
-		apiUrl.searchParams.set('_fields', 'title,link');
+		apiUrl.searchParams.set('_fields', includeContent ? 'title,link,content' : 'title,link');
 	} catch {
 		return [];
 	}
 	const apiUrlString = apiUrl.toString();
-	const cacheKey = `links-${encodeURIComponent(apiUrlString)}`;
-	const cached = feedCache.get<WordPressBlogLink[]>(cacheKey);
+	const cacheKey = `${includeContent ? 'posts' : 'links'}-${encodeURIComponent(apiUrlString)}`;
+	const cached = feedCache.get<Array<WordPressBlogLink | WordPressBlogPostContext>>(cacheKey);
 	if (cached && cached.length > 0) return cached.slice(0, count);
 
 	try {
@@ -43,7 +43,7 @@ export async function getWordPressFeedLinks(feedUrl: string, count = 100): Promi
 			nextCache: { revalidate: feedCacheTTL / 1000 },
 			timeout: 30000,
 		});
-		const links: WordPressBlogLink[] = [];
+		const links: Array<WordPressBlogLink | WordPressBlogPostContext> = [];
 		const seenUrls = new Set<string>();
 
 		for (const post of Array.isArray(data) ? data : []) {
@@ -53,7 +53,8 @@ export async function getWordPressFeedLinks(feedUrl: string, count = 100): Promi
 			try {
 				if (!['http:', 'https:'].includes(new URL(url).protocol) || seenUrls.has(url)) continue;
 				seenUrls.add(url);
-				links.push({ title, url });
+				const content = typeof post?.content?.rendered === 'string' ? post.content.rendered.trim() : '';
+				links.push(includeContent ? { title, url, content } : { title, url });
 				if (links.length >= count) break;
 			} catch {
 				continue;

@@ -122,13 +122,6 @@ vi.mock('@pixelated-tech/components', async () => {
 				</form>
 			);
 		},
-		Accordion: ({ items }: any) => (
-			<div>
-				{items?.map((item: any, index: number) => (
-					<div key={item.title ?? index}>{item.content}</div>
-				))}
-			</div>
-		),
 		StyleGuideUI: make('StyleGuideUI'),
 		FourOhFour: ({ images }: any) => <div>404 {images?.length ?? 0}</div>,
 		GlobalErrorUI: ({ error }: any) => <div>Error: {error?.message ?? 'unknown'}</div>,
@@ -186,7 +179,7 @@ describe('pixelated-admin page components', () => {
 	it('submits blog post generator form data from the submit target', async () => {
 		const mod = await importModule('src/app/(pages)/blog-post-generator/BlogPostGeneratorClient.tsx');
 		const BlogPostGeneratorClient = mod.default;
-		const action = vi.fn(async () => ({ calendar: { blogCalendar: [] }, results: [] }));
+		const action = vi.fn(async (_previousState: unknown, _formData: FormData) => ({ calendar: { blogCalendar: [] }, results: [] }));
 		render(<BlogPostGeneratorClient action={action as any} sites={[{ name: 'site-a', blog_url: 'https://example.com' }]} />);
 
 		fireEvent.submit(screen.getByRole('button', { name: /Generate drafts/i }).closest('form') as HTMLFormElement);
@@ -199,7 +192,7 @@ describe('pixelated-admin page components', () => {
 	it('clears the previous calendar when switching update sites', async () => {
 		const mod = await importModule('src/app/(pages)/blog-post-generator/BlogPostGeneratorClient.tsx');
 		const BlogPostGeneratorClient = mod.default;
-		const action = vi.fn(async () => ({ calendar: { blogCalendar: [] }, results: [] }));
+		const action = vi.fn(async (_previousState: unknown, _formData: FormData) => ({ calendar: { blogCalendar: [] }, results: [] }));
 		const getExistingDraftsAction = vi.fn(async () => [{ id: 213, title: 'Manning draft' }]);
 		render(<BlogPostGeneratorClient action={action as any} getExistingDraftsAction={getExistingDraftsAction as any} sites={[{ name: 'site-a' }, { name: 'site-b' }]} />);
 
@@ -212,7 +205,8 @@ describe('pixelated-admin page components', () => {
 		expect(document.querySelector('.blog-json-template')).toBeNull();
 		fireEvent.click(screen.getByRole('button', { name: /View Existing Drafts/i }));
 		await waitFor(() => expect(screen.getByText(/Manning draft/i)).toBeTruthy());
-		fireEvent.click(screen.getByRole('checkbox'));
+		fireEvent.click(screen.getByRole('checkbox', { name: /Manning draft/i }));
+		fireEvent.click(screen.getByRole('checkbox', { name: /Update Content/i }));
 		fireEvent.click(screen.getByRole('button', { name: /Update Drafts/i }));
 
 		await waitFor(() => expect(action).toHaveBeenCalledTimes(2));

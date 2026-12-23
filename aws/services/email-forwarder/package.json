@@ -7,7 +7,8 @@
   "scripts": {
     "build": "node --check src/index.mjs && node --check src/backfill-domain.mjs",
     "backfill:domain": "node src/backfill-domain.mjs",
-    "lint": "eslint --fix",
+    "lint": "eslint --fix && npm run lint:typescript",
+    "lint:typescript": "oxlint --quiet --no-error-on-unmatched-pattern --ignore-pattern \"**/*.js\" --ignore-pattern \"**/*.jsx\" --ignore-pattern \"**/*.mjs\" --ignore-pattern \"**/*.mjsx\" --ignore-pattern \"**/*.cjs\" --ignore-pattern \"**/*.cjsx\" --ignore-pattern \"**/*.json\" .",
     "test": "node --test email-forwarder.test.js"
   },
   "dependencies": {

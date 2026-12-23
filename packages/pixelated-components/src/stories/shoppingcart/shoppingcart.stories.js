@@ -3,6 +3,9 @@ import { addToShoppingCart, clearShoppingCart, setShippingInfo } from '@/compone
 import { PixelatedClientConfigProvider } from '@/components/config/config.client';
 import { ShoppingCart } from '@/components/shoppingcart/shoppingcart.components';
 import { SquareStoreItems, SquareStoreItemDetail } from '@/components/shoppingcart/square.components';
+import { pixelatedConfig } from '../../test/test-data';
+
+const uspsEnvironment = pixelatedConfig.integrations?.paypal?.environment;
 
 export default {
 	title: 'ShoppingCart/Shopping Cart',
@@ -97,7 +100,7 @@ export const ShoppingCartWithUSPS = () => (
 		usps: {
 			consumerKey: 'bQH78ecaPH57FDfG4RnArBnFBWX1uyAhSLxQo1aw3gD8wemu',
 			consumerSecret: 'RKInU5tI72dFGzPB8OW2xXZlI6WU1Rb4GfB8SqnhIBk8SapzmNpk6r3UZAaXs0pT',
-			environment: 'sandbox',
+			environment: uspsEnvironment,
 			sandboxBaseURL: 'https://apis-tem.usps.com/ShippingAPI.dll',
 		},
 	}}>

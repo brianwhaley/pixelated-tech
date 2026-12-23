@@ -1,9 +1,12 @@
 /// <reference types="vitest" />
 import React from 'react';
 // stub entire components package so we don't load compiled dist files (404.js import causes missing CSS error)
-vi.mock('@pixelated-tech/components', () => ({
-	SmartImage: (props: any) => <img alt={props.alt ?? ''} {...props} />,
-}));
+vi.mock('@pixelated-tech/components', async () => {
+	const { SmartImage } = await vi.importActual('@/components/elements/smartimage');
+	return {
+		SmartImage,
+	};
+});
 import { screen } from '@testing-library/react';
 import { render } from '../test/test-utils';
 import { Hero } from '@/components/structure/hero';

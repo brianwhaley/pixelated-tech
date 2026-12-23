@@ -12,6 +12,10 @@ import {
 import { getCachedWordPressItems } from '../components/integrations/wordpress.functions';
 import * as wordpressFunctions from '../components/integrations/wordpress.functions';
 import { renderWithProviders, createConfig } from '../test/test-utils';
+import { pixelatedConfigFail } from '../test/test-data';
+
+const wordpressSite = pixelatedConfigFail.integrations?.wordpress?.site;
+const wordpressTestConfig = pixelatedConfigFail.test!.wordpress;
 
 describe('WordPress Components', () => {
 	beforeEach(() => {
@@ -25,7 +29,7 @@ describe('WordPress Components', () => {
 				{ id: 2, name: 'Internal', slug: 'internal', description: '', post_count: 1, feed_url: '' },
 			]);
 
-			const config = createConfig({ integrations: { wordpress: { site: 'example.com' } } });
+			const config = createConfig({ integrations: { wordpress: { site: wordpressTestConfig.componentSite } } });
 			renderWithProviders(<WordpressCategoryList excludeCategories={['internal']} />, { config });
 
 			await waitFor(() => {
@@ -39,7 +43,7 @@ describe('WordPress Components', () => {
 				{ id: 1, name: 'Uncategorized', slug: 'uncategorized', description: '', post_count: 1, feed_url: '' },
 			]);
 
-			const config = createConfig({ integrations: { wordpress: { site: 'example.com' } } });
+			const config = createConfig({ integrations: { wordpress: { site: wordpressTestConfig.componentSite } } });
 			const { container } = renderWithProviders(<WordpressCategoryList />, { config });
 
 			await waitFor(() => expect(container.textContent).toBe(''));
@@ -48,7 +52,7 @@ describe('WordPress Components', () => {
 
 	describe('getCachedWordPressItems', () => {
 		it('should return undefined or array when called', async () => {
-			const result = await getCachedWordPressItems({ site: 'example.wordpress.com' });
+			const result = await getCachedWordPressItems({ site: wordpressSite });
 			expect(result === undefined || Array.isArray(result)).toBe(true);
 		});
 
@@ -68,7 +72,7 @@ describe('WordPress Components', () => {
 				const config = createConfig({
 					integrations: {
 						wordpress: {
-							site: 'example.com'
+							site: wordpressTestConfig.componentSite
 						}
 					}
 				});
@@ -90,7 +94,7 @@ describe('WordPress Components', () => {
 				const config = createConfig({
 					integrations: {
 						wordpress: {
-							site: 'example.com'
+							site: wordpressTestConfig.componentSite
 						}
 					}
 				});
@@ -107,7 +111,7 @@ describe('WordPress Components', () => {
 				const config = createConfig({
 					integrations: {
 						wordpress: {
-							site: 'example.com'
+							site: wordpressTestConfig.componentSite
 						}
 					}
 				});
@@ -124,7 +128,7 @@ describe('WordPress Components', () => {
 				const config = createConfig({
 					integrations: {
 						wordpress: {
-							site: 'example.com'
+							site: wordpressTestConfig.componentSite
 						}
 					}
 				});
@@ -141,7 +145,7 @@ describe('WordPress Components', () => {
 				const config = createConfig({
 					integrations: {
 						wordpress: {
-							site: 'example.com'
+							site: wordpressTestConfig.componentSite
 						}
 					}
 				});
@@ -168,7 +172,7 @@ describe('WordPress Components', () => {
 				const config = createConfig({
 					integrations: {
 						wordpress: {
-							site: 'example.com'
+							site: wordpressTestConfig.componentSite
 						}
 					}
 				});
@@ -195,7 +199,7 @@ describe('WordPress Components', () => {
 
 	describe('BlogPostCollection Component', () => {
 		it('filters to selected post IDs and sorts them newest first', async () => {
-			const config = createConfig({ integrations: { wordpress: { site: 'configured.example.com' } } });
+			const config = createConfig({ integrations: { wordpress: { site: wordpressTestConfig.configuredSite } } });
 			vi.spyOn(wordpressFunctions, 'getCachedWordPressItems').mockResolvedValue([
 				{
 					ID: '1199',
@@ -241,7 +245,7 @@ describe('WordPress Components', () => {
 			expect(links[0]).toHaveAttribute('href', 'https://blog.example.com/newest-launch');
 			expect(links[1]).toHaveAttribute('href', 'https://blog.example.com/older-launch');
 			expect(vi.mocked(wordpressFunctions.getCachedWordPressItems)).toHaveBeenCalledWith({
-				site: 'blog.pixelated.tech',
+				site: wordpressTestConfig.blogSite,
 				baseURL: undefined,
 			});
 		});
@@ -355,7 +359,7 @@ describe('WordPress Components', () => {
       const config = createConfig({
         integrations: {
           wordpress: {
-            site: 'example.com'
+            site: wordpressTestConfig.componentSite
           }
         }
       });
@@ -375,7 +379,7 @@ describe('WordPress Components', () => {
 			const config = createConfig({
 				integrations: {
 					wordpress: {
-						site: 'example.com'
+						site: wordpressTestConfig.componentSite
 					}
 				}
 			});
@@ -400,7 +404,7 @@ describe('WordPress Components', () => {
 			const config = createConfig({
 				integrations: {
 					wordpress: {
-						site: 'example.com'
+						site: wordpressTestConfig.componentSite
 					}
 				}
 			});

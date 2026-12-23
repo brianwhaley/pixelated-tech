@@ -6,12 +6,10 @@ export default {
   component: BusinessFooter,
 };
 
-const Template = () => (
-  <div style={{ maxWidth: 1200, margin: '0 auto' }}>
-    <BusinessFooter />
-  </div>
-);
-
 export const Default = {
-  render: Template,
+  render: () => (
+    <div style={{ maxWidth: 1200, margin: '0 auto' }}>
+      <BusinessFooter />
+    </div>
+  ),
 };

@@ -4,13 +4,13 @@ import fs from 'fs';
 import path from 'path';
 import { spawnSync } from 'child_process';
 
-function runGit(args, cwd) {
-	const result = spawnSync('git', args, { cwd, encoding: 'utf8', stdio: 'pipe' });
-	return result.status === 0 ? result.stdout.trim() : '';
-}
-
 function findMonorepoRoot(startDir) {
-	const gitRoot = runGit(['rev-parse', '--show-toplevel'], startDir);
+	const gitResult = spawnSync('git', ['rev-parse', '--show-toplevel'], {
+		cwd: startDir,
+		encoding: 'utf8',
+		stdio: 'pipe',
+	});
+	const gitRoot = gitResult.status === 0 ? gitResult.stdout.trim() : '';
 	if (gitRoot) return path.resolve(gitRoot);
 
 	let current = path.resolve(startDir);
@@ -37,14 +37,6 @@ function readJson(filePath) {
 	return JSON.parse(fs.readFileSync(filePath, 'utf8'));
 }
 
-function getContextType(workspaceRoot, monorepoRoot) {
-	if (workspaceRoot === monorepoRoot) return 'root';
-	const relative = path.relative(monorepoRoot, workspaceRoot).replace(/\\/g, '/');
-	if (relative.startsWith('apps/')) return 'app';
-	if (relative.startsWith('packages/')) return 'package';
-	return 'workspace';
-}
-
 function listWorkspaceDirs(monorepoRoot) {
 	const result = [];
 	for (const group of ['packages', 'apps']) {
@@ -59,28 +51,20 @@ function listWorkspaceDirs(monorepoRoot) {
 	return result;
 }
 
-function dependencySections(pkgJson) {
-	return {
-		dependencies: pkgJson.dependencies ?? {},
-		devDependencies: pkgJson.devDependencies ?? {},
-		optionalDependencies: pkgJson.optionalDependencies ?? {},
-		peerDependencies: pkgJson.peerDependencies ?? {},
-	};
-}
-
 function addFinding(findings, workspaceRoot, message) {
 	const relativeWorkspace = path.relative(process.cwd(), workspaceRoot).replace(/\\/g, '/') || '.';
 	findings.push(`${relativeWorkspace}/package.json: ${message}`);
 }
 
-function isValidRange(range) {
-	return typeof range === 'string' && range.trim().length > 0 && !/^(latest|next|canary)$/i.test(range.trim());
-}
-
 function checkManifest(workspaceRoot, findings) {
 	const packagePath = path.join(workspaceRoot, 'package.json');
 	const pkgJson = readJson(packagePath);
-	const sections = dependencySections(pkgJson);
+	const sections = {
+		dependencies: pkgJson.dependencies ?? {},
+		devDependencies: pkgJson.devDependencies ?? {},
+		optionalDependencies: pkgJson.optionalDependencies ?? {},
+		peerDependencies: pkgJson.peerDependencies ?? {},
+	};
 	const sectionNames = Object.keys(sections);
 	const allNames = new Map();
 
@@ -88,7 +72,8 @@ function checkManifest(workspaceRoot, findings) {
 		for (const [packageName, range] of Object.entries(sections[sectionName])) {
 			if (!allNames.has(packageName)) allNames.set(packageName, []);
 			allNames.get(packageName).push(sectionName);
-			if (!isValidRange(range)) {
+			const normalizedRange = typeof range === 'string' ? range.trim() : '';
+			if (!normalizedRange || /^(latest|next|canary)$/i.test(normalizedRange)) {
 				addFinding(findings, workspaceRoot, `${packageName} has an invalid or disallowed range ${JSON.stringify(range)}.`);
 			}
 		}
@@ -137,7 +122,14 @@ function main() {
 	const cwd = process.cwd();
 	const monorepoRoot = findMonorepoRoot(cwd);
 	const workspaceRoot = findWorkspaceRoot(cwd, monorepoRoot);
-	const contextType = getContextType(workspaceRoot, monorepoRoot);
+	const contextType = workspaceRoot === monorepoRoot
+		? 'root'
+		: (() => {
+			const relative = path.relative(monorepoRoot, workspaceRoot).replace(/\\/g, '/');
+			if (relative.startsWith('apps/')) return 'app';
+			if (relative.startsWith('packages/')) return 'package';
+			return 'workspace';
+		})();
 	const workspaceDirs = contextType === 'root' ? listWorkspaceDirs(monorepoRoot) : [workspaceRoot];
 	const findings = [];
 

@@ -34,7 +34,7 @@ export default {
 	},
 };
 
-const Template = (args: any) => <ContentfulReviewsCarousel {...args} />;
-
-export const ContentfulReviewsStory: any = Template.bind({});
+export const ContentfulReviewsStory: any = {
+	render: (args: any) => <ContentfulReviewsCarousel {...args} />,
+};
 ContentfulReviewsStory.storyName = 'Contentful Reviews Carousel';

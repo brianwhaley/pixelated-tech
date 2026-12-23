@@ -3,6 +3,9 @@ import { render, createMockConfig } from '../test/test-utils';
 import { screen } from '@testing-library/react';
 import { BusinessFooter, BusinessFooterMap } from '@/components/structure/businessfooter';
 import type { SiteInfo } from '@/components/config/config.types';
+import { pixelatedConfigFail } from '../test/test-data';
+
+const googleMapsApiKey = pixelatedConfigFail.integrations!.googleMaps!.apiKey;
 
 const siteInfo: SiteInfo = {
   name: 'Manning Metalworks',
@@ -47,7 +50,7 @@ describe('BusinessFooter', () => {
       config: createMockConfig({
         siteInfo,
         integrations: {
-          googleMaps: { apiKey: 'AIza_test_key' },
+          googleMaps: { apiKey: googleMapsApiKey },
         },
       }),
     });
@@ -90,13 +93,13 @@ describe('BusinessFooter', () => {
       config: createMockConfig({
         siteInfo,
         integrations: {
-          googleMaps: { apiKey: 'AIza_test_key' },
+          googleMaps: { apiKey: googleMapsApiKey },
         },
       }),
     });
 
     const map = screen.getByAltText('Map showing business location');
-    expect(map).toHaveAttribute('src', expect.stringContaining('key=AIza_test_key'));
+    expect(map).toHaveAttribute('src', expect.stringContaining(`key=${googleMapsApiKey}`));
   });
 
   it('renders the iframe map only when explicitly requested', () => {
@@ -104,7 +107,7 @@ describe('BusinessFooter', () => {
       config: createMockConfig({
         siteInfo,
         integrations: {
-          googleMaps: { apiKey: 'AIza_test_key' },
+          googleMaps: { apiKey: googleMapsApiKey },
         },
       }),
     });

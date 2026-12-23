@@ -9,12 +9,10 @@ export default {
 	component: MenuExpando
 };
 
-const MenuExpandoStory = () => {
-	return (
+export const Menu_Expando = {
+	render: () => (
 		<div style={{ position: 'relative', height: '500px', border: '1px solid #ccc', padding: '20px' }}>
 			<MenuExpando menuItems={allRoutes} />
 		</div>
-	);
+	),
 };
-
-export const Menu_Expando = MenuExpandoStory;

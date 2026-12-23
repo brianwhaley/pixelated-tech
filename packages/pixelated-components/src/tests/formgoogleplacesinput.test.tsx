@@ -5,7 +5,7 @@ import { screen } from '@testing-library/react';
 import { FormGooglePlacesInput } from '../components/sitebuilder/form/formcomponents';
 import { FormValidationProvider } from '../components/sitebuilder/form/formvalidator';
 import { GooglePlacesService } from '../components/integrations/googleplaces';
-import { mockGooglePlacesPredictions, mockGooglePlacesDetails, pixelatedConfig } from '../test/test-data';
+import { mockGooglePlacesPredictions, mockGooglePlacesDetails, pixelatedConfig, pixelatedConfigFail } from '../test/test-data';
 
 vi.mock('../components/foundation/smartfetch');
 
@@ -250,7 +250,7 @@ describe('FormGooglePlacesInput Component', () => {
 	const mockConfig = {
 		integrations: {
 			google: {
-				apiKey: 'test-api-key',
+				apiKey: pixelatedConfigFail.integrations!.googleMaps!.apiKey,
 				countryRestrictions: ['us'],
 				debounceDelay: 100
 			}

@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { screen } from '@testing-library/react';
+import { screen, waitFor } from '@testing-library/react';
 import { render } from '../test/test-utils';
 import { FourOhFour } from '../components/foundation/404';
 import { pixelatedConfig } from '../test/test-data';
@@ -7,7 +7,7 @@ import { pixelatedConfig } from '../test/test-data';
 // Mock SmartImage component
 vi.mock('../components/elements/smartimage', () => ({
 	SmartImage: ({ src, alt, title }: any) => (
-		<img src={src} alt={alt} title={title} />
+		<span role="img" aria-label={alt} data-src={src} title={title} />
 	)
 }));
 
@@ -37,10 +37,11 @@ describe('FourOhFour Component', () => {
 	it('should select a random image from the array', () => {
 		const { container } = render(<FourOhFour images={mockImages} />);
 		
-		const img = container.querySelector('img');
-		expect(img).toBeDefined();
-		const imgSrc = img?.getAttribute('src') || img?.src;
-		expect(imgSrc).toBeTruthy();
+		return waitFor(() => {
+			const image = container.querySelector('[role="img"]');
+			expect(image).toBeDefined();
+			expect(image?.getAttribute('data-src')).toBeTruthy();
+		});
 	});
 
 	it('should display selected image text in heading', async () => {
@@ -62,13 +63,15 @@ describe('FourOhFour Component', () => {
 		expect(heading?.textContent).toContain('Only One');
 	});
 
-	it('should pass alt text to image', () => {
+	it('should pass alt text to image', async () => {
 		const { container } = render(<FourOhFour images={mockImages} />);
 		
-		const img = container.querySelector('img');
-		const altText = img?.getAttribute('alt');
-		expect(altText).toBeDefined();
-		expect(altText).toContain('Page Not Found');
+		await waitFor(() => {
+			const image = container.querySelector('[role="img"]');
+			const altText = image?.getAttribute('aria-label');
+			expect(altText).toBeDefined();
+			expect(altText).toContain('Page Not Found');
+		});
 	});
 
 	it('should have proper link attributes (target and rel)', () => {

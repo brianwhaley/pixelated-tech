@@ -3,40 +3,14 @@
     "cadence": "weekly",
     "defaultStatus": "",
     "criteria": {
-      "subjectiveCriteria": [
-        "Use clear, plain, practical, straightforward language, technically authoritative, and accessible, empathetic and understanding.",
-        "Target an education level of high school graduate or below.",
-        "Include at least two relevant, authoritative external sources, such as official documentation, government agencies, universities, or recognized research organizations.",
-        "Include at least two factual statistics when appropriate. Every statistic must have a direct link to its original authoritative source.",
-        "Never invent statistics, citations, URLs, research findings, or source claims. If a reliable source cannot be verified, omit the statistic.",
-        "Place the source link in the same paragraph as the statistic or factual claim it supports.",
-        "Use real, working URLs. Do not use placeholder links.",
-        "Add links to other blog posts or other content on the web site.  Do not use fabricated or falsified links.  Use real links to real pages.",
-        "Content is becoming repetitive.  Ensure you vary your language, tropes, analogies, phrases, starts, finishes, etc. between posts.",
-        "The blog post must make sense when read aloud, or if used as a script for a podcast.",
-        "Do not use text or html based tables, charts, or other formatting.",
-        "Do not invent metrics, prices, statistics, laws, results, client details, or product features",
-        "Do not provide individualized legal, financial, medical, or cybersecurity advice",
-        "Optimize for search and answer engines",
-        "End the article with a Call to Action (CTA) to contact us.",
-        "Blog post titles must not contain quote marks or ampersands; use plain wording and the word and instead."
-      ],
       "objectiveCriteria": {
         "require_minimum_words": 800,
         "require_maximum_words": 1200,
-        "require_intro_paragraph": true,
-        "require_conclusion_paragraph": true,
-        "require_call_to_action": true,
-        "require_minimum_body_paragraphs": 3,
-        "require_minimum_paragraph_sentences": 6,
         "require_minimum_blog_links": 3,
         "require_minimum_site_links": 2,
         "require_minimum_external_links": 2,
         "required_call_to_action_link": "https://www.palmetto-epoxy.com/contact",
         "required_call_to_action_heading": "Schedule Your Free Assessment Today"
-      },
-      "unusedCriteria": {
-        "require_wordpress_blocks": false
       }
     }
   },
@@ -45,21 +19,27 @@
       "id": 1,
       "targetPublishDate": "",
       "title": "What Is Epoxy Flooring? A Homeowner's Guide for Bluffton and Hilton Head",
-      "notes": ["Published cornerstone post."],
+      "notes": [
+        "Published cornerstone post."
+      ],
       "status": "published"
     },
     {
       "id": 2,
       "targetPublishDate": "",
       "title": "Epoxy vs. Polyaspartic vs. Urethane: Which Is Right for Your Space?",
-      "notes": ["Published comparison guide."],
+      "notes": [
+        "Published comparison guide."
+      ],
       "status": "published"
     },
     {
       "id": 3,
       "targetPublishDate": "",
       "title": "The Complete Garage Floor Installation Process: Step-by-Step",
-      "notes": ["Published process guide."],
+      "notes": [
+        "Published process guide."
+      ],
       "status": "published"
     },
     {
@@ -118,7 +98,7 @@
         "Podcast Prompt: The hidden water under your concrete slab and how it destroys DIY floors."
       ],
       "status": "draft",
-      "wordpressPostId": 411,
+      "postId": 411,
       "imageStatus": "selected",
       "imageBrief": "A professional-looking image showing a construction worker or technician using a moisture meter on a concrete slab, possibly with a floor covering partially removed or prepared. The focus should be on the testing process or the concrete surface, conveying a sense of precision and assessment.",
       "imageSearchTerms": [
@@ -167,7 +147,7 @@
         "Podcast Prompt: 5 questions you must ask before hiring a floor coating company."
       ],
       "status": "draft",
-      "wordpressPostId": 412,
+      "postId": 412,
       "imageStatus": "not-found",
       "imageBrief": "A professional contractor discussing project details and showing flooring samples to a homeowner on-site, possibly in a bright, modern living space or garage in a Lowcountry-style home. The setting should subtly suggest the coastal region, perhaps through natural light or architectural details.",
       "imageSearchTerms": [
@@ -189,7 +169,7 @@
         "Podcast Prompt: Why traditional paints and floor tiles fail in Hilton Head garages."
       ],
       "status": "draft",
-      "wordpressPostId": 413,
+      "postId": 413,
       "imageStatus": "selected",
       "imageBrief": "A well-lit, clean garage interior featuring a newly installed, high-quality full-flake polyaspartic or epoxy floor. The floor should appear seamless, durable, and reflective, with a subtle texture from the decorative flakes. The garage should look tidy, perhaps with a car parked inside or some tools neatly arranged, suggesting functionality and protection. The overall impression should be one of resilience and modern aesthetics, suitable for a coastal home.",
       "imageSearchTerms": [
@@ -257,7 +237,7 @@
         "Podcast Prompt: Saving thousands on paver driveways through professional restoration."
       ],
       "status": "draft",
-      "wordpressPostId": 414,
+      "postId": 414,
       "imageStatus": "not-found",
       "imageBrief": "A split image or a composite image showing two distinct sections. One section depicts a dull, faded, slightly weed-filled, but otherwise structurally sound paver patio or driveway. The other section, adjacent to it, shows the same type of pavers looking vibrant, clean, and freshly sealed, with a rich, wet look. The contrast should clearly illustrate the 'before' and 'after' of paver sealing.",
       "imageSearchTerms": [
@@ -306,7 +286,7 @@
         "Podcast Prompt: Balancing heavy equipment demands with high-end appearance."
       ],
       "status": "draft",
-      "wordpressPostId": 415,
+      "postId": 415,
       "imageStatus": "selected",
       "imageBrief": "A split image or a composite image showing two distinct flooring scenarios. On one side, a clean, glossy, possibly metallic or flake epoxy floor in a modern showroom setting, with a luxury car or elegant furniture. On the other side, a heavy-duty, solid-colored industrial floor (e.g., urethane mortar) in a busy auto repair shop or warehouse, with forklifts, tools, or heavy equipment visible, highlighting durability and functionality over aesthetics.",
       "imageSearchTerms": [
@@ -346,7 +326,7 @@
         "Podcast Prompt: Is your concrete slab beyond repair or just unsightly?"
       ],
       "status": "draft",
-      "wordpressPostId": 416,
+      "postId": 416,
       "imageStatus": "selected",
       "imageBrief": "A visually balanced stock photograph showing a split scene: one side depicts a pristine, newly repaired or replaced concrete driveway or paver patio, while the other side shows a section of the same surface with clear, but not overly severe, damage such as cracks, uneven pavers, or peeling coating. A professional-looking hand (wearing a work glove) could be pointing to or inspecting the damaged section, symbolizing assessment and decision-making.",
       "imageSearchTerms": [
@@ -487,7 +467,7 @@
         "Podcast Prompt: What modern homeowners in Bluffton are choosing for custom garage builds."
       ],
       "status": "draft",
-      "wordpressPostId": 417,
+      "postId": 417,
       "imageStatus": "selected",
       "imageBrief": "A realistic stock photograph showing a modern, clean, and durable floor. The image should convey professionalism and quality, possibly featuring a subtle hint of a commercial or industrial setting, or a well-maintained residential space, reflecting the versatility of epoxy and concrete coatings. It should be bright and inviting, suggesting innovation and reliability.",
       "imageSearchTerms": [
@@ -519,7 +499,7 @@
         "Podcast Prompt: Boost home equity before selling with high-end surface finishes."
       ],
       "status": "draft",
-      "wordpressPostId": 418,
+      "postId": 418,
       "imageStatus": "selected",
       "imageBrief": "A high-angle, well-lit shot of a modern, open-plan living space or a light commercial showroom featuring a seamless, light grey polished concrete floor. The floor should appear clean, reflective, and durable, extending into the background, possibly with subtle natural light streaming in from a large window. The focus should be on the floor's aesthetic appeal and quality.",
       "imageSearchTerms": [
@@ -550,7 +530,7 @@
         "Podcast Prompt: Understanding floor coating pricing: Where your money actually goes."
       ],
       "status": "draft",
-      "wordpressPostId": 419,
+      "postId": 419,
       "imageStatus": "selected",
       "imageBrief": "A stock photograph showing a professional worker in protective gear operating a floor grinder on a concrete surface, creating a smooth, prepped area. The image should convey professionalism, specialized equipment, and the importance of surface preparation in flooring projects. The setting could be a garage, workshop, or light industrial space.",
       "imageSearchTerms": [
@@ -581,7 +561,7 @@
         "Podcast Prompt: Why cheap floor coatings end up costing double in the long run."
       ],
       "status": "draft",
-      "wordpressPostId": 420,
+      "postId": 420,
       "imageStatus": "selected",
       "imageBrief": "A split image or a visually contrasting image showing two sections of a garage floor. One side is a chipped, peeling, dull, and worn-out floor, possibly with visible concrete underneath, representing a failed budget coating. The other side is a pristine, glossy, smooth, and vibrant garage floor with a high-quality finish, representing a premium epoxy or polyaspartic coating.",
       "imageSearchTerms": [
@@ -613,7 +593,7 @@
         "Podcast Prompt: Turning commercial facility maintenance into a strategic business asset."
       ],
       "status": "draft",
-      "wordpressPostId": 421,
+      "postId": 421,
       "imageStatus": "selected",
       "imageBrief": "A professional, clean, and modern commercial or industrial space featuring newly installed, high-quality flooring. The image should convey durability, cleanliness, and a positive work environment, such as a well-lit warehouse aisle with a polished epoxy floor, or a bright commercial showroom with sleek polished concrete. The focus should be on the floor and overall environment, with no people, or people in the background, not prominently featured.",
       "imageSearchTerms": [
@@ -644,7 +624,7 @@
         "Podcast Prompt: The ultimate showdown of garage floor coverings."
       ],
       "status": "draft",
-      "wordpressPostId": 422,
+      "postId": 422,
       "imageStatus": "selected",
       "imageBrief": "A professional, well-lit image showcasing various flooring samples (epoxy, tile, LVT, polished concrete, stained concrete) arranged neatly on a table or floor. The samples should be clearly distinguishable and highlight their different textures and finishes. A person's hand might be gently touching or pointing to one of the samples, suggesting decision-making, but the focus should remain on the flooring options. The setting should be clean and modern, implying a showroom or design consultation.",
       "imageSearchTerms": [
@@ -675,7 +655,7 @@
         "Podcast Prompt: Designing the ultimate luxury garage man-cave in Hilton Head."
       ],
       "status": "draft",
-      "wordpressPostId": 423,
+      "postId": 423,
       "imageStatus": "selected",
       "imageBrief": "A high-angle, wide shot of a luxurious, modern garage interior. The focal point is a sleek, professionally coated garage floor with a custom, subtle metallic flake finish in a dark gray or charcoal color. The floor reflects integrated LED strip lighting installed along the base of the walls or under custom, dark-colored storage cabinets. A clean, high-end sports car or classic car is parked centrally, partially visible, adding to the showroom feel. The walls are neatly painted, and the overall impression is one of sophistication, cleanliness, and advanced design, showcasing the floor's reflective qualities and the cohesive design of the space.",
       "imageSearchTerms": [
@@ -708,7 +688,7 @@
         "Podcast Prompt: Eco-friendly and odor-free floor coatings for families and pets."
       ],
       "status": "draft",
-      "wordpressPostId": 424,
+      "postId": 424,
       "imageStatus": "selected",
       "imageBrief": "A modern, clean image showing a construction or industrial setting with a focus on sustainability. Perhaps a worker in protective gear applying a coating, with subtle hints of green technology or environmental care in the background (e.g., green leaves, a solar panel, or a clear blue sky through a window). The overall feel should be professional, innovative, and environmentally responsible.",
       "imageSearchTerms": [
@@ -741,7 +721,7 @@
         "Podcast Prompt: Coordinating with your home builder for flawless garage floors."
       ],
       "status": "draft",
-      "wordpressPostId": 425,
+      "postId": 425,
       "imageStatus": "selected",
       "imageBrief": "A professional, well-lit photograph showing a clean, newly installed epoxy garage floor in a modern, under-construction home. The garage should be mostly empty, possibly with some construction materials neatly stacked in the background, but the focus is on the pristine, glossy floor. The setting should evoke the high-end custom home aesthetic of Palmetto Bluff/Beaufort, perhaps with a glimpse of the exterior or surrounding natural light.",
       "imageSearchTerms": [
@@ -771,7 +751,25 @@
         "AEO Query Target: Commercial concrete polishing before and after results.",
         "Podcast Prompt: Inside a 10,000 sq ft commercial concrete polishing project."
       ],
-      "status": ""
+      "status": "draft",
+      "postId": 648,
+      "imageStatus": "selected",
+      "imageBrief": "A professional contractor operating a heavy-duty walk-behind concrete floor grinder inside a large commercial warehouse, surrounded by a bright, reflective polished concrete surface.",
+      "imageSearchTerms": [
+        "commercial concrete polishing",
+        "floor grinding machine",
+        "warehouse floor restoration"
+      ],
+      "magnificImage": {
+        "id": "magnific-resource-7",
+        "title": "Floor Cleaning Machine Polishing Concrete Floor in Commercial Building",
+        "detailUrl": "https://www.magnific.com/premium-photo/floor-cleaning-machine-polishing-concrete-floor-commercial-building_429448103.htm",
+        "licenseUrl": "https://www.magnific.com/profile/license/pdf/429448103?lang=en",
+        "provider": "maliknabeelnicemalik",
+        "orientation": "horizontal"
+      },
+      "wordpressMediaId": "663",
+      "imageAltText": "A contractor uses a commercial floor grinder to polish a large concrete surface in a warehouse."
     },
     {
       "id": 47,
@@ -783,7 +781,25 @@
         "AEO Query Target: How long after epoxy floor installation can I park my car?",
         "Podcast Prompt: Installation day readiness: What homeowners must do before crews arrive."
       ],
-      "status": ""
+      "status": "draft",
+      "postId": 649,
+      "imageStatus": "selected",
+      "imageBrief": "A professional technician wearing a tool belt and safety vest reviewing a project checklist on a clipboard with a homeowner in a bright, clean living room prior to an installation.",
+      "imageSearchTerms": [
+        "home improvement consultation",
+        "contractor and homeowner meeting",
+        "preparation for installation day"
+      ],
+      "imageAltText": "A professional technician and a homeowner reviewing a checklist on a clipboard inside a bright, clean room before a home renovation.",
+      "magnificImage": {
+        "id": "magnific-resource-3",
+        "title": "The contractor holds the paper, opens the clipboard and inspects the building for improvement, surveying engineers look at the construction site. Home inspection consultation concept.",
+        "detailUrl": "https://www.magnific.com/premium-photo/contractor-holds-paper-opens-clipboard-inspects-building-improvement-surveying-engineers-look-construction-site-home-inspection-consultation-concept_21773191.htm",
+        "licenseUrl": "https://www.magnific.com/profile/license/pdf/21773191?lang=en",
+        "provider": "shisuka",
+        "orientation": "horizontal"
+      },
+      "wordpressMediaId": "665"
     },
     {
       "id": 48,
@@ -795,7 +811,25 @@
         "AEO Query Target: What does a lifetime warranty on garage epoxy really mean?",
         "Podcast Prompt: Don't get fooled by fine print: Decoding flooring warranties."
       ],
-      "status": ""
+      "status": "draft",
+      "postId": 650,
+      "imageStatus": "selected",
+      "imageBrief": "A close-up, professional photograph of a contractor or homeowner examining a freshly installed epoxy floor coating in a modern commercial space, holding a printed warranty document and pointing at the fine print with a pen.",
+      "imageSearchTerms": [
+        "flooring warranty fine print",
+        "inspecting epoxy floor coating",
+        "contractor reading project contract"
+      ],
+      "imageAltText": "A person reviewing printed warranty and installation contract terms over a newly applied glossy floor coating surface.",
+      "magnificImage": {
+        "id": "magnific-resource-21",
+        "title": "Blueprint reading and contractor or man in city for progress report architecture and engineering Floor plan construction site and building schedule with person outdoor for renovation project",
+        "detailUrl": "https://www.magnific.com/premium-photo/blueprint-reading-contractor-man-city-progress-report-architecture-engineering-floor-plan-construction-site-building-schedule-with-person-outdoor-renovation-project_419961738.htm",
+        "licenseUrl": "https://www.magnific.com/profile/license/pdf/419961738?lang=en",
+        "provider": "The Yuri Arcurs Collection",
+        "orientation": "horizontal"
+      },
+      "wordpressMediaId": "667"
     },
     {
       "id": 49,
@@ -807,7 +841,25 @@
         "AEO Query Target: What are the levels of concrete polishing gloss?",
         "Podcast Prompt: Choosing the right shine: From matte industrial to high-gloss polish."
       ],
-      "status": ""
+      "status": "draft",
+      "postId": 651,
+      "imageStatus": "selected",
+      "imageBrief": "A professional stock photograph showing a flooring technician operating a heavy-duty planetary concrete grinder on a large commercial floor, with visible dust containment and glowing overhead lights reflecting on the freshly polished concrete surface.",
+      "imageSearchTerms": [
+        "concrete polishing",
+        "commercial flooring contractor",
+        "floor grinder machine"
+      ],
+      "imageAltText": "A contractor operating a heavy-duty concrete polishing machine on a commercial floor.",
+      "magnificImage": {
+        "id": "magnific-resource-3",
+        "title": "epoxy floor in warehouse factory japan construction site ,polishing stone concrete",
+        "detailUrl": "https://www.magnific.com/premium-photo/epoxy-floor-warehouse-factory-japan-construction-site-polishing-stone-concrete_2324340.htm",
+        "licenseUrl": "https://www.magnific.com/profile/license/pdf/2324340?lang=en",
+        "provider": "bannafarsai",
+        "orientation": "horizontal"
+      },
+      "wordpressMediaId": "669"
     },
     {
       "id": 50,
@@ -819,7 +871,25 @@
         "AEO Query Target: How to fix ugly cracked concrete patio without replacing it.",
         "Podcast Prompt: Revitalizing old outdoor patio concrete in Lowcountry homes."
       ],
-      "status": ""
+      "status": "draft",
+      "postId": 652,
+      "imageStatus": "selected",
+      "imageBrief": "A professional contractor applying a decorative concrete overlay onto a backyard patio slab, smoothing the polymer-modified mixture with a trowel while textured stone-pattern stamps rest nearby on the grass.",
+      "imageSearchTerms": [
+        "concrete overlay patio",
+        "stamped concrete installation",
+        "resurfacing outdoor concrete"
+      ],
+      "imageAltText": "A contractor uses a trowel to apply a smooth decorative concrete overlay to an existing outdoor patio slab.",
+      "magnificImage": {
+        "id": "magnific-resource-8",
+        "title": "Concrete sidewalk and decorative rock border",
+        "detailUrl": "https://www.magnific.com/premium-photo/concrete-sidewalk-decorative-rock-border_400361026.htm",
+        "licenseUrl": "https://www.magnific.com/profile/license/pdf/400361026?lang=en",
+        "provider": "arinahabich",
+        "orientation": "horizontal"
+      },
+      "wordpressMediaId": "671"
     },
     {
       "id": 51,
@@ -831,7 +901,25 @@
         "AEO Query Target: Are epoxy countertops better than granite?",
         "Podcast Prompt: Epoxy countertops: Affordable luxury or temporary fad?"
       ],
-      "status": ""
+      "status": "draft",
+      "postId": 653,
+      "imageStatus": "selected",
+      "imageBrief": "A brightly lit modern kitchen featuring a sleek island with a polished stone and resin countertop, surrounded by minimalist cabinetry and warm pendant lighting.",
+      "imageSearchTerms": [
+        "kitchen countertops",
+        "resin and stone surface",
+        "modern kitchen renovation"
+      ],
+      "imageAltText": "A modern kitchen showcasing a clean, high-end countertop surface during a home renovation.",
+      "magnificImage": {
+        "id": "magnific-resource-22",
+        "title": "Contemporary kitchen renovation with modern interior design Stainless steel appliances And granite countertop Featuring a spacious and bright open concept cooking space with elegant cabinetry",
+        "detailUrl": "https://www.magnific.com/premium-photo/contemporary-kitchen-renovation-with-modern-interior-design-stainless-steel-appliances-granite-countertop-featuring-spacious-bright-open-concept-cooking-space-with-elegant-cabinetry_292432684.htm",
+        "licenseUrl": "https://www.magnific.com/profile/license/pdf/292432684?lang=en",
+        "provider": "gazevka",
+        "orientation": "horizontal"
+      },
+      "wordpressMediaId": "673"
     },
     {
       "id": 52,
@@ -843,7 +931,25 @@
         "AEO Query Target: How to protect driveway concrete from storm water and salt damage.",
         "Podcast Prompt: Hurricane preparedness for your outdoor concrete and paver hardscapes."
       ],
-      "status": ""
+      "status": "draft",
+      "postId": 654,
+      "imageStatus": "selected",
+      "imageBrief": "A professional contractor wearing safety gear uses a pump sprayer to apply a clear protective sealant onto a gray concrete patio next to a house exterior, with bright daylight illuminating the scene.",
+      "imageSearchTerms": [
+        "concrete sealing",
+        "pressure washing patio",
+        "waterproofing masonry"
+      ],
+      "imageAltText": "A contractor applies protective sealant to a concrete patio to prevent water damage before storm season.",
+      "magnificImage": {
+        "id": "magnific-resource-17",
+        "title": "Person in Yellow Rubber Boots Pressure Washing a Patio in a Residential Outdoor Area During Daylight",
+        "detailUrl": "https://www.magnific.com/premium-photo/person-yellow-rubber-boots-pressure-washing-patio-residential-outdoor-area-daylight_333906834.htm",
+        "licenseUrl": "https://www.magnific.com/profile/license/pdf/333906834?lang=en",
+        "provider": "welcomia",
+        "orientation": "horizontal"
+      },
+      "wordpressMediaId": "675"
     },
     {
       "id": 53,
@@ -855,7 +961,25 @@
         "AEO Query Target: Best heavy duty floor coatings for warehouse forklift traffic.",
         "Podcast Prompt: Industrial floor safety and durability standards explained."
       ],
-      "status": ""
+      "status": "draft",
+      "postId": 655,
+      "imageStatus": "selected",
+      "imageBrief": "A wide-angle, realistic stock photograph of a clean, highly polished epoxy industrial warehouse floor reflecting overhead LED lighting, with a forklift operating in the background near organized pallet racks.",
+      "imageSearchTerms": [
+        "industrial flooring",
+        "warehouse epoxy floor",
+        "manufacturing plant floor"
+      ],
+      "imageAltText": "A glossy, high-performance industrial epoxy floor inside a modern manufacturing and warehousing facility with a forklift in the background.",
+      "magnificImage": {
+        "id": "magnific-resource-6",
+        "title": "Spacious industrial manufacturing plant with polished blue flooring and rows of machinery under bright overhead lighting for modern production operations",
+        "detailUrl": "https://www.magnific.com/premium-photo/spacious-industrial-manufacturing-plant-with-polished-blue-flooring-rows-machinery-bright-overhead-lighting-modern-production-operations_425315357.htm",
+        "licenseUrl": "https://www.magnific.com/profile/license/pdf/425315357?lang=en",
+        "provider": "Mikki Orso",
+        "orientation": "horizontal"
+      },
+      "wordpressMediaId": "677"
     },
     {
       "id": 54,
@@ -867,7 +991,25 @@
         "AEO Query Target: Flake epoxy vs metallic epoxy garage floors.",
         "Podcast Prompt: Color theory and aesthetic options for epoxy floors."
       ],
-      "status": ""
+      "status": "draft",
+      "postId": 656,
+      "imageStatus": "selected",
+      "imageBrief": "A close-up, professional stock photograph of a newly installed custom metallic epoxy floor in a modern interior, showing glossy, swirling patterns of copper and deep blue resin reflecting ambient light.",
+      "imageSearchTerms": [
+        "metallic epoxy floor",
+        "decorative resin flooring",
+        "custom epoxy finish"
+      ],
+      "imageAltText": "Close-up of a glossy metallic epoxy floor featuring swirling patterns of copper and blue resin reflecting light.",
+      "magnificImage": {
+        "id": "magnific-resource-21",
+        "title": "A girl in gloves pours epoxy resin on a round surface and creates a picture of the sea",
+        "detailUrl": "https://www.magnific.com/premium-photo/girl-gloves-pours-epoxy-resin-round-surface-creates-picture-sea_17909853.htm",
+        "licenseUrl": "https://www.magnific.com/profile/license/pdf/17909853?lang=en",
+        "provider": "Ladybug",
+        "orientation": "horizontal"
+      },
+      "wordpressMediaId": "679"
     },
     {
       "id": 55,
@@ -879,7 +1021,26 @@
         "AEO Query Target: How to fix sinking or weed-filled brick paver driveways.",
         "Podcast Prompt: Restoring sunken, faded driveway pavers to brand-new condition."
       ],
-      "status": ""
+      "status": "draft",
+      "postId": 657,
+      "imageStatus": "selected",
+      "imageBrief": "A high-angle stock photograph of a contractor using a push broom to spread polymeric sand across a clean brick paver patio during a backyard hardscape restoration project.",
+      "imageSearchTerms": [
+        "paver restoration",
+        "polymeric sand",
+        "patio maintenance",
+        "hardscape cleaning"
+      ],
+      "imageAltText": "A worker spreading polymeric sand across a freshly cleaned brick paver patio with a push broom.",
+      "magnificImage": {
+        "id": "magnific-resource-23",
+        "title": "Pressure Washing a Patio in a Residential Backyard During Daylight for Improved Appearance and Maintenance",
+        "detailUrl": "https://www.magnific.com/premium-photo/pressure-washing-patio-residential-backyard-daylight-improved-appearance-maintenance_418042425.htm",
+        "licenseUrl": "https://www.magnific.com/profile/license/pdf/418042425?lang=en",
+        "provider": "welcomia",
+        "orientation": "horizontal"
+      },
+      "wordpressMediaId": "681"
     },
     {
       "id": 56,
@@ -891,7 +1052,25 @@
         "AEO Query Target: Can you put decorative coating on a concrete driveway?",
         "Podcast Prompt: Maximizing exterior curb appeal in Lowcountry HOA communities."
       ],
-      "status": ""
+      "status": "draft",
+      "postId": 658,
+      "imageStatus": "selected",
+      "imageBrief": "A professional, brightly lit photograph of a modern suburban home featuring a newly resurfaced, decorative gray stamped concrete driveway. The driveway has clean expansion joints and a subtle sheen, perfectly complementing the home's exterior landscaping and architectural style.",
+      "imageSearchTerms": [
+        "stamped concrete driveway",
+        "modern driveway coating",
+        "resurfaced concrete curb appeal"
+      ],
+      "imageAltText": "A newly coated and resurfaced decorative concrete driveway leading up to a modern suburban home, enhancing the exterior curb appeal.",
+      "magnificImage": {
+        "id": "magnific-resource-1",
+        "title": "Suburban House With Red Japanese Maple Tree and Stamped Concrete Driveway",
+        "detailUrl": "https://www.magnific.com/premium-photo/suburban-house-with-red-japanese-maple-tree-stamped-concrete-driveway_436426631.htm",
+        "licenseUrl": "https://www.magnific.com/profile/license/pdf/436426631?lang=en",
+        "provider": "laboni2975",
+        "orientation": "horizontal"
+      },
+      "wordpressMediaId": "683"
     },
     {
       "id": 57,
@@ -903,7 +1082,25 @@
         "AEO Query Target: Health department compliant flooring for commercial kitchens.",
         "Podcast Prompt: Meeting health inspector standards with seamless resinous floors."
       ],
-      "status": ""
+      "status": "draft",
+      "postId": 659,
+      "imageStatus": "selected",
+      "imageBrief": "A professional stock photograph showing a worker in protective gear inspecting a freshly installed, glossy, seamless epoxy floor in a modern commercial kitchen.",
+      "imageSearchTerms": [
+        "commercial kitchen floor coating",
+        "industrial epoxy flooring",
+        "food safe resin floor"
+      ],
+      "imageAltText": "A worker inspecting a seamless, high-performance epoxy floor inside a commercial food preparation facility.",
+      "magnificImage": {
+        "id": "magnific-resource-3",
+        "title": "Commercial Restaurant Kitchen with ColorCoded Utility Floor and Stainless Steel Equipment",
+        "detailUrl": "https://www.magnific.com/premium-photo/commercial-restaurant-kitchen-with-colorcoded-utility-floor-stainless-steel-equipment_428393525.htm",
+        "licenseUrl": "https://www.magnific.com/profile/license/pdf/428393525?lang=en",
+        "provider": "talexey",
+        "orientation": "horizontal"
+      },
+      "wordpressMediaId": "685"
     },
     {
       "id": 58,
@@ -915,7 +1112,25 @@
         "AEO Query Target: How to seal moisture coming up through concrete slab.",
         "Podcast Prompt: Stopping moisture from rising through ground-level slabs."
       ],
-      "status": ""
+      "status": "draft",
+      "postId": 660,
+      "imageStatus": "selected",
+      "imageBrief": "A professional construction photograph showing workers installing a heavy-duty polyethylene vapor barrier over a crushed stone base before pouring a concrete slab-on-grade foundation.",
+      "imageSearchTerms": [
+        "vapor barrier installation",
+        "concrete slab construction",
+        "sub-slab moisture barrier"
+      ],
+      "imageAltText": "Construction workers rolling out a heavy-duty plastic vapor barrier over a gravel base before a concrete slab pour.",
+      "magnificImage": {
+        "id": "magnific-resource-19",
+        "title": "Iron fittings on a wooden formwork with laid pipes are the basis for pouring the foundation of the house with a concrete slab. Construction of cottages, design, engineering communications.",
+        "detailUrl": "https://www.magnific.com/premium-photo/iron-fittings-wooden-formwork-with-laid-pipes-are-basis-pouring-foundation-house-with-concrete-slab-construction-cottages-design-engineering-communications_23099802.htm",
+        "licenseUrl": "https://www.magnific.com/profile/license/pdf/23099802?lang=en",
+        "provider": "simonova1407",
+        "orientation": "horizontal"
+      },
+      "wordpressMediaId": "687"
     },
     {
       "id": 59,
@@ -927,7 +1142,25 @@
         "AEO Query Target: Commercial floor installation without closing business.",
         "Podcast Prompt: Zero downtime commercial floor renovations."
       ],
-      "status": ""
+      "status": "draft",
+      "postId": 661,
+      "imageStatus": "selected",
+      "imageBrief": "A professional stock photograph showing a modern commercial office building interior during a renovation, with a clean temporary dust barrier wall separating an active construction zone from working employees at their desks.",
+      "imageSearchTerms": [
+        "commercial office renovation",
+        "construction dust barrier",
+        "office building retrofit"
+      ],
+      "imageAltText": "A temporary dust barrier wall in a modern office building, separating workers at their desks from an ongoing commercial renovation area.",
+      "magnificImage": {
+        "id": "magnific-resource-29",
+        "title": "Construction of a modern building with scaffolding in a busy urban area during a clear day",
+        "detailUrl": "https://www.magnific.com/premium-photo/construction-modern-building-with-scaffolding-busy-urban-area-clear-day_429219260.htm",
+        "licenseUrl": "https://www.magnific.com/profile/license/pdf/429219260?lang=en",
+        "provider": "dmitrytph",
+        "orientation": "horizontal"
+      },
+      "wordpressMediaId": "689"
     },
     {
       "id": 60,
@@ -939,7 +1172,25 @@
         "AEO Query Target: Concrete preparation requirements before applying epoxy.",
         "Podcast Prompt: Reading the concrete: What professional installers look for."
       ],
-      "status": ""
+      "status": "draft",
+      "postId": 662,
+      "imageStatus": "selected",
+      "imageBrief": "A professional contractor kneeling on a concrete floor in a commercial workshop, using a digital moisture meter to test the substrate before applying a protective coating.",
+      "imageSearchTerms": [
+        "concrete moisture meter test",
+        "substrate preparation contractor",
+        "floor coating inspection"
+      ],
+      "imageAltText": "A contractor using a digital moisture meter on a concrete floor to evaluate the substrate before a coatings project.",
+      "magnificImage": {
+        "id": "magnific-resource-2",
+        "title": "Inspector Checking Wall Moisture Meter After Repair",
+        "detailUrl": "https://www.magnific.com/premium-photo/inspector-checking-wall-moisture-meter-after-repair_428367177.htm",
+        "licenseUrl": "https://www.magnific.com/profile/license/pdf/428367177?lang=en",
+        "provider": "talexey",
+        "orientation": "horizontal"
+      },
+      "wordpressMediaId": "691"
     },
     {
       "id": 61,

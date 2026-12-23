@@ -3,40 +3,14 @@
     "cadence": "weekly",
     "defaultStatus": "",
     "criteria": {
-      "subjectiveCriteria": [
-        "Use clear, plain, practical, straightforward language, technically authoritative, and accessible, empathetic and understanding.",
-        "Target an education level of high school graduate or below.",
-        "Include at least two relevant, authoritative external sources, such as official documentation, government agencies, universities, or recognized research organizations.",
-        "Include at least two factual statistics when appropriate. Every statistic must have a direct link to its original authoritative source.",
-        "Never invent statistics, citations, URLs, research findings, or source claims. If a reliable source cannot be verified, omit the statistic.",
-        "Place the source link in the same paragraph as the statistic or factual claim it supports.",
-        "Use real, working URLs. Do not use placeholder links.",
-        "Add links to other blog posts or other content on the web site.  Do not use fabricated or falsified links.  Use real links to real pages.",
-        "Content is becoming repetitive.  Ensure you vary your language, tropes, analogies, phrases, starts, finishes, etc. between posts.",
-        "The blog post must make sense when read aloud, or if used as a script for a podcast.",
-        "Do not use text or html based tables, charts, or other formatting.",
-        "Do not invent metrics, prices, statistics, laws, results, client details, or product features",
-        "Do not provide individualized legal, financial, medical, or cybersecurity advice",
-        "Optimize for search and answer engines",
-        "End the article with a Call to Action (CTA) to contact us.",
-        "Blog post titles must not contain quote marks or ampersands; use plain wording and the word and instead."
-      ],
       "objectiveCriteria": {
-        "require_minimum_words": 800,
+        "require_minimum_words": 1000,
         "require_maximum_words": 1200,
-        "require_intro_paragraph": true,
-        "require_conclusion_paragraph": true,
-        "require_call_to_action": true,
-        "require_minimum_body_paragraphs": 3,
-        "require_minimum_paragraph_sentences": 6,
         "require_minimum_blog_links": 3,
         "require_minimum_site_links": 2,
         "require_minimum_external_links": 2,
         "required_call_to_action_link": "https://www.geaconstruction.net/contact",
         "required_call_to_action_heading": "Schedule your free assessment"
-      },
-      "unusedCriteria": {
-        "require_wordpress_blocks": false
       }
     }
   },
@@ -52,7 +26,7 @@
         "Older family homes in *The Farm* experience noticeable drywall cracking and door misalignments from seasonal soil settling; this post targets quick interior tune-ups after heavy holiday foot traffic."
       ],
       "status": "scheduled",
-      "wordpressPostId": 60,
+      "postId": 60,
       "imageStatus": "selected",
       "imageBrief": "A bright, clean interior shot of a living room or hallway in a well-maintained older family home. The focus is on subtle details like a freshly painted wall, a newly installed light fixture, or a perfectly aligned door frame, conveying a sense of a recent, impactful refresh. The overall atmosphere should be inviting and well-cared-for.",
       "imageSearchTerms": [
@@ -84,7 +58,7 @@
         "Many *Sea Pines* properties are older 1970s/80s builds or luxury vacation rentals needing bath overhauls from cramped tub setups to open glass enclosures that appeal to high-end renters and buyers."
       ],
       "status": "scheduled",
-      "wordpressPostId": 72,
+      "postId": 72,
       "imageStatus": "not-found",
       "imageBrief": "A modern, luxurious master bathroom with a large custom tile walk-in shower featuring a frameless glass enclosure. The bathroom should have a clean, sophisticated aesthetic with high-end finishes. Natural light should be present, highlighting the spaciousness and elegant design. The overall impression should be one of a serene, spa-like retreat.",
       "imageSearchTerms": [
@@ -115,7 +89,7 @@
         "*Habersham* architecture emphasizes traditional Lowcountry craftsmanship; this post details opening up traditional closed kitchen walls into open prep-and-cook spaces while respecting historical aesthetics."
       ],
       "status": "scheduled",
-      "wordpressPostId": 76,
+      "postId": 76,
       "imageStatus": "selected",
       "imageBrief": "A bright, inviting open-concept kitchen seamlessly connected to a living or dining area in a traditional-style home. The kitchen features solid hardwood cabinetry, a large central island with seating, and elegant, yet functional, design elements that hint at Lowcountry craftsmanship. Guests are subtly visible enjoying the integrated space, perhaps chatting with someone at the island.",
       "imageSearchTerms": [
@@ -145,7 +119,7 @@
         "Newer homes in fast-growing *Riverton Pointe* often come with builder-grade glass; this post focuses on upgrading to high-efficiency Low-E impact glass to cut winter heating and summer cooling loads."
       ],
       "status": "scheduled",
-      "wordpressPostId": 78,
+      "postId": 78,
       "imageStatus": "selected",
       "imageBrief": "A bright, inviting interior of a modern home in a sunny, low-country setting, with a large, clear window showing a peaceful outdoor scene. The window should appear clean, well-sealed, and allow ample natural light without glare, suggesting energy efficiency and comfort.",
       "imageSearchTerms": [
@@ -174,7 +148,7 @@
         "With high home turnover in *Sun City*, sellers face tight closing deadlines. This post targets rapid, compliant handyman punch-list completions so local realtors can close sales on schedule."
       ],
       "status": "scheduled",
-      "wordpressPostId": 99
+      "postId": 99
     },
     {
       "id": 6,
@@ -187,7 +161,7 @@
         "Houses in *Bayshore* built in the late 90s/early 2000s are ripe for bath updates, specifically replacing outdated fiberglass tub inserts with modern, low-threshold custom tile walk-ins."
       ],
       "status": "scheduled",
-      "wordpressPostId": 101
+      "postId": 101
     },
     {
       "id": 7,
@@ -200,7 +174,7 @@
         "High-net-worth estate homes in *Palmetto Bluff* require commercial-grade appliances and custom quartz island designs that pass strict Architectural Review Board (ARB) internal standards."
       ],
       "status": "scheduled",
-      "wordpressPostId": 103
+      "postId": 103
     },
     {
       "id": 8,
@@ -213,7 +187,7 @@
         "Rapid growth in *Latitude Margaritaville* brings out-of-state buyers who want kitchen or bath upgrades completed *before* moving their belongings in, highlighting the **10% Pre-Move-In Discount**."
       ],
       "status": "scheduled",
-      "wordpressPostId": 105
+      "postId": 105
     },
     {
       "id": 9,
@@ -226,7 +200,7 @@
         "Heavily wooded, coastal properties in *Hilton Head Plantation* suffer severe exterior wood rot from salt air and shade moisture; this post highlights replacing decaying trim with permanent PVC."
       ],
       "status": "scheduled",
-      "wordpressPostId": 107
+      "postId": 107
     },
     {
       "id": 10,
@@ -239,7 +213,7 @@
         "Waterfront custom homes on *Dataw Island* benefit from upgrading hollow-core interior doors to heavy solid-core doors, dampening room-to-room noise for hosting visiting family."
       ],
       "status": "scheduled",
-      "wordpressPostId": 109
+      "postId": 109
     },
     {
       "id": 11,
@@ -252,7 +226,7 @@
         "Custom equestrian and riverfront estates in *Oldfield* lean into high-end luxury retreats; this post highlights installing radiant floor heating systems and multi-head rain showers."
       ],
       "status": "scheduled",
-      "wordpressPostId": 111
+      "postId": 111
     },
     {
       "id": 12,
@@ -265,7 +239,7 @@
         "Deep-water lock harbour homes in *Wexford* demand high-end finishes; this post compares cabinet durability against coastal dampness and salt exposure for luxury yachting lifestyles."
       ],
       "status": "scheduled",
-      "wordpressPostId": 113
+      "postId": 113
     },
     {
       "id": 13,
@@ -277,7 +251,25 @@
         "Curb appeal, cosmetic fixes, buyer appeal",
         "A spring guide for *The Enclave* homeowners prepping to list their homes, focusing on high-ROI touch-ups like front entryway restoration, pressure washing repair, and deck fixes."
       ],
-      "status": ""
+      "status": "draft",
+      "postId": 214,
+      "imageStatus": "selected",
+      "imageBrief": "A professional real estate agent or contractor pointing out freshly painted modern trim and siding on the exterior of a well-maintained suburban home during spring.",
+      "imageSearchTerms": [
+        "home curb appeal",
+        "spring real estate prep",
+        "house exterior repairs"
+      ],
+      "imageAltText": "A contractor inspecting the freshly painted exterior trim of a well-maintained home preparing for the spring real estate market.",
+      "magnificImage": {
+        "id": "magnific-resource-1",
+        "title": "Blue suburban house beneath a blooming pink cherry tree beside landscaped front yard Springtime blossom and residential streetscape Home exterior curb appeal and neighborhood gardening",
+        "detailUrl": "https://www.magnific.com/premium-photo/blue-suburban-house-beneath-blooming-pink-cherry-tree-beside-landscaped-front-yard-springtime-blossom-residential-streetscape-home-exterior-curb-appeal-neighborhood-gardening_434069488.htm",
+        "licenseUrl": "https://www.magnific.com/profile/license/pdf/434069488?lang=en",
+        "provider": "photoplotnikov",
+        "orientation": "vertical"
+      },
+      "wordpressMediaId": "293"
     },
     {
       "id": 14,
@@ -289,7 +281,25 @@
         "Impact-resistant coastal glass, DP ratings",
         "Direct oceanfront properties in *Palmetto Dunes* face high wind zones; this post explains Design Pressure (DP) ratings and structural frame requirements for hurricane season prep."
       ],
-      "status": ""
+      "status": "draft",
+      "postId": 216,
+      "imageStatus": "selected",
+      "imageBrief": "A professional contractor in a safety vest inspecting a modern glass window and frame on a coastal home, holding a clipboard and checking the seal with a tool.",
+      "imageSearchTerms": [
+        "coastal window inspection",
+        "home storm preparation",
+        "contractor checking windows"
+      ],
+      "imageAltText": "A contractor inspecting the window seals and frame of a coastal home to prepare for storm season.",
+      "magnificImage": {
+        "id": "magnific-resource-26",
+        "title": "Focused inspection expert with a safety helmet checking the quality of the windows and walls in the construction site",
+        "detailUrl": "https://www.magnific.com/free-photo/focused-inspection-expert-with-safety-helmet-checking-quality-windows-walls-construction-site_27507418.htm",
+        "licenseUrl": "https://www.magnific.com/profile/license/pdf/27507418?lang=en",
+        "provider": "tonodiaz",
+        "orientation": "vertical"
+      },
+      "wordpressMediaId": "294"
     },
     {
       "id": 15,
@@ -301,7 +311,25 @@
         "Schluter-KERDI waterproofing membranes, zero-rot subfloors",
         "High coastal humidity in riverfront *Colleton River* homes makes hidden bathroom moisture destructive; this post focuses on underlying waterproofing membranes behind custom tilework."
       ],
-      "status": ""
+      "status": "draft",
+      "postId": 218,
+      "imageStatus": "selected",
+      "imageBrief": "A professional contractor installing a seamless, large-format acrylic wall panel in a modern, waterproof walk-in shower during a bathroom renovation.",
+      "imageSearchTerms": [
+        "bathroom renovation contractor",
+        "modern shower installation",
+        "waterproof shower wall panels"
+      ],
+      "imageAltText": "A professional contractor installing a seamless, waterproof wall panel in a modern walk-in shower.",
+      "magnificImage": {
+        "id": "magnific-resource-3",
+        "title": "Toilet installation plumber hands and contractor fix of a renovation employee in the bathroom Home improvement maintenance and house repair of industrial pipe and construction worker doing a job",
+        "detailUrl": "https://www.magnific.com/premium-photo/toilet-installation-plumber-hands-contractor-fix-renovation-employee-bathroom-home-improvement-maintenance-house-repair-industrial-pipe-construction-worker-doing-job_42891043.htm",
+        "licenseUrl": "https://www.magnific.com/profile/license/pdf/42891043?lang=en",
+        "provider": "The Yuri Arcurs Collection",
+        "orientation": "horizontal"
+      },
+      "wordpressMediaId": "295"
     },
     {
       "id": 16,
@@ -313,7 +341,25 @@
         "Multi-panel bi-fold glass doors, sliding patio doors",
         "*Coosaw Point* homes feature expansive porch vistas; this post covers replacing dated sliding glass doors with folding wall panels to blend indoor spaces with screened porches."
       ],
-      "status": ""
+      "status": "draft",
+      "postId": 220,
+      "imageStatus": "selected",
+      "imageBrief": "A realistic stock photograph of a bright, modern living room with a wide-open folding glass patio door leading out to a sunlit wooden deck and lush green backyard. Sunlight streams through the large opening, illuminating indoor furniture and matching outdoor seating.",
+      "imageSearchTerms": [
+        "indoor outdoor living patio doors",
+        "modern sliding glass wall architecture",
+        "living room leading to backyard deck"
+      ],
+      "imageAltText": "A modern living room featuring wide-open glass patio doors that create a seamless transition to an outdoor wooden deck and lush backyard.",
+      "magnificImage": {
+        "id": "magnific-resource-4",
+        "title": "Interior of a closed white aluminum and glass terrace with large sliding doors wooden and wicker furniture inside ceramic stoneware floors and entrance doors to the living room of a house",
+        "detailUrl": "https://www.magnific.com/premium-photo/interior-closed-white-aluminum-glass-terrace-with-large-sliding-doors-wooden-wicker-furniture-inside-ceramic-stoneware-floors-entrance-doors-living-room-house_43279068.htm",
+        "licenseUrl": "https://www.magnific.com/profile/license/pdf/43279068?lang=en",
+        "provider": "toyakisfoto",
+        "orientation": "horizontal"
+      },
+      "wordpressMediaId": "296"
     },
     {
       "id": 17,
@@ -325,7 +371,25 @@
         "Spatial optimization, center islands, low-VOC finishes",
         "Modern 55+ active adult layouts in *Four Seasons* benefit from optimizing stove-sink-fridge distances and widening walkways to accommodate easy cooking and entertaining."
       ],
-      "status": ""
+      "status": "draft",
+      "postId": 222,
+      "imageStatus": "selected",
+      "imageBrief": "A bright, modern kitchen showcasing a well-designed work triangle layout, with the refrigerator, sink, and stove clearly visible and separated by optimal counter space.",
+      "imageSearchTerms": [
+        "modern kitchen layout",
+        "kitchen work triangle",
+        "ergonomic kitchen design"
+      ],
+      "imageAltText": "A modern kitchen interior showing a spacious and ergonomic layout connecting the refrigerator, sink, and stove.",
+      "magnificImage": {
+        "id": "magnific-resource-10",
+        "title": "Modern kitchen design featuring wood accents and a spacious layout",
+        "detailUrl": "https://www.magnific.com/premium-photo/modern-kitchen-design-featuring-wood-accents-spacious-layout_408242193.htm",
+        "licenseUrl": "https://www.magnific.com/profile/license/pdf/408242193?lang=en",
+        "provider": "creativedigital",
+        "orientation": "vertical"
+      },
+      "wordpressMediaId": "297"
     },
     {
       "id": 18,
@@ -337,7 +401,25 @@
         "Borate preservatives, structural wood epoxies, PVC replacement",
         "Mature oak canopies in *Spanish Wells* hold shade and ambient moisture, accelerating wood decay on fascia and porch columns; this post shows homeowners when to patch vs. replace."
       ],
-      "status": ""
+      "status": "draft",
+      "postId": 224,
+      "imageStatus": "selected",
+      "imageBrief": "A close-up, realistic stock photograph of a contractor or homeowner using a screwdriver to inspect and test the structural integrity of rotted wooden window trim on the exterior of a house, highlighting water damage and spongy decayed wood fibers.",
+      "imageSearchTerms": [
+        "inspecting wood rot",
+        "home exterior maintenance",
+        "repairing window trim"
+      ],
+      "imageAltText": "A close-up view of a person using a tool to check for structural decay and wood rot on an exterior home window frame.",
+      "magnificImage": {
+        "id": "magnific-resource-12",
+        "title": "Pressure Washing Red Brick Wall with High Velocity Water Stream for Exterior Home Maintenance",
+        "detailUrl": "https://www.magnific.com/premium-photo/pressure-washing-red-brick-wall-with-high-velocity-water-stream-exterior-home-maintenance_434946390.htm",
+        "licenseUrl": "https://www.magnific.com/profile/license/pdf/434946390?lang=en",
+        "provider": "LogooWeb",
+        "orientation": "horizontal"
+      },
+      "wordpressMediaId": "298"
     },
     {
       "id": 19,
@@ -349,7 +431,25 @@
         "Floating vanities, custom tile backsplashes, 7-10 day execution",
         "Smaller guest half-baths in *Hilton Head Lakes* can be upgraded quickly; this post details fast turnarounds using wall-hung vanities to make compact footprints feel larger."
       ],
-      "status": ""
+      "status": "draft",
+      "postId": 226,
+      "imageStatus": "selected",
+      "imageBrief": "A brightly lit, modern small powder room featuring a floating wooden vanity with a vessel sink, a matte black wall-mounted faucet, an oversized round mirror with a thin black frame, and a bold botanical wallpaper accent wall.",
+      "imageSearchTerms": [
+        "small powder room design",
+        "modern half bath interior",
+        "floating vanity bathroom"
+      ],
+      "imageAltText": "A stylishly remodeled small powder room with a floating vanity, round mirror, and bold botanical wallpaper.",
+      "magnificImage": {
+        "id": "magnific-resource-29",
+        "title": "Modern interior design showcases a floating wooden vanity beneath a large illuminated mirror in a bathroom setting",
+        "detailUrl": "https://www.magnific.com/premium-photo/modern-interior-design-showcases-floating-wooden-vanity-beneath-large-illuminated-mirror-bathroom-setting_430990358.htm",
+        "licenseUrl": "https://www.magnific.com/profile/license/pdf/430990358?lang=en",
+        "provider": "zahzie462",
+        "orientation": "horizontal"
+      },
+      "wordpressMediaId": "299"
     },
     {
       "id": 20,
@@ -361,7 +461,25 @@
         "Decorative tile backsplashes, low-maintenance sealants",
         "*Berkeley Hall* luxury kitchen remodels often feature grand tile focal points behind cooking ranges; this post breaks down selecting grout sealers that resist cooking oil stains."
       ],
-      "status": ""
+      "status": "draft",
+      "postId": 228,
+      "imageStatus": "selected",
+      "imageBrief": "A close-up, brightly lit photograph of a modern kitchen backsplash featuring a mix of stylish tile materials, with under-cabinet lighting casting a gentle glow on the surface above a clean quartz countertop.",
+      "imageSearchTerms": [
+        "kitchen backsplash design",
+        "modern kitchen tile",
+        "kitchen wall tiles"
+      ],
+      "imageAltText": "A modern kitchen showcasing a beautifully installed tile backsplash above a clean countertop with soft under-cabinet lighting.",
+      "magnificImage": {
+        "id": "magnific-resource-2",
+        "title": "Modern kitchen interior design with blue quartzite stone tile backsplash white cabinets and wooden countertop",
+        "detailUrl": "https://www.magnific.com/premium-photo/modern-kitchen-interior-design-with-blue-quartzite-stone-tile-backsplash-white-cabinets-wooden-countertop_428696691.htm",
+        "licenseUrl": "https://www.magnific.com/profile/license/pdf/428696691?lang=en",
+        "provider": "yliakhvoshch",
+        "orientation": "horizontal"
+      },
+      "wordpressMediaId": "300"
     },
     {
       "id": 21,
@@ -373,7 +491,25 @@
         "Composite door frames, air-leak prevention, seals",
         "Inland wind draftiness in rural *Hunt Club* developments can drive up energy bills; this post focuses on replacing worn door sweeps and frame seals before hot weather sets in."
       ],
-      "status": ""
+      "status": "draft",
+      "postId": 230,
+      "imageStatus": "selected",
+      "imageBrief": "A close-up, realistic photograph of a person's hands using a utility knife to carefully trim a new rubber weatherstripping seal along the frame of a white exterior door of a coastal home, with bright natural daylight coming through.",
+      "imageSearchTerms": [
+        "door weatherstripping installation",
+        "home improvement seal repair",
+        "replacing door gasket"
+      ],
+      "imageAltText": "Close-up of hands installing weatherstripping on an exterior door frame to prevent drafts and moisture.",
+      "magnificImage": {
+        "id": "magnific-resource-2",
+        "title": "Professional master at repair and installation of windows, changes rubber seal gasket in pvc windows",
+        "detailUrl": "https://www.magnific.com/premium-photo/professional-master-repair-installation-windows-changes-rubber-seal-gasket-pvc-windows_7862873.htm",
+        "licenseUrl": "https://www.magnific.com/profile/license/pdf/7862873?lang=en",
+        "provider": "kukota",
+        "orientation": "horizontal"
+      },
+      "wordpressMediaId": "301"
     },
     {
       "id": 22,
@@ -385,7 +521,25 @@
         "Working with local realtors, 10% Pre-Move-In Offer",
         "Targeted at out-of-town buyers closing on waterfront properties in *Islands of Beaufort*, highlighting how performing renovations before furniture delivery prevents project delays."
       ],
-      "status": ""
+      "status": "draft",
+      "postId": 232,
+      "imageStatus": "selected",
+      "imageBrief": "A bright, empty coastal living room featuring large impact windows with a view of the ocean, freshly painted neutral walls, and newly installed hardwood-look porcelain tile flooring, ready for move-in.",
+      "imageSearchTerms": [
+        "coastal home interior",
+        "beach house renovation",
+        "empty room ocean view"
+      ],
+      "imageAltText": "An empty, newly renovated coastal living room with large windows overlooking the ocean and fresh tile flooring.",
+      "magnificImage": {
+        "id": "magnific-resource-25",
+        "title": "Empty room with beach and ocean view",
+        "detailUrl": "https://www.magnific.com/premium-photo/empty-room-with-beach-ocean-view_8401282.htm",
+        "licenseUrl": "https://www.magnific.com/profile/license/pdf/8401282?lang=en",
+        "provider": "h9images",
+        "orientation": "horizontal"
+      },
+      "wordpressMediaId": "302"
     },
     {
       "id": 23,
@@ -397,7 +551,25 @@
         "Decorative trim carpentry, custom closet shelving",
         "Modern production homes in *Lawton Station* often lack distinctive interior millwork; this post demonstrates how adding custom board-and-batten trim increases interior character."
       ],
-      "status": ""
+      "status": "draft",
+      "postId": 234,
+      "imageStatus": "selected",
+      "imageBrief": "A bright, professionally styled modern living room featuring crisp white crown molding along the ceiling, classic wainscoting on the lower half of the walls, and a warm wood-slat accent wall behind a minimalist sofa.",
+      "imageSearchTerms": [
+        "crown molding living room",
+        "wainscoting interior design",
+        "wood slat accent wall"
+      ],
+      "imageAltText": "A brightly lit living room showcasing detailed white crown molding, traditional wainscoting paneling, and a modern wooden accent wall.",
+      "magnificImage": {
+        "id": "magnific-resource-28",
+        "title": "Empty modern interior featuring a warm wood slat accent wall, sheer white curtains, recessed ceiling",
+        "detailUrl": "https://www.magnific.com/premium-photo/empty-modern-interior-featuring-warm-wood-slat-accent-wall-sheer-white-curtains-recessed-ceiling_435798007.htm",
+        "licenseUrl": "https://www.magnific.com/profile/license/pdf/435798007?lang=en",
+        "provider": "3dinteriors",
+        "orientation": "vertical"
+      },
+      "wordpressMediaId": "303"
     },
     {
       "id": 24,
@@ -409,7 +581,25 @@
         "Solid wood vanities, non-porous quartz surfaces",
         "Remodeling primary baths in *Belfair* golf community homes, focusing on custom cabinetry configurations with dedicated makeup vanities and non-porous quartz tops."
       ],
-      "status": ""
+      "status": "draft",
+      "postId": 236,
+      "imageStatus": "selected",
+      "imageBrief": "A brightly lit, modern master bathroom featuring a large double-sink vanity with a clean, white engineered quartz countertop, dual undermount basins, modern brushed nickel faucets, and framed mirrors above.",
+      "imageSearchTerms": [
+        "double sink vanity",
+        "quartz countertop bathroom",
+        "modern bathroom vanity"
+      ],
+      "imageAltText": "Modern master bathroom vanity featuring dual white sinks, a polished quartz countertop, and matching mirrors.",
+      "magnificImage": {
+        "id": "magnific-resource-5",
+        "title": "Comfortable double  white sink with oval mirrors standing on wooden countertop in modern bathroom",
+        "detailUrl": "https://www.magnific.com/premium-photo/comfortable-double-white-sink-with-oval-mirrors-standing-wooden-countertop-modern-bathroom_30457114.htm",
+        "licenseUrl": "https://www.magnific.com/profile/license/pdf/30457114?lang=en",
+        "provider": "leymandesign",
+        "orientation": "horizontal"
+      },
+      "wordpressMediaId": "304"
     },
     {
       "id": 25,
@@ -421,7 +611,25 @@
         "High-efficiency LED task & accent lighting, under-cabinet light",
         "Updating older, dim kitchen lighting schemes in *Long Cove Club* homes with layered LED configurations (under-cabinet task lights, dimmable toe-kick accents, and feature pendants)."
       ],
-      "status": ""
+      "status": "draft",
+      "postId": 238,
+      "imageStatus": "selected",
+      "imageBrief": "A realistic stock photograph of a modern, clean kitchen countertop brightly illuminated by sleek under-cabinet LED strip lights, showing a person slicing fresh vegetables on a wooden cutting board without casting shadows.",
+      "imageSearchTerms": [
+        "kitchen under cabinet lighting",
+        "LED task lighting kitchen",
+        "modern kitchen food prep"
+      ],
+      "imageAltText": "Brightly lit kitchen workspace featuring under-cabinet LED task lighting illuminating a countertop during food preparation.",
+      "magnificImage": {
+        "id": "magnific-resource-3",
+        "title": "Kitchen countertop with subway tile backsplash and warm led under cabinet lighting illuminating",
+        "detailUrl": "https://www.magnific.com/premium-photo/kitchen-countertop-with-subway-tile-backsplash-warm-led-cabinet-lighting-illuminating_428870927.htm",
+        "licenseUrl": "https://www.magnific.com/profile/license/pdf/428870927?lang=en",
+        "provider": "emreakkoyun",
+        "orientation": "horizontal"
+      },
+      "wordpressMediaId": "305"
     },
     {
       "id": 26,
@@ -433,7 +641,25 @@
         "Lock retrofits, caulking, minor structural touch-ups",
         "A mid-year preventive checkup designed for new builds settling in *East Argent*, covering exterior window caulking checks, deadbolt adjustments, and hinge lubrication."
       ],
-      "status": ""
+      "status": "draft",
+      "postId": 240,
+      "imageStatus": "selected",
+      "imageBrief": "A realistic stock photograph of a person in casual work clothes using a handheld tool to inspect and adjust the weatherstripping and hardware on a modern exterior glass door during a sunny summer day.",
+      "imageSearchTerms": [
+        "home maintenance inspection",
+        "door hardware repair",
+        "weatherstripping check"
+      ],
+      "imageAltText": "A person inspecting and adjusting the hardware and weatherstripping on a home's exterior glass door during a summer maintenance check.",
+      "magnificImage": {
+        "id": "magnific-resource-12",
+        "title": "A person uses a screwdriver to tighten a metal door hinge screw during routine home maintenance and hardware repair",
+        "detailUrl": "https://www.magnific.com/premium-photo/person-uses-screwdriver-tighten-metal-door-hinge-screw-routine-home-maintenance-hardware-repair_434500625.htm",
+        "licenseUrl": "https://www.magnific.com/profile/license/pdf/434500625?lang=en",
+        "provider": "Saddha",
+        "orientation": "horizontal"
+      },
+      "wordpressMediaId": "306"
     },
     {
       "id": 27,
@@ -445,7 +671,25 @@
         "Solar heat gain reduction, Low-E coatings, cooling bills",
         "Addresses intense heat exposure on west-facing homes in *Indigo Run*, illustrating how Low-E glass blocks UV radiation and lowers HVAC run-time during peak July heat."
       ],
-      "status": ""
+      "status": "draft",
+      "postId": 242,
+      "imageStatus": "selected",
+      "imageBrief": "A bright, modern living room on a sunny summer day, viewed from the inside looking out through large, clear glass windows. Sunlight streams through the glass, but the room remains cool and comfortable with a contemporary sofa and hardwood floors. Outside, lush green trees and bright daylight are visible.",
+      "imageSearchTerms": [
+        "impact windows",
+        "energy efficient windows",
+        "modern living room sunlight"
+      ],
+      "imageAltText": "Bright, modern living room filled with natural light viewed through large energy-efficient windows on a sunny summer day.",
+      "magnificImage": {
+        "id": "magnific-resource-28",
+        "title": "Luxury modern contemporary living room with amazing large window with nature view cozy sofa",
+        "detailUrl": "https://www.magnific.com/premium-photo/luxury-modern-contemporary-living-room-with-amazing-large-window-with-nature-view-cozy-sofa_34474642.htm",
+        "licenseUrl": "https://www.magnific.com/profile/license/pdf/34474642?lang=en",
+        "provider": "thanyakij-12",
+        "orientation": "horizontal"
+      },
+      "wordpressMediaId": "307"
     },
     {
       "id": 28,

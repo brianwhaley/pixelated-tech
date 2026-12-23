@@ -1,6 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { executeDeployment, DeploymentRequest } from '../components/admin/deploy/deployment.integration';
 import type { SiteConfig } from '../components/admin/sites/sites.integration';
+import { pixelatedConfigFail } from '../test/test-data';
 
 let execBehavior: ((cmd: string, options: any, callback: any) => void) | null = null;
 let mockExec: any;
@@ -80,7 +81,7 @@ describe('Deployment Integration', () => {
 	};
 
 	const mockRequest: DeploymentRequest = {
-		site: 'test-site',
+		site: pixelatedConfigFail.test!.wordpress.componentSite,
 		environments: ['dev', 'prod'],
 		versionType: 'patch',
 		commitMessage: 'Deploy patch version'
@@ -284,13 +285,13 @@ describe('Deployment Integration', () => {
 	describe('DeploymentRequest Interface', () => {
 		it('should have valid DeploymentRequest structure', () => {
 			const request: DeploymentRequest = {
-				site: 'test-site',
+				site: pixelatedConfigFail.test!.wordpress.componentSite,
 				environments: ['prod'],
 				versionType: 'patch',
 				commitMessage: 'Test commit'
 			};
 
-			expect(request.site).toBe('test-site');
+			expect(request.site).toBe(pixelatedConfigFail.test!.wordpress.componentSite);
 			expect(Array.isArray(request.environments)).toBe(true);
 			expect(request.versionType).toBe('patch');
 			expect(request.commitMessage).toBe('Test commit');
@@ -376,7 +377,7 @@ describe('Deployment Integration', () => {
 
 describe('Deployment Interface Validation', () => {
 	const mockRequest: DeploymentRequest = {
-		site: 'test-site',
+		site: pixelatedConfigFail.test!.wordpress.componentSite,
 		environments: ['dev', 'prod'],
 		versionType: 'patch',
 		commitMessage: 'Deploy patch version'

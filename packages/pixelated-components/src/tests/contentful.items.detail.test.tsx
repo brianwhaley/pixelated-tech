@@ -9,12 +9,6 @@ vi.mock('../components/integrations/contentful.delivery', () => ({
 	getContentfulEntryByEntryID: vi.fn()
 }));
 
-vi.mock('../components/elements/smartimage', () => ({
-	SmartImage: ({ src, alt, title }: any) => (
-		<img src={src} alt={alt} title={title} data-testid="smart-image" />
-	)
-}));
-
 vi.mock('../components/structure/carousel', () => ({
 	Carousel: ({ cards }: any) => <div data-testid="carousel">{cards.length} items</div>
 }));

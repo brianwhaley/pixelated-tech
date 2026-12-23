@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { pixelatedConfig } from '../test/test-data';
 
 const sendMock = vi.hoisted(() => vi.fn());
 const commands = vi.hoisted(() => ({
@@ -15,7 +16,7 @@ vi.mock('@aws-sdk/client-sesv2', () => ({
 }));
 
 vi.mock('../components/config/config', () => ({
-	getFullPixelatedConfig: () => ({ integrations: { aws: { access_key_id: 'key', secret_access_key: 'secret', session_token: 'token' } } }),
+	getFullPixelatedConfig: () => ({ integrations: { aws: pixelatedConfig.integrations?.aws } }),
 }));
 
 import { createSesEmailIdentity, getSesEmailIdentity, sendSesMail } from '../components/integrations/aws.ses.integration';
@@ -34,7 +35,11 @@ describe('aws ses integration', () => {
 
 		expect(commands.GetEmailIdentityCommand).toHaveBeenCalledWith({ EmailIdentity: 'example.com' });
 		expect(clientConfig).toMatchObject({ region: 'us-east-1' });
-		expect(clientConfig.credentials).toMatchObject({ accessKeyId: 'key', secretAccessKey: 'secret', sessionToken: 'token' });
+		expect(clientConfig.credentials).toMatchObject({
+			accessKeyId: pixelatedConfig.integrations?.aws?.access_key_id,
+			secretAccessKey: pixelatedConfig.integrations?.aws?.secret_access_key,
+			sessionToken: pixelatedConfig.integrations?.aws?.session_token,
+		});
 	});
 
 	it('creates an SES email identity with easy DKIM 2048', async () => {

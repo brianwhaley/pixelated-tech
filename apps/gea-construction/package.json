@@ -1,6 +1,6 @@
 {
   "name": "gea-construction",
-  "version": "0.7.73",
+  "version": "0.7.74",
   "private": true,
   "description": "Pixelated starter template for Next.js, Typescript, and common configs",
   "license": "MIT",
@@ -12,7 +12,8 @@
     "dev": "npm run clean && NODE_OPTIONS='--inspect' next dev --webpack -p 3013 --experimental-https",
     "build": "npm run clean && NODE_ENV=production next build --webpack",
     "start": "npm run clean && next build --webpack && next start",
-    "lint": "eslint --fix",
+    "lint": "eslint --fix && npm run lint:typescript",
+    "lint:typescript": "oxlint --quiet --no-error-on-unmatched-pattern --ignore-pattern \"**/*.js\" --ignore-pattern \"**/*.jsx\" --ignore-pattern \"**/*.mjs\" --ignore-pattern \"**/*.mjsx\" --ignore-pattern \"**/*.cjs\" --ignore-pattern \"**/*.cjsx\" --ignore-pattern \"**/*.json\" .",
     "test": "vitest run --silent",
     "test:coverage": "vitest run --coverage",
     "test:watch": "vitest",
@@ -34,9 +35,8 @@
     "@aws-sdk/client-sesv2": "^3.1188.0",
     "@pixelated-tech/components": "*",
     "next": "^16.3.1",
-    "nodemailer": "^10.6.8",
-    "react": "^19.2.7",
-    "sass": "^2.2.0"
+    "nodemailer": "^11.1.0",
+    "react": "^19.2.7"
   },
   "devDependencies": {
     "@eslint/js": "9.39.4",
@@ -50,13 +50,14 @@
     "eslint": "9.39.4",
     "eslint-config-next": "^16.3.1",
     "eslint-import-resolver-typescript": "^4.4.4",
-    "glob": "^15.0.9",
+    "glob": "^15.0.10",
     "html-entities": "^2.3.3",
     "puppeteer": "^26.3.0",
     "react-dom": "^19.2.6",
+    "sass": "^2.3.0",
     "typescript": "^7.1.2",
     "vitest": "^5.1.2"
   },
   "overrides": {},
-  "deployMarker": "2026-12-19T19:34:05.446Z"
+  "deployMarker": "2026-12-23T21:55:03.193Z"
 }

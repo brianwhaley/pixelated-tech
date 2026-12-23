@@ -1,6 +1,6 @@
 # The Three Muses of Bluffton -- Updates
 
-## 2026-12-02 Alteration Management
+## 2026-12-02 Alteration Management 
 https://chatgpt.com/share/6b1038ae-970c-83ea-af65-9afc5fff3fe0
 
 ### Premise:

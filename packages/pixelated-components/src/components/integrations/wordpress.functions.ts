@@ -54,6 +54,10 @@ export type WordPressBlogLink = {
 	url: string;
 };
 
+export type WordPressBlogPostContext = WordPressBlogLink & {
+	content: string;
+};
+
 function normalizeMarkdownLinks(markdown: string): string {
 	return markdown.replace(/\[((?:https?:\/\/)[^\]\s]+)\](?!\()/gi, '[$1]($1)');
 }

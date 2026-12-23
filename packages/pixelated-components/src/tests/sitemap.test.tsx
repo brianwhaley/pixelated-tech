@@ -21,6 +21,22 @@ import {
 	createContentfulPageBuilderURLs,
 	type SitemapEntry
 } from '../components/foundation/sitemap';
+import { pixelatedConfigFail } from '../test/test-data';
+
+const {
+	contentfulBaseUrl,
+	testSpace,
+	providerSpace,
+	customSpace,
+	spaceId,
+	testToken,
+	providerToken,
+	customToken,
+	token,
+	environment,
+	wordpressSite,
+	wordpressApiBaseUrl,
+} = pixelatedConfigFail.test!.sitemap;
 
 // Mock external dependencies
 vi.mock('../components/integrations/wordpress.functions');
@@ -375,7 +391,7 @@ describe('Sitemap Helper Functions', () => {
 			const mockGetWordPressItems = vi.mocked(wordpressModule.getWordPressItems);
 			mockGetWordPressItems.mockResolvedValue(mockPosts);
 
-			const result = await createWordPressURLs({ site: 'example.wordpress.com' });
+			const result = await createWordPressURLs({ site: wordpressSite });
 
 			expect(result).toHaveLength(2);
 			expect(result[0]).toMatchObject({
@@ -400,7 +416,7 @@ describe('Sitemap Helper Functions', () => {
 			mockGetWordPressItemImages.mockReturnValue(mockImages);
 
 			const result = await createWordPressURLs({
-				site: 'example.wordpress.com',
+				site: wordpressSite,
 				includeImages: true
 			});
 
@@ -420,7 +436,7 @@ describe('Sitemap Helper Functions', () => {
 			mockGetWordPressItemImages.mockReturnValue(mockImages);
 
 			const result = await createWordPressURLs({
-				site: 'example.wordpress.com',
+				site: wordpressSite,
 				includeImages: true
 			});
 
@@ -432,7 +448,7 @@ describe('Sitemap Helper Functions', () => {
 			const mockGetWordPressItems = vi.mocked(wordpressModule.getWordPressItems);
 			mockGetWordPressItems.mockResolvedValue([mockPost]);
 
-			const result = await createWordPressURLs({ site: 'example.wordpress.com' });
+			const result = await createWordPressURLs({ site: wordpressSite });
 
 			expect(result[0].lastModified).toBeInstanceOf(Date);
 		});
@@ -441,7 +457,7 @@ describe('Sitemap Helper Functions', () => {
 			const mockGetWordPressItems = vi.mocked(wordpressModule.getWordPressItems);
 			mockGetWordPressItems.mockResolvedValue([]);
 
-			const result = await createWordPressURLs({ site: 'example.wordpress.com' });
+			const result = await createWordPressURLs({ site: wordpressSite });
 
 			expect(result).toEqual([]);
 		});
@@ -465,10 +481,10 @@ describe('Sitemap Helper Functions', () => {
 
 			const result = await createContentfulURLs({
 				apiProps: {
-					base_url: 'https://cdn.contentful.com',
-					space_id: 'test-space',
-					environment: 'master',
-					delivery_access_token: 'test-token',
+					base_url: contentfulBaseUrl,
+					space_id: testSpace,
+					environment,
+					delivery_access_token: testToken,
 					sitemapContentType: 'carouselCard',
 					sitemapField: 'title',
 					sitemapRoutePrefix: '/projects'
@@ -500,20 +516,20 @@ describe('Sitemap Helper Functions', () => {
 			mockGetFullPixelatedConfig.mockReturnValue({
 				integrations: {
 					contentful: {
-						base_url: 'https://cdn.contentful.com',
-						space_id: 'provider-space',
-						environment: 'master',
-						delivery_access_token: 'provider-token'
+						base_url: contentfulBaseUrl,
+						space_id: providerSpace,
+						environment,
+						delivery_access_token: providerToken
 					}
 				}
 			});
 
 			await createContentfulURLs({
 				apiProps: {
-					base_url: 'https://cdn.contentful.com',
-					space_id: 'custom-space',
-					environment: 'master',
-					delivery_access_token: 'custom-token',
+					base_url: contentfulBaseUrl,
+					space_id: customSpace,
+					environment,
+					delivery_access_token: customToken,
 					sitemapContentType: 'carouselCard',
 					sitemapField: 'title',
 					sitemapRoutePrefix: '/projects'
@@ -523,10 +539,10 @@ describe('Sitemap Helper Functions', () => {
 
 			expect(mockGetContentfulEntriesByType).toHaveBeenCalledWith({
 				apiProps: expect.objectContaining({
-					space_id: 'provider-space',
-					base_url: 'https://cdn.contentful.com',
-					environment: 'master',
-					delivery_access_token: 'provider-token'
+					space_id: providerSpace,
+					base_url: contentfulBaseUrl,
+					environment,
+					delivery_access_token: providerToken
 				}),
 				contentType: 'carouselCard'
 			});
@@ -545,10 +561,10 @@ describe('Sitemap Helper Functions', () => {
 
 			const result = await createContentfulURLs({
 				apiProps: {
-					base_url: 'https://cdn.contentful.com',
-					space_id: 'test-space',
-					environment: 'master',
-					delivery_access_token: 'test-token',
+					base_url: contentfulBaseUrl,
+					space_id: testSpace,
+					environment,
+					delivery_access_token: testToken,
 					sitemapContentType: 'event',
 					sitemapField: 'id',
 					sitemapRoutePrefix: '/events'
@@ -588,10 +604,10 @@ describe('Sitemap Helper Functions', () => {
 
 			const result = await createContentfulURLs({
 				apiProps: {
-					base_url: 'https://cdn.contentful.com',
-					space_id: 'test-space',
-					environment: 'master',
-					delivery_access_token: 'test-token',
+					base_url: contentfulBaseUrl,
+					space_id: testSpace,
+					environment,
+					delivery_access_token: testToken,
 					sitemapContentType: 'carouselCard',
 					sitemapField: 'title',
 					sitemapRoutePrefix: '/projects'
@@ -634,10 +650,10 @@ describe('Sitemap Helper Functions', () => {
 
 			const result = await createContentfulURLs({
 				apiProps: {
-					base_url: 'https://cdn.contentful.com',
-					space_id: 'test-space',
-					environment: 'master',
-					delivery_access_token: 'test-token',
+					base_url: contentfulBaseUrl,
+					space_id: testSpace,
+					environment,
+					delivery_access_token: testToken,
 					sitemapContentType: 'carouselCard',
 					sitemapField: 'title',
 					sitemapRoutePrefix: '/projects'
@@ -676,10 +692,10 @@ describe('Sitemap Helper Functions', () => {
 
 			const result = await createContentfulURLs({
 				apiProps: {
-					base_url: 'https://cdn.contentful.com',
-					space_id: 'test-space',
-					environment: 'master',
-					delivery_access_token: 'test-token',
+					base_url: contentfulBaseUrl,
+					space_id: testSpace,
+					environment,
+					delivery_access_token: testToken,
 					sitemapContentType: 'carouselCard',
 					sitemapField: 'title',
 					sitemapRoutePrefix: '/projects'
@@ -726,10 +742,10 @@ describe('Sitemap Helper Functions', () => {
 
 			const result = await createContentfulURLs({
 				apiProps: {
-					base_url: 'https://cdn.contentful.com',
-					space_id: 'test-space',
-					environment: 'master',
-					delivery_access_token: 'test-token',
+					base_url: contentfulBaseUrl,
+					space_id: testSpace,
+					environment,
+					delivery_access_token: testToken,
 					sitemapContentType: 'carouselCard',
 					sitemapField: 'title',
 					sitemapRoutePrefix: '/projects'
@@ -775,10 +791,10 @@ describe('Sitemap Helper Functions', () => {
 
 			const result = await createContentfulURLs({
 				apiProps: {
-					base_url: 'https://cdn.contentful.com',
-					space_id: 'test-space',
-					environment: 'master',
-					delivery_access_token: 'test-token',
+					base_url: contentfulBaseUrl,
+					space_id: testSpace,
+					environment,
+					delivery_access_token: testToken,
 					sitemapContentType: 'carouselCard',
 					sitemapField: 'title',
 					sitemapRoutePrefix: '/projects',
@@ -799,8 +815,8 @@ describe('Sitemap Helper Functions', () => {
 				const pixelatedConfig = {
 					integrations: {
 						contentful: {
-							space_id: 'space-id',
-							delivery_access_token: 'token',
+							space_id: spaceId,
+							delivery_access_token: token,
 							sitemapContentType: 'event',
 							sitemapField: 'id',
 							sitemapRoutePrefix: '/events'
@@ -811,8 +827,8 @@ describe('Sitemap Helper Functions', () => {
 				const sitemapConfig = buildSitemapConfig(pixelatedConfig, { routes: [] });
 
 				expect(sitemapConfig.contentful).toMatchObject({
-					space_id: 'space-id',
-					delivery_access_token: 'token',
+					space_id: spaceId,
+					delivery_access_token: token,
 					sitemapContentType: 'event',
 					sitemapField: 'id',
 					sitemapRoutePrefix: '/events'
@@ -848,9 +864,9 @@ describe('Sitemap Helper Functions', () => {
 
 				const result = await createContentfulAssetURLs({
 					apiProps: {
-						base_url: 'https://cdn.contentful.com',
-						space_id: 'test-space',
-						environment: 'master',
+						base_url: contentfulBaseUrl,
+						space_id: testSpace,
+						environment,
 						access_token: 'test-token'
 					},
 					origin: 'https://example.com'
@@ -881,9 +897,9 @@ describe('Sitemap Helper Functions', () => {
 
 			const result = await createContentfulAssetURLs({
 				apiProps: {
-					base_url: 'https://cdn.contentful.com',
-					space_id: 'test-space',
-					environment: 'master',
+					base_url: contentfulBaseUrl,
+					space_id: testSpace,
+					environment,
 					access_token: 'test-token'
 				},
 				origin: 'https://example.com'
@@ -921,9 +937,9 @@ describe('Sitemap Helper Functions', () => {
 
 			const result = await createContentfulAssetURLs({
 				apiProps: {
-					base_url: 'https://cdn.contentful.com',
-					space_id: 'test-space',
-					environment: 'master',
+					base_url: contentfulBaseUrl,
+					space_id: testSpace,
+					environment,
 					access_token: 'test-token'
 				},
 				origin: 'https://example.com'
@@ -938,9 +954,9 @@ describe('Sitemap Helper Functions', () => {
 
 			const result = await createContentfulAssetURLs({
 				apiProps: {
-					base_url: 'https://cdn.contentful.com',
-					space_id: 'test-space',
-					environment: 'master',
+					base_url: contentfulBaseUrl,
+					space_id: testSpace,
+					environment,
 					access_token: 'test-token'
 				},
 				origin: 'https://example.com'
@@ -971,9 +987,9 @@ describe('Sitemap Helper Functions', () => {
 
 			const result = await createContentfulAssetURLs({
 				apiProps: {
-					base_url: 'https://cdn.contentful.com',
-					space_id: 'test-space',
-					environment: 'master',
+					base_url: contentfulBaseUrl,
+					space_id: testSpace,
+					environment,
 					access_token: 'test-token'
 				},
 				origin: 'https://example.com'
@@ -1181,7 +1197,7 @@ describe('Sitemap Helper Functions', () => {
 			const mockGetFullPixelatedConfig = vi.mocked(configModule.getFullPixelatedConfig);
 			mockGetFullPixelatedConfig.mockReturnValue({
 				integrations: {
-					wordpress: { baseURL: 'https://public-api.wordpress.com/rest/v1/sites/', site: 'example.wordpress.com' }
+					wordpress: { baseURL: wordpressApiBaseUrl, site: wordpressSite }
 				}
 			} as any);
 			const result = await generateSitemap('https://example.com');

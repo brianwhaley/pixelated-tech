@@ -3,7 +3,7 @@ import { describe, it, beforeEach, afterEach, expect, vi } from 'vitest';
 import { render } from '../test/test-utils';
 import { act, screen, fireEvent, waitFor } from '@testing-library/react';
 import { createMockConfig } from '../test/test-utils';
-import { pixelatedConfig } from '../test/test-data';
+import { pixelatedConfig, pixelatedConfigFail } from '../test/test-data';
 import { ShoppingCart } from '../components/shoppingcart/shoppingcart.components';
 import { setCart, setShippingInfo, clearShoppingCart } from '../components/shoppingcart/shoppingcart.functions';
 
@@ -106,7 +106,7 @@ describe('ShoppingCart provider selection and approval integration', () => {
 			renderWithConfig({
 				integrations: {
 					shoppingcart: { provider: 'paypal' },
-					paypal: { payPalApiKey: 'test-client-id', payPalSecret: 'test-secret' },
+					paypal: pixelatedConfigFail.integrations!.paypal,
 					square: { squareApplicationId: '', squareLocationId: '' },
 				}
 			});

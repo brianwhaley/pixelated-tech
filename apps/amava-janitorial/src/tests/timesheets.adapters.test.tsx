@@ -43,7 +43,7 @@ vi.mock('@pixelated-tech/components', async () => {
 		PageSection: ({ children, id }: { children: React.ReactNode; id?: string }) => <section id={id ?? 'test-page-section'}>{children}</section>,
 		PageTitleHeader: ({ title }: { title: string }) => <h1>{title}</h1>,
 		PixelatedFooter: ({ pathname }: { pathname: string }) => <span data-testid="pixelated-footer">{pathname}</span>,
-		SmartImage: () => <img alt="AMAVA Janitorial Logo" />,
+		SmartImage: () => <span data-testid="smart-image">AMAVA Janitorial Logo</span>,
 	};
 });
 

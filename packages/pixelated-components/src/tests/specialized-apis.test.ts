@@ -6,17 +6,21 @@
 
 import { describe, it, expect } from 'vitest';
 import { buildUrl } from '../components/foundation/urlbuilder';
+import { pixelatedConfig } from '../test/test-data';
+
+const flickrApiKey = pixelatedConfig.integrations!.flickr!.urlProps.api_key;
+const flickrUserId = pixelatedConfig.integrations!.flickr!.urlProps.user_id;
 
 describe('Specialized APIs - buildUrl Integration', () => {
 	describe('Flickr API URLs', () => {
 		const baseUrl = 'https://api.flickr.com/services/rest/?';
-		const testApiKey = 'test_flickr_api_key_12345';
-		const testUserId = '12345@N06';
+		const testApiKey = flickrApiKey;
+		const testUserId = flickrUserId;
 
 		it('should construct Flickr photos search URL with buildUrl', () => {
 			const params = {
 				method: 'flickr.photos.search',
-				api_key: testApiKey,
+				api_key: flickrApiKey,
 				user_id: testUserId,
 				tags: 'pixelatedviewsgallery',
 				extras: 'date_taken,description,owner_name',
@@ -34,7 +38,7 @@ describe('Specialized APIs - buildUrl Integration', () => {
 			expect(url).toContain('method=flickr.photos.search');
 			expect(url).toContain(`api_key=${testApiKey}`);
 			// @ symbol is encoded as %40 in URL parameters
-			expect(url).toContain('user_id=12345%40N06');
+			expect(url).toContain(`user_id=${encodeURIComponent(flickrUserId)}`);
 			expect(url).toContain('tags=pixelatedviewsgallery');
 			// Commas in extras are encoded as %2C
 			expect(url).toContain('extras=date_taken%2C');
@@ -45,7 +49,7 @@ describe('Specialized APIs - buildUrl Integration', () => {
 		it('should construct Flickr photoset URL correctly', () => {
 			const params = {
 				method: 'flickr.photosets.getPhotos',
-				api_key: testApiKey,
+				api_key: flickrApiKey,
 				photoset_id: 'album123',
 				extras: 'date_taken,description',
 				format: 'json',
@@ -65,7 +69,7 @@ describe('Specialized APIs - buildUrl Integration', () => {
 		it('should handle Flickr parameter encoding correctly', () => {
 			const params = {
 				method: 'flickr.photos.search',
-				api_key: testApiKey,
+				api_key: flickrApiKey,
 				tags: 'nature,landscape,travel',
 				extras: 'date_taken,description,owner_name',
 				format: 'json',
@@ -93,7 +97,7 @@ describe('Specialized APIs - buildUrl Integration', () => {
 			methods.forEach((method) => {
 				const params = {
 					method,
-					api_key: testApiKey,
+					api_key: flickrApiKey,
 					format: 'json',
 					nojsoncallback: 'true',
 				};
@@ -112,8 +116,8 @@ describe('Specialized APIs - buildUrl Integration', () => {
 			[25, 100, 250, 500].forEach((perPage) => {
 				const params = {
 					method: 'flickr.photos.search',
-					api_key: testApiKey,
-					user_id: testUserId,
+					api_key: flickrApiKey,
+					user_id: flickrUserId,
 					per_page: perPage,
 					format: 'json',
 					nojsoncallback: 'true',
@@ -276,12 +280,12 @@ describe('Specialized APIs - buildUrl Integration', () => {
 				params: {
 					method: 'flickr.photosets.getPhotos',
 					photoset_id: '72157695246735063',
-					api_key: '550e8400e29b41d4a716446',
+					api_key: flickrApiKey,
 				},
 			});
 
 			expect(flickrUrl).toContain('photoset_id=72157695246735063');
-			expect(flickrUrl).toContain('api_key=550e8400e29b41d4a716446');
+			expect(flickrUrl).toContain(`api_key=${flickrApiKey}`);
 		});
 	});
 
@@ -337,8 +341,8 @@ describe('Specialized APIs - buildUrl Integration', () => {
 		it('should handle Flickr with all optional parameters', () => {
 			const complexParams = {
 				method: 'flickr.photos.search',
-				api_key: 'key123',
-				user_id: '12345@N06',
+				api_key: flickrApiKey,
+				user_id: flickrUserId,
 				tags: 'landscape,nature',
 				min_taken_date: '2020-01-01',
 				max_taken_date: '2023-12-31',
@@ -356,7 +360,7 @@ describe('Specialized APIs - buildUrl Integration', () => {
 			});
 
 			expect(url).toContain('api_key=');
-			expect(url).toContain('user_id=12345');
+			expect(url).toContain(`user_id=${encodeURIComponent(flickrUserId)}`);
 			expect(url).toContain('tags=');
 			expect(url).toContain('per_page=100');
 		});

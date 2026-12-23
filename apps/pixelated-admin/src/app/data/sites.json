@@ -318,7 +318,7 @@
     },
 	{
       "name": "palmetto2step",
-      "localPath": "",
+      "localPath": "/Volumes/btw_x10pro/Git/pixelated-tech/apps/palmetto2step",
       "localPort": "",
       "region": "",
       "remote": "",
@@ -327,10 +327,12 @@
       "rte53HostedZoneID": "",
       "amplifyAppId": "",
       "cloudfronturl": "",
-      "url": "https://www.palmetto2step.com",
+      "url": "https://palmetto2step.com",
       "ga4PropertyId": "549045150",
-      "gscSiteUrl": "https://www.palmetto2step.com",
+      "gscSiteUrl": "https://palmetto2step.com",
+      "blog_url": "https://palmetto2step.com/blog",
       "blogRss": "https://palmetto2step.com/rss.xml",
+      "blog_publish_target": "local",
       "monthlyBilling": {
         "tier": "premium",
         "price": 450.00,

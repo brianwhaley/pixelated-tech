@@ -189,7 +189,7 @@ describe('PageEngine', () => {
 						...pixelatedConfig,
 						integrations: {
 							...pixelatedConfig.integrations,
-							cloudinary: { ...pixelatedConfig.integrations?.cloudinary, product_env: 'test' }
+							cloudinary: { ...pixelatedConfig.integrations?.cloudinary, product_env: pixelatedConfig.integrations?.cloudinary?.product_env }
 						}
 					} as any
 				}
@@ -216,7 +216,7 @@ describe('PageEngine', () => {
 						...pixelatedConfig,
 						integrations: {
 							...pixelatedConfig.integrations,
-							cloudinary: { ...pixelatedConfig.integrations?.cloudinary, product_env: 'test' }
+							cloudinary: { ...pixelatedConfig.integrations?.cloudinary, product_env: pixelatedConfig.integrations?.cloudinary?.product_env }
 						}
 					} as any
 				}
@@ -288,7 +288,7 @@ describe('PageEngine', () => {
 				...pixelatedConfig,
 				integrations: {
 					...pixelatedConfig.integrations,
-					cloudinary: { ...pixelatedConfig.integrations?.cloudinary, product_env: 'test' }
+					cloudinary: { ...pixelatedConfig.integrations?.cloudinary, product_env: pixelatedConfig.integrations?.cloudinary?.product_env }
 				}
 			};
 

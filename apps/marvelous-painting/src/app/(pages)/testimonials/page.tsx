@@ -16,7 +16,11 @@ export default function TestimonialsPage() {
 			</PageSection>
 			<PageSection columns={1} maxWidth="1024px" padding="20px" id="project-stories">
 				<PageSectionHeader title="See more project stories" />
-				<p>We are building a gallery of local projects and customer appreciation letters to make the work easier to explore. Visit the <a href="/gallery">gallery</a> or <a href="/contact">contact us</a> to discuss a project of your own.</p>
+				<blockquote>
+					<p>First time, second time, third time Madan and his team have painted my house. The service has gotten better and better, and the products and workmanship have been excellent.</p>
+					<cite>Jeff Carr</cite>
+				</blockquote>
+				<p>Visit the <a href="/gallery">gallery</a> or <a href="/contact">contact us</a> to discuss a project of your own.</p>
 			</PageSection>
 		</>
 	);

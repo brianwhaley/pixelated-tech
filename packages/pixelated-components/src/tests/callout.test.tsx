@@ -348,10 +348,10 @@ describe('Callout Component', () => {
         <Callout 
           title="Title" 
           url="/test" 
-          buttonText="Click Here"
+          buttonText="Open callout"
         />
       );
-      expect(screen.getByText('Click Here')).toBeInTheDocument();
+      expect(screen.getByText('Open callout')).toBeInTheDocument();
     });
 
     it('should not render button when buttonText is missing', () => {
@@ -782,7 +782,7 @@ describe('Callout Component', () => {
           imgAlt="Test image"
           imgShape="round"
           url="/destination"
-          buttonText="Learn More"
+          buttonText="View callout details"
           variant="boxed"
           boxShape="squircle"
           layout="horizontal"
@@ -795,7 +795,7 @@ describe('Callout Component', () => {
       expect(screen.getByText('Complete Callout')).toBeInTheDocument();
       expect(screen.getByText('With all features')).toBeInTheDocument();
       expect(screen.getByText('This is the main content')).toBeInTheDocument();
-      expect(screen.getByText('Learn More')).toBeInTheDocument();
+      expect(screen.getByText('View callout details')).toBeInTheDocument();
       
       const callout = container.querySelector('.callout');
       expect(callout).toHaveClass('boxed');

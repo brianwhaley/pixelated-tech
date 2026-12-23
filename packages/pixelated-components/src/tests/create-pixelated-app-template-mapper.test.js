@@ -27,9 +27,8 @@ describe('template-mapper', () => {
 			]
 		};
 		const logs = [];
-		const spy = (m) => logs.push(m);
 		const orig = console.log;
-		console.log = spy;
+		console.log = (m) => logs.push(m);
 		try {
 			printAvailableTemplates(manifest);
 			// ensure at least the header and entries were logged

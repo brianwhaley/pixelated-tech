@@ -3,40 +3,14 @@
     "cadence": "weekly",
     "defaultStatus": "",
     "criteria": {
-      "subjectiveCriteria": [
-        "Use clear, plain, practical, straightforward language, technically authoritative, and accessible, empathetic and understanding.",
-        "Target an education level of high school graduate or below.",
-        "Include at least two relevant, authoritative external sources, such as official documentation, government agencies, universities, or recognized research organizations.",
-        "Include at least two factual statistics when appropriate. Every statistic must have a direct link to its original authoritative source.",
-        "Never invent statistics, citations, URLs, research findings, or source claims. If a reliable source cannot be verified, omit the statistic.",
-        "Place the source link in the same paragraph as the statistic or factual claim it supports.",
-        "Use real, working URLs. Do not use placeholder links.",
-        "Add links to other blog posts or other content on the web site.  Do not use fabricated or falsified links.  Use real links to real pages.",
-        "Content is becoming repetitive.  Ensure you vary your language, tropes, analogies, phrases, starts, finishes, etc. between posts.",
-        "The blog post must make sense when read aloud, or if used as a script for a podcast.",
-        "Do not use text or html based tables, charts, or other formatting.",
-        "Do not invent metrics, prices, statistics, laws, results, client details, or product features",
-        "Do not provide individualized legal, financial, medical, or cybersecurity advice",
-        "Optimize for search and answer engines",
-        "End the article with a Call to Action (CTA) to contact us.",
-        "Blog post titles must not contain quote marks or ampersands; use plain wording and the word and instead."
-      ],
       "objectiveCriteria": {
         "require_minimum_words": 800,
-        "require_maximum_words": 1200,
-        "require_intro_paragraph": true,
-        "require_conclusion_paragraph": true,
-        "require_call_to_action": true,
-        "require_minimum_body_paragraphs": 3,
-        "require_minimum_paragraph_sentences": 6,
+        "require_maximum_words": 800,
         "require_minimum_blog_links": 3,
-        "require_minimum_site_links": 2,
+        "require_minimum_site_links": 3,
         "require_minimum_external_links": 2,
         "required_call_to_action_link": "https://www.manningmetalworks.com/contact-us",
         "required_call_to_action_heading": "Schedule an appointment today"
-      },
-      "unusedCriteria": {
-        "require_wordpress_blocks": false
       }
     }
   },
@@ -98,7 +72,7 @@
         "Goal: Educate new visitors, build trust, and establish authority"
       ],
       "status": "draft",
-      "wordpressPostId": 207,
+      "postId": 207,
       "imageStatus": "selected",
       "imageBrief": "A bright, modern commercial office space looking impeccably clean and organized, with natural light streaming in. The image should convey professionalism, health, and a positive work environment. There might be a blurred, diverse professional cleaning team member in the background or foreground, subtly indicating ongoing maintenance without being the main focus. The overall mood should be optimistic and reflect a year of successful projects.",
       "imageSearchTerms": [
@@ -124,7 +98,7 @@
       "title": "What Does a Metal Fabrication Shop Actually Do?",
       "notes": [],
       "status": "draft",
-      "wordpressPostId": 208,
+      "postId": 208,
       "imageStatus": "selected",
       "imageBrief": "A clean, well-lit photograph inside a modern metal fabrication shop, showcasing various stages of work. It should feature skilled workers (wearing appropriate safety gear like welding masks or safety glasses) engaged in tasks such as welding, cutting metal with a plasma cutter, or operating a bending machine. The focus is on demonstrating the precision and technology involved, with visible metal sheets, tools, and perhaps a finished or semi-finished product in the background. The overall impression should be one of professionalism, expertise, and industrial capability.",
       "imageSearchTerms": [
@@ -150,7 +124,7 @@
       "title": "When to Repair vs. Replace Metal Structures",
       "notes": [],
       "status": "draft",
-      "wordpressPostId": 209,
+      "postId": 209,
       "imageStatus": "selected",
       "imageBrief": "A stock photograph depicting a close-up of an industrial metal structure showing signs of both minor surface rust and more significant structural fatigue. One side of the image could show a newly repaired or reinforced section, while another part shows the older, damaged material. The overall impression should convey the complexity of deciding between repair and replacement, perhaps with a focus on both the challenge and the solution.",
       "imageSearchTerms": [
@@ -179,7 +153,7 @@
       "title": "Common Welding Problems Homeowners Face in NJ",
       "notes": [],
       "status": "draft",
-      "wordpressPostId": 210,
+      "postId": 210,
       "imageStatus": "selected",
       "imageBrief": "A close-up, realistic stock photo showing a homeowner wearing safety goggles and welding gloves, carefully inspecting a freshly welded joint on a metal object (perhaps a small fence gate or a piece of outdoor furniture) in a garage or workshop setting. The focus should be on the weld, which shows some minor imperfections, suggesting the challenges of DIY. The lighting should be natural, highlighting the texture of the metal and the weld bead.",
       "imageSearchTerms": [
@@ -208,7 +182,7 @@
       "title": "How Mobile Welding Services Save Time and Money",
       "notes": [],
       "status": "draft",
-      "wordpressPostId": 211,
+      "postId": 211,
       "imageStatus": "selected",
       "imageBrief": "A professional mobile welding technician, wearing appropriate safety gear (welding helmet, gloves), is actively performing a repair on a piece of industrial equipment or a large metal structure outdoors or in a workshop setting. The mobile welding truck, equipped with welding apparatus, is visible in the background, suggesting on-site service. The scene should convey efficiency, expertise, and convenience.",
       "imageSearchTerms": [
@@ -236,7 +210,7 @@
       "title": "Types of Metal Used in Fabrication (Steel, Aluminum, Stainless)",
       "notes": [],
       "status": "draft",
-      "wordpressPostId": 212,
+      "postId": 212,
       "imageStatus": "selected",
       "imageBrief": "A high-angle shot showing a clean, well-lit metal fabrication workshop. In the foreground, hands (wearing appropriate safety gloves) are working on a piece of metal, possibly welding or grinding, with sparks or light visible. In the background, stacks of different metal sheets (steel, aluminum, stainless steel) are neatly organized, with clear visual distinctions between them (e.g., color, finish). The overall impression should be one of precision, craftsmanship, and organized industrial work.",
       "imageSearchTerms": [
@@ -264,7 +238,7 @@
       "title": "How Weather Affects Metal in the Northeast",
       "notes": [],
       "status": "draft",
-      "wordpressPostId": 213,
+      "postId": 213,
       "imageStatus": "selected",
       "imageBrief": "A realistic stock photograph depicting a metal structure, such as a bridge railing, fence, or part of a building facade, in a typical harsh Northeast winter environment. The image should show signs of the weather's impact, like ice, snow, or subtle hints of weathering/corrosion, but not be overly dramatic or destructive. The focus should be on the resilience and challenge of metal in such conditions.",
       "imageSearchTerms": [
@@ -290,35 +264,125 @@
       "targetPublishDate": "",
       "title": "What to Look for in a Local Welding Company",
       "notes": [],
-      "status": ""
+      "status": "draft",
+      "postId": 336,
+      "imageStatus": "selected",
+      "imageBrief": "A professional welder wearing a protective mask and heavy-duty gear meticulously working on a metal component in a clean, well-organized local workshop, with bright sparks flying.",
+      "imageSearchTerms": [
+        "welder working in shop",
+        "metal fabrication workshop",
+        "professional welding services"
+      ],
+      "imageAltText": "A professional welder wearing a protective helmet welding metal parts in a local workshop.",
+      "magnificImage": {
+        "id": "magnific-resource-20",
+        "title": "Closeup of Welding Sparks Flying During Metal Fabrication Process in Workshop Concept of Industrial",
+        "detailUrl": "https://www.magnific.com/premium-photo/closeup-welding-sparks-flying-metal-fabrication-process-workshop-concept-industrial_423459647.htm",
+        "licenseUrl": "https://www.magnific.com/profile/license/pdf/423459647?lang=en",
+        "provider": "Kaely",
+        "orientation": "panoramic"
+      },
+      "wordpressMediaId": "378"
     },
     {
       "id": 16,
       "targetPublishDate": "",
       "title": "Safety Standards in Professional Welding Projects",
       "notes": [],
-      "status": ""
+      "status": "draft",
+      "postId": 338,
+      "imageStatus": "selected",
+      "imageBrief": "A professional welder wearing a heavy-split cowhide jacket, steel-toe boots, and an auto-darkening helmet, carefully operating a MIG welder on a structural steel component in a well-ventilated fabrication shop.",
+      "imageSearchTerms": [
+        "professional welder safety gear",
+        "welding shop fabrication",
+        "industrial metalworking safety"
+      ],
+      "imageAltText": "A professional welder wearing protective gear and an auto-darkening helmet working carefully on structural steel in an industrial fabrication shop.",
+      "magnificImage": {
+        "id": "magnific-resource-8",
+        "title": "Professional Welder Working and Welding Metal in Industrial Workshop",
+        "detailUrl": "https://www.magnific.com/premium-photo/professional-welder-working-welding-metal-industrial-workshop_433132576.htm",
+        "licenseUrl": "https://www.magnific.com/profile/license/pdf/433132576?lang=en",
+        "provider": "seventyfour",
+        "orientation": "horizontal"
+      },
+      "wordpressMediaId": "379"
     },
     {
       "id": 17,
       "targetPublishDate": "",
       "title": "Residential vs. Commercial Metal Fabrication: What is the Difference?",
       "notes": [],
-      "status": ""
+      "status": "draft",
+      "postId": 340,
+      "imageStatus": "selected",
+      "imageBrief": "A professional stock photograph showing a welder in a modern industrial workshop wearing protective gear, carefully welding a heavy structural steel beam with sparks flying.",
+      "imageSearchTerms": [
+        "metal fabrication workshop",
+        "welder working on steel",
+        "industrial manufacturing plant"
+      ],
+      "imageAltText": "A professional welder wearing safety gear working on a large steel component inside a modern industrial fabrication facility.",
+      "magnificImage": {
+        "id": "magnific-resource-3",
+        "title": "Industrial metal fabrication workshop with professional welders working on steel structures",
+        "detailUrl": "https://www.magnific.com/premium-photo/industrial-metal-fabrication-workshop-with-professional-welders-working-steel-structures_430131577.htm",
+        "licenseUrl": "https://www.magnific.com/profile/license/pdf/430131577?lang=en",
+        "provider": "Vectortradition",
+        "orientation": "horizontal"
+      },
+      "wordpressMediaId": "380"
     },
     {
       "id": 18,
       "targetPublishDate": "",
       "title": "How to Prepare for an On-Site Welding Repair",
       "notes": [],
-      "status": ""
+      "status": "draft",
+      "postId": 342,
+      "imageStatus": "selected",
+      "imageBrief": "A professional welding technician in protective gear performing mobile field welding on a heavy industrial steel assembly outdoors, with a well-organized and cleared workspace surrounding the repair site.",
+      "imageSearchTerms": [
+        "mobile welding repair",
+        "industrial field welding",
+        "welder working on site"
+      ],
+      "imageAltText": "A welding technician performing a mobile field repair on heavy industrial equipment in a cleared, safe workspace.",
+      "magnificImage": {
+        "id": "magnific-resource-27",
+        "title": "Professional welder in protective uniform and mask welding metal construction on industrial object",
+        "detailUrl": "https://www.magnific.com/premium-photo/professional-welder-protective-uniform-mask-welding-metal-construction-industrial-object_17175732.htm",
+        "licenseUrl": "https://www.magnific.com/profile/license/pdf/17175732?lang=en",
+        "provider": "rom_check",
+        "orientation": "vertical"
+      },
+      "wordpressMediaId": "381"
     },
     {
       "id": 19,
       "targetPublishDate": "",
       "title": "Understanding Welding Certifications and Why They Matter",
       "notes": [],
-      "status": ""
+      "status": "draft",
+      "postId": 344,
+      "imageStatus": "selected",
+      "imageBrief": "A professional welder wearing a safety helmet and protective gear meticulously working on a complex metal structure in a well-lit industrial workshop, with bright sparks flying from the welding torch.",
+      "imageSearchTerms": [
+        "professional welding",
+        "welder in workshop",
+        "metal fabrication"
+      ],
+      "imageAltText": "A professional welder wearing safety gear working with a torch in an industrial shop, creating sparks on a metal piece.",
+      "magnificImage": {
+        "id": "magnific-resource-28",
+        "title": "Closeup of Welding Sparks Flying During Metal Fabrication Process in Workshop Concept of Industrial",
+        "detailUrl": "https://www.magnific.com/premium-photo/closeup-welding-sparks-flying-metal-fabrication-process-workshop-concept-industrial_423459647.htm",
+        "licenseUrl": "https://www.magnific.com/profile/license/pdf/423459647?lang=en",
+        "provider": "Kaely",
+        "orientation": "panoramic"
+      },
+      "wordpressMediaId": "382"
     },
     {
       "id": 20,
@@ -327,14 +391,50 @@
       "notes": [
         "Goal: Highlight services and real-world applications"
       ],
-      "status": ""
+      "status": "draft",
+      "postId": 346,
+      "imageStatus": "selected",
+      "imageBrief": "A professional inspector in safety gear examining a corroded industrial steel beam and rusted welded joint in a warehouse, using a flashlight to check for cracks and structural damage.",
+      "imageSearchTerms": [
+        "industrial metal inspection",
+        "rust corrosion structural steel",
+        "welding repair worker"
+      ],
+      "imageAltText": "A safety inspector closely examines rust and structural wear on a heavy metal beam in an industrial facility.",
+      "magnificImage": {
+        "id": "magnific-resource-3",
+        "title": "service maintenance checking inspection Hispanic man worker in safety hardhat helmet at steel factory metal sheets and industrial machinery in a large manufacturing plant",
+        "detailUrl": "https://www.magnific.com/premium-photo/service-maintenance-checking-inspection-hispanic-man-worker-safety-hardhat-helmet-steel-factory-metal-sheets-industrial-machinery-large-manufacturing-plant_417649774.htm",
+        "licenseUrl": "https://www.magnific.com/profile/license/pdf/417649774?lang=en",
+        "provider": "naveebird",
+        "orientation": "horizontal"
+      },
+      "wordpressMediaId": "383"
     },
     {
       "id": 21,
       "targetPublishDate": "",
       "title": "Custom Metal Fabrication for Homeowners",
       "notes": [],
-      "status": ""
+      "status": "draft",
+      "postId": 348,
+      "imageStatus": "selected",
+      "imageBrief": "A professional craftsperson in a well-lit workshop welding a custom steel frame for a residential project, showing glowing sparks and precise technique.",
+      "imageSearchTerms": [
+        "metal fabrication workshop",
+        "welder working on steel",
+        "custom metalwork craftsmanship"
+      ],
+      "imageAltText": "A professional metal fabricator wearing safety gear while welding a custom steel structure in a modern workshop.",
+      "magnificImage": {
+        "id": "magnific-resource-3",
+        "title": "Industrial metal fabrication workshop with professional welders working on steel structures",
+        "detailUrl": "https://www.magnific.com/premium-photo/industrial-metal-fabrication-workshop-with-professional-welders-working-steel-structures_430131577.htm",
+        "licenseUrl": "https://www.magnific.com/profile/license/pdf/430131577?lang=en",
+        "provider": "Vectortradition",
+        "orientation": "horizontal"
+      },
+      "wordpressMediaId": "384"
     },
     {
       "id": 22,
@@ -562,7 +662,8 @@
       "targetPublishDate": "",
       "title": "Year in Review: Projects We are Proud Of",
       "notes": [],
-      "status": "draft"
+      "status": "draft",
+      "postId": 207
     },
     {
       "id": 54,

@@ -5,7 +5,7 @@ vi.mock('../components/foundation/smartfetch', () => ({
 }));
 
 const { smartFetch } = await import('../components/foundation/smartfetch');
-const { getWordPressFeedLinks } = await import('../components/integrations/wordpress.server');
+const { getWordPressFeedPosts } = await import('../components/integrations/wordpress.server');
 const mockSmartFetch = vi.mocked(smartFetch);
 
 describe('WordPress Feed Server Functions', () => {
@@ -20,8 +20,8 @@ describe('WordPress Feed Server Functions', () => {
 			{ title: { rendered: 'Second' }, link: 'https://pixelated.test/second/' },
 		]);
 
-		const firstResult = await getWordPressFeedLinks('https://pixelated.test/feed/');
-		const secondResult = await getWordPressFeedLinks('https://pixelated.test/feed/');
+		const firstResult = await getWordPressFeedPosts('https://pixelated.test/feed/');
+		const secondResult = await getWordPressFeedPosts('https://pixelated.test/feed/');
 
 		expect(firstResult).toEqual([
 			{ title: 'First & Best', url: 'https://pixelated.test/first/' },
@@ -41,8 +41,30 @@ describe('WordPress Feed Server Functions', () => {
 			{ title: { rendered: 'Second' }, link: 'https://pixelated.test/second/' },
 		]);
 
-		await expect(getWordPressFeedLinks('https://pixelated.test/atom/', 1)).resolves.toEqual([
+		await expect(getWordPressFeedPosts('https://pixelated.test/atom/', 1)).resolves.toEqual([
 			{ title: 'First', url: 'https://pixelated.test/first/' },
 		]);
+	});
+
+	it('fetches full recent post bodies separately from the link catalog', async () => {
+		mockSmartFetch.mockResolvedValueOnce([
+			{
+				title: { rendered: 'Recent post' },
+				link: 'https://pixelated.test/recent/',
+				content: { rendered: '<p>Complete article body.</p>' },
+			},
+		]);
+
+		await expect(getWordPressFeedPosts('https://pixelated.test/feed/', 3, { includeContent: true })).resolves.toEqual([
+			{
+				title: 'Recent post',
+				url: 'https://pixelated.test/recent/',
+				content: '<p>Complete article body.</p>',
+			},
+		]);
+		expect(mockSmartFetch).toHaveBeenCalledWith(
+			'https://pixelated.test/wp-json/wp/v2/posts?per_page=3&_fields=title%2Clink%2Ccontent',
+			expect.anything(),
+		);
 	});
 });

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Callout } from "@/components/structure/callout";
 import { Modal, handleModalOpen } from "@/components/elements/modal";
+import { SmartImage } from "@/components/elements/smartimage";
 import { LoremIpsum } from "@/components/integrations/loremipsum";
 
 export default {
@@ -23,7 +24,7 @@ export default {
 const PageModal = () => {
 	const [modalContent, setModalContent] = useState(<></>);
 	const handleImageClick = (event, url) => {
-		const myContent = <img src={url} title="Modal Image" alt="Modal Image" />;
+		const myContent = <SmartImage src={url} title="Modal Image" alt="Modal Image" />;
 		setModalContent(myContent);
 		handleModalOpen(event);
   	};

@@ -2,15 +2,6 @@ import { describe, it, expect } from 'vitest';
 import { pixelatedConfig } from '../test/test-data';
 import { createPayPalSandboxOrderPayload } from '../test/fixtures';
 
-async function getFetch() {
-	if (typeof globalThis.fetch !== 'undefined') {
-		return globalThis.fetch.bind(globalThis);
-	}
-
-	const nodeFetch = await import('node-fetch');
-	return nodeFetch.default as unknown as typeof fetch;
-}
-
 describe('PayPal Sandbox Live Transaction', () => {
 	it('creates and captures a real PayPal sandbox order using pixelated.config.json', async () => {
 		const payPalConfig = pixelatedConfig.integrations?.paypal || {};
@@ -22,7 +13,9 @@ describe('PayPal Sandbox Live Transaction', () => {
 			throw new Error('Missing sandbox PayPal credentials in pixelated.config.json');
 		}
 
-		const fetchApi = await getFetch();
+		const fetchApi = typeof globalThis.fetch !== 'undefined'
+			? globalThis.fetch.bind(globalThis)
+			: (await import('node-fetch')).default as unknown as typeof fetch;
 		const auth = Buffer.from(`${clientId}:${secret}`).toString('base64');
 
 		const tokenResponse = await fetchApi(`${baseUrl}/v1/oauth2/token`, {

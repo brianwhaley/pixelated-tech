@@ -269,7 +269,7 @@ describe('Modal Component', () => {
 
   describe('Open/Close Cycle', () => {
     it('should handle complete open/close cycle', () => {
-      const TestComponent = () => {
+      render(React.createElement(() => {
         const [isOpen, setIsOpen] = React.useState(false);
         return (
           <div>
@@ -277,9 +277,7 @@ describe('Modal Component', () => {
             <Modal modalContent={<p>Test Content</p>} isOpen={isOpen} handleCloseEvent={() => setIsOpen(false)} />
           </div>
         );
-      };
-
-      render(<TestComponent />);
+      }));
 
       const modal = document.getElementById('myModal');
       const openBtn = screen.getByRole('button', { name: /open/i });
@@ -302,7 +300,7 @@ describe('Modal Component', () => {
     });
 
     it('should handle rapid open/close clicks', () => {
-      const TestComponent = () => {
+      render(React.createElement(() => {
         const [isOpen, setIsOpen] = React.useState(false);
         return (
           <div>
@@ -310,9 +308,7 @@ describe('Modal Component', () => {
             <Modal modalContent={<p>Test</p>} isOpen={isOpen} handleCloseEvent={() => setIsOpen(false)} />
           </div>
         );
-      };
-
-      render(<TestComponent />);
+      }));
 
       const modal = document.getElementById('myModal');
       const openBtn = screen.getByRole('button', { name: /open/i });

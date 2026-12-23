@@ -3,7 +3,7 @@ import { describe, it, beforeEach, afterEach, expect, vi } from 'vitest';
 import { screen, waitFor, fireEvent } from '@testing-library/react';
 import { SquareCheckout, SquareStoreItemDetail, SquareStoreItems, SquareStoreItemSmall, SquareStoreItemLarge, SquareStoreListFilter, SquareFeaturedItems, renderSquareThankYou } from '../components/shoppingcart/square.components';
 import { SquarePaymentError } from '../components/shoppingcart/square';
-import { squareOrderCheckoutData, squareLargeStoreItems, pixelatedConfig } from '../test/test-data';
+import { squareOrderCheckoutData, squareLargeStoreItems, pixelatedConfig, pixelatedConfigFail } from '../test/test-data';
 import { createMockConfig, renderWithProviders } from '../test/test-utils';
 
 const squareScriptUrl = 'https://web.squarecdn.com/v1/square.js';
@@ -89,7 +89,7 @@ describe('SquareCheckout component', () => {
     const sandboxConfig = {
       integrations: {
         ...pixelatedConfig.integrations,
-        square: { ...pixelatedConfig.integrations?.square, environment: 'sandbox' },
+        square: { ...pixelatedConfig.integrations?.square, environment: pixelatedConfigFail.integrations?.square?.environment },
       },
     };
     createSquareGlobal();

@@ -10,8 +10,8 @@ import { pixelatedConfig } from '../test/test-data';
 vi.stubGlobal('hbspt', undefined);
 
 const hubspotConfig = pixelatedConfig.integrations?.hubspot;
-const portalId = hubspotConfig?.portalId || '123456';
-const formId = hubspotConfig?.formId || 'test-form-id';
+const portalId = hubspotConfig?.portalId || '';
+const formId = hubspotConfig?.formId || '';
 
 describe('HubSpot Components Integration Tests', () => {
 	beforeEach(() => {
@@ -82,8 +82,8 @@ describe('HubSpot Components Integration Tests', () => {
 	describe('Form Configuration', () => {
 		it('should configure form options', () => {
 			const formConfig = {
-				portalId: '12345678',
-				formId: 'abc-def-123',
+				portalId,
+				formId,
 				target: '#form-container',
 				onFormSubmit: vi.fn(),
 			};

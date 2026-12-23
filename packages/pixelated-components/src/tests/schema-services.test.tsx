@@ -3,6 +3,7 @@ import { render } from '../test/test-utils';
 import { waitFor } from '@testing-library/react';
 import * as googleReviewsFunctions from '../components/integrations/google.reviews.functions';
 import { ServicesSchema } from '../components/foundation/schema';
+import { pixelatedConfigFail } from '../test/test-data';
 
 vi.mock('../components/integrations/google.reviews.functions', () => ({
 	getGoogleReviewsByPlaceId: vi.fn(),
@@ -536,7 +537,7 @@ describe('ServicesSchema', () => {
 				integrations: {
 					googlePlaces: {
 						placeId: 'ChIJ1234567890',
-						apiKey: 'test-api-key',
+						apiKey: pixelatedConfigFail.integrations!.googleMaps!.apiKey,
 					},
 				},
 			},

@@ -84,6 +84,8 @@ import checkoutPersonalInfo from '../components/shoppingcart/checkout.personal.i
 import checkoutDiscountInfo from '../components/shoppingcart/checkout.discount.info.json';
 import uspsGenericShippingInfo from '../components/shoppingcart/usps.generic.shipping.info.json';
 import pixelatedConfigJson from '@/config/pixelated.config.json';
+import pixelatedConfigEmptyJson from '@/config/pixelated.config.empty.json';
+import pixelatedConfigFailJson from '@/config/pixelated.config.fail.json';
 import pkg from '../../package.json';
 import { buzzwords as buzzwordBingoWords } from '@/components/elements/buzzwordbingo.words';
 import visualdesignformJson from '@/components/sitebuilder/config/visualdesignform.json';
@@ -92,8 +94,9 @@ import { processPSIData } from '../components/admin/site-health/site-health-core
 
 // --- MOCK CONFIG DATA ---
 export const pixelatedConfig = pixelatedConfigJson as PixelatedConfig;
+export const pixelatedConfigEmpty = pixelatedConfigEmptyJson as PixelatedConfig;
+export const pixelatedConfigFail = pixelatedConfigFailJson as PixelatedConfig;
 export const packageJson = pkg as any;
-export const pixelatedConfigEmpty = {} as PixelatedConfig;
 export const mockCloudinary = pixelatedConfig.integrations?.cloudinary;
 export const mockUspsConfig = pixelatedConfig.integrations?.usps;
 export const mockSquareConfig = pixelatedConfig.integrations?.square;

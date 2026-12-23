@@ -80,6 +80,8 @@ describe('useAdminFileData', () => {
 	});
 
 	it('ignores a result after the hook is unmounted', async () => {
+		// This resolver must remain named so the test can resolve the request after unmounting.
+		// oxlint-disable-next-line pixelated/no-single-use-helpers
 		let resolveRequest: (value: unknown) => void = () => undefined;
 		const pendingRequest = new Promise((resolve) => { resolveRequest = resolve; });
 		smartFetch.mockReturnValue(pendingRequest);

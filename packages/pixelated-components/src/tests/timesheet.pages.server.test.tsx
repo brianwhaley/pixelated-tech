@@ -19,7 +19,7 @@ vi.mock('../components/elements/index.elements', () => ({
 	Table: ({ data }: { data: Array<Record<string, string>> }) => <div data-testid="table">{JSON.stringify(data)}</div>,
 }));
 vi.mock('../components/structure/page-blocks', () => ({
-	PageSection: ({ children }: { children: React.ReactNode }) => <section>{children}</section>,
+	PageSection: ({ children }: { children: React.ReactNode }) => <section id="timesheet-test-section">{children}</section>,
 	PageSectionHeader: ({ title }: { title: string }) => <h2>{title}</h2>,
 }));
 vi.mock('../components/timesheet/timesheet.components', () => ({

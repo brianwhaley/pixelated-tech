@@ -19,8 +19,6 @@ export default [
 		rules: {
 			"pixelated/enforce-single-h1": "off",
 			"pixelated/no-process-env": "off",
-			"@typescript-eslint/no-require-imports": "off",
-			"@typescript-eslint/no-unused-vars": "off",
 			"no-undef": "off",
 			"no-var": "off",
 			"indent": "off",

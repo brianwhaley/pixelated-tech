@@ -3,8 +3,10 @@ import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { cleanup, waitFor, screen, fireEvent } from '@testing-library/react';
 import { EbayItems, EbayListFilter, EbayItemHeader, EbayListItem, EbayItemDetail, EbayRateLimitsVisualizer } from '../components/shoppingcart/ebay.components';
 import * as ebayFunctions from '../components/shoppingcart/ebay.functions';
-import { pixelatedConfig, mockEbayItem as ebayItem } from '../test/test-data';
+import { pixelatedConfig, pixelatedConfigFail, mockEbayItem as ebayItem } from '../test/test-data';
 import { renderWithProviders } from '../test/test-utils';
+
+const ebayTestConfig = pixelatedConfigFail.integrations!.ebay!;
 
 vi.mock('../components/integrations/cloudinary', () => ({
 	getCloudinaryRemoteFetchURL: vi.fn(({ url }) => `https://cloudinary.com/${url}`),
@@ -261,7 +263,7 @@ describe('EbayItems component', () => {
 			} as any);
 
 			renderWithProviders(
-				<EbayRateLimitsVisualizer apiProps={{ appId: 'app-id', appCertId: 'app-cert' } as any} />
+				<EbayRateLimitsVisualizer apiProps={ebayTestConfig as any} />
 			);
 
 			await screen.findByDisplayValue('test-token-123');
@@ -279,7 +281,7 @@ describe('EbayItems component', () => {
 			getEbayRateLimitsMock.mockRejectedValueOnce(new Error('Invalid token'));
 
 			renderWithProviders(
-				<EbayRateLimitsVisualizer apiProps={{ appId: 'app-id', appCertId: 'app-cert' } as any} />
+				<EbayRateLimitsVisualizer apiProps={ebayTestConfig as any} />
 			);
 
 			await screen.findByDisplayValue('bad-token');
@@ -292,7 +294,7 @@ describe('EbayItems component', () => {
 
 		it('loads sample structure when button clicked', async () => {
 			renderWithProviders(
-				<EbayRateLimitsVisualizer apiProps={{ appId: 'app-id', appCertId: 'app-cert' } as any} />
+				<EbayRateLimitsVisualizer apiProps={ebayTestConfig as any} />
 			);
 
 			const sampleButton = screen.getByRole('button', { name: /Load Sample Structure/i });

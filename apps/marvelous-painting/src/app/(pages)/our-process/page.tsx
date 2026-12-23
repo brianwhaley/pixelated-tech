@@ -4,19 +4,19 @@ import React from "react";
 import { PageSection, PageSectionHeader, PageTitleHeader } from "@pixelated-tech/components";
 
 const exteriorSteps = [
-	"Power wash the exterior with appropriate cleaners to remove dirt and mildew.",
-	"Scrape, sand, caulk, and prime surfaces for a durable finish.",
+	"Power wash the entire exterior with environmentally friendly cleaners to remove dirt and mildew.",
+	"Scrape off loose paint, sand where needed, caulk gaps, and prime the surfaces and trims.",
 	"Apply premium-quality paint for proper coverage and finish.",
-	"Clean up paint chips and debris when the work is complete.",
-	"Inspect the finished work with you before the project is closed out.",
+	"Clean paint chips and other debris when the work is complete.",
+	"Complete a thorough inspection to ensure the work meets expectations.",
 ];
 
 const interiorSteps = [
-	"Protect floors, furniture, and adjacent surfaces with drop cloths and plastic sheeting.",
+	"Protect floors and furniture with drop cloths and plastic sheeting.",
 	"Spackle, scrape, sand, and prime surfaces as needed.",
-	"Apply premium-quality paint for a consistent finish.",
-	"Leave the work area clean and tidy.",
-	"Inspect the completed work with you and address the final details.",
+	"Apply premium-quality paint for proper coverage and finish.",
+	"Clean the work area and leave it tidy.",
+	"Complete a final inspection and address the finishing details.",
 ];
 
 function StepList({ steps }: { steps: string[] }) {

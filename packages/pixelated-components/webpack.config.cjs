@@ -30,7 +30,7 @@ const baseModuleRules = [
     test: /\.tsx?$/,
     use: {
       loader: 'ts-loader',
-      options: { compiler: '@typescript/native' },
+      options: { compiler: 'typescript' },
     },
     exclude: /node_modules/,
   },

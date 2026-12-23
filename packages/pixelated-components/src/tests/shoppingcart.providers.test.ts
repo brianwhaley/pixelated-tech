@@ -1,6 +1,10 @@
 import { describe, it, expect } from 'vitest';
 import { getActivePaymentProvider, paymentProviders } from '@/components/shoppingcart/shoppingcart.providers';
 import { createMockConfig, mockConfig } from '../test/test-utils';
+import { pixelatedConfig } from '../test/test-data';
+
+const paypalConfig = pixelatedConfig.integrations?.paypal;
+const squareConfig = pixelatedConfig.integrations?.square;
 
 describe('ShoppingCart payment provider registry', () => {
   it('selects PayPal when provider is configured and requested', () => {
@@ -8,8 +12,8 @@ describe('ShoppingCart payment provider registry', () => {
       integrations: {
         shoppingcart: { provider: 'paypal' },
         paypal: {
-          payPalApiKey: 'test-paypal-key',
-          payPalSecret: 'test-paypal-secret',
+          payPalApiKey: paypalConfig?.payPalApiKey,
+          payPalSecret: paypalConfig?.payPalSecret,
           prodPayPalApiBaseUrl: 'https://api.paypal.com'
         }
       }
@@ -30,8 +34,8 @@ describe('ShoppingCart payment provider registry', () => {
     const config = createMockConfig({
       integrations: {
         shoppingcart: {},
-        paypal: { payPalApiKey: 'test-paypal-key' },
-        square: { squareApplicationId: 'test-app-id', squareLocationId: 'test-location-id' }
+        paypal: { payPalApiKey: paypalConfig?.payPalApiKey },
+        square: { squareApplicationId: squareConfig?.squareApplicationId, squareLocationId: squareConfig?.squareLocationId }
       }
     } as any);
 
@@ -62,8 +66,8 @@ describe('ShoppingCart payment provider registry', () => {
         shoppingcart: { provider: 'paypal' },
         paypal: {
           sandboxPayPalEmails: ['pixelvivid@personal.example.com'],
-          sandboxPayPalApiKey: 'sandbox-key',
-          sandboxPayPalSecret: 'sandbox-secret',
+          sandboxPayPalApiKey: paypalConfig?.sandboxPayPalApiKey,
+          sandboxPayPalSecret: paypalConfig?.sandboxPayPalSecret,
           sandboxPayPalApiBaseUrl: 'https://api.sandbox.paypal.com'
         }
       }
