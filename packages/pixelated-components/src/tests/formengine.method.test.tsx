@@ -16,7 +16,7 @@ describe('FormEngine — default method and submit hardening', () => {
     expect(form!.getAttribute('method')).toBe('post');
   });
 
-  it('preventDefault has been called before onSubmitHandler is invoked', () => {
+  it('preventDefault has been called before handler is invoked', () => {
     const minimal = { fields: [] } as any;
     const handler = vi.fn((e: Event) => {
       // the synthetic event passed to the consumer should already be prevented
@@ -24,7 +24,7 @@ describe('FormEngine — default method and submit hardening', () => {
     });
 
     const { container } = render(
-      <FormEngine id="f2" name="f2" formData={minimal} onSubmitHandler={handler} />
+      <FormEngine id="f2" name="f2" formData={minimal} handler={handler} />
     );
 
     const form = container.querySelector('form') as HTMLFormElement;
@@ -53,7 +53,7 @@ describe('FormEngine — default method and submit hardening', () => {
     });
 
     const { container } = render(
-      <FormEngine id="f3" name="f3" formData={formData} onSubmitHandler={handler} />
+      <FormEngine id="f3" name="f3" formData={formData} handler={handler} />
     );
 
     const form = container.querySelector('form') as HTMLFormElement;
@@ -62,5 +62,38 @@ describe('FormEngine — default method and submit hardening', () => {
     fireEvent.submit(form);
 
     await waitFor(() => expect(handler).toHaveBeenCalled());
+  });
+
+  it('applies form-level default field values to inputs and checkbox groups', () => {
+    const formData = {
+      fields: [
+        {
+          component: 'FormInput',
+          props: { id: 'name', name: 'name', type: 'text' },
+        },
+        {
+          component: 'FormCheckbox',
+          props: {
+            id: 'contact',
+            name: 'contact',
+            options: [
+              { value: 'Phone', text: 'Phone' },
+              { value: 'Email', text: 'Email' },
+            ],
+          },
+        },
+      ],
+    } as any;
+
+    const { container } = render(
+      <FormEngine
+        formData={formData}
+        defaultFieldValues={{ name: 'Jane', contact: ['Email'] }}
+      />
+    );
+
+    expect(container.querySelector<HTMLInputElement>('#name')).toHaveValue('Jane');
+    expect(container.querySelector<HTMLInputElement>('input[value="Phone"]')).not.toBeChecked();
+    expect(container.querySelector<HTMLInputElement>('input[value="Email"]')).toBeChecked();
   });
 });

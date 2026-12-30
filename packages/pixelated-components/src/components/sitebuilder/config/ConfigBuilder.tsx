@@ -548,7 +548,7 @@ export function ConfigBuilder(props: ConfigBuilderType) {
 							<div className="site-info-section">
 								<FormEngine
 									formData={formData as any}
-									onSubmitHandler={handleFormSubmit}
+									handler={handleFormSubmit}
 									name="siteinfo"
 									id="siteinfo"
 								/>
@@ -783,7 +783,7 @@ export function ConfigBuilder(props: ConfigBuilderType) {
 			<Modal
 				modalID="ai-recommendations"
 				isOpen={aiModalOpen}
-				handleCloseEvent={() => setAiModalOpen(false)}
+				handler={() => setAiModalOpen(false)}
 				modalContent={
 					<div className="ai-recommendations-modal">
 						<h3>AI SEO Recommendations</h3>

@@ -76,7 +76,7 @@ vi.mock('@pixelated-tech/components', async () => {
 		Table: ({ children }: any) => <table>{children}</table>,
 		smartFetch: (...args: any[]) => mockSmartFetch(...args),
 		FormBuilder: make('FormBuilder'),
-		FormEngine: ({ formData, onSubmitHandler }: any) => {
+		FormEngine: ({ formData, handler }: any) => {
 			React.useEffect(() => {
 				const sitesField = formData.fields.find((field: any) => field.props.id === 'sites');
 				const envField = formData.fields.find((field: any) => field.props.id === 'environments');
@@ -86,7 +86,7 @@ vi.mock('@pixelated-tech/components', async () => {
 				if (commitField?.props?.onChange) commitField.props.onChange('deploy message');
 			}, []);
 			return (
-				<form onSubmit={(event) => { event.preventDefault(); onSubmitHandler?.(event); }}>
+				<form onSubmit={(event) => { event.preventDefault(); handler?.(event); }}>
 					{formData.fields.map((field: any) => {
 						const fieldElement = (() => {
 							if (field.component === 'FormSelect') {

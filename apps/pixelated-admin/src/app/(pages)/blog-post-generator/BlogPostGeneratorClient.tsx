@@ -115,7 +115,7 @@ export default function BlogPostGeneratorClient({ action, getExistingDraftsActio
 		if (latestCalendar?.siteName === updateSiteName) request.set('calendarJson', JSON.stringify(latestCalendar.calendar));
 		startTransition(() => formAction(request));
 	};
-	const createDraftWorkflow = <FormEngine onSubmitHandler={handleSubmit} method="post" formData={formData as any} />;
+	const createDraftWorkflow = <FormEngine handler={handleSubmit} method="post" formData={formData as any} />;
 	const updateDraftWorkflow = <section id="existing-drafts" aria-labelledby="existing-drafts-heading">
 		<h2 id="existing-drafts-heading">Existing WordPress drafts</h2>
 		<label htmlFor="update-blog-site">Site</label>

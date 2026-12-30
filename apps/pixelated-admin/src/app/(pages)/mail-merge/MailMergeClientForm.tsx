@@ -163,7 +163,7 @@ export const MailMergeClientForm = ({ selectedFile, selectedCategory = '', selec
 				action={sendMailAction}
 				method="post"
 				formData={formData}
-				onSubmitHandler={handleSubmit}
+				handler={handleSubmit}
 			/>
 		</>
 	);

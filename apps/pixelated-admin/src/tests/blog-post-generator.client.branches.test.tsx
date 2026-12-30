@@ -8,7 +8,7 @@ const mockDrafts = vi.fn();
 
 vi.mock('@pixelated-tech/components', () => ({
 	Accordion: ({ items }: any) => <div>{items.map((item: any) => <div key={item.title}>{item.content}</div>)}</div>,
-	FormEngine: ({ onSubmitHandler }: any) => <form onSubmit={onSubmitHandler}><input name="siteName" defaultValue="Example" /><button type="submit">Generate</button></form>,
+	FormEngine: ({ handler }: any) => <form onSubmit={handler}><input name="siteName" defaultValue="Example" /><button type="submit">Generate</button></form>,
 	Loading: () => <div>Loading</div>,
 	PageSection: ({ children }: any) => <div>{children}</div>,
 	PageTitleHeader: ({ title }: any) => <h1>{title}</h1>,

@@ -23,6 +23,7 @@ const nextConfig: NextConfig = {
 				destination: '/:path',
 				permanent: true,
 			},
+			{ source: '/about-us', destination: '/about', permanent: true, },
 			{ source: '/cart', destination: '/', permanent: true, },
 			{ source: '/home', destination: '/', permanent: true, },
 			{ source: '/donate', destination: '/', permanent: true, },

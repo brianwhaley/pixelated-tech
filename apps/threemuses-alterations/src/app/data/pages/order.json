@@ -1,0 +1,99 @@
+{
+  "title": "Alteration Order",
+  "description": "Manage the garments belonging to this saved order.",
+  "components": [
+    {
+      "component": "PageSection",
+      "props": {
+        "id": "order-details-section",
+        "columns": 1
+      },
+      "children": [
+        {
+          "component": "PageSectionHeader",
+          "props": {
+            "title": "Alteration Order",
+            "description": "Add or edit garments without leaving this order."
+          }
+        },
+        {
+          "component": "Callout",
+          "props": {
+            "variant": "boxed",
+			"boxShape": "square",
+            "title": "{{alterations.activeOrderTitle}}",
+            "subtitle": "{{alterations.activeOrderSubtitle}}",
+            "content": "{{alterations.activeOrderDetails}}"
+          }
+        },
+		{
+			"component": "ActionButton",
+			"props": {
+				"id": "edit-order",
+				"text": "Edit Order",
+				"className": "button",
+				"handler": "openOrderEditor"
+			}
+		},
+        {
+          "component": "ActionButton",
+          "props": {
+            "id": "back-to-orders",
+            "text": "Back to orders",
+            "className": "button",
+            "handler": "backToOrders"
+          }
+        }
+      ]
+    },
+    {
+      "component": "PageSection",
+      "props": {
+        "id": "order-garments",
+        "columns": 1
+      },
+      "children": [
+        {
+          "component": "PageSectionHeader",
+          "props": {
+            "title": "Garments"
+          }
+        },
+        {
+          "component": "Table",
+          "props": {
+            "id": "order-garments-table",
+            "data": "{{alterations.activeOrderGarmentRows}}",
+            "sortable": false,
+            "rowActions": [
+              {
+                "actionType": "button",
+                "text": "Open Garment",
+                "handler": "openGarmentRow"
+              },
+              {
+                "actionType": "button",
+                "text": "Edit",
+                "handler": "editGarmentRow"
+              },
+              {
+                "actionType": "button",
+                "text": "Remove",
+                "handler": "removeGarment"
+              }
+            ]
+          }
+        },
+        {
+          "component": "ActionButton",
+          "props": {
+            "id": "new-garment",
+            "text": "New garment",
+            "className": "button",
+            "handler": "newGarment"
+          }
+        }
+      ]
+    }
+  ]
+}

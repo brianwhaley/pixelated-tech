@@ -1,10 +1,11 @@
-table.pix-table, .pix-table th, .pix-table tr, .pix-table td {
-	border : 1px solid #ccc ;
-	text-align: left;
-}
 
 table.pix-table {
 	width: 100%
+}
+
+table.pix-table, .pix-table th, .pix-table tr, .pix-table td {
+	border : 1px solid #ccc ;
+	text-align: left;
 }
 
 table.pix-table {
@@ -26,41 +27,59 @@ table.pix-table {
 	}
 } 
 
-button#showDialog, 
-button#saveDialog, 
-button#closeDialog {
-	font-size: 1.1em;
-    padding: 2px 5px;
-    margin: 5px !important;
-    vertical-align: middle;
-    outline: none;
-    border: 1px solid #CCC;
-    border-radius: 5px;
 
-	padding: 5px 20px;
-	-webkit-box-shadow: 0 0 5px 2px #CCC;
-	-moz-box-shadow: 0 0 5px 2px #CCC;
-    box-shadow: 0 0 5px 2px #CCC;
+/* ========================================
+	TABLE SEARCH STYLES
+ ======================================== */
+
+.table-search {
+	margin-bottom: 10px;
 }
 
-button#showDialog:hover,
-button#saveDialog:hover, 
-button#closeDialog:hover {
-    outline: none;
-	border: 1px solid #0C0;
-	-webkit-box-shadow: 0 0 5px 2px #CCC;
-	-moz-box-shadow: 0 0 5px 2px #CCC;
-    box-shadow: 0 0 5px 2px #CCC;
+.table-search form {
+	display: flex;
+	align-items: center;
+	gap: 5px;
 }
 
-dialog {
-	padding: 20px;
-	position: absolute;
-  	top: 50%;
-  	left: 50%;
-  	transform: translate(-50%, -50%);
+.table-search .form-field {
+	display: contents;
 }
 
+.table-search label {
+	white-space: nowrap;
+}
+
+.table-search input {
+	flex: 1 1 auto;
+	min-width: 0;
+}
+
+.table-search button,
+.table-pagination button {
+	padding: 2px 8px;
+}
+
+/* ========================================
+	TABLE PAGINATION STYLES
+ ======================================== */
+
+.table-pagination {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	gap: 5px;
+	margin-top: 10px;
+}
+
+.table-pagination button.current {
+	font-weight: bold;
+}
+
+
+/* ========================================
+	TABLE SORT STYLES
+ ======================================== */
 
 .sort-arrow {
 	display: inline-block;

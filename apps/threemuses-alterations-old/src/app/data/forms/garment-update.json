@@ -1,0 +1,82 @@
+{
+  "properties": {
+    "name": "garment-update",
+    "id": "garment-update"
+  },
+  "fields": [
+    {
+      "component": "FormSelect",
+      "props": {
+        "id": "status",
+        "name": "status",
+        "label": "Production status",
+        "options": [
+          { "value": "Received", "label": "Received" },
+          { "value": "Assigned", "label": "Assigned" },
+          { "value": "In Progress", "label": "In Progress" },
+          { "value": "Ready for Fitting", "label": "Ready for Fitting" },
+          { "value": "Final Adjustments", "label": "Final Adjustments" },
+          { "value": "Quality Control", "label": "Quality Control" },
+          { "value": "Ready for Pickup", "label": "Ready for Pickup" },
+          { "value": "Completed", "label": "Completed" },
+          { "value": "Blocked", "label": "Blocked" },
+          { "value": "Rework", "label": "Rework" }
+        ]
+      }
+    },
+    {
+      "component": "FormSelect",
+      "props": {
+        "id": "assignedTo",
+        "name": "assignedTo",
+        "label": "Assigned to",
+        "options": [
+          { "value": "Aimee Crsn", "label": "Aimee Crsn" },
+          { "value": "Courtney Boches", "label": "Courtney Boches" },
+          { "value": "Kathie Nolte", "label": "Kathie Nolte" },
+          { "value": "Katie Coupland", "label": "Katie Coupland" },
+          { "value": "Wendy Helms", "label": "Wendy Helms" }
+        ]
+      }
+    },
+    {
+      "component": "FormInput",
+      "props": {
+        "id": "rack",
+        "name": "rack",
+        "label": "Rack location",
+        "type": "text",
+        "required": true
+      }
+    },
+    {
+      "component": "FormInput",
+      "props": {
+        "id": "actualMinutes",
+        "name": "actualMinutes",
+        "label": "Actual labor minutes",
+        "type": "number",
+        "min": 0,
+        "required": true
+      }
+    },
+    {
+      "component": "FormTextarea",
+      "props": {
+        "id": "notes",
+        "name": "notes",
+        "label": "Production notes",
+        "rows": 4
+      }
+    },
+    {
+      "component": "FormButton",
+      "props": {
+        "id": "save-garment",
+        "name": "save-garment",
+        "type": "submit",
+        "text": "Save garment changes"
+      }
+    }
+  ]
+}

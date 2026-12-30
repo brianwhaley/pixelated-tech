@@ -8,10 +8,14 @@ export default {
 	component: Table
 };
 
-export const Table_Requests = {
+export const Table_Playground = {
 	args: {
 		data: requestData,
 		id: "requestData",
 		sortable: true,
+		altRowColor: "#f7f7f7",
+		searchable: true,
+		pagination: true,
+		pageSize: 5,
 	}
 };

@@ -1,0 +1,118 @@
+{
+  "title": "Garment Detail",
+  "description": "Review and update the complete garment record.",
+  "components": [
+    {
+      "component": "PageSection",
+      "props": {
+        "id": "garment-status",
+        "columns": 2
+      },
+      "children": [
+        {
+          "component": "Callout",
+          "props": {
+            "variant": "boxed",
+            "title": "{{alterations.selectedGarmentDescription}}",
+            "content": "Customer: {{alterations.selectedGarmentCustomer}}"
+          }
+        },
+        {
+          "component": "StatusBadge",
+          "props": {
+            "label": "{{alterations.selectedStatus}}",
+            "tone": "info"
+          }
+        },
+        {
+          "component": "Callout",
+          "props": {
+            "variant": "boxed",
+            "title": "Requested services",
+            "content": "{{alterations.selectedGarmentServices}}"
+          }
+        },
+        {
+          "component": "ActionButton",
+          "props": {
+            "id": "open-parent-order",
+            "text": "Open parent order",
+            "className": "button",
+            "handler": "openParentOrder"
+          }
+        }
+      ]
+    },
+    {
+      "component": "PageSection",
+      "props": {
+        "id": "garment-qr",
+        "columns": 1
+      },
+      "children": [
+        {
+          "component": "PageSectionHeader",
+          "props": {
+            "title": "Garment label"
+          }
+        },
+        {
+          "component": "QRCodeImage",
+          "props": {
+            "value": "{{alterations.selectedQrValue}}",
+            "alt": "Opaque garment QR code",
+            "size": 180
+          }
+        },
+        {
+          "component": "ActionButton",
+          "props": {
+            "id": "print-garment-label",
+            "text": "Print garment label",
+            "className": "button",
+            "handler": "printGarmentLabel"
+          }
+        }
+      ]
+    },
+    {
+      "component": "PageSection",
+      "props": {
+        "id": "garment-edit",
+        "columns": 1
+      },
+      "children": [
+        {
+          "component": "FormEngine",
+          "props": {
+            "formData": "{{forms.garment-update}}",
+            "handler": "updateGarment"
+          }
+        }
+      ]
+    },
+    {
+      "component": "PageSection",
+      "props": {
+        "id": "garment-history",
+        "columns": 1
+      },
+      "children": [
+        {
+          "component": "PageSectionHeader",
+          "props": {
+            "title": "Garment production history"
+          }
+        },
+        {
+          "component": "Table",
+          "props": {
+            "id": "garment-history-table",
+            "data": "{{alterations.selectedHistoryRows}}",
+            "sortable": false
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -14,11 +14,6 @@ export default async function Footer() {
 		<PageSection id="footer" columns={1} maxWidth="1024px" padding="20px 0 0 0">
 			<div suppressHydrationWarning={true} >
 				<GoogleAnalytics />
-				<BusinessFooter />
-				<hr style={{ margin: "0 auto", width: "80%" }} />
-				<br />
-				<FooterMenu />
-				<br />
 				<hr style={{ margin: "0 auto", width: "80%" }} />
 				<br />
 				<div className="centered">

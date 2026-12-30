@@ -4,79 +4,26 @@
     "id": "garment-update"
   },
   "fields": [
-    {
-      "component": "FormSelect",
-      "props": {
-        "id": "status",
-        "name": "status",
-        "label": "Production status",
-        "options": [
-          { "value": "Received", "label": "Received" },
-          { "value": "Assigned", "label": "Assigned" },
-          { "value": "In Progress", "label": "In Progress" },
-          { "value": "Ready for Fitting", "label": "Ready for Fitting" },
-          { "value": "Final Adjustments", "label": "Final Adjustments" },
-          { "value": "Quality Control", "label": "Quality Control" },
-          { "value": "Ready for Pickup", "label": "Ready for Pickup" },
-          { "value": "Completed", "label": "Completed" },
-          { "value": "Blocked", "label": "Blocked" },
-          { "value": "Rework", "label": "Rework" }
-        ]
-      }
-    },
-    {
-      "component": "FormSelect",
-      "props": {
-        "id": "assignedTo",
-        "name": "assignedTo",
-        "label": "Assigned to",
-        "options": [
-          { "value": "Aimee Crsn", "label": "Aimee Crsn" },
-          { "value": "Courtney Boches", "label": "Courtney Boches" },
-          { "value": "Kathie Nolte", "label": "Kathie Nolte" },
-          { "value": "Katie Coupland", "label": "Katie Coupland" },
-          { "value": "Wendy Helms", "label": "Wendy Helms" }
-        ]
-      }
-    },
-    {
-      "component": "FormInput",
-      "props": {
-        "id": "rack",
-        "name": "rack",
-        "label": "Rack location",
-        "type": "text",
-        "required": true
-      }
-    },
-    {
-      "component": "FormInput",
-      "props": {
-        "id": "actualMinutes",
-        "name": "actualMinutes",
-        "label": "Actual labor minutes",
-        "type": "number",
-        "min": 0,
-        "required": true
-      }
-    },
-    {
-      "component": "FormTextarea",
-      "props": {
-        "id": "notes",
-        "name": "notes",
-        "label": "Production notes",
-        "rows": 4
-      }
-    },
-    {
-      "component": "FormButton",
-      "props": {
-        "id": "save-garment",
-        "name": "save-garment",
-        "type": "submit",
-        "text": "Save garment changes"
-      }
-    }
+    { "component": "FormSelect", "props": { "id": "category", "name": "category", "label": "Garment type", "options": [{ "value": "Everyday", "label": "Everyday" }, { "value": "Formalwear", "label": "Formalwear" }, { "value": "Bridal", "label": "Bridal" }] } },
+    { "component": "FormInput", "props": { "id": "description", "name": "description", "label": "Garment description", "type": "text", "required": true } },
+    { "component": "FormInput", "props": { "id": "brand", "name": "brand", "label": "Brand", "type": "text" } },
+    { "component": "FormInput", "props": { "id": "color", "name": "color", "label": "Color", "type": "text" } },
+    { "component": "FormInput", "props": { "id": "condition", "name": "condition", "label": "Condition", "type": "text" } },
+    { "component": "FormInput", "props": { "id": "identifyingDetails", "name": "identifyingDetails", "label": "Identifying details", "type": "text" } },
+    { "component": "FormTextarea", "props": { "id": "customerInstructions", "name": "customerInstructions", "label": "Customer instructions", "rows": 3 } },
+    { "component": "FormTextarea", "props": { "id": "measurements", "name": "measurements", "label": "Measurements", "rows": 3 } },
+    { "component": "FormCheckbox", "props": { "id": "services", "name": "services", "label": "Requested services", "display": "vertical", "validate": "isOneChecked", "options": [{ "value": "Pants hem", "text": "Pants hem" }, { "value": "Original jeans hem", "text": "Original jeans hem" }, { "value": "Waist adjustment", "text": "Waist adjustment" }, { "value": "Zipper replacement", "text": "Zipper replacement" }, { "value": "Suit jacket sleeves", "text": "Suit jacket sleeves" }, { "value": "Suit jacket body", "text": "Suit jacket body" }, { "value": "Formal gown hem", "text": "Formal gown hem" }, { "value": "Additional gown layer", "text": "Additional gown layer" }, { "value": "Shorten straps", "text": "Shorten straps" }, { "value": "Bodice adjustment", "text": "Bodice adjustment" }, { "value": "Bridal hem", "text": "Bridal hem" }, { "value": "Bridal bustle", "text": "Bridal bustle" }, { "value": "Bridal bodice", "text": "Bridal bodice" }, { "value": "Dance costume resizing", "text": "Dance costume resizing" }, { "value": "Seam repair", "text": "Seam repair" }] } },
+    { "component": "FormInput", "props": { "id": "requestedDate", "name": "requestedDate", "label": "Requested date", "type": "date" } },
+    { "component": "FormInput", "props": { "id": "dueDate", "name": "dueDate", "label": "Promised completion", "type": "date", "required": true } },
+    { "component": "FormInput", "props": { "id": "eventDate", "name": "eventDate", "label": "Event date", "type": "date" } },
+    { "component": "FormSelect", "props": { "id": "status", "name": "status", "label": "Production status", "options": [{ "value": "Received", "label": "Received" }, { "value": "Assigned", "label": "Assigned" }, { "value": "In Progress", "label": "In Progress" }, { "value": "Ready for Fitting", "label": "Ready for Fitting" }, { "value": "Final Adjustments", "label": "Final Adjustments" }, { "value": "Quality Control", "label": "Quality Control" }, { "value": "Ready for Pickup", "label": "Ready for Pickup" }, { "value": "Completed", "label": "Completed" }, { "value": "Blocked", "label": "Blocked" }, { "value": "Rework", "label": "Rework" }] } },
+    { "component": "FormSelect", "props": { "id": "assignedTo", "name": "assignedTo", "label": "Assigned to", "options": [{ "value": "", "label": "Unassigned" }, { "value": "Aimee Crsn", "label": "Aimee Crsn" }, { "value": "Courtney Boches", "label": "Courtney Boches" }, { "value": "Kathie Nolte", "label": "Kathie Nolte" }, { "value": "Katie Coupland", "label": "Katie Coupland" }, { "value": "Wendy Helms", "label": "Wendy Helms" }] } },
+    { "component": "FormSelect", "props": { "id": "rack", "name": "rack", "label": "Rack location", "options": [{ "value": "B-01", "label": "B-01" }, { "value": "B-02", "label": "B-02" }, { "value": "B-03", "label": "B-03" }, { "value": "B-04", "label": "B-04" }, { "value": "B-05", "label": "B-05" }, { "value": "B-06", "label": "B-06" }, { "value": "B-07", "label": "B-07" }, { "value": "B-08", "label": "B-08" }, { "value": "B-09", "label": "B-09" }, { "value": "B-10", "label": "B-10" }, { "value": "F-01", "label": "F-01" }, { "value": "F-02", "label": "F-02" }, { "value": "F-03", "label": "F-03" }, { "value": "F-04", "label": "F-04" }, { "value": "F-05", "label": "F-05" }, { "value": "F-06", "label": "F-06" }, { "value": "F-07", "label": "F-07" }, { "value": "F-08", "label": "F-08" }, { "value": "F-09", "label": "F-09" }, { "value": "F-10", "label": "F-10" }, { "value": "F-11", "label": "F-11" }, { "value": "F-12", "label": "F-12" }, { "value": "F-13", "label": "F-13" }, { "value": "F-14", "label": "F-14" }, { "value": "F-15", "label": "F-15" }, { "value": "F-16", "label": "F-16" }, { "value": "F-17", "label": "F-17" }, { "value": "F-18", "label": "F-18" }, { "value": "F-19", "label": "F-19" }, { "value": "F-20", "label": "F-20" }, { "value": "BR-01", "label": "BR-01" }, { "value": "BR-02", "label": "BR-02" }, { "value": "BR-03", "label": "BR-03" }, { "value": "BR-04", "label": "BR-04" }, { "value": "BR-05", "label": "BR-05" }, { "value": "BR-06", "label": "BR-06" }, { "value": "BR-07", "label": "BR-07" }, { "value": "BR-08", "label": "BR-08" }, { "value": "BR-09", "label": "BR-09" }, { "value": "BR-10", "label": "BR-10" }] } },
+    { "component": "FormInput", "props": { "id": "fittingRequired", "name": "fittingRequired", "label": "Fitting required", "type": "checkbox" } },
+    { "component": "FormInput", "props": { "id": "nextAction", "name": "nextAction", "label": "Next action", "type": "text" } },
+    { "component": "FormInput", "props": { "id": "actualMinutes", "name": "actualMinutes", "label": "Actual labor minutes", "type": "number", "min": 0 } },
+    { "component": "FormInput", "props": { "id": "complexityMultiplier", "name": "complexityMultiplier", "label": "Complexity multiplier", "type": "number", "min": 1, "step": "0.25" } },
+    { "component": "FormTextarea", "props": { "id": "notes", "name": "notes", "label": "Production notes", "rows": 4 } },
+    { "component": "FormButton", "props": { "id": "save-garment", "name": "save-garment", "type": "submit", "text": "Save garment changes" } }
   ]
 }

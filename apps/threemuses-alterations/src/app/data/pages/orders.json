@@ -1,1 +1,38 @@
-{"title":"Orders","description":"Find every garment by customer, ticket, rack, or status.","components":[{"component":"PageSection","props":{"id":"orders-table","columns":1},"children":[{"component":"PageSectionHeader","props":{"title":"All garments","description":"Use Open to edit the garment record."}},{"component":"Table","props":{"id":"orders-table-data","data":"{{alterations.garmentRows}}","sortable":true}}]}]}
+{
+  "title": "Orders",
+  "description": "Search and open saved alteration orders.",
+  "components": [
+    {
+      "component": "PageSection",
+      "props": {
+        "id": "orders-table",
+        "columns": 1,
+        "maxWidth": "95vw"
+      },
+      "children": [
+        {
+          "component": "PageSectionHeader",
+          "props": {
+            "title": "Orders",
+            "description": "Open an order to manage its garments."
+          }
+        },
+        {
+          "component": "Table",
+          "props": {
+            "id": "orders-table-data",
+            "data": "{{alterations.orderRows}}",
+            "sortable": false,
+            "rowActions": [
+              {
+                "actionType": "button",
+                "text": "Open Order",
+                "handler": "openOrderRow"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -5,7 +5,7 @@ import { screen, fireEvent, waitFor } from '@testing-library/react';
 import { FormEngine } from '../components/sitebuilder/form/formengine';
 import { FormBuilder, FormBuild } from '../components/sitebuilder/form/formbuilder';
 import { FormExtractor } from '../components/sitebuilder/form/formextractor';
-import { FormSectionHeader } from '../components/sitebuilder/form/formcomponents';
+import { ActionButton, FormSectionHeader } from '../components/sitebuilder/form/formcomponents';
 import * as fieldValidations from '../components/sitebuilder/form/formfieldvalidations';
 
 vi.mock('../components/foundation/smartfetch', () => ({
@@ -43,6 +43,15 @@ const mockComponentWithTextField = findBy((f: any) => f.component === 'TestCompo
 const mockComponentWithSubmitField = findBy((f: any) => f.component === 'TestComponent' && f.fields?.some((c: any) => c.component === 'FormButton'));
 
 describe('Form Component', () => {
+  it('invokes ActionButton handler on click', () => {
+    const handler = vi.fn();
+    render(<ActionButton id="reset" text="Reset" handler={handler} />);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Reset' }));
+
+    expect(handler).toHaveBeenCalledTimes(1);
+  });
+
   const mockOnSubmitHandler = vi.fn();
 
   beforeEach(() => {
@@ -53,7 +62,7 @@ describe('Form Component', () => {
     it('should render form element', () => {
       const formData = emptyFormData;
       const { container } = render(
-        <FormEngine formData={formData as any} onSubmitHandler={mockOnSubmitHandler} />
+        <FormEngine formData={formData as any} handler={mockOnSubmitHandler} />
       );
       expect(container.querySelector('form')).toBeInTheDocument();
     });
@@ -287,7 +296,7 @@ describe('Form Component', () => {
       expect(submittedData.utm_source).toBeUndefined();
     });
 
-    it('should call onSubmitHandler when form is submitted', () => {
+    it('should call handler when form is submitted', () => {
       const formData = {
         fields: [
           {
@@ -297,7 +306,7 @@ describe('Form Component', () => {
         ]
       };
       const { container } = render(
-        <FormEngine formData={formData as any} onSubmitHandler={mockOnSubmitHandler} />
+        <FormEngine formData={formData as any} handler={mockOnSubmitHandler} />
       );
       const form = container.querySelector('form') as HTMLFormElement;
       fireEvent.submit(form);
@@ -307,7 +316,7 @@ describe('Form Component', () => {
     it('should prevent default form submission behavior', () => {
       const formData = emptyFormData;
       const { container } = render(
-        <FormEngine formData={formData as any} onSubmitHandler={mockOnSubmitHandler} />
+        <FormEngine formData={formData as any} handler={mockOnSubmitHandler} />
       );
       const form = container.querySelector('form') as HTMLFormElement;
       const event = new Event('submit', { bubbles: true, cancelable: true });
@@ -316,7 +325,7 @@ describe('Form Component', () => {
       expect(preventDefaultSpy).toHaveBeenCalled();
     });
 
-    it('should handle form submission without onSubmitHandler', () => {
+    it('should handle form submission without handler', () => {
       const formData = emptyFormData;
       const { container } = render(
         <FormEngine formData={formData as any} />
@@ -342,7 +351,7 @@ describe('Form Component', () => {
         ],
       };
       const { container } = render(
-        <FormEngine formData={formData as any} onSubmitHandler={mockOnSubmitHandler} />
+        <FormEngine formData={formData as any} handler={mockOnSubmitHandler} />
       );
       const telephone = container.querySelector('input[name="telephone"]') as HTMLInputElement;
 
@@ -371,7 +380,7 @@ describe('Form Component', () => {
         ],
       };
       const { container } = render(
-        <FormEngine formData={formData as any} onSubmitHandler={mockOnSubmitHandler} />
+        <FormEngine formData={formData as any} handler={mockOnSubmitHandler} />
       );
       const telephone = container.querySelector('input[name="telephone"]') as HTMLInputElement;
       const form = container.querySelector('form') as HTMLFormElement;
@@ -401,7 +410,7 @@ describe('Form Component', () => {
         ],
       };
       const { container } = render(
-        <FormEngine formData={formData as any} onSubmitHandler={mockOnSubmitHandler} />
+        <FormEngine formData={formData as any} handler={mockOnSubmitHandler} />
       );
 
       fireEvent.submit(container.querySelector('form') as HTMLFormElement);
@@ -424,7 +433,7 @@ describe('Form Component', () => {
         ],
       };
       const { container } = render(
-        <FormEngine formData={formData as any} onSubmitHandler={mockOnSubmitHandler} />
+        <FormEngine formData={formData as any} handler={mockOnSubmitHandler} />
       );
 
       fireEvent.submit(container.querySelector('form') as HTMLFormElement);
@@ -459,7 +468,7 @@ describe('Form Component', () => {
         ],
       };
       const { container } = render(
-        <FormEngine formData={formData as any} onSubmitHandler={mockOnSubmitHandler} />
+        <FormEngine formData={formData as any} handler={mockOnSubmitHandler} />
       );
 
       fireEvent.submit(container.querySelector('form') as HTMLFormElement);
@@ -489,7 +498,7 @@ describe('Form Component', () => {
         ],
       };
       const { container } = render(
-        <FormEngine formData={formData as any} onSubmitHandler={mockOnSubmitHandler} />
+        <FormEngine formData={formData as any} handler={mockOnSubmitHandler} />
       );
       const event = new Event('submit', { bubbles: true, cancelable: true });
 
@@ -526,13 +535,13 @@ describe('Form Component', () => {
       expect(form?.getAttribute('formData')).toBeNull();
     });
 
-    it('should exclude onSubmitHandler from form props', () => {
+    it('should exclude handler from form props', () => {
       const formData = emptyFormData;
       const { container } = render(
-        <FormEngine formData={formData as any} onSubmitHandler={mockOnSubmitHandler} />
+        <FormEngine formData={formData as any} handler={mockOnSubmitHandler} />
       );
       const form = container.querySelector('form');
-      expect(form?.getAttribute('onSubmitHandler')).toBeNull();
+      expect(form?.getAttribute('handler')).toBeNull();
     });
 
     it('should annotate form and fields by default using form name and site name', () => {
@@ -754,7 +763,7 @@ describe('Form Component', () => {
         ]
       };
       const submitHandler = vi.fn();
-      const { container } = render(<FormEngine formData={formData as any} onSubmitHandler={submitHandler} />);
+      const { container } = render(<FormEngine formData={formData as any} handler={submitHandler} />);
       const form = container.querySelector('form') as HTMLFormElement;
       fireEvent.submit(form);
       expect(submitHandler).not.toHaveBeenCalled();
@@ -768,7 +777,7 @@ describe('Form Component', () => {
         ]
       };
       const submitHandler = vi.fn();
-      const { container } = render(<FormEngine formData={formData as any} onSubmitHandler={submitHandler} />);
+      const { container } = render(<FormEngine formData={formData as any} handler={submitHandler} />);
       const form = container.querySelector('form') as HTMLFormElement;
       fireEvent.submit(form);
       expect(submitHandler).not.toHaveBeenCalled();
@@ -783,7 +792,7 @@ describe('Form Component', () => {
         ]
       };
       const submitHandler = vi.fn();
-      const { container } = render(<FormEngine formData={formData as any} onSubmitHandler={submitHandler} />);
+      const { container } = render(<FormEngine formData={formData as any} handler={submitHandler} />);
       const form = container.querySelector('form') as HTMLFormElement;
       const checkbox = container.querySelector('input[type="checkbox"][name="agree"]') as HTMLInputElement;
       const radio = container.querySelector('input[type="radio"][name="choice"]') as HTMLInputElement;
@@ -868,7 +877,7 @@ describe('Form Component', () => {
         ]
       };
       const submitHandler = vi.fn();
-      const { container } = render(<FormEngine formData={formData as any} onSubmitHandler={submitHandler} />);
+      const { container } = render(<FormEngine formData={formData as any} handler={submitHandler} />);
       const form = container.querySelector('form') as HTMLFormElement;
       fireEvent.submit(form);
       expect(submitHandler).not.toHaveBeenCalled();
@@ -882,7 +891,7 @@ describe('Form Component', () => {
         ]
       };
       const submitHandler = vi.fn();
-      const { container } = render(<FormEngine formData={formData as any} onSubmitHandler={submitHandler} />);
+      const { container } = render(<FormEngine formData={formData as any} handler={submitHandler} />);
       const form = container.querySelector('form') as HTMLFormElement;
       fireEvent.submit(form);
       expect(submitHandler).not.toHaveBeenCalled();

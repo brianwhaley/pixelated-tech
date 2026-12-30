@@ -43,13 +43,13 @@ vi.mock('../components/sitebuilder/form/formcomponents', () => ({
 
 vi.mock('../components/sitebuilder/form/formengine', () => ({
 	COMPONENTS: {},
-	FormEngine: ({ name, id, formData, onSubmitHandler }: any) => (
+	FormEngine: ({ name, id, formData, handler }: any) => (
 		<div
 			data-testid="form-engine"
 			data-name={name}
 			data-id={id}
 			data-form-data={JSON.stringify(formData)}
-			data-has-submit={typeof onSubmitHandler === 'function'}
+			data-has-submit={typeof handler === 'function'}
 		/>
 	),
 }));

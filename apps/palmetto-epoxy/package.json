@@ -1,6 +1,6 @@
 {
   "name": "palmetto-epoxy",
-  "version": "0.10.84",
+  "version": "0.10.87",
   "private": true,
   "author": {
     "name": "Pixelated Technologies",
@@ -34,17 +34,17 @@
     "@pixelated-tech/components": "*",
     "@testing-library/user-event": "^14.6.15",
     "next": "^16.2.9",
-    "nodemailer": "^11.1.0",
+    "nodemailer": "^11.4.1",
     "prop-types": "^15.8.1",
     "react": "^19.2.7"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3.3.5",
     "@eslint/js": "9.39.4",
-    "@storybook/addon-a11y": "^11.1.0",
-    "@storybook/addon-docs": "^11.1.0",
+    "@storybook/addon-a11y": "^11.1.2",
+    "@storybook/addon-docs": "^11.1.2",
     "@storybook/react-dom-shim": "^10.6.10",
-    "@storybook/react-webpack5": "^11.1.0",
+    "@storybook/react-webpack5": "^11.1.2",
     "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/react": "^16.3.2",
     "@types/node": "^26.6.12",
@@ -56,16 +56,16 @@
     "@vitest/ui": "^5.1.2",
     "eslint": "9.39.4",
     "eslint-config-next": "^16.2.9",
-    "glob": "^15.0.10",
+    "glob": "^15.0.20",
     "html-entities": "^2.3.3",
     "react-dom": "^19.2.6",
     "sass": "^2.3.0",
     "sass-loader": "^17.0.0",
-    "storybook": "^11.1.0",
+    "storybook": "^11.1.2",
     "typescript": "^7.1.2",
     "vitest": "^5.1.2",
     "webpack-dev-server": "^6.0.0"
   },
   "overrides": {},
-  "deployMarker": "2026-12-23T21:55:03.339Z"
+  "deployMarker": "2026-12-30T22:34:53.604Z"
 }

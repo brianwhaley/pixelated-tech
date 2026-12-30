@@ -504,7 +504,7 @@ export function CheckoutInfoForm({ checkoutFormData, formRef, onFieldChange, onS
 			formRef={formRef}
 			onFieldChange={onFieldChange}
 			formData={checkoutFormData as any}
-			onSubmitHandler={onShippingSubmit}
+			handler={onShippingSubmit}
 		/>
 	);
 }

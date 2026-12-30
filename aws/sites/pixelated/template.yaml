@@ -1,5 +1,5 @@
 AWSTemplateFormatVersion: '2010-09-09'
-Description: CloudFormation ownership for pixelated.tech and its Admin and Storybook Amplify sites.
+Description: CloudFormation ownership for pixelated.tech.
 
 Parameters:
   Repository:
@@ -9,14 +9,6 @@ Parameters:
   PixelatedAppId:
     Type: String
     Default: d17myuvb07hqxo
-
-  AdminAppId:
-    Type: String
-    Default: d1g0f5i72xm6e5
-
-  ComponentsAppId:
-    Type: String
-    Default: d2tr2va8nnxmoh
 
   CloudWatchAlarmsTopicArn:
     Type: String
@@ -126,78 +118,3 @@ Resources:
           Prefix: ''
         - BranchName: main
           Prefix: www
-
-  AdminAmplifyApp:
-    Type: AWS::Amplify::App
-    DeletionPolicy: Retain
-    UpdateReplacePolicy: Retain
-    Properties:
-      Name: pixelated-admin
-      Platform: WEB_COMPUTE
-      Repository: !Ref Repository
-      IAMServiceRole: arn:aws:iam::971579260814:role/amplify-role
-
-  AdminAmplifyLogGroup:
-    Type: AWS::Logs::LogGroup
-    DeletionPolicy: Retain
-    UpdateReplacePolicy: Retain
-    Properties:
-      LogGroupName: !Sub /aws/amplify/${AdminAppId}
-      RetentionInDays: 30
-
-  AdminProductionBranch:
-    Type: AWS::Amplify::Branch
-    DeletionPolicy: Retain
-    UpdateReplacePolicy: Retain
-    Properties:
-      AppId: !Ref AdminAppId
-      BranchName: main
-      Stage: PRODUCTION
-      EnableAutoBuild: false
-      EnablePerformanceMode: false
-      EnablePullRequestPreview: false
-      Framework: Next.js - SSR
-
-  AdminDomain:
-    Type: AWS::Amplify::Domain
-    DeletionPolicy: Retain
-    UpdateReplacePolicy: Retain
-    Properties:
-      AppId: !Ref AdminAppId
-      DomainName: admin.pixelated.tech
-      SubDomainSettings:
-        - BranchName: main
-          Prefix: ''
-
-  ComponentsAmplifyApp:
-    Type: AWS::Amplify::App
-    DeletionPolicy: Retain
-    UpdateReplacePolicy: Retain
-    Properties:
-      Name: pixelated-components
-      Platform: WEB
-      Repository: !Ref Repository
-      IAMServiceRole: arn:aws:iam::971579260814:role/amplify-role
-
-  ComponentsProductionBranch:
-    Type: AWS::Amplify::Branch
-    DeletionPolicy: Retain
-    UpdateReplacePolicy: Retain
-    Properties:
-      AppId: !Ref ComponentsAppId
-      BranchName: main
-      Stage: PRODUCTION
-      EnableAutoBuild: false
-      EnablePerformanceMode: false
-      EnablePullRequestPreview: false
-
-  ComponentsDomain:
-    Type: AWS::Amplify::Domain
-    DeletionPolicy: Retain
-    UpdateReplacePolicy: Retain
-    Properties:
-      AppId: !Ref ComponentsAppId
-      DomainName: storybook.pixelated.tech
-      SubDomainSettings:
-        - BranchName: main
-          Prefix: ''

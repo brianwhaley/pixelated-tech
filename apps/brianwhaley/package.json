@@ -1,6 +1,6 @@
 {
   "name": "brianwhaley",
-  "version": "2.14.33",
+  "version": "2.14.36",
   "private": true,
   "author": {
     "name": "Pixelated Technologies",
@@ -27,10 +27,10 @@
     "update": "bash $(node -e 'console.log(require.resolve(\"@pixelated-tech/components/scripts/update.sh\"))')"
   },
   "dependencies": {
-    "@aws-sdk/client-amplify": "^3.1197.0",
+    "@aws-sdk/client-amplify": "^3.1200.0",
     "@aws-sdk/client-cloudwatch": "^3.1144.0",
     "@aws-sdk/client-dynamodb": "^3.1144.0",
-    "@aws-sdk/client-iam": "^3.1197.0",
+    "@aws-sdk/client-iam": "^3.1200.0",
     "@aws-sdk/client-route-53": "^3.1144.0",
     "@aws-sdk/client-sesv2": "^3.1144.0",
     "@pixelated-tech/components": "*",
@@ -55,7 +55,7 @@
     "css-loader": "^7.1.4",
     "eslint": "9.39.4",
     "eslint-config-next": "^16.3.0",
-    "glob": "^15.0.10",
+    "glob": "^15.0.20",
     "html-entities": "^2.3.3",
     "react-dom": "^19.2.6",
     "sass": "^2.3.0",
@@ -64,5 +64,5 @@
     "typescript": "^7.1.2",
     "vitest": "^5.1.2"
   },
-  "deployMarker": "2026-12-23T21:55:03.170Z"
+  "deployMarker": "2026-12-30T22:34:53.418Z"
 }

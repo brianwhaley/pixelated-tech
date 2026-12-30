@@ -30,7 +30,7 @@ export function ComponentPropertiesForm({ editableComponent, onSubmit }: Compone
 				<FormEngine 
 					name="field_props" 
 					id="field_props"
-					onSubmitHandler={onSubmit}
+					handler={onSubmit}
 					formData={editableComponent as any} 
 				/>
 			) : (

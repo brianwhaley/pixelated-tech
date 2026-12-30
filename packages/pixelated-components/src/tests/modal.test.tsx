@@ -53,6 +53,15 @@ describe('Modal Component', () => {
       expect(screen.getByText('Paragraph')).toBeInTheDocument();
       expect(screen.getByText('Button')).toBeInTheDocument();
     });
+
+    it('should render children as an alternative to modalContent', () => {
+      render(
+        <Modal>
+          <p>Child content</p>
+        </Modal>
+      );
+      expect(screen.getByText('Child content')).toBeInTheDocument();
+    });
   });
 
   describe('Modal ID Handling', () => {
@@ -82,9 +91,9 @@ describe('Modal Component', () => {
   });
 
   describe('Close Button Interaction', () => {
-    it('should call handleCloseEvent when close button is clicked', () => {
+    it('should call handler when close button is clicked', () => {
       const mockClose = vi.fn();
-      render(<Modal modalContent={<p>Test</p>} isOpen={true} handleCloseEvent={mockClose} />);
+      render(<Modal modalContent={<p>Test</p>} isOpen={true} handler={mockClose} />);
       
       const closeBtn = document.getElementById('myModalClose');
       fireEvent.click(closeBtn!);
@@ -92,9 +101,9 @@ describe('Modal Component', () => {
       expect(mockClose).toHaveBeenCalled();
     });
 
-    it('should call handleCloseEvent when close button with custom ID is clicked', () => {
+    it('should call handler when close button with custom ID is clicked', () => {
       const mockClose = vi.fn();
-      render(<Modal modalContent={<p>Test</p>} modalID="custom" isOpen={true} handleCloseEvent={mockClose} />);
+      render(<Modal modalContent={<p>Test</p>} modalID="custom" isOpen={true} handler={mockClose} />);
       
       const closeBtn = document.getElementById('myModalClosecustom');
       fireEvent.click(closeBtn!);
@@ -110,7 +119,7 @@ describe('Modal Component', () => {
 
     it('should handle multiple close button clicks', () => {
       const mockClose = vi.fn();
-      render(<Modal modalContent={<p>Test</p>} isOpen={true} handleCloseEvent={mockClose} />);
+      render(<Modal modalContent={<p>Test</p>} isOpen={true} handler={mockClose} />);
       
       const closeBtn = document.getElementById('myModalClose');
       fireEvent.click(closeBtn!);
@@ -121,9 +130,9 @@ describe('Modal Component', () => {
   });
 
   describe('Backdrop Click Handling', () => {
-    it('should call handleCloseEvent when clicking on backdrop', () => {
+    it('should call handler when clicking on backdrop', () => {
       const mockClose = vi.fn();
-      render(<Modal modalContent={<p>Test</p>} isOpen={true} handleCloseEvent={mockClose} />);
+      render(<Modal modalContent={<p>Test</p>} isOpen={true} handler={mockClose} />);
       
       const modal = document.getElementById('myModal');
       fireEvent.click(modal!);
@@ -131,9 +140,9 @@ describe('Modal Component', () => {
       expect(mockClose).toHaveBeenCalled();
     });
 
-    it('should not call handleCloseEvent when clicking on modal content', () => {
+    it('should not call handler when clicking on modal content', () => {
       const mockClose = vi.fn();
-      render(<Modal modalContent={<div id="test-content">Test</div>} isOpen={true} handleCloseEvent={mockClose} />);
+      render(<Modal modalContent={<div id="test-content">Test</div>} isOpen={true} handler={mockClose} />);
       
       const content = document.querySelector('.modal-content');
       fireEvent.click(content!);
@@ -141,9 +150,9 @@ describe('Modal Component', () => {
       expect(mockClose).not.toHaveBeenCalled();
     });
 
-    it('should call handleCloseEvent when clicking outside content area', () => {
+    it('should call handler when clicking outside content area', () => {
       const mockClose = vi.fn();
-      render(<Modal modalContent={<p>Test</p>} isOpen={true} handleCloseEvent={mockClose} />);
+      render(<Modal modalContent={<p>Test</p>} isOpen={true} handler={mockClose} />);
       
       const modal = document.getElementById('myModal');
       fireEvent.click(modal!);
@@ -151,7 +160,7 @@ describe('Modal Component', () => {
       expect(mockClose).toHaveBeenCalled();
     });
 
-    it('should hide modal overlay when clicked without handleCloseEvent', () => {
+    it('should hide modal overlay when clicked without handler', () => {
       render(<Modal modalContent={<p>Test</p>} isOpen={true} />);
       const modal = document.getElementById('myModal');
       fireEvent.click(modal!);
@@ -160,9 +169,9 @@ describe('Modal Component', () => {
   });
 
   describe('Keyboard Interaction', () => {
-    it('should call handleCloseEvent on Escape when provided', () => {
+    it('should call handler on Escape when provided', () => {
       const mockClose = vi.fn();
-      render(<Modal modalContent={<p>Test</p>} isOpen={true} handleCloseEvent={mockClose} />);
+      render(<Modal modalContent={<p>Test</p>} isOpen={true} handler={mockClose} />);
       const modal = document.getElementById('myModal');
       fireEvent.keyDown(modal!, { key: 'Escape', code: 'Escape' });
       expect(mockClose).toHaveBeenCalled();
@@ -257,7 +266,7 @@ describe('Modal Component', () => {
 
     it('should attach close button listener on mount', () => {
       const mockClose = vi.fn();
-      const { unmount } = render(<Modal modalContent={<p>Test</p>} isOpen={true} handleCloseEvent={mockClose} />);
+      const { unmount } = render(<Modal modalContent={<p>Test</p>} isOpen={true} handler={mockClose} />);
       const closeBtn = document.getElementById('myModalClose');
 
       fireEvent.click(closeBtn!);
@@ -274,7 +283,7 @@ describe('Modal Component', () => {
         return (
           <div>
             <button onClick={() => setIsOpen(true)}>Open</button>
-            <Modal modalContent={<p>Test Content</p>} isOpen={isOpen} handleCloseEvent={() => setIsOpen(false)} />
+            <Modal modalContent={<p>Test Content</p>} isOpen={isOpen} handler={() => setIsOpen(false)} />
           </div>
         );
       }));
@@ -305,7 +314,7 @@ describe('Modal Component', () => {
         return (
           <div>
             <button onClick={() => setIsOpen(true)}>Open</button>
-            <Modal modalContent={<p>Test</p>} isOpen={isOpen} handleCloseEvent={() => setIsOpen(false)} />
+            <Modal modalContent={<p>Test</p>} isOpen={isOpen} handler={() => setIsOpen(false)} />
           </div>
         );
       }));
@@ -407,7 +416,7 @@ describe('Modal Component', () => {
 
     it('should handle clicking on modal multiple times in succession', () => {
       const mockClose = vi.fn();
-      render(<Modal modalContent={<p>Test</p>} isOpen={true} handleCloseEvent={mockClose} />);
+      render(<Modal modalContent={<p>Test</p>} isOpen={true} handler={mockClose} />);
       const modal = document.getElementById('myModal');
 
       fireEvent.click(modal!);
@@ -496,8 +505,8 @@ describe('Modal Component', () => {
       const mockClose2 = vi.fn();
       render(
         <div>
-          <Modal modalContent={<p>Modal 1</p>} modalID="1" isOpen={true} handleCloseEvent={mockClose1} />
-          <Modal modalContent={<p>Modal 2</p>} modalID="2" isOpen={true} handleCloseEvent={mockClose2} />
+          <Modal modalContent={<p>Modal 1</p>} modalID="1" isOpen={true} handler={mockClose1} />
+          <Modal modalContent={<p>Modal 2</p>} modalID="2" isOpen={true} handler={mockClose2} />
         </div>
       );
 
@@ -556,7 +565,7 @@ describe('Modal Component', () => {
           <Modal
             variant="popover"
             isOpen={true}
-            handleCloseEvent={handleClose}
+            handler={handleClose}
             modalContent={<p>Popover content</p>}
           />
         );
@@ -616,7 +625,7 @@ describe('Modal Component', () => {
           <Modal
             variant="dialog"
             isOpen={true}
-            handleCloseEvent={handleClose}
+            handler={handleClose}
             modalContent={<p>Dialog content</p>}
           />
         );
@@ -648,7 +657,7 @@ describe('Modal Component', () => {
           <Modal
             variant="popover"
             isOpen={true}
-            handleCloseEvent={handleClose}
+            handler={handleClose}
             modalContent={<p>Popover content</p>}
           />
         );

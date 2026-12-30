@@ -93,24 +93,24 @@ applications:
   - appRoot: apps/palmetto-epoxy
     customHeaders: *default_headers
 
-  - appRoot: apps/pixelated-admin
-    customHeaders:
-      # CUSTOM NO CACHE FOR ALL PAGES IN PIXELATED ADMIN
-      - pattern: "**/*"
-        headers: *nocache_headers
-        # Covered by the no-cache catch-all
-        # All pages in Pixelated Admin
-        # Including the form submits report page
-        # - pattern: "/api/auth/*" # *nocache_headers
-        # - pattern: "/api/auth/**/*" # *nocache_headers
-        # - pattern: "/login" # *nocache_headers
-        # - pattern: "/login/*" # *nocache_headers
-      - *rule-static
-      - *rule-next-image
-      - *rule-images
-      - *rule-fonts
-      - *rule-videos
-      - *rule-health
+  # - appRoot: apps/pixelated-admin
+  #   customHeaders:
+  #     # CUSTOM NO CACHE FOR ALL PAGES IN PIXELATED ADMIN
+  #     # - pattern: "**/*"
+  #     #   headers: *nocache_headers
+  #     #   # Covered by the no-cache catch-all
+  #     #   # All pages in Pixelated Admin
+  #     #   # Including the form submits report page
+  #     #   # - pattern: "/api/auth/*" # *nocache_headers
+  #     #   # - pattern: "/api/auth/**/*" # *nocache_headers
+  #     #   # - pattern: "/login" # *nocache_headers
+  #     #   # - pattern: "/login/*" # *nocache_headers
+  #     # - *rule-static
+  #     # - *rule-next-image
+  #     # - *rule-images
+  #     # - *rule-fonts
+  #     # - *rule-videos
+  #     # - *rule-health
 
   - appRoot: packages/pixelated-components
     customHeaders: *default_headers

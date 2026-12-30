@@ -11,26 +11,30 @@ https://www.w3schools.com/howto/howto_css_modals.asp
 /**
  * Modal — accessible modal overlay component that can use either DOM events or a React close callback.
  *
- * @param {node} [props.modalContent] - Content to render inside the modal dialog (usually React nodes).
+ * @param {node} [props.modalContent] - Legacy content prop rendered inside the modal dialog.
+ * @param {node} [props.children] - Content rendered inside the modal dialog.
  * @param {string} [props.modalID] - Optional suffix used to form DOM ids for compatibility with legacy event-based controls.
  * @param {boolean} [props.isOpen] - Whether the modal is currently open and visible.
- * @param {function} [props.handleCloseEvent] - Optional callback to close the modal (used by React-driven consumers).
+ * @param {function} [props.handler] - Optional callback to close the modal.
  * @param {oneOf} [props.variant] - Presentation mode: legacy modal, non-modal dialog, or popover.
  */
 Modal.propTypes = {
 /** Content rendered inside the modal dialog. */
-	modalContent: PropTypes.node.isRequired,
+	modalContent: PropTypes.node,
+	children: PropTypes.node,
 	/** Optional id suffix for the modal; used for legacy DOM-style open/close helpers. */
 	modalID: PropTypes.string,
 	/** Flag indicating whether the modal is visible. */
 	isOpen: PropTypes.bool,
 	/** Optional close callback invoked by escape key, overlay click, or controls. */
-	handleCloseEvent: PropTypes.func,
+	handler: PropTypes.func,
 	/** Presentation mode. */
 	variant: PropTypes.oneOf(['modal', 'dialog', 'popover']),
 };
 export type ModalType = InferProps<typeof Modal.propTypes>;
-export function Modal({ modalContent, modalID, isOpen = false, handleCloseEvent, variant = 'modal' }: ModalType) {
+export function Modal({ modalContent, children, modalID, isOpen = false, handler, variant = 'modal' }: ModalType) {
+	const content = children ?? modalContent;
+	const closeHandler = handler;
 
 	const myModalID = "myModal" + (modalID ?? '');
 	const myModalCloseID = "myModalClose" + (modalID ?? '');
@@ -69,8 +73,8 @@ export function Modal({ modalContent, modalID, isOpen = false, handleCloseEvent,
 	}, [isOpen, variant]);
 
 	useEffect(() => {
-		// Only use DOM event listeners for backward compatibility when handleCloseEvent is not provided
-		if (!handleCloseEvent) {
+		// Use native DOM listeners when no application handler is provided.
+		if (!closeHandler) {
 			const handleModalClose = (event: MouseEvent) => {
 				event.preventDefault();
 				const myModal = document.getElementById(myModalID);
@@ -95,7 +99,7 @@ export function Modal({ modalContent, modalID, isOpen = false, handleCloseEvent,
 			// For React approach, add escape key listener
 			const handleEscape = (event: KeyboardEvent) => {
 				if (event.key === 'Escape') {
-					handleCloseEvent();
+					closeHandler();
 				}
 			};
 			document.addEventListener('keydown', handleEscape);
@@ -103,29 +107,29 @@ export function Modal({ modalContent, modalID, isOpen = false, handleCloseEvent,
 				document.removeEventListener('keydown', handleEscape);
 			};
 		}
-	}, [myModalID, myModalCloseID, handleCloseEvent]);
+	}, [myModalID, myModalCloseID, closeHandler]);
 
-	const handleCloseClick = handleCloseEvent ? (event: React.MouseEvent) => {
+	const handleCloseClick = closeHandler ? (event: React.MouseEvent) => {
 		event.preventDefault();
-		handleCloseEvent();
+		closeHandler();
 	} : undefined;
 
-	const handleCloseKeyDown = handleCloseEvent ? (event: React.KeyboardEvent) => {
+	const handleCloseKeyDown = closeHandler ? (event: React.KeyboardEvent) => {
 		if (event.key === 'Enter' || event.key === ' ') {
 			event.preventDefault();
-			handleCloseEvent();
+			closeHandler();
 		}
 	} : undefined;
 
-	const handleModalClick = handleCloseEvent ? (event: React.MouseEvent) => {
+	const handleModalClick = closeHandler ? (event: React.MouseEvent) => {
 		if (event.target === modalRef.current) {
-			handleCloseEvent();
+			closeHandler();
 		}
 	} : undefined;
 
-	const handleModalKeyDown = handleCloseEvent ? (event: React.KeyboardEvent) => {
+	const handleModalKeyDown = closeHandler ? (event: React.KeyboardEvent) => {
 		if (event.key === 'Escape' && event.target === modalRef.current) {
-			handleCloseEvent();
+			closeHandler();
 		}
 	} : undefined;
 
@@ -134,7 +138,7 @@ export function Modal({ modalContent, modalID, isOpen = false, handleCloseEvent,
 		const handleNativeClose = () => {
 			const wasOpen = nativeOpenRef.current;
 			nativeOpenRef.current = false;
-			if (wasOpen) handleCloseEvent?.();
+			if (wasOpen) closeHandler?.();
 		};
 		const requestNativeClose = () => {
 			if (variant === 'dialog') {
@@ -144,11 +148,11 @@ export function Modal({ modalContent, modalID, isOpen = false, handleCloseEvent,
 				nativeOpenRef.current = false;
 				nativeDialogRef.current.hidePopover();
 			}
-			handleCloseEvent?.();
+			closeHandler?.();
 		};
 		const handleNativeCancel = (event: React.SyntheticEvent<HTMLDialogElement>) => {
 			event.preventDefault();
-			if (handleCloseEvent) {
+			if (closeHandler) {
 				requestNativeClose();
 			} else {
 				requestNativeClose();
@@ -186,7 +190,7 @@ export function Modal({ modalContent, modalID, isOpen = false, handleCloseEvent,
 					>
 						&times;
 					</button>
-					{modalContent}
+					{content}
 				</div>
 			</dialog>
 		);
@@ -215,7 +219,7 @@ export function Modal({ modalContent, modalID, isOpen = false, handleCloseEvent,
 				>
 					&times;
 				</button>
-				{ modalContent }
+				{ content }
 			</div>
 		</div>
 	);

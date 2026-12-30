@@ -32,12 +32,12 @@ Generate all the elements to display a form */
  *
  * Can be used in two ways:
  * 1. JSON-driven (recommended): formData.properties defines form behavior and uses the default submission lifecycle
- * 2. Code-driven (backwards compatible): Pass name, id, onSubmitHandler as props
+ * 2. Code-driven: Pass name, id, and handler as props
  *
  * @param {string} [props.name] - Form HTML name attribute. Falls back to formData.properties.name
  * @param {string} [props.id] - Form HTML id attribute. Falls back to formData.properties.id
  * @param {string} [props.method] - HTTP method for form submission (default: 'post').
- * @param {function} [props.onSubmitHandler] - Optional custom submit handler invoked with the submit event.
+ * @param {function} [props.handler] - Optional custom submit handler invoked with the submit event.
  * @param {function} [props.onSuccess] - Optional callback invoked after a successful default submission.
  * @param {object} [props.formData] - JSON schema describing fields (object with `fields` array and optional `properties` object).
  */
@@ -53,11 +53,13 @@ FormEngine.propTypes = {
 	/** HTTP method (e.g., 'post') */
 	method: PropTypes.string,
 	/** Custom submit handler called when the form is valid and submitted */
-	onSubmitHandler: PropTypes.func,
+	handler: PropTypes.func,
 	/** Callback invoked after a successful default submission */
 	onSuccess: PropTypes.func,
 	/** Controls whether query-string parameters are included in submissions */
 	sendQueryParams: PropTypes.bool,
+	/** Optional initial values keyed by each field's `name` prop. */
+	defaultFieldValues: PropTypes.object,
 	/** JSON schema describing form fields and submission properties */
 	formData: PropTypes.object.isRequired
 };
@@ -76,7 +78,7 @@ export function FormEngine(props: FormEngineType) {
  * @param {string} [props.name] - Form HTML name attribute.
  * @param {string} [props.id] - Form HTML id attribute.
  * @param {string} [props.method] - HTTP method for submission.
- * @param {function} [props.onSubmitHandler] - Submit handler invoked when form is validated.
+ * @param {function} [props.handler] - Submit handler invoked when form is validated.
  * @param {object} [props.formData] - JSON schema describing fields (object with `fields` array).
  */
 FormEngineInner.propTypes = {
@@ -89,11 +91,13 @@ FormEngineInner.propTypes = {
 	/** HTTP method */
 	method: PropTypes.string,
 	/** Custom submit handler */
-	onSubmitHandler: PropTypes.func,
+	handler: PropTypes.func,
 	/** Callback invoked after a successful default submission */
 	onSuccess: PropTypes.func,
 	/** Controls whether query-string parameters are included in submissions */
 	sendQueryParams: PropTypes.bool,
+	/** Optional initial values keyed by each field's `name` prop. */
+	defaultFieldValues: PropTypes.object,
 	/** JSON form schema */
 	formData: PropTypes.object.isRequired
 };
@@ -103,7 +107,7 @@ function FormEngineInner(props: FormEngineInnerType) {
 	const { formRef } = props as any;
 	const siteName = usePixelatedConfig()?.siteInfo?.name;
 	const formProperties = (props.formData as any)?.properties;
-	const shouldUseDefaultSubmit = Boolean(formProperties && !props.onSubmitHandler);
+	const shouldUseDefaultSubmit = Boolean(formProperties && !props.handler);
 	const sendQueryParams = props.sendQueryParams ?? formProperties?.sendQueryParams;
 	const { handleSubmit: defaultSubmitHandler, modalContent } = useFormSubmit(
 		shouldUseDefaultSubmit ? { ...formProperties, sendQueryParams, onSuccess: props.onSuccess } : {}
@@ -113,7 +117,7 @@ function FormEngineInner(props: FormEngineInnerType) {
 		// GENERATE PROPS TO RENDER THE FORM CONTAINER, INTERNAL FUNCTION
 		if (debug) console.log("Generating Form Props");
 		// Create a clean copy without non-serializable properties
-		const { formData, onSubmitHandler, onSuccess, formRef, onFieldChange, sendQueryParams, ...formProps } = props;
+		const { formData, handler, onSuccess, formRef, onFieldChange, sendQueryParams, ...formProps } = props;
 		
 		// Extract name/id from properties with fallback to props
 		if (!formProps.name && (formData as any)?.properties?.name) {
@@ -139,6 +143,8 @@ function FormEngineInner(props: FormEngineInnerType) {
 		formData: PropTypes.any.isRequired,
 		/** Callback invoked whenever a generated field changes */
 		onFieldChange: PropTypes.func,
+		/** Optional initial values keyed by each field's `name` prop. */
+		defaultFieldValues: PropTypes.object,
 	};
 	type generateNewFieldsType = InferProps<typeof generateNewFields.propTypes>;
 	function generateNewFields(props: generateNewFieldsType) {
@@ -179,6 +185,22 @@ function FormEngineInner(props: FormEngineInnerType) {
 				});
 
 				const componentName: string = thisField.component;
+				const fieldName = newProps.name;
+				const defaultFieldValues = props.defaultFieldValues as Record<string, unknown> | undefined;
+				if (fieldName && defaultFieldValues && Object.prototype.hasOwnProperty.call(defaultFieldValues, fieldName)) {
+					const defaultValue = defaultFieldValues[fieldName];
+					if (componentName === 'FormCheckbox' && Array.isArray(newProps.options)) {
+						const selectedValues = (Array.isArray(defaultValue) ? defaultValue : [defaultValue]).map(String);
+						newProps.options = newProps.options.map((option: Record<string, unknown>) => ({
+							...option,
+							selected: selectedValues.includes(String(option.value)) ? 'true' : '',
+						}));
+					} else if (newProps.type === 'checkbox') {
+						newProps.defaultChecked = Boolean(defaultValue);
+					} else {
+						newProps.defaultValue = defaultValue;
+					}
+				}
 				const newElementType = (COMPONENTS as Record<string, React.ElementType>)[componentName];
 				const newElement = React.createElement(newElementType, newProps);
 				newFields.push(newElement);
@@ -230,10 +252,10 @@ function FormEngineInner(props: FormEngineInnerType) {
 			return false;
 		}
 
-		const handler = shouldUseDefaultSubmit ? defaultSubmitHandler : props.onSubmitHandler;
-		if (handler) {
+		const submitHandler = shouldUseDefaultSubmit ? defaultSubmitHandler : props.handler;
+		if (submitHandler) {
 			event.preventDefault();
-			handler(event as any);
+			submitHandler(event as any);
 		}
 		return true;
 	}
@@ -248,7 +270,8 @@ function FormEngineInner(props: FormEngineInnerType) {
 				suppressHydrationWarning >
 				{generateNewFields({
 					formData: props.formData,
-					onFieldChange: props.onFieldChange })}
+					onFieldChange: props.onFieldChange,
+					defaultFieldValues: props.defaultFieldValues })}
 			</form>
 		</>
 	);

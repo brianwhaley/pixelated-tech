@@ -107,7 +107,7 @@ PageEngine.propTypes = {
 	onMoveUp: PropTypes.func,
 	/** Move component down */
 	onMoveDown: PropTypes.func,
-	/** Named runtime callbacks used by serialized event props such as onClick and onSubmitHandler */
+	/** Named runtime callbacks used by serialized handler props */
 	handlers: PropTypes.object,
 };
 export type PageEngineType = InferProps<typeof PageEngine.propTypes>;
@@ -116,8 +116,23 @@ export function PageEngine(props: PageEngineType) {
 	const contextData = usePageData();
 
 	// Helper to resolve {{token}} strings in props
-	const resolveValue = (value: any): any => {
+	const resolveValue = (value: any, propName?: string): any => {
+		if (Array.isArray(value)) {
+			return value.map(item => resolveValue(item));
+		}
+
+		if (value && typeof value === 'object') {
+			return Object.fromEntries(
+				Object.entries(value).map(([key, childValue]) => [key, resolveValue(childValue, key)])
+			);
+		}
+
 		if (typeof value !== 'string') return value;
+
+		if (propName === 'handler') {
+			const resolvedHandler = (handlers as Record<string, unknown> | undefined)?.[value];
+			if (typeof resolvedHandler === 'function') return resolvedHandler;
+		}
 		
 		// 1. If the value is EXACTLY a unique token like "{{some.path}}", 
 		// we return the raw object/value instead of stringifying it.
@@ -169,14 +184,7 @@ export function PageEngine(props: PageEngineType) {
 		Object.keys(rawProps).forEach(key => {
 			if (key !== 'type') {
 				const rawValue = rawProps[key];
-				if ((key === 'onClick' || key === 'onSubmitHandler') && typeof rawValue === 'string') {
-					const resolvedHandler = (handlers as Record<string, unknown> | undefined)?.[rawValue];
-					if (typeof resolvedHandler === 'function') {
-						componentProps[key] = resolvedHandler;
-					}
-				} else {
-					componentProps[key] = resolveValue(rawValue);
-				}
+				componentProps[key] = resolveValue(rawValue, key);
 			}
 		});
 

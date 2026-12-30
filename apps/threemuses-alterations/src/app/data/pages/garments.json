@@ -1,0 +1,43 @@
+{
+  "title": "Garments",
+  "description": "Search and update garments in production.",
+  "components": [
+    {
+      "component": "PageSection",
+      "props": {
+        "id": "garments-table",
+        "columns": 1,
+        "maxWidth": "95vw"
+      },
+      "children": [
+        {
+          "component": "PageSectionHeader",
+          "props": {
+            "title": "Garments",
+            "description": "Open a garment to review or update its production details."
+          }
+        },
+        {
+          "component": "Table",
+          "props": {
+            "id": "garments-table-data",
+            "data": "{{alterations.garmentRows}}",
+            "sortable": false,
+            "rowActions": [
+              {
+                "actionType": "button",
+                "text": "Open Garment",
+                "handler": "openGarmentRow"
+              },
+              {
+                "actionType": "button",
+                "text": "Open Order",
+                "handler": "openOrderRow"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

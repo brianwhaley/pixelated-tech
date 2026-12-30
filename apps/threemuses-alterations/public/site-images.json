@@ -1,8 +1,17 @@
 {
   "metadata": {
-    "imageCount": 1
+    "imageCount": 10
   },
   "images": [
-    "images/pix-bg-512.jpg"
+    "images/favicon/android-chrome-192x192.png",
+    "images/favicon/android-chrome-512x512.png",
+    "images/favicon/apple-touch-icon.png",
+    "images/favicon/favicon-16x16.png",
+    "images/favicon/favicon-32x32.png",
+    "images/group-modern-ballet-dancers.jpg",
+    "images/logo/three-muses-color-round.png",
+    "images/logo/three-muses-color.jpg",
+    "images/pix-bg-512.jpg",
+    "images/site/consignment-period.png"
   ]
 }

@@ -69,7 +69,7 @@ export function FormBuilder(): JSX.Element {
 				<FormBuild setFormData={setFieldFormData} />
 				<div></div>
 				<FormEngine name="field_props" id="field_props"
-					onSubmitHandler={appendFormData}
+					handler={appendFormData}
 					formData={fieldFormData} />
 			</div>
 			<div style={{ display: 'inline-block', verticalAlign: 'top' }} >
@@ -148,7 +148,7 @@ export function FormBuild(props: FormBuildType) {
 		<>
 			<FormEngine
 				formData={generateTypeField()}
-				onSubmitHandler={ event => { handlePhaseOneSubmit(event); } }
+				handler={ event => { handlePhaseOneSubmit(event); } }
 				name="build"
 				id="build"
 				method="post" />

@@ -1,0 +1,173 @@
+{
+	"title": "Alterations dialogs",
+	"components": [
+		{
+			"component": "Modal",
+			"props": {
+				"modalID": "order-editor",
+				"isOpen": "{{alterations.orderModalOpen}}",
+				"handler": "closeOrderModal"
+			},
+			"children": [
+				{
+					"component": "PageSection",
+					"props": {
+						"id": "order-modal-form",
+						"columns": 1
+					},
+					"children": [
+						{
+							"component": "PageSectionHeader",
+							"props": {
+								"title": "Edit Order",
+								"description": "Update order details without changing its garments."
+							}
+						},
+						{
+							"component": "FormEngine",
+							"props": {
+								"formData": "{{forms.order-intake}}",
+								"handler": "updateOrder",
+								"defaultFieldValues": "{{alterations.orderFieldValues}}"
+							}
+						},
+						{
+							"component": "ActionButton",
+							"props": {
+								"id": "cancel-order",
+								"text": "Cancel",
+								"handler": "closeOrderModal"
+							}
+						}
+					]
+				}
+			]
+		},
+		{
+			"component": "Modal",
+			"props": {
+				"modalID": "garment-editor",
+				"isOpen": "{{alterations.garmentModalOpen}}",
+				"handler": "closeGarmentModal"
+			},
+			"children": [
+				{
+					"component": "PageSection",
+					"props": {
+						"id": "garment-modal-form",
+						"columns": 1
+					},
+					"children": [
+						{
+							"component": "PageSectionHeader",
+							"props": {
+								"title": "{{alterations.garmentModalTitle}}",
+								"description": "Update garment details and production information."
+							}
+						},
+						{
+							"component": "FormEngine",
+							"props": {
+								"formData": "{{forms.garment-intake}}",
+								"handler": "saveGarment",
+								"defaultFieldValues": "{{alterations.garmentFieldValues}}"
+							}
+						},
+						{
+							"component": "ActionButton",
+							"props": {
+								"id": "cancel-garment",
+								"text": "Cancel",
+								"handler": "closeGarmentModal"
+							}
+						}
+					]
+				}
+			]
+		},
+		{
+			"component": "Modal",
+			"props": {
+				"modalID": "duplicate-customer",
+				"isOpen": "{{alterations.pendingOrderOpen}}",
+				"handler": "closePendingOrder"
+			},
+			"children": [
+				{
+					"component": "PageSection",
+					"props": {
+						"id": "duplicate-customer-content",
+						"columns": 1
+					},
+					"children": [
+						{
+							"component": "PageSectionHeader",
+							"props": {
+								"title": "Possible existing customer",
+								"description": "{{alterations.pendingCustomerMessage}}"
+							}
+						},
+						{
+							"component": "ActionButton",
+							"props": {
+								"id": "use-existing-customer",
+								"text": "Use existing customer",
+								"handler": "useExistingCustomer"
+							}
+						},
+						{
+							"component": "ActionButton",
+							"props": {
+								"id": "create-new-customer",
+								"text": "Create new customer",
+								"handler": "createNewCustomer"
+							}
+						}
+					]
+				}
+			]
+		},
+		{
+			"component": "Modal",
+			"props": {
+				"modalID": "reset-fixtures",
+				"isOpen": "{{alterations.resetRequested}}",
+				"handler": "closeResetFixtures"
+			},
+			"children": [
+				{
+					"component": "PageSection",
+					"props": {
+						"id": "reset-fixtures-content",
+						"columns": 1
+					},
+					"children": [
+						{
+							"component": "PageSectionHeader",
+							"props": {
+								"title": "Reset fixture data?",
+								"description": "This replaces the current browser-local prototype records with the original fictional fixtures."
+							}
+						},
+						{
+							"component": "ActionButton",
+							"props": {
+								"id": "confirm-reset-fixtures",
+								"text": "Reset fixture data",
+								"handler": "confirmResetFixtures"
+							}
+						},
+						{
+							"component": "ActionButton",
+							"props": {
+								"id": "cancel-reset-fixtures",
+								"text": "Cancel",
+								"handler": "closeResetFixtures"
+							}
+						}
+					]
+				}
+			]
+		}
+	]
+}

@@ -15,6 +15,7 @@ vi.mock('../components/sitebuilder/page/lib/componentMap', () => ({
       captured.formEngineProps = props;
       return <div>Form engine</div>;
     },
+    Table: (props: Record<string, unknown>) => <button onClick={(props.rowActions as Array<{ handler: () => void }>)[0]?.handler}>Run row action</button>,
     ActionButton: ({ text }: any) => <button>{text}</button>,
   },
   layoutComponents: ['LayoutWrapper'],
@@ -60,12 +61,31 @@ describe('PageEngine', () => {
     render(<PageEngine
       handlers={{ saveForm: submitHandler }}
       pageData={{
-        components: [{ component: 'FormEngine', props: { onSubmitHandler: 'saveForm' } }],
+        components: [{ component: 'FormEngine', props: { handler: 'saveForm' } }],
       }}
     />);
 
-    expect(captured.formEngineProps?.onSubmitHandler).toBe(submitHandler);
+    expect(captured.formEngineProps?.handler).toBe(submitHandler);
     expect(captured.formEngineProps?.onClick).toBeUndefined();
+  });
+
+  it('resolves nested generic handlers without knowing the component contract', () => {
+    const rowHandler = vi.fn();
+
+    render(
+      <PageEngine
+        handlers={{ rowHandler }}
+        pageData={{
+          components: [{
+            component: 'Table',
+            props: { rowActions: [{ label: 'Run', handler: 'rowHandler' }] },
+          }],
+        }}
+      />
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: 'Run row action' }));
+    expect(rowHandler).toHaveBeenCalled();
   });
 
   it('renders unknown component fallback when componentMap is missing', () => {

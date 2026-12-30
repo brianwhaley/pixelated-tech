@@ -14,7 +14,7 @@ export default function ServicesPage() {
 			<br />
 			<PageSection columns={1} maxWidth="1024px" id="services-intro">
 				<p>
-					{siteName} provides a full suite of digital services for small businesses. Browse our service offerings and click through to learn how we can support your online growth.
+					{siteName} provides a full suite of serrvices for home repair and renovation. Browse our service offerings and click through to learn how we can support your upcoming projects.
 				</p>
 			</PageSection>
 

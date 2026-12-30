@@ -22,7 +22,7 @@ describe('FormEngine → processFormData integration (honeypot)', () => {
     } as any;
 
     const { container } = render(
-      <FormEngine id="integrationForm" name="integrationForm" formData={localForm} onSubmitHandler={(e: Event) => processFormData(e, mockCallback as any)} />
+      <FormEngine id="integrationForm" name="integrationForm" formData={localForm} handler={(e: Event) => processFormData(e, mockCallback as any)} />
     );
 
     // set honeypot DOM value (simulate bot)

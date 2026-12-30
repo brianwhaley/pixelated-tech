@@ -13,7 +13,7 @@ import './timesheet.css';
 TimesheetEmailForm.propTypes = {};
 export type TimesheetEmailFormType = InferProps<typeof TimesheetEmailForm.propTypes>;
 export function TimesheetEmailForm(_props: TimesheetEmailFormType) {
-	return <FormEngine formData={timesheetEmailForm as any} method="post" onSubmitHandler={(event) => submitTimesheetForm(event, '/timesheets/auth', 'post')} />;
+	return <FormEngine formData={timesheetEmailForm as any} method="post" handler={(event) => submitTimesheetForm(event, '/timesheets/auth', 'post')} />;
 }
 
 /** Props for the passcode entry form.
@@ -31,7 +31,7 @@ export function TimesheetPasscodeForm(props: TimesheetPasscodeFormType) {
 			? { ...field, props: { ...field.props, value: email } }
 			: field),
 	};
-	return <FormEngine formData={form as any} method="post" onSubmitHandler={(event) => submitTimesheetForm(event, '/timesheets/auth', 'post')} />;
+	return <FormEngine formData={form as any} method="post" handler={(event) => submitTimesheetForm(event, '/timesheets/auth', 'post')} />;
 }
 
 /** Props for the weekly hours form.
@@ -52,7 +52,7 @@ export function TimesheetEntryForm(props: TimesheetEntryFormType) {
 			return { ...field, props: { ...field.props, defaultValue: values?.[field.props.name as keyof TimesheetRecord] ?? '' } };
 		}),
 	};
-	return <FormEngine formData={form as any} method="get" onSubmitHandler={(event) => submitTimesheetForm(event, '/timesheets/new', 'get')} />;
+	return <FormEngine formData={form as any} method="get" handler={(event) => submitTimesheetForm(event, '/timesheets/new', 'get')} />;
 }
 
 /** Props for the admin week selector.
@@ -70,7 +70,7 @@ export function TimesheetWeekSelector(props: TimesheetWeekSelectorType) {
 			? { ...field, props: { ...field.props, defaultValue: weekOf } }
 			: field),
 	};
-	return <FormEngine formData={form as any} method="get" onSubmitHandler={(event) => submitTimesheetForm(event, '/timesheets/admin', 'get')} />;
+	return <FormEngine formData={form as any} method="get" handler={(event) => submitTimesheetForm(event, '/timesheets/admin', 'get')} />;
 }
 
 function submitTimesheetForm(event: React.FormEvent<HTMLFormElement>, action: string, method: 'get' | 'post') {

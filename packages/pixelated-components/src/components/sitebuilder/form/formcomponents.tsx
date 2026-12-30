@@ -1185,7 +1185,7 @@ function FormCheckboxOption(props: FormCheckboxOptionType) {
  * @param {string} [props.id] - Unique identifier for the button element.
  * @param {string} [props.text] - Text displayed inside the button.
  * @param {string} [props.className] - Additional CSS classes for the button.
- * @param {function} [props.onClick] - Click handler function.
+ * @param {function} [props.handler] - Click handler function.
  */
 FormButton.propTypes = {
 /** Button type: 'button' | 'submit' | 'reset' */
@@ -1225,22 +1225,20 @@ export function FormButton(props: FormButtonType) {
  * @param {string} [props.id] - Unique identifier for the action button.
  * @param {string} [props.text] - Text displayed inside the button.
  * @param {string} [props.className] - Additional CSS classes for the button.
- * @param {function} [props.onClick] - Click handler function.
+ * @param {function} [props.handler] - Click handler function.
  * @param {boolean} [props.disabled] - Whether the button is disabled.
- * @param {string} [props.handler] - Optional handler name for PageBuilder actions.
  * 
 */
 ActionButton.propTypes = {
 	id: PropTypes.string.isRequired,
 	text: PropTypes.string,
 	className: PropTypes.string,
-	handler: PropTypes.string,
-	onClick: PropTypes.func,
+	handler: PropTypes.func,
 	disabled: PropTypes.bool,
 };
 export type ActionButtonType = InferProps<typeof ActionButton.propTypes>;
-export function ActionButton({ id, text, className, onClick, disabled }: ActionButtonType) {
-	return <FormButton id={id} text={text} type="button" className={className} onClick={onClick} disabled={disabled} />;
+export function ActionButton({ id, text, className, handler, disabled }: ActionButtonType) {
+	return <FormButton id={id} text={text} type="button" className={className} onClick={handler} disabled={disabled} />;
 }
 
 

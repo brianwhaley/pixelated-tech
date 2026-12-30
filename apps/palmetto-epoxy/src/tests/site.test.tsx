@@ -541,8 +541,8 @@ describe('Palmetto Epoxy coverage', () => {
 
 	it('submits the flooring estimator with a non-epoxy service and unknown condition', async () => {
 		const emailSpy = vi.spyOn(PixelatedComponents, 'processFormData').mockResolvedValue({ success: true, response: {} });
-		const spy = vi.spyOn(PixelatedComponents, 'FormEngine').mockImplementation(({ onSubmitHandler }: any) => (
-			<form id="flooring-estimator-form" data-testid="flooring-estimator-form" onSubmit={(event) => { event.preventDefault(); onSubmitHandler(event); }}>
+		const spy = vi.spyOn(PixelatedComponents, 'FormEngine').mockImplementation(({ handler }: any) => (
+			<form id="flooring-estimator-form" data-testid="flooring-estimator-form" onSubmit={(event) => { event.preventDefault(); handler(event); }}>
 				<label htmlFor="project-type">Project Type</label>
 				<input id="project-type" name="project-type" defaultValue="driveway_coating" />
 				<label htmlFor="length">Length in feet</label>
@@ -568,8 +568,8 @@ describe('Palmetto Epoxy coverage', () => {
 
 	it('submits the flooring estimator and clamps total to the minimum', async () => {
 		const emailSpy = vi.spyOn(PixelatedComponents, 'processFormData').mockResolvedValue({ success: true, response: {} });
-		const spy = vi.spyOn(PixelatedComponents, 'FormEngine').mockImplementation(({ onSubmitHandler }: any) => (
-			<form id="flooring-estimator-form" data-testid="flooring-estimator-form" onSubmit={(event) => { event.preventDefault(); onSubmitHandler(event); }}>
+		const spy = vi.spyOn(PixelatedComponents, 'FormEngine').mockImplementation(({ handler }: any) => (
+			<form id="flooring-estimator-form" data-testid="flooring-estimator-form" onSubmit={(event) => { event.preventDefault(); handler(event); }}>
 				<label htmlFor="project-type">Project Type</label>
 				<input id="project-type" name="project-type" defaultValue="epoxy_garage_floors" />
 				<label htmlFor="length">Length in feet</label>

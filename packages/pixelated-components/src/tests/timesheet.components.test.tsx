@@ -10,12 +10,12 @@ import {
 } from '../components/timesheet/timesheet.components';
 
 vi.mock('../components/sitebuilder/form/formengine', () => ({
-	FormEngine: ({ formData, method, onSubmitHandler }: {
+	FormEngine: ({ formData, method, handler }: {
 		formData: { fields: Array<{ props: { name?: string; value?: string; defaultValue?: string } }> };
 		method: string;
-		onSubmitHandler: (event: React.FormEvent<HTMLFormElement>) => void;
+		handler: (event: React.FormEvent<HTMLFormElement>) => void;
 	}) => (
-		<form data-testid="form-engine" method={method} onSubmit={onSubmitHandler}>
+		<form data-testid="form-engine" method={method} onSubmit={handler}>
 			{formData.fields.map((field, index) => (
 				<input
 					key={`${field.props.name || 'field'}-${index}`}

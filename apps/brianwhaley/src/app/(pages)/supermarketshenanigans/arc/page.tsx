@@ -64,10 +64,10 @@ export default function SupermarketShenanigansARCPage() {
 					Request a digital review copy of Supermarket Shenanigans. Choose your preferred file format and the download link will be sent to your email address.
 				</p>
 				<div style={{ margin: "0 auto", border: "2px solid var(--accent1-color)", padding: "20px", borderRadius: "20px" }}>
-					<FormEngine formData={formData as any} onSubmitHandler={handleSubmit} />
+					<FormEngine formData={formData as any} handler={handleSubmit} />
 				</div>
 			</PageSection>
-			<Modal modalContent={modalMessage ?? <></>} isOpen={isModalOpen} handleCloseEvent={() => setIsModalOpen(false)} />
+			<Modal modalContent={modalMessage ?? <></>} isOpen={isModalOpen} handler={() => setIsModalOpen(false)} />
 		</>
 	);
 }

@@ -143,7 +143,7 @@ export function ContentfulAlerts(props: ContentfulAlertsType) {
 			variant="popover"
 			modalID="contentful-alerts"
 			isOpen={!isDismissed}
-			handleCloseEvent={dismissAlerts}
+			handler={dismissAlerts}
 			modalContent={
 				<div className="contentful-alerts-popover">
 					{alerts.map((alert: any, index: number) => (

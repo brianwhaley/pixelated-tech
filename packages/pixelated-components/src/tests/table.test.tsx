@@ -153,6 +153,24 @@ describe('Table Component', () => {
       expect(rows[1].textContent).toContain('Jane Smith');
       expect(rows[4].textContent).toContain('Charlie Brown');
     });
+
+    it('should render declarative row actions in a final column and pass the row', () => {
+      const openRow = vi.fn();
+      const { container } = render(
+        <Table
+          data={[{ Name: 'John Doe', Order: 'ALT-1001' }]}
+          id="actions-table"
+          rowActions={[{ actionType: 'button', text: 'Open', handler: openRow }]}
+        />
+      );
+
+      expect(container.querySelectorAll('thead th')).toHaveLength(3);
+      fireEvent.click(screen.getByRole('button', { name: 'Open' }));
+      expect(openRow).toHaveBeenCalledWith(
+        { Name: 'John Doe', Order: 'ALT-1001' },
+        expect.objectContaining({ actionType: 'button', text: 'Open' })
+      );
+    });
   });
 
   describe('Table Image Detection', () => {
@@ -209,6 +227,69 @@ describe('Table Component', () => {
       expect(headers.length).toBeGreaterThan(0);
       // Verify headers are present
       expect(container.querySelector('thead')).toBeInTheDocument();
+    });
+
+    describe('Table Search and Pagination', () => {
+      it('renders FormEngine search controls and filters all row values', () => {
+        const { container } = render(
+          <Table
+            data={[
+              { Name: 'John Doe', Department: 'Engineering' },
+              { Name: 'Jane Smith', Department: 'Marketing' },
+            ]}
+            id="search-table"
+            searchable
+          />
+        );
+
+        expect(screen.getByLabelText('Search table')).toBeInTheDocument();
+        expect(screen.getByRole('button', { name: 'Search' })).toBeInTheDocument();
+        expect(screen.getByRole('button', { name: 'Clear' })).toBeInTheDocument();
+        fireEvent.change(screen.getByLabelText('Search table'), { target: { value: 'marketing' } });
+        fireEvent.click(screen.getByRole('button', { name: 'Search' }));
+        expect(container.querySelector('tbody')?.textContent).toContain('Jane Smith');
+        expect(container.querySelector('tbody')?.textContent).not.toContain('John Doe');
+      });
+
+      it('clears the search and shows all rows', () => {
+        render(
+          <Table
+            data={[{ Name: 'John Doe' }, { Name: 'Jane Smith' }]}
+            id="clear-table"
+            searchable
+          />
+        );
+
+        fireEvent.change(screen.getByLabelText('Search table'), { target: { value: 'jane' } });
+        fireEvent.click(screen.getByRole('button', { name: 'Search' }));
+        fireEvent.click(screen.getByRole('button', { name: 'Clear' }));
+        expect(screen.getByText('John Doe')).toBeInTheDocument();
+        expect(screen.getByText('Jane Smith')).toBeInTheDocument();
+      });
+
+      it('paginates rows with first, previous, next, and last controls', () => {
+        const data = Array.from({ length: 12 }, (_, index) => ({ Name: `Person ${index + 1}` }));
+        render(<Table data={data} id="pagination-table" pagination pageSize={2} />);
+
+        expect(screen.getByText('Person 1')).toBeInTheDocument();
+        expect(screen.queryByText('Person 3')).not.toBeInTheDocument();
+        fireEvent.click(screen.getByRole('button', { name: 'Next page' }));
+        expect(screen.getByText('Person 3')).toBeInTheDocument();
+        fireEvent.click(screen.getByRole('button', { name: 'Last page' }));
+        expect(screen.getByText('Person 12')).toBeInTheDocument();
+        fireEvent.click(screen.getByRole('button', { name: 'First page' }));
+        expect(screen.getByText('Person 1')).toBeInTheDocument();
+      });
+
+      it('shows an ellipsis around a maximum of five page buttons', () => {
+        const data = Array.from({ length: 20 }, (_, index) => ({ Name: `Person ${index + 1}` }));
+        render(<Table data={data} id="pagination-window-table" pagination pageSize={1} />);
+
+        expect(screen.getAllByRole('button', { name: /^Page / })).toHaveLength(5);
+        expect(screen.getAllByText('...')).toHaveLength(1);
+        fireEvent.click(screen.getByRole('button', { name: 'Page 5' }));
+        expect(screen.getAllByText('...')).toHaveLength(2);
+      });
     });
 
     it('should not make headers clickable when sortable is false', () => {

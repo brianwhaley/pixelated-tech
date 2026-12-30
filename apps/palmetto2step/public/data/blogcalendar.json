@@ -997,6 +997,683 @@
         "Differentiation: One licensed, bonded, and insured local team for interior/exterior painting, carpentry, staining, epoxy, and repair lists."
       ],
       "status": ""
+    },
+    {
+      "id": 53,
+      "title": "Color Drenching vs. Classic Two-Tone Rooms: What Works Best in Bluffton Homes",
+      "notes": [
+        "Topic: Comparing single-hue rooms against crisp trim contrast in living spaces, bedrooms, and studies.",
+        "Featured Service: Interior Painting",
+        "Target Audience: Bluffton and Hilton Head homeowners planning interior refreshes.",
+        "Customer Motivation: Choosing a cohesive palette that feels intentional rather than dated.",
+        "Voice & Structure: Practical, neighborly guide with clear trade-offs.",
+        "Differentiation: Sherwin-Williams and Benjamin Moore finishes applied by SC-licensed, bonded, and insured craftsmen (SC Specialty License #67469)."
+      ],
+      "status": ""
+    },
+    {
+      "id": 54,
+      "title": "Salt Air and UV Chalking: How to Tell When Lowcountry Siding Needs a Full Repaint",
+      "notes": [
+        "Topic: Spotting chalk residue, fading pigment, and hairline checks on coastal siding before moisture gets in.",
+        "Featured Service: Exterior Painting",
+        "Target Audience: Owners of coastal homes near marshes, rivers, and Hilton Head Island.",
+        "Customer Motivation: Protecting siding from chalking and early failure.",
+        "Voice & Structure: Straight-talking coastal maintenance breakdown.",
+        "Differentiation: Thorough washing, caulking, and mildew-resistant paint systems backed by an 18-month workmanship warranty."
+      ],
+      "status": ""
+    },
+    {
+      "id": 55,
+      "title": "Dock Boards and Pergolas: Choosing Finishes That Handle Sun, Splash, and Humidity",
+      "notes": [
+        "Topic: Differences between horizontal deck traffic, overhead pergolas, and waterside dock planks.",
+        "Featured Service: Deck & Fence Staining",
+        "Target Audience: Waterfront and marsh-view homeowners across Beaufort and Jasper Counties.",
+        "Customer Motivation: Extending outdoor wood life without constant peeling.",
+        "Voice & Structure: Clear comparison of prep and stain choices.",
+        "Differentiation: Proper cleaning, prep, and solid or semi-transparent stain options from insured tradesmen."
+      ],
+      "status": ""
+    },
+    {
+      "id": 56,
+      "title": "Board-and-Batten Accent Walls: Where They Shine (and Where They Feel Busy)",
+      "notes": [
+        "Topic: Choosing spacing, height, and finish sheen for entryways, dining rooms, and primary suites.",
+        "Featured Service: Trim, Wall Plank & Light Remodeling",
+        "Target Audience: Homeowners adding architectural character to builder-grade interiors.",
+        "Customer Motivation: Elevating a room with clean millwork lines.",
+        "Voice & Structure: Design-aware, practical carpentry overview.",
+        "Differentiation: Crisp installation and trim painting backed by licensed craftsmanship."
+      ],
+      "status": ""
+    },
+    {
+      "id": 57,
+      "title": "Soft Washing vs. High Pressure: Protecting Lowcountry Siding From Etching and Leaks",
+      "notes": [
+        "Topic: Why blasting siding or older trim causes damage and how calibrated washing removes algae safely.",
+        "Featured Service: Pressure Washing",
+        "Target Audience: Homeowners seeing green film or dark streaks on exterior walls.",
+        "Customer Motivation: Restoring curb appeal without forcing water behind cladding.",
+        "Voice & Structure: Direct, safety-first explanation.",
+        "Differentiation: Standalone cleaning or pre-paint prep by licensed, bonded, and insured pros."
+      ],
+      "status": ""
+    },
+    {
+      "id": 58,
+      "targetPublishDate": "January 5 2027",
+      "title": "Window Sill Rot and Drip Edges: Catching Small Leaks Before Framing Suffers",
+      "notes": [
+        "Topic: Inspecting sills, casings, and flashing joints for soft wood and staining.",
+        "Featured Service: Home Repairs & Carpentry",
+        "Target Audience: Owners of 10- to 25-year-old homes in Bluffton, Okatie, and Beaufort.",
+        "Customer Motivation: Avoiding expensive frame replacements down the road.",
+        "Voice & Structure: Step-by-step inspection cues in plain language.",
+        "Differentiation: True wood replacement and weather-tight sealing—never just filler."
+      ],
+      "status": "draft"
+    },
+    {
+      "id": 59,
+      "title": "Workshop and Utility Room Floors: Resisting Oil, Solvents, and Dropped Tools",
+      "notes": [
+        "Topic: Why bare concrete dusts and stains in work zones—and how multi-layer epoxy holds up.",
+        "Featured Service: Epoxy Floor Coating",
+        "Target Audience: DIYers, golf cart owners, and homeowners organizing utility spaces.",
+        "Customer Motivation: Creating a tough, easy-to-sweep floor.",
+        "Voice & Structure: Candid comparison of coating durability.",
+        "Differentiation: Full mechanical prep and etching with chemical-resistant chip, solid, or metallic finishes."
+      ],
+      "status": ""
+    },
+    {
+      "id": 60,
+      "title": "Ceilings and Crown Lines: How Proper Cut-Ins Make Rooms Feel Taller",
+      "notes": [
+        "Topic: Handling ceiling stains, flat vs. matte sheens, and crisp transition lines.",
+        "Featured Service: Interior Painting",
+        "Target Audience: Homeowners refreshing open living areas and hallways.",
+        "Customer Motivation: Eliminating uneven lines and dingy overhead surfaces.",
+        "Voice & Structure: Process-focused walkthrough.",
+        "Differentiation: Full room protection, drywall prep, and 18-month workmanship warranty."
+      ],
+      "status": ""
+    },
+    {
+      "id": 61,
+      "title": "Shutters, Gables, and Front Doors: High-Impact Exterior Touches That Don't Require a Full Repaint",
+      "notes": [
+        "Topic: Targeted exterior refresh ideas that lift curb appeal between full repaint cycles.",
+        "Featured Service: Exterior Painting",
+        "Target Audience: Homeowners in HOA communities and historic districts.",
+        "Customer Motivation: Getting noticeable results on focused exterior elements.",
+        "Voice & Structure: Budget-aware, honest advice.",
+        "Differentiation: Coastal-grade prep and caulking from licensed painters."
+      ],
+      "status": ""
+    },
+    {
+      "id": 62,
+      "title": "Why Pressure-Treated Pine Still Needs Cleaning and Stain in South Carolina",
+      "notes": [
+        "Topic: Debunking the myth that treated lumber is maintenance-free in humid climates.",
+        "Featured Service: Deck & Fence Staining",
+        "Target Audience: First-time deck and fence owners in Jasper and Beaufort Counties.",
+        "Customer Motivation: Preventing checking, graying, and premature board replacement.",
+        "Voice & Structure: Straight-talking wood care guide.",
+        "Differentiation: Thorough cleaning and prep before staining."
+      ],
+      "status": ""
+    },
+    {
+      "id": 63,
+      "title": "Wainscoting Heights Explained: Chair Rail, Three-Quarter, and Full-Height Paneling",
+      "notes": [
+        "Topic: How proportion affects hallways, dining rooms, and powder baths.",
+        "Featured Service: Trim, Wall Plank & Light Remodeling",
+        "Target Audience: Homeowners planning interior millwork upgrades.",
+        "Customer Motivation: Picking a layout that fits ceiling height and furniture.",
+        "Voice & Structure: Clear visual rules of thumb.",
+        "Differentiation: Precision millwork and enamel finishing."
+      ],
+      "status": ""
+    },
+    {
+      "id": 64,
+      "title": "Driveways and Walkways: Removing Tire Marks, Moss, and Slippery Algae Safely",
+      "notes": [
+        "Topic: Cleaning concrete aprons, pavers, and entry paths to reduce slip hazards.",
+        "Featured Service: Pressure Washing",
+        "Target Audience: Families, retirees, and property managers.",
+        "Customer Motivation: Safer walkways and cleaner entryways.",
+        "Voice & Structure: Practical maintenance checklist.",
+        "Differentiation: Surface-appropriate cleaning equipment operated by insured crews."
+      ],
+      "status": ""
+    },
+    {
+      "id": 65,
+      "title": "Drywall Nail Pops and Settling Cracks: Why They Happen and How We Fix Them to Stay",
+      "notes": [
+        "Topic: Addressing truss uplift, humidity shifts, and tape seams before painting.",
+        "Featured Service: Home Repairs & Carpentry",
+        "Target Audience: Homeowners tired of recurring lines along ceilings and corners.",
+        "Customer Motivation: Smooth walls that don't telegraph repairs.",
+        "Voice & Structure: Transparent repair sequence.",
+        "Differentiation: Patching, texture matching, and priming done right."
+      ],
+      "status": ""
+    },
+    {
+      "id": 66,
+      "title": "Metallic vs. Chip Epoxy: Choosing Between Showpiece Depth and Classic Texture",
+      "notes": [
+        "Topic: Comparing slip resistance, visual depth, and upkeep across finish styles.",
+        "Featured Service: Epoxy Floor Coating",
+        "Target Audience: Homeowners upgrading garages, man caves, or flex spaces.",
+        "Customer Motivation: Matching aesthetics to daily use.",
+        "Voice & Structure: Side-by-side comparison.",
+        "Differentiation: Surface prep, etching, and durable topcoats."
+      ],
+      "status": ""
+    },
+    {
+      "id": 67,
+      "title": "Kitchen Backsplash and Wall Transitions: Avoiding Bleed and Uneven Edges",
+      "notes": [
+        "Topic: Prep and taping habits that keep freshly painted kitchens looking sharp.",
+        "Featured Service: Interior Painting",
+        "Target Audience: Homeowners updating kitchens without a full gut remodel.",
+        "Customer Motivation: Clean lines around tile, stone, and cabinetry.",
+        "Voice & Structure: Craftsman-level prep tips.",
+        "Differentiation: Licensed, bonded, and insured interior crews."
+      ],
+      "status": ""
+    },
+    {
+      "id": 68,
+      "title": "Elastomeric vs. Acrylic Exterior Coatings: Matching the Film to the Substrate",
+      "notes": [
+        "Topic: Understanding breathability and flexibility on stucco, masonry, and siding.",
+        "Featured Service: Exterior Painting",
+        "Target Audience: Homeowners managing mixed-material exteriors.",
+        "Customer Motivation: Preventing trapped moisture and blistering.",
+        "Voice & Structure: Plain-English coating guide.",
+        "Differentiation: Substrate-first recommendations from SC-licensed pros."
+      ],
+      "status": ""
+    },
+    {
+      "id": 69,
+      "title": "Privacy Fence Longevity: Controlling Splash-Back at the Bottom Rails",
+      "notes": [
+        "Topic: How ground contact and sprinkler overspray rot fence bottoms first.",
+        "Featured Service: Deck & Fence Staining",
+        "Target Audience: Homeowners with irrigation systems along wood fencing.",
+        "Customer Motivation: Stopping early rot along property lines.",
+        "Voice & Structure: Neighborly prevention tips.",
+        "Differentiation: Cleaning, repair, and protective staining."
+      ],
+      "status": ""
+    },
+    {
+      "id": 70,
+      "title": "Shiplap Accent Walls: Real Wood Planks vs. Paint-Grade Profiles",
+      "notes": [
+        "Topic: Comparing gap consistency, movement, and finishing on feature walls.",
+        "Featured Service: Trim, Wall Plank & Light Remodeling",
+        "Target Audience: Homeowners renovating living rooms, offices, or nurseries.",
+        "Customer Motivation: Crisp seams without telegraphing joints.",
+        "Voice & Structure: Honest pros and cons.",
+        "Differentiation: Light remodeling and finish carpentry by insured tradespeople."
+      ],
+      "status": ""
+    },
+    {
+      "id": 71,
+      "title": "Before You Stain or Paint: The 48-Hour Dry-Out Rule After Washing",
+      "notes": [
+        "Topic: Why trapping moisture under coatings causes early failure.",
+        "Featured Service: Pressure Washing",
+        "Target Audience: Homeowners scheduling exterior projects.",
+        "Customer Motivation: Protecting their coating investment.",
+        "Voice & Structure: Simple scheduling rule.",
+        "Differentiation: Prep-first standards from Palmetto 2 Step."
+      ],
+      "status": ""
+    },
+    {
+      "id": 72,
+      "title": "Exterior Door Thresholds and Weatherstripping: Stopping Drafts and Water Seepage",
+      "notes": [
+        "Topic: Fixing worn sweeps, warped jambs, and gaps under entry doors.",
+        "Featured Service: Home Repairs & Carpentry",
+        "Target Audience: Homeowners feeling air or seeing light under doors.",
+        "Customer Motivation: Better comfort and moisture protection.",
+        "Voice & Structure: Practical repair walkthrough.",
+        "Differentiation: Carpentry and weatherproofing backed by local accountability."
+      ],
+      "status": ""
+    },
+    {
+      "id": 73,
+      "title": "Golf Cart Bay Flooring: Keeping Battery Residue and Tire Marks Off Your Slab",
+      "notes": [
+        "Topic: Protecting garage bays used daily for golf carts and gear.",
+        "Featured Service: Epoxy Floor Coating",
+        "Target Audience: Sun City, Belfair, and Palmetto Bluff residents.",
+        "Customer Motivation: Low-maintenance floors that stay bright.",
+        "Voice & Structure: Tailored Lowcountry use case.",
+        "Differentiation: Multi-stage prep and chemical-resistant finishes."
+      ],
+      "status": ""
+    },
+    {
+      "id": 74,
+      "title": "Sheen Guide for Busy Households: Matte, Eggshell, Satin, and Semi-Gloss Explained",
+      "notes": [
+        "Topic: Where each sheen belongs so you aren't over-glossing walls or under-protecting trim.",
+        "Featured Service: Interior Painting",
+        "Target Audience: Families and pet owners planning interior updates.",
+        "Customer Motivation: Balancing cleanability with soft light reflection.",
+        "Voice & Structure: Quick reference guide.",
+        "Differentiation: Sherwin-Williams and Benjamin Moore systems."
+      ],
+      "status": ""
+    },
+    {
+      "id": 75,
+      "title": "Porch Ceilings in Haint Blue: Tradition, Bugs, and Practical Paint Choices",
+      "notes": [
+        "Topic: Why coastal porches favor light, reflective blues and how to prep them.",
+        "Featured Service: Exterior Painting",
+        "Target Audience: Lowcountry homeowners refreshing front and back porches.",
+        "Customer Motivation: Classic Southern character with durable finish.",
+        "Voice & Structure: Warm, local heritage angle.",
+        "Differentiation: Mildew-resistant coatings and proper prep."
+      ],
+      "status": ""
+    },
+    {
+      "id": 76,
+      "title": "Stripping Failing Deck Stain vs. Recoating: An Honest Cost and Prep Breakdown",
+      "notes": [
+        "Topic: Knowing when a light clean-and-coat works and when old film has to come off.",
+        "Featured Service: Deck & Fence Staining",
+        "Target Audience: Homeowners with peeling or flaking decks.",
+        "Customer Motivation: Avoiding layers of failing finish.",
+        "Voice & Structure: Transparent decision framework.",
+        "Differentiation: Honest assessments before any work begins."
+      ],
+      "status": ""
+    },
+    {
+      "id": 77,
+      "title": "Upgrading Builder Baseboards: When to Replace vs. Refinish Existing Trim",
+      "notes": [
+        "Topic: Comparing profile swaps against sanding and repainting current baseboards.",
+        "Featured Service: Trim, Wall Plank & Light Remodeling",
+        "Target Audience: Homeowners modernizing tract or older homes.",
+        "Customer Motivation: Cleaner proportions without unnecessary waste.",
+        "Voice & Structure: Straightforward cost/value framing.",
+        "Differentiation: Millwork and trim painting under one roof."
+      ],
+      "status": ""
+    },
+    {
+      "id": 78,
+      "title": "Pool Decks and Lanai Concrete: Washing Safely Around Pavers and Screens",
+      "notes": [
+        "Topic: Managing runoff, screen frames, and algae buildup around outdoor living areas.",
+        "Featured Service: Pressure Washing",
+        "Target Audience: Homeowners with screened lanais and pool surrounds.",
+        "Customer Motivation: Safer, cleaner outdoor entertaining spaces.",
+        "Voice & Structure: Careful, equipment-focused guide.",
+        "Differentiation: Insured exterior cleaning specialists."
+      ],
+      "status": ""
+    },
+    {
+      "id": 79,
+      "title": "Pre-Listing Punch Lists: Smart Carpentry Fixes That Impress Buyers Without Over-Improving",
+      "notes": [
+        "Topic: Prioritizing visible trim, doors, and drywall repairs before putting a home on the market.",
+        "Featured Service: Home Repairs & Carpentry",
+        "Target Audience: Sellers and real estate agents in Beaufort and Jasper Counties.",
+        "Customer Motivation: Smoother showings and fewer negotiation headaches.",
+        "Voice & Structure: Calm, practical seller advice.",
+        "Differentiation: Licensed, bonded, and insured repair support."
+      ],
+      "status": ""
+    },
+    {
+      "id": 80,
+      "title": "Curing Times and Move-In Rules for New Epoxy Garage Floors",
+      "notes": [
+        "Topic: What to expect for foot traffic, gear storage, and vehicles after installation.",
+        "Featured Service: Epoxy Floor Coating",
+        "Target Audience: Homeowners scheduling garage coatings.",
+        "Customer Motivation: Protecting the cure so the floor lasts years.",
+        "Voice & Structure: Clear post-install checklist.",
+        "Differentiation: Full prep and warranty-backed installation."
+      ],
+      "status": ""
+    },
+    {
+      "id": 81,
+      "title": "Color Consultations Without Second-Guessing: Testing Undertones in Natural Light",
+      "notes": [
+        "Topic: How north, south, and tree-filtered Lowcountry light shifts whites and grays.",
+        "Featured Service: Interior Painting",
+        "Target Audience: Homeowners paralyzed by paint swatches.",
+        "Customer Motivation: Confident color choices before buying gallons.",
+        "Voice & Structure: Actionable swatch-testing tips.",
+        "Differentiation: Complimentary guidance paired with pro prep."
+      ],
+      "status": ""
+    },
+    {
+      "id": 82,
+      "title": "Caulking Mistakes That Trap Water: Where to Seal and Where to Leave Weep Gaps",
+      "notes": [
+        "Topic: Preventing moisture traps around windows, weep screeds, and siding laps.",
+        "Featured Service: Exterior Painting",
+        "Target Audience: Detail-focused homeowners and renovators.",
+        "Customer Motivation: Proper drainage and lasting paint adhesion.",
+        "Voice & Structure: Craftsman-level building notes.",
+        "Differentiation: SCLLR-compliant exterior prep."
+      ],
+      "status": ""
+    },
+    {
+      "id": 83,
+      "title": "Cedar vs. Pressure-Treated Fencing: Staining Expectations in Coastal Weather",
+      "notes": [
+        "Topic: How tannin bleed, grain density, and sun affect stain absorption.",
+        "Featured Service: Deck & Fence Staining",
+        "Target Audience: Homeowners comparing or maintaining wood fences.",
+        "Customer Motivation: Realistic expectations on color and upkeep.",
+        "Voice & Structure: Balanced material comparison.",
+        "Differentiation: Custom prep for each wood species."
+      ],
+      "status": ""
+    },
+    {
+      "id": 84,
+      "title": "Picture-Frame Molding in Dining Rooms: Layout Math and Crisp Corners",
+      "notes": [
+        "Topic: Planning symmetrical wall boxes around outlets, switches, and sconces.",
+        "Featured Service: Trim, Wall Plank & Light Remodeling",
+        "Target Audience: Homeowners adding classic architectural detail.",
+        "Customer Motivation: Balanced, gallery-clean walls.",
+        "Voice & Structure: Practical layout guide.",
+        "Differentiation: Precision carpentry and enamel paint."
+      ],
+      "status": ""
+    },
+    {
+      "id": 85,
+      "title": "How Often Should You Pressure Wash a Home in Bluffton and Hilton Head?",
+      "notes": [
+        "Topic: Setting a realistic annual or semi-annual schedule based on shade and trees.",
+        "Featured Service: Pressure Washing",
+        "Target Audience: Full-time and seasonal Lowcountry homeowners.",
+        "Customer Motivation: Preventing embedded mildew and staining.",
+        "Voice & Structure: Easy seasonal cadence.",
+        "Differentiation: Standalone washing or bundled prep."
+      ],
+      "status": ""
+    },
+    {
+      "id": 86,
+      "title": "Fixing Sagging Gates and Misaligned Latches on Wood and Composite Fences",
+      "notes": [
+        "Topic: Adjusting hinges, bracing frames, and restoring smooth yard access.",
+        "Featured Service: Home Repairs & Carpentry",
+        "Target Audience: Pet owners and homeowners with backyard gates.",
+        "Customer Motivation: Reliable closures without lifting or forcing.",
+        "Voice & Structure: Hands-on repair overview.",
+        "Differentiation: Durably anchored carpentry repairs."
+      ],
+      "status": ""
+    },
+    {
+      "id": 87,
+      "title": "Laundry and Utility Rooms: Why Seamless Epoxy Beats Loose Mats",
+      "notes": [
+        "Topic: Handling washer leaks, detergent spills, and heavy appliances cleanly.",
+        "Featured Service: Epoxy Floor Coating",
+        "Target Audience: Homeowners upgrading mudrooms and laundry spaces.",
+        "Customer Motivation: Easy cleanup and moisture resistance.",
+        "Voice & Structure: Practical room-by-room case.",
+        "Differentiation: Etched, primed, and coated by insured pros."
+      ],
+      "status": ""
+    },
+    {
+      "id": 88,
+      "title": "Hallways and Stairwells: Taming Scuffs in Your Home's Highest-Traffic Zones",
+      "notes": [
+        "Topic: Durable wall and rail finishes for kids, luggage, and daily movement.",
+        "Featured Service: Interior Painting",
+        "Target Audience: Busy households in Bluffton and Beaufort.",
+        "Customer Motivation: Fewer touch-ups between full repaints.",
+        "Voice & Structure: High-traffic maintenance advice.",
+        "Differentiation: Clean containment and 18-month warranty."
+      ],
+      "status": ""
+    },
+    {
+      "id": 89,
+      "title": "Planning a Whole-House Exterior Repaint: Timeline, Weather, and What's Included",
+      "notes": [
+        "Topic: A transparent look at wash day, repairs, priming, coats, and final walk-through.",
+        "Featured Service: Exterior Painting",
+        "Target Audience: Homeowners budgeting a major exterior project.",
+        "Customer Motivation: Zero surprises on scope or schedule.",
+        "Voice & Structure: Process-transparent project guide.",
+        "Differentiation: Licensed, bonded, and insured execution."
+      ],
+      "status": ""
+    },
+    {
+      "id": 90,
+      "title": "Protecting Pergolas and Shade Arbors From Sun Bleaching and Mildew",
+      "notes": [
+        "Topic: Keeping overhead structures looking crisp without constant ladder work.",
+        "Featured Service: Deck & Fence Staining",
+        "Target Audience: Homeowners with backyard pergolas and seating areas.",
+        "Customer Motivation: Cohesive outdoor finishes.",
+        "Voice & Structure: Straightforward care tips.",
+        "Differentiation: Surface prep and UV-resistant stains."
+      ],
+      "status": ""
+    },
+    {
+      "id": 91,
+      "title": "Closet and Mudroom Bench Millwork: Adding Storage That Looks Built-In",
+      "notes": [
+        "Topic: Combining wall hooks, cubbies, and clean trim for daily organization.",
+        "Featured Service: Trim, Wall Plank & Light Remodeling",
+        "Target Audience: Families and active Lowcountry households.",
+        "Customer Motivation: Less clutter at the entry.",
+        "Voice & Structure: Functional remodeling ideas.",
+        "Differentiation: Clean trim carpentry and paint."
+      ],
+      "status": ""
+    },
+    {
+      "id": 92,
+      "title": "Brick Patios and Retaining Walls: Removing Efflorescence and Green Growth",
+      "notes": [
+        "Topic: Treating white mineral salts and organic buildup safely.",
+        "Featured Service: Pressure Washing",
+        "Target Audience: Homeowners with brick walkways and garden walls.",
+        "Customer Motivation: Cleaner masonry without pitting mortar.",
+        "Voice & Structure: Targeted cleaning guidance.",
+        "Differentiation: Safe pressure and chemical balancing."
+      ],
+      "status": ""
+    },
+    {
+      "id": 93,
+      "title": "Water-Stained Ceilings: Fixing the Source Before You Patch and Paint",
+      "notes": [
+        "Topic: Coordinating leak verification first so stain-blocking primer actually holds.",
+        "Featured Service: Home Repairs & Carpentry",
+        "Target Audience: Homeowners who spot brown rings after heavy rain.",
+        "Customer Motivation: Permanent fixes instead of repeat stains.",
+        "Voice & Structure: Honest, methodical troubleshooting.",
+        "Differentiation: Licensed repair and finish team."
+      ],
+      "status": ""
+    },
+    {
+      "id": 94,
+      "title": "Winter Garage Makeovers: Why Off-Peak Months Are Great for Epoxy",
+      "notes": [
+        "Topic: Scheduling floor prep and coatings during cooler, less humid stretches.",
+        "Featured Service: Epoxy Floor Coating",
+        "Target Audience: Planners and retirees in Beaufort and Jasper Counties.",
+        "Customer Motivation: Smooth scheduling and dependable cure windows.",
+        "Voice & Structure: Seasonal planning tip.",
+        "Differentiation: Multi-layer epoxy systems built to last."
+      ],
+      "status": ""
+    },
+    {
+      "id": 95,
+      "title": "Primary Suite Refresh: Calm Palettes and Quiet Prep for Better Sleep",
+      "notes": [
+        "Topic: Low-VOC paints, clean baseboards, and dust control in bedrooms.",
+        "Featured Service: Interior Painting",
+        "Target Audience: Homeowners wanting a restful bedroom update.",
+        "Customer Motivation: Minimal disruption and crisp results.",
+        "Voice & Structure: Warm, reassuring walkthrough.",
+        "Differentiation: Sherwin-Williams and Benjamin Moore quality."
+      ],
+      "status": ""
+    },
+    {
+      "id": 96,
+      "title": "Matching Existing Paint Colors After Repairs or Additions",
+      "notes": [
+        "Topic: Why touch-ups flash and when blending a full elevation is the honest call.",
+        "Featured Service: Exterior Painting",
+        "Target Audience: Homeowners repairing a section of siding or trim.",
+        "Customer Motivation: Set realistic expectations on sheen and fade.",
+        "Voice & Structure: Candid craftsman guidance.",
+        "Differentiation: Straight-talking estimates."
+      ],
+      "status": ""
+    },
+    {
+      "id": 97,
+      "title": "Spring vs. Fall Deck Staining in South Carolina: Picking Your Window",
+      "notes": [
+        "Topic: Comparing pollen season, summer heat, and autumn humidity for wood care.",
+        "Featured Service: Deck & Fence Staining",
+        "Target Audience: Homeowners timing annual outdoor maintenance.",
+        "Customer Motivation: Better absorption and longer intervals.",
+        "Voice & Structure: Side-by-side seasonal comparison.",
+        "Differentiation: Prep-first staining standards."
+      ],
+      "status": ""
+    },
+    {
+      "id": 98,
+      "title": "Cased Openings and Window Casings: Small Trim Upgrades With Big Impact",
+      "notes": [
+        "Topic: Widening or refreshing casings to frame views and tie rooms together.",
+        "Featured Service: Trim, Wall Plank & Light Remodeling",
+        "Target Audience: Homeowners updating interior sightlines.",
+        "Customer Motivation: Refined, custom-looking openings.",
+        "Voice & Structure: Design-minded carpentry notes.",
+        "Differentiation: Exact joinery and smooth enamel."
+      ],
+      "status": ""
+    },
+    {
+      "id": 99,
+      "title": "Commercial Walkways and Entry Plazas: First Impressions Matter",
+      "notes": [
+        "Topic: Keeping storefronts, offices, and common entries free of gum, algae, and grit.",
+        "Featured Service: Pressure Washing",
+        "Target Audience: Local business owners and property managers.",
+        "Customer Motivation: Safer, more inviting customer approaches.",
+        "Voice & Structure: Practical commercial upkeep.",
+        "Differentiation: Flexible scheduling and full insurance."
+      ],
+      "status": ""
+    },
+    {
+      "id": 100,
+      "title": "Rotted Deck Ledger and Stair Stringer Warning Signs: When to Call a Pro",
+      "notes": [
+        "Topic: Spotting moisture traps where stairs and decks meet the house.",
+        "Featured Service: Home Repairs & Carpentry",
+        "Target Audience: Homeowners with elevated decks and exterior steps.",
+        "Customer Motivation: Catching safety and rot issues early.",
+        "Voice & Structure: Clear, safety-focused checklist.",
+        "Differentiation: Code-conscious repairs by licensed tradespeople."
+      ],
+      "status": ""
+    },
+    {
+      "id": 101,
+      "title": "Maintenance Habits That Keep an Epoxy Floor Looking New for 10+ Years",
+      "notes": [
+        "Topic: Sweeping grit, rinsing salts, and avoiding harsh abrasives.",
+        "Featured Service: Epoxy Floor Coating",
+        "Target Audience: Homeowners who already have—or are pricing—epoxy floors.",
+        "Customer Motivation: Maximizing ROI on floor coatings.",
+        "Voice & Structure: Simple care routine.",
+        "Differentiation: Durable finishes backed by warranty."
+      ],
+      "status": ""
+    },
+    {
+      "id": 102,
+      "title": "Accent Walls vs. Feature Millwork: Where to Spend Your Interior Budget",
+      "notes": [
+        "Topic: Deciding between paint alone and textured paneling for focal walls.",
+        "Featured Service: Interior Painting",
+        "Target Audience: Homeowners decorating living rooms and entryways.",
+        "Customer Motivation: Smartest visual impact per dollar.",
+        "Voice & Structure: Honest value comparison.",
+        "Differentiation: Licensed, bonded, and insured craft."
+      ],
+      "status": ""
+    },
+    {
+      "id": 103,
+      "title": "Soffit Venting and Paint: Keeping Airflow Open Without Sacrificing Finish",
+      "notes": [
+        "Topic: Avoiding clogged louvers and trapped attic humidity during exterior jobs.",
+        "Featured Service: Exterior Painting",
+        "Target Audience: Homeowners maintaining coastal rooflines.",
+        "Customer Motivation: Healthier attics and longer-lasting trim.",
+        "Voice & Structure: Technical made simple.",
+        "Differentiation: Meticulous exterior detailing."
+      ],
+      "status": ""
+    },
+    {
+      "id": 104,
+      "title": "Year-End Outdoor Wood Audit: Prep Now for an Easy Spring",
+      "notes": [
+        "Topic: Quick fall/winter checks on fasteners, drainage, and stain wear.",
+        "Featured Service: Deck & Fence Staining",
+        "Target Audience: Lowcountry homeowners wrapping up annual maintenance.",
+        "Customer Motivation: Entering next year ahead of repairs.",
+        "Voice & Structure: Neighborly wrap-up checklist.",
+        "Differentiation: One trusted local crew for ongoing care."
+      ],
+      "status": ""
     }
   ]
 }

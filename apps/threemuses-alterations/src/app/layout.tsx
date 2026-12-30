@@ -1,5 +1,7 @@
-import { PageMetaTags, PixelatedServerConfigProvider } from '@pixelated-tech/components/server';
-import { VisualDesignStyles } from '@pixelated-tech/components/server';
+import { PageMetaTags, PixelatedServerConfigProvider, VisualDesignStyles } from '@pixelated-tech/components/server';
+import Footer from '@/app/elements/footer';
+import Header from '@/app/elements/header';
+import Nav from '@/app/elements/nav';
 import LayoutClient from '@/app/elements/layout-client';
 import '@pixelated-tech/components/css/pixelated.global.css';
 import '@pixelated-tech/components/css/pixelated.grid.scss';
@@ -15,7 +17,14 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
 					<VisualDesignStyles />
 				</PixelatedServerConfigProvider>
 			</head>
-			<body><PixelatedServerConfigProvider>{children}</PixelatedServerConfigProvider></body>
+			<body>
+				<PixelatedServerConfigProvider>
+					<Header />
+					<Nav />
+					{children}
+					<Footer />
+				</PixelatedServerConfigProvider>
+			</body>
 		</html>
 	);
 }

@@ -442,13 +442,13 @@
       "region": "us-east-1",
       "remote": "pixelated-admin",
       "repo": "pixelated-admin",
-      "healthCheckId": "87fde80b-6a16-4a61-bd4d-43050634e2af",
-      "rte53HostedZoneID": "Z3VWI30LVBBD2X",
-      "amplifyAppId": "d1g0f5i72xm6e5",
-      "cloudfronturl": "d3ir5uppt650gv.cloudfront.net",
-      "url": "https://admin.pixelated.tech",
-      "ga4PropertyId": "414312932",
-      "gscSiteUrl": "https://admin.pixelated.tech"
+      "healthCheckId": "",
+      "rte53HostedZoneID": "",
+      "amplifyAppId": "",
+      "cloudfronturl": "",
+      "url": "",
+      "ga4PropertyId": "",
+      "gscSiteUrl": ""
     },
     {
       "name": "pixelated-components",
@@ -457,13 +457,13 @@
       "region": "us-east-1",
       "remote": "pixelated-components",
       "repo": "pixelated-components",
-      "healthCheckId": "865c6d61-e882-4386-9d35-a275ebefd587",
-      "rte53HostedZoneID": "Z3VWI30LVBBD2X",
-      "amplifyAppId": "d2tr2va8nnxmoh",
-      "cloudfronturl": "d2j4jzlqgqjve.cloudfront.net",
-      "url": "https://storybook.pixelated.tech",
-      "ga4PropertyId": "414312932",
-      "gscSiteUrl": "https://storybook.pixelated.tech"
+      "healthCheckId": "",
+      "rte53HostedZoneID": "",
+      "amplifyAppId": "",
+      "cloudfronturl": "",
+      "url": "",
+      "ga4PropertyId": "",
+      "gscSiteUrl": ""
     },
     {
       "name": "pixelated-template",

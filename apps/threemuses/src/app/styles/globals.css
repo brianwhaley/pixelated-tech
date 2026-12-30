@@ -52,8 +52,8 @@ section.page-section {
 		#logo-section {
 			padding: 0px;
 			img {
-				max-height: 30vh;
-				max-width: 30vh;
+				max-height: 30vh !important;
+				max-width: 30vh !important;
 			}
 		}
 	}

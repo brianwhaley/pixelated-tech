@@ -115,7 +115,7 @@ export default function EstimatorPage() {
 						<p><strong>Please Note:</strong> This calculation provides a <strong>rough, preliminary estimate</strong> based on the information you provide. Every concrete slab is unique, so a Palmetto Epoxy representative will contact you shortly to schedule an on-site visit. Final pricing is confirmed in person after evaluating surface conditions to guarantee a lifetime bond.</p>
 					</div>
 					<FormEngine formData={formData} 
-						onSubmitHandler={handleFormSubmit} />
+						handler={handleFormSubmit} />
 					{estimate ? <FlooringEstimate estimate={estimate} /> : null}
 					<br />
 					<p><strong>Please Note:</strong> This calculation provides a rough, preliminary estimate based on your inputs. Every concrete slab is unique, so a Palmetto Epoxy representative will contact you shortly to schedule an on-site visit. Final pricing is confirmed in person after evaluating surface conditions to guarantee a lifetime bond.</p>

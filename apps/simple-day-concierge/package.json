@@ -1,6 +1,6 @@
 {
   "name": "simple-day-concierge",
-  "version": "1.2.59",
+  "version": "1.2.62",
   "private": true,
   "description": "Simple Day Concierge - Where Simplicity Meets Exceptional Service",
   "license": "MIT",
@@ -45,7 +45,7 @@
     "eslint": "9.39.4",
     "eslint-config-next": "^16.2.9",
     "eslint-import-resolver-typescript": "^4.4.4",
-    "glob": "^15.0.10",
+    "glob": "^15.0.20",
     "html-entities": "^2.3.3",
     "react-dom": "^19.2.6",
     "sass": "^2.3.0",
@@ -53,5 +53,5 @@
     "vitest": "^5.1.2"
   },
   "overrides": {},
-  "deployMarker": "2026-12-23T21:55:03.462Z"
+  "deployMarker": "2026-12-30T22:34:53.732Z"
 }

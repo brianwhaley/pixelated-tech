@@ -1,6 +1,6 @@
 {
   "name": "threemuses",
-  "version": "0.8.44",
+  "version": "0.8.47",
   "private": true,
   "description": "Pixelated starter template for Next.js, Typescript, and common configs",
   "license": "MIT",
@@ -49,19 +49,19 @@
     "eslint": "9.39.4",
     "eslint-config-next": "^16.2.10",
     "eslint-import-resolver-typescript": "^4.4.4",
-    "glob": "^15.0.10",
+    "glob": "^15.0.20",
     "googleapis": "^191.0.0",
     "html-entities": "^2.3.3",
     "jsdom": "^29.1.1",
-    "nodemailer": "^11.1.0",
+    "nodemailer": "^11.4.1",
     "react-dom": "^19.2.6",
     "recharts": "^3.9.1",
     "sass": "^2.3.0",
     "typescript": "^7.1.2",
     "vitest": "^5.1.2",
-    "webpack": "^5.114.2",
+    "webpack": "^5.114.5",
     "webpack-dev-server": "^6.0.0"
   },
   "overrides": {},
-  "deployMarker": "2026-12-23T21:55:03.519Z"
+  "deployMarker": "2026-12-30T22:34:53.758Z"
 }

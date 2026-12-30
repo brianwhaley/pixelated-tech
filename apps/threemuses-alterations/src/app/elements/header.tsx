@@ -1,29 +1,42 @@
 "use client";
 
-import { PageSection, usePixelatedConfig } from "@pixelated-tech/components";
-import { SmartImage } from "@pixelated-tech/components";
-import { MenuAccordion, MenuAccordionButton } from "@pixelated-tech/components";
+import { useState } from "react";
+import { PageSection, SmartImage, usePixelatedConfig } from "@pixelated-tech/components";
+import { Hero, PageGridItem } from "@pixelated-tech/components";
+import { PageTitleHeader } from "@pixelated-tech/components";
+import { heroImages } from "./hero-images";
 
 export default function Header() {
 	const config = usePixelatedConfig();
-	const routes = config?.routes || [];
-    
+	const [heroImage] = useState<string>(heroImages[Math.floor(Math.random() * heroImages.length)]);
+
 	return (
 		<>
-			<MenuAccordionButton />
-			<MenuAccordion menuItems={routes} />
-			<PageSection columns={1} id="header-section">
-				<a href="/">
-					<SmartImage
-						id="logo"
-						src="https://www.pixelated.tech/images/icons/placeholder.png"
-						alt={config?.siteInfo?.name ? `${config.siteInfo.name} Logo` : "Site Logo"}
-						aboveFold={true}
-						width={120}
-						height={120}
-					/>
-				</a>
+			<PageSection columns={1} maxWidth="100%" id="header-section">
+				<Hero 
+					variant="static"
+					img={heroImage}
+					height="25vh">
+					<PageSection columns={1} maxWidth="100%" id="logo-section" className="text-outline">
+						<PageGridItem>
+							<a href="/">
+								<SmartImage 
+									id="logo"
+									src="/images/logo/three-muses-color-round.png" 
+									aboveFold={true} 
+									width={450}
+									height={450}
+									sizes="(max-width: 480px) 100vw, 432px"
+									alt="The Three Muses of Bluffton Logo"/>
+							</a>
+						</PageGridItem>
+                        <PageGridItem>
+                            <PageTitleHeader title="Alterations Manager" />
+                        </PageGridItem>
+					</PageSection>
+				</Hero>
 			</PageSection>
+            
 		</>
 	);
 }

@@ -93,7 +93,7 @@ export default function Preorder2026Page() {
 								name="preorder2026" 
 								id="preorder2026Form" 
 								formData={formData} 
-								onSubmitHandler={handleSubmit} 
+								handler={handleSubmit}
 							/>
 						</div>
 					</div>

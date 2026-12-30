@@ -1,0 +1,350 @@
+{
+	"companyName": "Cherry Blossom Bookkeeping (DBA Magnolia Bookkeeping)",
+	"companyContact": "Katie Coupland",
+	"date": "December 30, 2026",
+	"email": "",
+	"phone": "",
+	"address": {
+		"streetAddress": "",
+		"addressLocality": "Bluffton",
+		"addressRegion": "SC",
+		"postalCode": "",
+		"addressCountry": "US"
+	},
+	"primaryAudience": [
+		"Small business owners in Bluffton, Hilton Head Island, Beaufort, and the surrounding South Carolina Lowcountry who need reliable bookkeeping support.",
+		"Creative professionals, makers, boutique retailers, agencies, and other owner-operated businesses that need organized books and practical financial visibility.",
+		"Individuals and families looking for tax-preparation or bookkeeping referrals, pending confirmation of the final service scope."
+	],
+	"secondaryAudience": [
+		"Local lawyers, CPAs, tax professionals, and other professional-service providers who may refer bookkeeping clients.",
+		"Small-business communities, chambers of commerce, neighborhood groups, and local organizations that connect business owners.",
+		"Existing customers, partners, and contacts connected to The Three Muses of Bluffton and Katie Coupland's prior bookkeeping work."
+	],
+	"marketOverview": [
+		"Cherry Blossom Bookkeeping is positioned for the Bluffton and broader Lowcountry small-business market, with Hilton Head Island, Beaufort, Okatie, Port Royal, Sun City, Hardeeville, and Ridgeland as potential nearby service areas.",
+		"Local competitors commonly present services such as accounts payable and receivable, payroll and contractor payments, part-time CFO support, new-business formation, tax preparation, outsourced bookkeeping, QuickBooks services, and financial reporting.",
+		"The larger competitive markets identified in the source document are Savannah and Charleston. The opportunity is to combine local relationship-building with a focused, human, and specialized service experience rather than competing only on commodity bookkeeping.",
+		"Small businesses may prefer a local provider that understands the practical pressures of ownership, retail operations, inventory, sales tax, payroll, and seasonal cash flow. This is a strategic opportunity, not a verified market-share claim.",
+		"Final service boundaries, pricing, certifications, software partnerships, and geographic limits require client confirmation before publication."
+	],
+	"currentSocialMedia": [
+		"Facebook profile/page: https://www.facebook.com/cherryblossom22/about",
+		"LinkedIn profile: https://www.linkedin.com/in/katie-coupland-b450013a/",
+		"No confirmed company-owned social-media program or publishing cadence was documented in the source assessment; account ownership and current activity should be verified."
+	],
+	"currentAdvertisingPartners": [
+		"No current advertising partners or active advertising campaign were documented."
+	],
+	"currentEarnedMedia": [
+		"No current earned-media coverage was documented."
+	],
+	"existingSite": [
+		{
+			"url": "",
+			"strengths": [
+				"No current public website was documented, so there is no legacy site architecture or content that needs to be preserved.",
+				"The Cherry Blossom Bookkeeping name has an existing history connected to the owner's prior bookkeeping business, pending confirmation of current brand and domain ownership.",
+				"The owner's current operation of The Three Muses of Bluffton can provide relevant lived experience with local retail, inventory, sales tax, payroll, and day-to-day entrepreneurship.",
+				"The proposed positioning can make subject-matter expertise, cleanup bookkeeping, monthly bookkeeping, and cash-flow clarity accessible to small businesses."
+			],
+			"areasForImprovement": [
+				"Create a professional website so prospects can find the business, understand its services, and request a consultation.",
+				"Define and publish the final business name, DBA relationship, service area, services, pricing approach, qualifications, and client-fit criteria.",
+				"Create clear trust signals, including a founder story, client reviews when available, professional relationships, process details, and appropriate credentials once verified.",
+				"Build local SEO and answer-focused content around bookkeeping, cleanup work, cash flow, retail, creative businesses, and the Lowcountry service area.",
+				"Provide a low-friction consultation path, transparent expectations, FAQs, and a secure process for any client information."
+			]
+		}
+	],
+	"similarCompanyNames": [
+		{
+			"name": "Cherry Blossom Bookkeeping",
+			"urls": [
+				"https://www.cherryblossomsbookkeeping.com/",
+				"https://cherryblossom-bookkeeping.com/"
+			],
+			"summary": "The source document identifies businesses using a similar Cherry Blossom Bookkeeping name. Their current ownership, locations, and search visibility should be independently verified before making naming or domain decisions."
+		},
+		{
+			"name": "Magnolia Tax and Accounting",
+			"urls": [
+				"https://www.facebook.com/magnoliataxandaccounting/"
+			],
+			"summary": "A South Carolina presence using the Magnolia name was identified in the source document, creating potential confusion for a Magnolia Bookkeeping DBA."
+		},
+		{
+			"name": "Magnolia Bookkeeping / Magnolia Bookkeepers",
+			"urls": [
+				"https://www.magnoliabkpg.com/",
+				"https://www.magnoliakeepers.com/",
+				"https://www.magnoliabookkeepers.com/",
+				"https://www.linkedin.com/company/magnolia-bookkeeping-llc/?originalSubdomain=in"
+			],
+			"summary": "Multiple bookkeeping businesses and social profiles use Magnolia-related names. The source assessment describes the Magnolia name space as saturated, so a distinct primary brand may reduce confusion."
+		},
+		{
+			"name": "Other Magnolia-related presences",
+			"urls": [
+				"https://www.facebook.com/Magnoliabkpg/",
+				"https://www.instagram.com/magnoliakeeper/",
+				"https://floatingmagnolia.com/",
+				"https://www.magnolia-page.com/about"
+			],
+			"summary": "Additional Magnolia-related profiles and companies were listed in the source document. These are research leads, not verified direct competitors."
+		}
+	],
+	"competitors": [
+		{
+			"name": "Made Over Bookkeeping",
+			"urls": [
+				"https://blufftonchamberofcommerce.org/list/member/made-over-bookkeeping-3294"
+			],
+			"summary": "A local bookkeeping competitor identified through the Bluffton Chamber directory. Current services and positioning should be verified directly."
+		},
+		{
+			"name": "Colleran Accounting",
+			"urls": [
+				"https://www.colleranaccounting.com/"
+			],
+			"summary": "A regional accounting competitor identified in the source document as emphasizing premium partnerships and larger businesses. The source specifically describes a focus on businesses with $1M+ revenue; verify current positioning before publication."
+		},
+		{
+			"name": "R&D Legal Bookkeeping",
+			"urls": [
+				"https://rdlegalbookkeeping.com/"
+			],
+			"summary": "A niche bookkeeping competitor identified as focusing on legal-industry bookkeeping, trust accounting, IOLTA audits, and operational back-office support. Verify current services directly."
+		},
+		{
+			"name": "Brian Ange CPA",
+			"urls": [
+				"https://www.brianangecpa.com/"
+			],
+			"summary": "A local CPA firm identified as a traditional, local, full-service competitor offering tax, QuickBooks, and business services according to the source assessment. Verify current offerings directly."
+		},
+		{
+			"name": "A&L Bookkeeping",
+			"urls": [
+				"https://www.teamaandl.com/"
+			],
+			"summary": "A bookkeeping competitor identified as modern, team-oriented, approachable, and focused on cash-flow coaching. Verify current positioning and service details directly."
+		}
+	],
+	"currentState": [
+		"The owner currently operates The Three Muses of Bluffton.",
+		"The owner previously worked as a bookkeeper for another company and previously operated Cherry Blossom Bookkeeping while living in Virginia.",
+		"The source document states that the owner has years of experience and subject-matter expertise; formal degrees, certifications, and current credentials were not documented and require confirmation.",
+		"Potential clients have expressed interest in the services, according to the source document; no names, counts, or commitments were provided.",
+		"There is no confirmed current website, formal company social-media program, advertising campaign, or earned-media program documented in the source assessment."
+	],
+	"currentBusinessPlan": [
+		"Re-establish Cherry Blossom Bookkeeping in the Bluffton, South Carolina area while preserving Magnolia Bookkeeping as a possible DBA or alternate brand only if the naming decision supports it.",
+		"Use prior bookkeeping experience and current entrepreneurial experience to serve small businesses with practical, relationship-oriented financial support.",
+		"Build a brochure-style website that explains the business, services, service areas, client fit, process, and consultation path.",
+		"Differentiate through local connection, human communication, cleanup expertise, monthly bookkeeping, cash-flow visibility, and niche understanding for creatives, makers, agencies, boutique businesses, and retailers.",
+		"Confirm the final service list, pricing model, software stack, credentials, referral relationships, and growth plan before publishing claims or commitments."
+	],
+	"nextSteps": [
+		"Choose the primary public brand and confirm the Cherry Blossom Bookkeeping, Magnolia Bookkeeping, or alternative-name strategy.",
+		"Verify ownership and availability of any existing or proposed domains and social accounts before selecting a domain.",
+		"Confirm the final service list, pricing approach, service area, qualifications, certifications, technology partners, and tax/CPA referral boundaries.",
+		"Create and launch a brochure website with clear service packages, niche pages, process information, FAQs, consultation booking, and contact information.",
+		"Claim and complete appropriate local and professional profiles, prioritizing Google Business Profile if the business meets eligibility requirements.",
+		"Gather permissioned client testimonials and reviews from eligible customers; do not publish unverified or anonymous claims.",
+		"Establish a focused social-media presence limited to Facebook, LinkedIn, and Google Business Profile.",
+		"Create a small, measurable advertising test only after the website, tracking, consultation path, and social presence are ready.",
+		"Develop referral relationships with local CPAs, attorneys, chambers, creative communities, retail groups, and other complementary organizations."
+	],
+	"references": [
+		{
+			"name": "The Three Muses of Bluffton",
+			"url": "https://www.thethreemusesofbluffton.com",
+			"contactName": "Katie Coupland",
+			"contactEmail": "info@thethreemusesofbluffton.com",
+			"contactPhone": "(843) 705-0837",
+			"summary": "Existing Pixelated Technologies reference and the owner's Bluffton retail/business context. Use only with client permission and avoid implying that The Three Muses is a bookkeeping client."
+		},
+		{
+			"name": "Bluffton Chamber of Commerce",
+			"url": "https://blufftonchamberofcommerce.org/",
+			"contactName": "",
+			"contactEmail": "",
+			"contactPhone": "",
+			"summary": "Local business-community resource and a potential directory or networking channel. Membership and listing status require confirmation."
+		},
+		{
+			"name": "Pixelated Technologies",
+			"url": "https://www.pixelated-tech.com",
+			"contactName": "Brian Whaley",
+			"contactEmail": "",
+			"contactPhone": "",
+			"summary": "Digital strategy, website, SEO, content, and marketing implementation partner for the proposed online presence."
+		}
+	],
+	"aboutPixelated": [
+		"Pixelated Technologies is the implementation partner described by the existing assessment template and is not part of the client's bookkeeping brand.",
+		"Any portfolio, pricing, service, or technology claims should follow the current Pixelated Technologies source of truth and the approved proposal, not be inferred from this assessment."
+	],
+	"visualDesign": {
+		"primary": "#D47A91",
+		"secondary": "#FDFBF7",
+		"tertiary": "#F6E2E6",
+		"accent1": "#4A2E35",
+		"accent2": "#E8A7B5",
+		"accent3": "#D4AF37",
+		"headerFont": {
+			"name": "Playfair Display",
+			"url": "https://fonts.google.com/specimen/Playfair+Display"
+		},
+		"bodyFont": {
+			"name": "Open Sans",
+			"url": "https://fonts.google.com/specimen/Open+Sans"
+		},
+		"additionalNotes": [
+			"Primary visual direction: Cherry Blossom Bookkeeping original concept — fresh, elegant, and meticulous, with delicate pinks grounded by plum and gold.",
+			"Use generous whitespace, calm editorial layouts, softly defined content cards, and high-contrast accessible text.",
+			"Reserve the primary botanical color and gold highlight for calls to action and important interactions rather than using them everywhere.",
+			"Use warm editorial photography featuring organized workspaces, Lowcountry scenery, and authentic professional portraits; avoid generic clinical calculator or handshake imagery.",
+			"Use subtle rounded or organic image framing, restrained gradients, deliberate transitions, and motion that does not interfere with accessibility.",
+			"Alternative concepts retained for brand discussion: Spanish Moss Bookkeeping (green/gray), Camellia Bookkeeping (red/gold), and Carolina Jasmine Bookkeeping (yellow/green). These are options, not selected brand decisions.",
+			"Client approval is required before treating any proposed logo, palette, alternate name, or domain as final."
+		]
+	},
+	"websiteDomain": {
+		"currentUrls": [],
+		"proposedUrls": [
+			"https://www.cherryblossombookkeeping.com",
+			"https://www.spanishmossbookkeeping.com",
+			"https://www.jasminebookkeeping.com",
+			"https://www.carolinajasminebookkeeping.com",
+			"https://www.camelliabookkeeping.com"
+		]
+	},
+	"logo": [
+		{
+			"url": "",
+			"altText": "No final logo asset supplied; proposed logo directions require client selection and approval."
+		}
+	],
+	"informationArchitecture": [
+		{
+			"route": "/",
+			"title": "Home",
+			"notes": [
+				"Hero positioning around financial clarity for Lowcountry businesses.",
+				"Explain who the service is for: ambitious small businesses, creatives, agencies, makers, boutiques, and retailers.",
+				"Present the three core pillars: Organize, Maintain, and Elevate.",
+				"Founder introduction connecting prior bookkeeping experience and current Bluffton entrepreneurship.",
+				"Primary call to action to book a consultation."
+			]
+		},
+		{
+			"route": "/about",
+			"title": "About",
+			"notes": [
+				"Tell the founder's professional and entrepreneurial story without overstating credentials.",
+				"Connect prior Cherry Blossom Bookkeeping experience with current Lowcountry context.",
+				"Explain the entrepreneur-to-entrepreneur perspective from operating The Three Muses of Bluffton.",
+				"Add certifications, accreditations, and technology-partner information only after verification."
+			]
+		},
+		{
+			"route": "/services",
+			"title": "Services",
+			"notes": [
+				"Monthly bookkeeping and reporting.",
+				"Cleanup or fresh-start bookkeeping for businesses that are behind.",
+				"Cash-flow visibility, forecasting, and practical financial reporting.",
+				"Creative, maker, and agency bookkeeping.",
+				"Boutique, retail, inventory, sales-tax, and point-of-sale considerations.",
+				"Keep tax preparation, payroll, CFO, and other services clearly marked as included, referred, optional, or pending confirmation."
+			]
+		},
+		{
+			"route": "/service-areas",
+			"title": "Service Areas",
+			"notes": [
+				"Bluffton, SC",
+				"Hilton Head Island, SC",
+				"Beaufort, SC",
+				"Okatie, SC",
+				"Port Royal, SC",
+				"Sun City, SC",
+				"Hardeeville, SC",
+				"Ridgeland, SC",
+				"Surrounding South Carolina Lowcountry",
+				"Publish only the areas the client confirms can be served."
+			]
+		},
+		{
+			"route": "/how-it-works",
+			"title": "How It Works",
+			"notes": [
+				"Step 1: Discovery consultation or virtual coffee.",
+				"Step 2: Review the current bookkeeping situation and define a transparent scope.",
+				"Step 3: Establish a secure, repeatable workflow so the client receives organized books and useful financial information.",
+				"Explain access, communication, file transfer, and boundaries with the client's CPA or tax professional."
+			]
+		},
+		{
+			"route": "/faqs",
+			"title": "FAQs",
+			"notes": [
+				"Address whether the client retains control of bank accounts and what access is actually required.",
+				"Explain supported bookkeeping software only after the final technology stack is confirmed.",
+				"Reassure prospects that cleanup work is judgment-free and define what a cleanup engagement includes.",
+				"Explain the difference between bookkeeping, accounting, tax preparation, and CPA services.",
+				"Explain pricing approach, communication cadence, expected client responsibilities, and security practices.",
+				"Include a consultation call to action for questions not answered on the page."
+			]
+		},
+		{
+			"route": "/contact",
+			"title": "Contact / Book Consultation",
+			"notes": [
+				"Provide a scheduling option after the scheduling platform is selected and configured.",
+				"Include a short intake form asking about business type, bookkeeping platform, current challenge, and preferred contact method.",
+				"Publish confirmed contact details, service area, privacy information, and secure document-handling instructions.",
+				"Use a clear, low-friction call to action without promising a specific outcome."
+			]
+		}
+	],
+	"keywords": [
+		"Cherry Blossom Bookkeeping",
+		"Magnolia Bookkeeping Bluffton SC",
+		"bookkeeping Bluffton SC",
+		"bookkeeping Hilton Head Island SC",
+		"bookkeeping Beaufort SC",
+		"Lowcountry bookkeeping",
+		"small business bookkeeping",
+		"monthly bookkeeping services",
+		"bookkeeping cleanup services",
+		"cash flow reporting for small business",
+		"bookkeeping for creative agencies",
+		"bookkeeping for makers and artists",
+		"bookkeeping for boutique retailers",
+		"retail inventory bookkeeping",
+		"QuickBooks bookkeeping Bluffton",
+		"bookkeeper near Bluffton SC",
+		"outsourced bookkeeping for small business",
+		"tax-ready bookkeeping",
+		"financial reporting for small businesses",
+		"bookkeeping consultation Lowcountry"
+	],
+	"differentiation": [
+		"Local and human: build a relationship-oriented bookkeeping brand rooted in Bluffton and the Lowcountry rather than presenting a generic national service.",
+		"Entrepreneur-to-entrepreneur perspective: the owner's operation of The Three Muses of Bluffton can inform a practical understanding of retail, inventory, sales tax, payroll, and day-to-day business pressures, subject to client approval of the story.",
+		"Specialized fit for small businesses, creatives, makers, agencies, boutique businesses, and retailers that want attentive service and clear financial information.",
+		"Judgment-free cleanup and fresh-start positioning for owners who are behind on their books.",
+		"Organize, Maintain, and Elevate: use a simple framework that connects cleanup work, recurring bookkeeping, reporting, and cash-flow visibility.",
+		"Collaborative professional relationships: position bookkeeping as a complement to a client's CPA or tax professional, not as an unsupported replacement for tax or legal advice.",
+		"Premium but approachable presentation: use calm editorial design, clear process information, transparent expectations, and a consultation path that reduces financial anxiety.",
+		"Do not claim exclusive expertise, certifications, software partnerships, guaranteed savings, or guaranteed business outcomes until each claim is verified and approved."
+	],
+	"proposedSocialMediaAccounts": [
+		"Google Business Profile - claim and optimize if eligible; prioritize accurate business information and permissioned customer reviews.",
+		"Facebook - confirm ownership of the identified profile/page and use it for local community participation and educational content.",
+		"LinkedIn - maintain the identified founder profile and create or claim a company presence if useful and available."
+	]
+}

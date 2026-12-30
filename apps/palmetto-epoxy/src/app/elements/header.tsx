@@ -33,7 +33,7 @@ export default function Header() {
 							<br />
 						</div>
 						<div className="grid-item header-social centered">
-							<SocialTags columns={10} />
+							<SocialTags columns={11} />
 						</div>
 					</div>
 				</div>

@@ -1,0 +1,246 @@
+{
+	"companyName": "The Three Muses of Bluffton / Cherry Blossom Bookkeeping",
+	"companyContact": "Katie Coupland",
+	"date": "December 30, 2026",
+	"email": "info@thethreemusesofbluffton.com",
+	"phone": "(843) 705-0837",
+	"address": {
+		"streetAddress": "",
+		"addressLocality": "Bluffton",
+		"addressRegion": "SC",
+		"postalCode": "",
+		"addressCountry": "US"
+	},
+	"proposalTitle": "Three Muses and Cherry Blossom Build and Maintenance Proposal",
+	"proposalTypes": [
+		"Build",
+		"Maintenance"
+	],
+	"maintenancePackage": "PREMIUM",
+	"goal": [
+		"Create a practical alterations management application that helps The Three Muses team manage intake, production, fittings, quality control, pickup, and operational reporting while Square remains the commercial system of record.",
+		"Create a professional Cherry Blossom Bookkeeping website that explains the business, services, process, and consultation path for Lowcountry small businesses.",
+		"Maintain the Cherry Blossom website under its own ESSENTIAL coverage.",
+		"Continue the PREMIUM maintenance contract for the existing Three Muses website, include the Alterations Manager in that coverage."
+	],
+	"deliverables": [
+		"Custom Alterations Manager application for The Three Muses of Bluffton.",
+		"Continued PREMIUM maintenance for the existing Three Muses website, and Alterations Manager.",
+		"New Cherry Blossom Bookkeeping brochure website.",
+		"ESSENTIAL maintenance for the Cherry Blossom Bookkeeping website."
+	],
+	"features": [
+		{
+			"type": "Build",
+			"feature": "Alterations Manager Application",
+			"description": [
+				"Next.js application integrated with the existing Three Muses platform and AWS deployment pattern.",
+				"Customer and multi-garment alteration intake with measurements, notes, photos, services, due dates, rack locations, and customer instructions.",
+				"Estimate and production workflow covering assignment, sewing progress, fitting, final adjustments, quality control, pickup, rework, and exceptions.",
+				"Capacity, labor, due-date, profitability, and management views for the current team, with room to add staff.",
+				"Customer status access using verified Square customer phone information and short-lived verification codes.",
+				"Square linkage for customers, services, orders, payments, receipts, appointments, and commercial balances.",
+				"Square remains authoritative for customers, prices, taxes, orders, payments, appointments, and accounting; the application owns operational alteration records.",
+				"Phased delivery and validation based on the requirements in the Alterations Manager documentation."
+			]
+		},
+		{
+			"type": "Build",
+			"feature": "Cherry Blossom Bookkeeping Website",
+			"description": [
+				"Responsive brochure website based on the approved Cherry Blossom Bookkeeping assessment.",
+				"Home, About, Services, Service Areas, How It Works, FAQs, Contact / Book Consultation, and confirmed service-area content.",
+				"Positioning for Lowcountry small businesses, creatives, makers, agencies, boutiques, and retailers.",
+				"Foundational SEO, accessibility, performance, analytics, hosting, and content-management setup.",
+				"Facebook, LinkedIn, and Google Business Profile account creation is included.  Social media and campaign management are not included."
+			]
+		},
+		{
+			"type": "Maintenance",
+			"feature": "PREMIUM: Three Muses Website",
+			"description": [
+				"Continue maintenance for the existing Three Muses website based on prior signed maintenance agreement."
+			]
+		},
+		{
+			"type": "Maintenance",
+			"feature": "PREMIUM: Alterations Manager Application",
+			"description": [
+				"Add the Alterations Manager application to the existing Three Muses maintenance agreement during build and after launch."
+			]
+		},
+		{
+			"type": "Maintenance",
+			"feature": "ESSENTIAL (Cherry Blossom Bookkeeping Website): Site Hosting",
+			"description": [
+				"Use of Amazon Web Services and the Monthly Costs for:",
+				"AWS Amplify - Hosting, Deployment Management, Storage, and SSL Certificate Management and renewal",
+				"AWS Route53 - Domain Name Management and monitoring",
+				"AWS CloudWatch - Web Site Event Logging",
+				"AWS CloudFront - Content Delivery Network for fast speeds to web site users"
+			]
+		},
+		{
+			"type": "Maintenance",
+			"feature": "ESSENTIAL (Cherry Blossom Bookkeeping Website): Site Security",
+			"description": [
+				"Monitor and resolve security vulnerabilities",
+				"Dependency Vulnerability updates and patch management",
+				"Malware scanning and protection",
+				"Brute Force protection",
+				"Security Log Monitoring"
+			]
+		},
+		{
+			"type": "Maintenance",
+			"feature": "ESSENTIAL (Cherry Blossom Bookkeeping Website): Software Integration",
+			"description": [
+				"Maintenance of:",
+				"Cloudinary Image Content Delivery Network",
+				"Contentful Content management System",
+				"WordPress Blog Site (if applicable)",
+				"WordPress Themes and Plugins (if applicable)",
+				"Gravatar Profile"
+			]
+		},
+		{
+			"type": "Maintenance",
+			"feature": "ESSENTIAL (Cherry Blossom Bookkeeping Website): Site Performance",
+			"description": [
+				"Page Speed Monitoring via Lighthouse and PageSpeed CWV",
+				"Caching strategy, configuration, and tuning",
+				"Content Delivery Strategy, tuning, and maintenance"
+			]
+		},
+		{
+			"type": "Maintenance",
+			"feature": "ESSENTIAL (Cherry Blossom Bookkeeping Website): Search Engine Monitoring",
+			"description": [
+				"Review indexed pages and errors on Google Search Console",
+				"Make adjustments to the web site and sitemap to increase search accuracy"
+			]
+		},
+		{
+			"type": "Maintenance",
+			"feature": "ESSENTIAL (Cherry Blossom Bookkeeping Website): Analytics Monitoring",
+			"description": [
+				"Review site traffic and activity, engagement, and clickthrough patterns on Google Analytics",
+				"Monitor for crawl errors and fixes",
+				"Make adjustments to the web site to improve user experience",
+				"Sitemap.xml Health Check",
+				"Robots.txt health check",
+				"Schema validation checks"
+			]
+		},
+		{
+			"type": "Maintenance",
+			"feature": "ESSENTIAL (Cherry Blossom Bookkeeping Website): Content Management",
+			"description": [
+				"Covers the cost of licensed images and photographs",
+				"Review web site and create new content in content-rich pages. This could include posting images, creating new projects in the Projects section, adding new Reviews",
+				"This is based on content shared from the client from business activity over the last month. If no content (i.e. reviews, images, etc.) is shared, no content may be created."
+			]
+		}
+	],
+	"startDate": "Upon signature",
+	"milestones": [
+		{
+			"milestone": "Phase 0 - Foundation and safe access",
+			"date": "Jan 2027",
+			"type": "Build"
+		},
+		{
+			"milestone": "Phase 1 - Customer and garment intake.",
+			"date": "Jan 2027",
+			"type": "Build"
+		},
+		{
+			"milestone": "Phase 2 - Estimate and commercial handoff.",
+			"date": "Jan 2027",
+			"type": "Build"
+		},
+		{
+			"milestone": "Phase 3 - Production visibility and assignment",
+			"date": "Jan 2027",
+			"type": "Build"
+		},
+		{
+			"milestone": "Phase 4 - Seamstress production",
+			"date": "Jan 2027",
+			"type": "Build"
+		},
+		{
+			"milestone": "Phase 5 - Fitting, quality control, and pickup",
+			"date": "Jan 2027",
+			"type": "Build"
+		},
+		{
+			"milestone": "Phase 6 - Customer self-service and notifications.",
+			"date": "Jan 2027",
+			"type": "Build"
+		},
+		{
+			"milestone": "Phase 7 - Management visibility",
+			"date": "Jan 2027",
+			"type": "Build"
+		},
+		{
+			"milestone": "Phase 8 - Exception and unhappy-path operations",
+			"date": "Jan 2027",
+			"type": "Build"
+		},
+		{
+			"milestone": "Cherry Blossom Bookkeeping website: complete approved content, design, implementation, accessibility, SEO, service-area page, and launch preparation.",
+			"date": "Jan 2027",
+			"type": "Build"
+		},
+		{
+			"milestone": "Launch approved builds and begin the applicable PREMIUM and ESSENTIAL maintenance coverage.",
+			"date": "After acceptance",
+			"type": "Build"
+		},
+		{
+			"milestone": "Cherry Blossom Bookkeeping - Monthly maintenance, monitoring, updates, and client-requested content work.",
+			"date": "Monthly after launch",
+			"type": "Maintenance"
+		},
+		{
+			"milestone": "Alteration Manager - Monthly maintenance, monitoring, updates, and client-requested content work based on the existing maintenance aggreement for the Three Muses website.",
+			"date": "Monthly after launch",
+			"type": "Maintenance"
+		}
+	],
+	"paymentFees": [
+		{
+			"type": "Build",
+			"amount": 0,
+			"amountNote": "One-time",
+			"isDiscounted": true,
+			"description": [
+				"Alterations Manager build fee: $0.",
+				"Cherry Blossom Bookkeeping website build fee: $0."
+			]
+		},
+		{
+			"type": "Maintenance",
+			"amount": 450,
+			"amountNote": "Monthly",
+			"isDiscounted": false,
+			"description": [
+				"PREMIUM maintenance for the existing Three Muses website: $250 per month, as a part of the existing monthly maintenance coverage.",
+				"Additional maintenance for the Alterations Manager: $100 per month.",
+				"ESSENTIAL maintenance for the Cherry Blossom Bookkeeping website: $100 per month."
+			]
+		}
+	],
+	"paymentSchedule": {
+		"paymentScheduleType": "custom",
+		"paymentScheduleDetails": [
+			"No build payment is due for the Alterations Manager or Cherry Blossom Bookkeeping website under this proposal.",
+			"Monthly maintenance total is $450: $250 for the existing Three Muses website, plus $100 for the Alterations Manager, plus $100 for the Cherry Blossom Bookkeeping website.",
+			"New billing rate will be in effect starting January 1, 2027.",
+			"Third-party provider charges, including Square, AWS services outside the included maintenance assumptions, domains, email, SMS, payment processing, and advertising, are not included unless separately agreed.",
+			"Additional work outside the listed scope requires written agreement before it begins."
+		]
+	}
+}

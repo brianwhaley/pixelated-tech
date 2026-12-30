@@ -1,0 +1,18 @@
+{
+  "properties": {
+    "name": "order-intake",
+    "id": "order-intake"
+  },
+  "fields": [
+    { "component": "FormInput", "props": { "id": "customer", "name": "customer", "label": "Customer name", "type": "text", "required": true } },
+    { "component": "FormInput", "props": { "id": "phone", "name": "phone", "label": "Phone", "type": "tel" } },
+    { "component": "FormInput", "props": { "id": "email", "name": "email", "label": "Email", "type": "email", "validate": "isValidEmailAddress" } },
+    { "component": "FormInput", "props": { "id": "receivedDate", "name": "receivedDate", "label": "Received", "type": "date", "required": true } },
+    { "component": "FormInput", "props": { "id": "dueDate", "name": "dueDate", "label": "Promised completion", "type": "date", "required": true } },
+    { "component": "FormInput", "props": { "id": "eventDate", "name": "eventDate", "label": "Event date", "type": "date" } },
+    { "component": "FormSelect", "props": { "id": "priority", "name": "priority", "label": "Priority", "options": [{ "value": "Standard", "label": "Standard" }, { "value": "Rush", "label": "Rush" }] } },
+    { "component": "FormInput", "props": { "id": "pickupPreference", "name": "pickupPreference", "label": "Pickup preference", "type": "text" } },
+    { "component": "FormCheckbox", "props": { "id": "communicationPreference", "name": "communicationPreference", "label": "Communication preference", "display": "vertical", "options": [{ "value": "Phone", "text": "Phone" }, { "value": "Text", "text": "Text" }, { "value": "Email", "text": "Email" }] } },
+    { "component": "FormButton", "props": { "id": "save-order-draft", "name": "save-order-draft", "type": "submit", "text": "Save order details" } }
+  ]
+}

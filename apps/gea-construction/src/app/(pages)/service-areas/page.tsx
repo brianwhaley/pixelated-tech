@@ -20,7 +20,7 @@ export default function ServiceAreasPage() {
 
 			<ServiceAreas
 				title={`${siteName} Service Areas`}
-				intro="Click a service area to read about the local coverage, specialties, and how we support businesses in that region."
+				intro="Click a service area to read about the local coverage, specialties, and how we support future home improvement customers in that region."
 				serviceAreaPathPrefix="/service-areas"
 			/>
 			

@@ -578,7 +578,7 @@ const [isOpen, setIsOpen] = useState(false);
 
 <Modal
   isOpen={isOpen}
-  handleCloseEvent={() => setIsOpen(false)}
+  handler={() => setIsOpen(false)}
   modalContent={
     <>
       <h2>Confirm Action</h2>
@@ -595,7 +595,7 @@ const [isOpen, setIsOpen] = useState(false);
 | `isOpen` | `boolean` | `false` | Modal visibility |
 | `modalContent` | `ReactNode` | required | Modal content |
 | `modalID` | `string` | - | ID suffix for legacy modal controls |
-| `handleCloseEvent` | `() => void` | - | Close handler |
+| `handler` | `() => void` | - | Close handler |
 | `variant` | `'modal' \| 'dialog' \| 'popover'` | `'modal'` | Presentation mode |
 
 `modal` preserves the existing behavior. `dialog` uses a non-modal native `<dialog>`, while `popover` uses a native manual popover that remains open until its explicit close control is used. Existing consumers can omit `variant` without changes.
@@ -1060,7 +1060,7 @@ const formConfig = {
 
 <FormEngine
   formData={formConfig}
-  onSubmitHandler={(data) => console.log('Form submitted:', data)}
+  handler={(data) => console.log('Form submitted:', data)}
   method="POST"
 />
 ```

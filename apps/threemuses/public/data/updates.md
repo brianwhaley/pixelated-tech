@@ -1,5 +1,27 @@
 # The Three Muses of Bluffton -- Updates
 
+## 2026-12-30 
+* [  ] Remove sewing machines from sale on teh web site on 1/1/27
+* [  ] Blog post - now accepting wedding dress alterations, in partnership with Low Country Bridal
+* [  ] Add to Alteration Manager, 6 to 8 week lead time
+* [  ] Add Private Sewing Lessons classes to the web site - calendar and schedule, 80/hr, use either bring their machine or use TTMOB machine
+* [  ] Also add pointe shoe fittings, no charge, scheduled for 90 mins, same calendar as private sewing lessons
+* [  ] Feature Chloe's Dress in blog post - get release signed
+* [  ] Feature Beaufort Mayor Wife's Dress on Blog Post, get release signed
+* [  ] Send release to Katie
+* [ X ] Remove new years and christmas hours alert, add closed new years day and close at 4pm new years eve
+* [  ] Once releases are signed, press release for 1 year celebration, featured dresses, summer camp, new wedding dress alterations, private sewing lessons, pointe shoe fittings, 
+* [  ] Reach out to CH2 for possible article about press release details
+* [  ] ideas to speed up work 
+    * dont duplicate customer data in each order - link to it in square
+    * copy this order / garment
+    * minimize fields needed
+* [ x ] Send Katie Alterations Manager Requirements Doc
+* [ x ] Send Katie Cherry Blossom Assessment
+* [ x ] Send Katie Alterations Manager Comparison Doc
+* [ x ] Send Katie Alterations Manager / Cherry Blossom Proposal
+
+
 ## 2026-12-02 Alteration Management 
 https://chatgpt.com/share/6b1038ae-970c-83ea-af65-9afc5fff3fe0
 

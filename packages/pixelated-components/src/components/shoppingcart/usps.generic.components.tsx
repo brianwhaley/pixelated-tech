@@ -122,7 +122,7 @@ export function GenericShippingForm(props: GenericShippingFormType) {
 				...shippingFormData,
 				fields: genericFields,
 			}}
-			onSubmitHandler={props.onShippingSubmit}
+			handler={props.onShippingSubmit}
 		/>
 	);
 }

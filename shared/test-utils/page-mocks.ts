@@ -113,7 +113,7 @@ export const resetContentfulMocks = () => {
 	buildEventSchemaOverride = undefined;
 };
 
-const mockComponent = (name: string, testId?: string) => ({ children, title, content, site, posts, markdowndata, faqsData, className, id, style, onSubmitHandler, ...restProps }: any) => {
+const mockComponent = (name: string, testId?: string) => ({ children, title, content, site, posts, markdowndata, faqsData, className, id, style, handler, ...restProps }: any) => {
 	const textContent = title ??
 		content ??
 		(site && Array.isArray(posts) ? `site:${site} count:${posts.length}` :
@@ -131,7 +131,7 @@ const mockComponent = (name: string, testId?: string) => ({ children, title, con
 	if (className) componentProps.className = className;
 	if (id) componentProps.id = id;
 	if (style) componentProps.style = style;
-	if (onSubmitHandler) componentProps.onSubmit = onSubmitHandler;
+	if (handler) componentProps.onSubmit = handler;
 
 	return React.createElement(
 		'div',
@@ -259,12 +259,12 @@ export function createPageComponentMocks(baseConfig: any = undefined, overrides:
 		BlogPostList: mockComponent('BlogPostList', 'blog-post-list'),
 		StyleGuideUI: mockComponent('StyleGuideUI', 'styleguide-ui'),
 		Calendly: mockComponent('Calendly', 'calendly'),
-		FormEngine: ({ onSubmitHandler, formData, ...props }: any) => React.createElement('form', {
+		FormEngine: ({ handler, formData, ...props }: any) => React.createElement('form', {
 			...props,
 			id: props.id ?? formData?.properties?.id,
 			name: props.name ?? formData?.properties?.name,
 			'data-testid': 'form-engine',
-			onSubmit: onSubmitHandler,
+			onSubmit: handler,
 		}, [
 			React.createElement('div', { key: 'form-data' }, JSON.stringify(formData)),
 			React.createElement('button', { key: 'submit', type: 'submit' }, 'Submit'),
